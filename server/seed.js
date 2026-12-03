@@ -1,5 +1,5 @@
 // Reads /content, writes server/data/meta.json and (if MONGODB_URI is set) upserts every note into MongoDB.
-const fs=require('fs'),path=require('path'),subjects=require('./config');
+const fs=require('fs'),path=require('path'),subjects=require('./config'),{jsonTopics}=require('./note-json');
 const txt=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const dec=s=>s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,e)=>{if(e[0]==='#')return String.fromCodePoint(/^#x/i.test(e)?parseInt(e.slice(2),16):+e.slice(1));return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '}[e.toLowerCase()]||m});
 const P={tr:'red',ty:'yellow',tb:'black',tm:'mixed'};
@@ -29,17 +29,18 @@ function topics(h){const out=[];let m;
  if(!out.length){const e=/<h1\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h1>/g;while((m=e.exec(h)))out.push({id:m[1],title:dec(txt(m[2])),priority:'black'})}                                         // notebook notes: every <h1 id="..."> heading is a topic
  out.sort((a,b)=>Number(a.id.replace(/\D/g,''))-Number(b.id.replace(/\D/g,'')));
  return out}
-const read=(s,f)=>fs.readFileSync(path.join(__dirname,'..','content',s,f),'utf8');
+// A note is either a full HTML document or JSON (docs/note-format.md); both live in /content.
+const load=(s,f)=>{const p=path.join(__dirname,'..','content',s,f);if(!f||!fs.existsSync(p))return null;const raw=fs.readFileSync(p,'utf8');return /\.json$/i.test(f)?{json:JSON.parse(raw)}:{html:raw}};
 function build(){return subjects.map(s=>({slug:s.slug,name:s.name,code:s.code,emoji:s.emoji,
- units:s.units.map(([key,title,file],i)=>{const h=file&&fs.existsSync(path.join(__dirname,'..','content',s.slug,file))?read(s.slug,file):null;
-  return {key,n:i+1,title,file,missing:!h,topics:h?topics(h):[],html:h}}),
- extras:(s.extras||[]).map(([key,title,file])=>({key,title,file,html:read(s.slug,file)}))}))}
+ units:s.units.map(([key,title,file],i)=>{const d=load(s.slug,file);
+  return {key,n:i+1,title,file,missing:!d,...(d&&d.json?{format:'json'}:{}),topics:d?(d.json?jsonTopics(d.json):topics(d.html)):[],...d}}),
+ extras:(s.extras||[]).map(([key,title,file])=>{const d=load(s.slug,file);return {key,title,file,...(d&&d.json?{format:'json'}:{}),...d}}) }))}
 module.exports={build};
 if(require.main===module)(async()=>{
- const all=build(),meta=all.map(s=>({...s,units:s.units.map(({html,...u})=>u),extras:s.extras.map(({html,...e})=>e)}));
+ const all=build(),meta=all.map(s=>({...s,units:s.units.map(({html,json,...u})=>u),extras:s.extras.map(({html,json,...e})=>e)}));
  fs.writeFileSync(path.join(__dirname,'data','meta.json'),JSON.stringify(meta,null,1));
  console.log('meta.json written:',meta.map(s=>`${s.name} ${s.units.filter(u=>!u.missing).length} units`).join(', '));
  if(process.env.MONGODB_URI){const mongoose=require('mongoose'),Note=require('./model');await mongoose.connect(process.env.MONGODB_URI);
   for(const s of all)for(const u of [...s.units.filter(u=>!u.missing),...s.extras])
-   await Note.updateOne({slug:s.slug,key:u.key},{$set:{html:u.html}},{upsert:true});
+   await Note.updateOne({slug:s.slug,key:u.key},{$set:{html:u.html||null,json:u.json||null}},{upsert:true});
   console.log('MongoDB: notes upserted');await mongoose.disconnect()}})();
