@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import {ChevronDown,Menu,X} from 'lucide-react';
 import BranchedMenu from './BranchedMenu.jsx';
 import NoteTemplate from './notes/NoteTemplate.jsx';
+import NOTE_CSS from './notes/reader.css?inline';
 import {Counter,CursorGlow,EASE,InView,Magnetic,ScrollProgress,cascade,dropIn,reducedMotion,rise,useGsap,useTilt} from './motion.jsx';
 const STATIC=import.meta.env.VITE_STATIC==='1',API_SUBJECTS=STATIC?'/data/subjects.json':'/api/subjects',noteUrl=(s,u)=>STATIC?`/notes/${s}/${u.key}.json`:`/notes/${s}/${u.key}`;
 let SX;async function search(q){if(!STATIC)return fetch('/api/search?q='+encodeURIComponent(q)).then(r=>r.json());SX=SX||await fetch('/data/search.json').then(r=>r.json());
@@ -120,21 +121,20 @@ function Subject({s,done}){const[f,setF]=useState('all'),all=allTopics(s),c=tall
 
 // A note's page-level selectors (html, body, :root) are scoped to the shadow root it is shown in.
 const scopeCss=css=>css.replace(/:root/g,':host').replace(/(^|[\s,{}])html(?=[\s,{:.\\[])/g,'$1:host').replace(/(^|[\s,{}])body(?=[\s,{:.\\[])/g,'$1.nb-body');
-const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:#0b0b0d!important}.nb-body.nb-body{padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
 // The stylesheets a note's page used to load (its code fonts).
 const loadStylesheets=links=>{for(const href of links||[])if(!document.querySelector(`link[href="${href}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}};
 // In-page links (#topic, #top) scroll instead of reloading; the reader also jumps to the topic in the URL.
 const anchorJump=(root,api,topic)=>{const jump=(id,smooth)=>{const el=id&&root.getElementById(decodeURIComponent(id));el&&el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})};jump.root=root;api.current=jump;
   root.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();jump(a.getAttribute('href').slice(1),true)}});setTimeout(()=>jump(topic),80)};
 
-// Notes are stored as JSON (docs/note-format.md): the one React template renders them with the note's own
-// stylesheet, inside the same style-isolated shadow root. The page fades in and its sections cascade down.
+// Notes are stored as JSON (docs/note-format.md). Their own typography/layout stays isolated in a shadow
+// root; the shared reader stylesheet removes paper and panel fills, including embedded note styles.
 function NoteView({url,topic,api}){const host=useRef(),[err,setErr]=useState(null),[ready,setReady]=useState(false);
   useEffect(()=>{let dead=false,root=null,ctx=null;fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(note=>{if(dead)return;
     loadStylesheets(note.links);
     const sr=host.current.shadowRoot||host.current.attachShadow({mode:'open'}),mount=document.createElement('div');sr.replaceChildren(mount);
-    root=createRoot(mount);flushSync(()=>root.render(<><style dangerouslySetInnerHTML={{__html:scopeCss(note.css||'')+'\n'+NOTE_CSS}}/><NoteTemplate note={note}/></>));
-    // only the sections themselves move: the note's own layout, text and styles are left exactly as they are.
+    root=createRoot(mount);flushSync(()=>root.render(<><style dangerouslySetInnerHTML={{__html:scopeCss(note.css||'')}}/><NoteTemplate note={note}/><style dangerouslySetInnerHTML={{__html:NOTE_CSS}}/></>));
+    // Only the sections themselves move; the note's layout and content remain unchanged.
     // Elements without a layout box are left alone (GSAP would re-parent them to measure them); every animated
     // element gets its original style attribute back when the cascade ends.
     ctx=gsap.context(()=>{const els=[...sr.querySelectorAll('.nb-body > * > *')].filter(el=>el.offsetParent||el.getBoundingClientRect().width).slice(0,160);   // long notes: the first screens cascade, the rest just fades in
@@ -164,12 +164,12 @@ function Reader({s,k,topic,done,setDone}){const api=useRef(),[act,setAct]=useSta
   const pick=({unit,topic:t,extra})=>{if(!wide)setTree(false);if(extra)location.hash='#/'+s.slug+'/'+extra;else if(unit===k&&api.current)api.current(t,true);else location.hash='#/'+s.slug+'/'+unit+'/'+t};
   return<>
    <AnimatePresence>{tree&&!wide&&<motion.div className="tscrim" onClick={()=>setTree(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}}/>}</AnimatePresence>
-   <motion.div className={'rtool'+(tree&&wide?' dk':'')} initial={{y:-30,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.6,ease:EASE}}>
+   <motion.div className={'rtool'+(tree&&wide?' dk':'')+(tree&&!wide?' topics-open':'')} initial={{y:-30,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.6,ease:EASE}}>
     <Go to="" className="logo"><motion.span className="inline-flex" whileHover={{rotate:90,scale:1.12}} transition={spin}><Diamond/></motion.span></Go><Go to="" className="homebtn">⌂ Home</Go><Go to={s.slug} className="csub">{s.name}</Go><b className="ctitle">{u.n?`Unit ${ROMAN[u.n-1]} · `:''}{u.title}</b><span className="sp"/>
     <motion.button className={'tbtn'+(tree?' on':'')} onClick={()=>setTree(t=>!t)} aria-expanded={tree} whileHover={{y:-1}} whileTap={{scale:.95}}>☰ Topics</motion.button>
     {u.n&&<motion.button className={done.includes(id)?'on':''} onClick={()=>setDone(done.includes(id)?done.filter(x=>x!==id):[...done,id])} whileHover={{y:-1}} whileTap={{scale:.95}}>{done.includes(id)?'✓ Revised':'Mark revised'}</motion.button>}
     {prev&&<MGo href={'#/'+s.slug+'/'+prev.key} className="arrow" whileHover={{x:-4}}>←</MGo>}{next&&<MGo href={'#/'+s.slug+'/'+next.key} className="arrow" whileHover={{x:4}}>→</MGo>}<motion.i className="prog" style={{scaleX:prog}}/></motion.div>
-   <div className={'rwrap'+(tree&&wide?' dk':'')}>
+   <div className={'rwrap'+(tree&&wide?' dk':'')+(tree&&!wide?' topics-open':'')}>
     <AnimatePresence>{tree&&<motion.aside className={'tree'+(wide?' docked':'')} aria-label="Topics" initial={{x:wide?-40:'-100%',opacity:wide?0:1}} animate={{x:0,opacity:1}} exit={{x:wide?-40:'-100%',opacity:wide?0:1}} transition={{type:'spring',stiffness:300,damping:32}}>
       <div className="treeh"><b>{s.name}</b><button onClick={()=>setTree(false)} aria-label="Close topic tree">×</button></div><div className="tscroll"><TopicTree s={s} k={k} act={act} onPick={pick}/></div></motion.aside>}</AnimatePresence>
     <div className="rbody"><NoteView key={k} url={noteUrl(s.slug,u)} topic={topic} api={api}/><motion.div className="rfoot" initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true}} transition={{duration:.8}}>Designed &amp; developed by <b>{AUTHOR}</b></motion.div></div></div>

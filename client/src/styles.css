@@ -1,5 +1,5 @@
 @font-face{font-family:'Qilka';src:url('/fonts/Qilka-Bold.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
-/* Paperlight · video background + glass panels · Fira Code · by Raushan Kumar Saw */
+/* Paperlight · video background + transparent notes · Fira Code · by Raushan Kumar Saw */
 :root{--acc:#FFD21F;--red:#E4202D;--yel:#FFC400;--line:rgba(255,255,255,.22);--mut:rgba(255,255,255,.78);--font:'Fira Code',Consolas,'Courier New',monospace;--display:'Qilka',-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:#0b0b0d}
 body{margin:0;font:15px/1.65 var(--font);color:#fff;background:transparent;-webkit-font-smoothing:antialiased}
@@ -22,7 +22,7 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .hero{min-height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:30px 0 40px}
 /* the hero content moves as one block when the page scrolls; each headline line rises out of its own mask */
 .hero-in{display:flex;flex-direction:column;align-items:center;width:100%}.ln{display:block;overflow:hidden;padding:.1em .16em .16em;margin:-.1em -.16em -.16em}
-.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;border:0;background:rgba(10,10,14,.45);margin-bottom:34px}.nblur{display:inline-block}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;border:0;background:none;margin-bottom:34px}.nblur{display:inline-block}
 .hero h1{margin:0;font-weight:500;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.02em}
 .hero h1 em,.title em{font-style:normal;color:var(--acc)}
 .hero p{max-width:480px;margin:28px auto 0;color:#fff;opacity:.9;font-size:clamp(.9rem,1.6vw,1.05rem)}
@@ -49,13 +49,13 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 /* subject page */
 .sub{padding:10px 0 0}.head{padding:34px;margin-top:10px}.crumbs{font-size:.82rem;color:var(--mut);margin-bottom:18px}.crumbs a:hover{color:var(--acc)}
 .title{margin:0;font-weight:500;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}.sub .meta{margin:12px 0 0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}.chips button{position:relative;isolation:isolate;overflow:hidden;padding:8px 18px;border:0;background:rgba(10,10,14,.4);font-size:.82rem}
-.chips button:hover{background:rgba(255,255,255,.18)}.chips button.on,.chips button.on:hover{background:none;color:#0b0b0d}.chips .red.on,.chips .red.on:hover{color:#fff}.chips .yellow.on{color:#0b0b0d}
-/* the selected chip is a shared element that slides from one filter to the next */
-.chip-on{position:absolute;inset:0;z-index:-1;background:#fff}.chip-on.red{background:var(--red)}.chip-on.yellow{background:var(--yel)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}.chips button{position:relative;isolation:isolate;overflow:hidden;padding:8px 18px;border:0;background:none;font-size:.82rem}
+.chips button:hover{text-decoration:underline}.chips button.on,.chips button.on:hover{color:#fff}.chips .red.on,.chips .red.on:hover{color:var(--red)}.chips .yellow.on{color:var(--yel)}
+/* A sliding underline marks the selected filter without a filled chip. */
+.chip-on{position:absolute;left:18px;right:18px;bottom:3px;height:2px;z-index:-1;background:#fff}.chip-on.red{background:var(--red)}.chip-on.yellow{background:var(--yel)}
 .rows{margin-top:18px;display:flex;flex-direction:column;gap:14px}.row{display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:start;padding:24px 28px}.row.soon{opacity:.55}.num{font-size:2.4rem;line-height:1;font-weight:500;color:var(--acc)}.row.soon .num{color:rgba(255,255,255,.5)}
 .row h3{margin:0;font-size:1.2rem;font-weight:500;letter-spacing:-.01em}.tick{margin-left:12px;font-size:.7rem;color:#0b0b0d;background:#7ff0a8;padding:2px 10px}.open{color:var(--acc);font-weight:500;padding-top:6px}.open:hover{text-decoration:underline}
-.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tc{font-size:.8rem;padding:6px 12px;border:0;border-left:4px solid;background:rgba(10,10,14,.45);transition:background-color .15s}.tc:hover{background:rgba(255,255,255,.18)}.tc.red{border-left-color:var(--red)}.tc.yellow{border-left-color:var(--yel)}.tc.black{border-left-color:#fff}.tc.mixed{border-left-color:#999}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tc{font-size:.8rem;padding:6px 12px;border:0;border-left:4px solid;background:none}.tc:hover{text-decoration:underline}.tc.red{border-left-color:var(--red)}.tc.yellow{border-left-color:var(--yel)}.tc.black{border-left-color:#fff}.tc.mixed{border-left-color:#999}
 .h2s{margin:50px 0 24px;font-size:1.6rem;font-weight:500}
 
 /* search palette */
@@ -68,13 +68,10 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .rtool{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px max(18px,calc(50% - 560px));font-size:.84rem}
 .rtool>a:not(.logo):not(.arrow){color:var(--mut)}.rtool>a:not(.logo):not(.arrow):hover{color:#fff}.rtool b{font-weight:500}.arrow{font-size:1.2rem;color:var(--acc)}
 .rtool .homebtn{font-weight:500;color:#fff!important;border:0;padding:4px 14px}.rtool .homebtn:hover{background:rgba(255,255,255,.16)}
-.rtool select,.rtool button{padding:6px 14px;border:0;background:rgba(10,10,14,.5);color:#fff;max-width:200px}
-.rtool select option{color:#111}.rtool button.on{background:var(--red);border-color:var(--red)}.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform-origin:0 50%}
+.rtool select,.rtool button{padding:6px 14px;border:0;background:none;color:#fff;max-width:200px}
+.rtool select option{color:#111}.rtool button.on{color:var(--acc)}.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform-origin:0 50%}
 .rfoot{text-align:center;padding:30px 18px 40px;font-size:.84rem;color:#fff;text-shadow:0 1px 10px #000}
 .rfoot b{color:var(--acc);font-weight:500}
-
-/* Note body - transparent with original styling */
-.nb-body{color:#fff;padding:20px;line-height:1.7;max-width:900px;margin:0 auto}
 
 @media(max-width:860px){.fcols{grid-template-columns:1fr}.paper{padding:0 14px 14px}.row{grid-template-columns:48px 1fr;padding:20px 18px}.num{font-size:1.8rem}.open{display:none}.head{padding:24px 18px}.foot{padding:34px 20px 0}.strip b{font-size:1.5rem}.btn.glass kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -82,10 +79,10 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .hero h1,.hero p,.lab,.title,.crumbs{text-shadow:0 2px 24px rgba(0,0,0,.7)}
 
 /* topic tree drawer (reader) */
-.tree{position:fixed;z-index:35;left:14px;top:76px;bottom:14px;width:min(360px,calc(100vw - 28px));overflow:auto;padding:18px 18px 26px 22px;background:#1a1a1c;animation:lin .35s both}
+.tree{position:fixed;z-index:35;left:14px;top:76px;bottom:14px;width:min(360px,calc(100vw - 28px));overflow:auto;padding:18px 18px 26px 22px;background:transparent;animation:lin .35s both}
 .tree .treeh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.tree .treeh button{background:none;border:0;font-size:1.4rem;line-height:1;color:#fff}
 .tree .branched-menu{font-family:inherit}.tree .branched-menu__head{text-align:left}
-.rtool button.on{background:rgba(255,210,31,.9);color:#0b0b0d}
+.rtool button.on{background:none;color:var(--acc)}
 
 /* big bold words use Qilka; small and medium text stay Fira Code */
 .hero h1,.title,.lab,.strip b,.idx,.stepn,.num,.card h3,.row h3,.h2s,.fb,.brandname,.tree .treeh b{font-family:var(--display)}
@@ -96,12 +93,12 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .rwrap{display:block}.rbody{min-width:0}
 .tree{display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
 .tscroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.tscroll::-webkit-scrollbar{display:none}
-.tscrim{position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.55)}
+.tscrim{position:fixed;inset:0;z-index:54;background:transparent}
 .tfab{position:fixed;z-index:45;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:11px 18px;border:0;background:var(--acc);color:#0b0b0d;font-weight:600;font-size:.85rem;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .tree .treeh button{padding:4px 10px}
 
-/* toolbar: solid dark background */
-.rtool.rtool{background:#1a1a1c;padding-left:max(18px,calc(50% - 460px));padding-right:max(18px,calc(50% - 460px))}
+/* The toolbar stays transparent, like the note and topic index. */
+.rtool.rtool{background:transparent;padding-left:max(18px,calc(50% - 460px));padding-right:max(18px,calc(50% - 460px))}
 .rtool.dk{padding-left:max(18px,calc(50% - 620px));padding-right:max(18px,calc(50% - 620px))}
 
 /* laptop / big screen: menu is fixed with its own scroll; notes sit beside it as one centred group */
@@ -109,11 +106,13 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   .rwrap{display:flex;justify-content:center;align-items:flex-start;gap:20px;padding:0 24px}
   .rwrap.dk::before{content:'';flex:0 0 300px}
   .rbody{flex:0 1 920px}
-  .tree.docked{position:fixed;top:78px;bottom:auto;left:max(24px,calc(50% - 620px));width:300px;height:auto;max-height:calc(100vh - 78px - 44px);margin:0;padding:18px 16px 20px 22px;background:#1a1a1c;overflow:visible;isolation:isolate;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .tree.docked{position:fixed;top:78px;bottom:auto;left:max(24px,calc(50% - 620px));width:300px;height:auto;max-height:calc(100vh - 78px - 44px);margin:0;padding:18px 16px 20px 22px;background:transparent;overflow:visible;isolation:isolate;text-shadow:0 1px 8px rgba(0,0,0,.6)}
   .tree.docked .tscroll{flex:0 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
 }
 @media(max-width:1199px){
-  .tree{z-index:60;position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px)) 22px;background:#1a1a1c}
+  /* With no drawer fill, hide the underlay so two sets of text cannot overlap. */
+  .rtool.topics-open,.rwrap.topics-open .rbody{visibility:hidden}
+  .tree{z-index:60;position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px)) 22px;background:transparent}
   .tree .treeh button{font-size:1.7rem;padding:2px 12px}
   .tree .branched-menu{max-width:100%}
   .tree .branched-menu__head{min-height:40px}
@@ -129,9 +128,9 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 }
 @media(max-width:520px){.rtool .arrow{display:none}}
 
-/* Solid backgrounds for cards and panels */
-.card,.how,.head,.row,.foot,.strip,.palette{background:#1a1a1c;border:1px solid rgba(255,255,255,.08)}
-.liquid-glass,.btn.glass,.eyebrow{background:rgba(10,10,14,.45)}
+/* Notes and their index sit directly on the video, without filled panels. */
+.card,.how,.head,.row,.foot,.strip{background:transparent;border:0}
+.palette{background:#1a1a1c;border:1px solid rgba(255,255,255,.08)}
 
 /* motion extras */
 .mag{display:inline-flex}

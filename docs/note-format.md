@@ -1,6 +1,6 @@
 # Note JSON format
 
-A note is one JSON file, `content/<subject>/<unit>.json`. It holds the body of the page as a tree of nodes, the stylesheet the page is shown with, the font stylesheets it loads and its topic list. `client/src/notes/NoteTemplate.jsx` turns it into the page with React, so a JSON note looks exactly like the HTML page it was converted from.
+A note is one JSON file, `content/<subject>/<unit>.json`. It holds the body of the page as a tree of nodes, the stylesheet the page is shown with, the font stylesheets it loads and its topic list. `client/src/notes/NoteTemplate.jsx` renders that original content with React. In the site reader, `client/src/notes/reader.css` is applied after all embedded styles to remove paper textures, margin lines, background fills and panel shadows so the video shows through. The original fonts, content and diagram palettes are preserved; HTML ink and accents are lightened for the transparent surface.
 
 ## Add a note
 
@@ -26,7 +26,7 @@ A note is one JSON file, `content/<subject>/<unit>.json`. It holds the body of t
 | `version` | Always `2`. |
 | `title` | The page title (`<title>`). Optional. |
 | `links` | The stylesheets the page loads (`<link rel="stylesheet">`), usually its fonts. The reader adds them to the page. |
-| `css` | The note's own stylesheet: every `<style>` of the page, joined with a newline. The reader shows the note inside a shadow root and scopes `html`, `body` and `:root` to it, so these styles cannot leak into the rest of the site. |
+| `css` | The note's own stylesheet: every `<style>` of the page, joined with a newline. The reader shows the note inside a shadow root and scopes `html`, `body` and `:root` to it, so these styles cannot leak into the rest of the site. The shared reader overrides make its surfaces transparent, including notes with embedded styles or `!important` backgrounds. |
 | `topics` | The topic list used by the sidebar, the subject page and search: `{ id, title, priority }`. `id` is the anchor of the topic inside the page; `priority` is `red`, `yellow`, `black` or `mixed`. A note without topics is fine. |
 | `body` | The nodes of the page body, in order. |
 

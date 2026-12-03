@@ -1,0 +1,81 @@
+/* Every JSON note shares these reader overrides, after its own embedded styles.
+   Important declarations in a layer also beat the notes' unlayered !important
+   rules (including ERP's nested panels), without a selector-specificity race. */
+@layer note-reader {
+  :host,
+  :host::before,
+  :host::after,
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+  }
+
+  /* Remove the sheet/panel/code shadows, but keep inset table grid lines. */
+  :host,
+  .nb-body,
+  .nb-body :not(th):not(td),
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+
+  /* Nested ERP sheets define their own ink variables, so set them locally too.
+     Light ink and brighter accents work without paper behind the text; fonts
+     and syntax highlighting stay unchanged. */
+  .nb-body,
+  .nb-body * {
+    --ink: #fff !important;
+    --text: #fff !important;
+    --red: #ff8b80 !important;
+    --green: #9dddb7 !important;
+    --blue: #b3d3ff !important;
+    --blue2: #b3d3ff !important;
+    --muted: rgba(255, 255, 255, .78) !important;
+    --edge: rgba(255, 255, 255, .3) !important;
+    --border: rgba(255, 255, 255, .3) !important;
+  }
+
+  /* Diagram labels still need their original palette on the filled shapes. */
+  .nb-body svg,
+  .nb-body svg * {
+    --ink: #1d3a8c !important;
+    --text: #1b2540 !important;
+    --red: #b3261e !important;
+    --green: #1b6b3a !important;
+    --blue: #1d3a8c !important;
+    --blue2: #2b4fb8 !important;
+    --muted: #5b6780 !important;
+  }
+
+  /* Yellow badges used dark ink on yellow fills; use yellow ink instead. */
+  .nb-body :is(.y, .tag.yellow, .priority.yellow, .index-priority.yellow, .topic-priority.yellow, .chip.hot),
+  .nb-body :is(.ty, .yellow-card, .ly) :is(.tnum, .tprio, .num, b),
+  .nb-body .tp.ty h1::after {
+    color: #ffe27a !important;
+  }
+
+  .nb-body.nb-body {
+    color: #fff !important;
+    padding: 88px 16px 24px !important;
+  }
+
+  /* The notebook margin is drawn with borders, not a background image. */
+  .sheet::before,
+  [class*="fam-"]::before {
+    display: none !important;
+  }
+
+  .nb-body > .ux-side,
+  .nb-body > .ux-menu,
+  .nb-body > .ux-progress {
+    display: none !important;
+  }
+
+  [id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
