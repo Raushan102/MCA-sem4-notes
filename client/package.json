@@ -8,6 +8,8 @@
   "build:static": "vite build --mode static"
  },
  "dependencies": {
+  "framer-motion": "^14.14.0",
+  "gsap": "^3.15.1",
   "lucide-react": "^1.82.0",
   "mern-notes": "file:..",
   "react": "^18.3.1",
