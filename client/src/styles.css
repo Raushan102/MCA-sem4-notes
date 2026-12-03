@@ -5,12 +5,12 @@
 body{margin:0;font:15px/1.65 var(--font);color:#fff;background:transparent;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
 kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:0;background:rgba(255,255,255,.18)}
-/* Home shows the untouched video. Subject indexes keep the soft tint;
-   actual reading pages add just a little more contrast. No note panel fills. */
+/* Keep the home welcome area untouched. Subject/chapter lists and readers
+   get a little more contrast, without adding filled note or card panels. */
 .bg{position:fixed;inset:0;z-index:-1;background:#0b0b0d}.bg video{width:100%;height:100%;object-fit:cover;display:block}
 .bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.36),rgba(4,6,10,.54));opacity:0;transition:opacity .35s ease}
-.bg.subject:after{opacity:.72}
-.bg.reading:after{background:linear-gradient(180deg,rgba(4,6,10,.40),rgba(4,6,10,.58));opacity:1}
+.bg.subject:after{opacity:.82}
+.bg.reading:after{background:linear-gradient(180deg,rgba(4,6,10,.45),rgba(4,6,10,.63));opacity:1}
 .paper{max-width:1180px;margin:0 auto;padding:0 20px 20px}
 .logo{width:28px;height:28px;display:grid;place-items:center;flex:none}
 .sp{flex:1}
@@ -38,6 +38,10 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 /* sections */
 .sec{padding:80px 0 0}.lab{display:flex;align-items:center;gap:14px;margin:0 0 30px;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:500;letter-spacing:-.01em}.lab i{font-style:normal;font-size:.8rem;letter-spacing:.1em;color:#0b0b0d;background:var(--acc);padding:3px 9px}
 .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+/* A full-width, softly faded tint belongs only to the home subjects section.
+   The welcome, how-to and footer stay clear; cards still have no fill. */
+.home #subjects{position:relative;isolation:isolate}
+.home #subjects::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(4,6,10,.30) 96px,rgba(4,6,10,.44) calc(100% - 32px),transparent)}
 .how{padding:28px}.how .stepn{display:block;font-size:2.4rem;line-height:1;font-weight:500;color:var(--acc);margin-bottom:18px}.how h4{margin:0 0 8px;font-size:1.05rem;font-weight:500}.how p{margin:0 0 14px;color:var(--mut);font-size:.9rem}.how button,.how a{background:none;border:0;padding:0;color:var(--acc);font-weight:500;font-size:.88rem}.how button:hover,.how a:hover{text-decoration:underline}
 .card{display:block;padding:28px;transition:background-color .25s,border-color .25s}
 .card:hover .go{letter-spacing:.04em}
