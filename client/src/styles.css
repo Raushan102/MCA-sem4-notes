@@ -73,9 +73,8 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .rfoot{text-align:center;padding:30px 18px 40px;font-size:.84rem;color:#fff;text-shadow:0 1px 10px #000}
 .rfoot b{color:var(--acc);font-weight:500}
 
-/* Note body - white paper background with subtle horizontal lines */
-.nb-body{background:#fff;color:#111;padding:20px;line-height:1.7;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:900px;margin:0 auto}
-.nb-body::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#eee 24px,#eee 25px);background-size:100% 25px;opacity:.5;pointer-events:none;z-index:-1}
+/* Note body - transparent with original styling */
+.nb-body{color:#fff;padding:20px;line-height:1.7;max-width:900px;margin:0 auto}
 
 @media(max-width:860px){.fcols{grid-template-columns:1fr}.paper{padding:0 14px 14px}.row{grid-template-columns:48px 1fr;padding:20px 18px}.num{font-size:1.8rem}.open{display:none}.head{padding:24px 18px}.foot{padding:34px 20px 0}.strip b{font-size:1.5rem}.btn.glass kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -120,7 +120,7 @@ function Subject({s,done}){const[f,setF]=useState('all'),all=allTopics(s),c=tall
 
 // A note's page-level selectors (html, body, :root) are scoped to the shadow root it is shown in.
 const scopeCss=css=>css.replace(/:root/g,':host').replace(/(^|[\s,{}])html(?=[\s,{:.\\[])/g,'$1:host').replace(/(^|[\s,{}])body(?=[\s,{:.\\[])/g,'$1.nb-body');
-const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:#0b0b0d!important}:host .nb-body,.nb-body.nb-body{background:#fff!important;padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
+const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:#0b0b0d!important}.nb-body.nb-body{padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
 // The stylesheets a note's page used to load (its code fonts).
 const loadStylesheets=links=>{for(const href of links||[])if(!document.querySelector(`link[href="${href}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}};
 // In-page links (#topic, #top) scroll instead of reloading; the reader also jumps to the topic in the URL.
