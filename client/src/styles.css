@@ -10,7 +10,7 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .bg{position:fixed;inset:0;z-index:-1;background:#0b0b0d}.bg video{width:100%;height:100%;object-fit:cover;display:block}
 .bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.36),rgba(4,6,10,.54));opacity:0;transition:opacity .35s ease}
 .bg.subject:after{opacity:.82}
-.bg.reading:after{background:linear-gradient(180deg,rgba(4,6,10,.45),rgba(4,6,10,.63));opacity:1}
+.bg.reading:after{background:linear-gradient(180deg,rgba(4,6,10,.51),rgba(4,6,10,.69));opacity:1}
 .paper{max-width:1180px;margin:0 auto;padding:0 20px 20px}
 .logo{width:28px;height:28px;display:grid;place-items:center;flex:none}
 .sp{flex:1}
