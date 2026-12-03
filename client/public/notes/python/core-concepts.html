@@ -1,0 +1,1002 @@
+<title>Python Core Concepts — Deep Study Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap">
+<style>
+/* Layout: one white ruled notebook sheet on a desk. A 32px baseline grid keeps text on the rules.
+   Deliberately single-theme: white paper in every viewer theme, code blocks in VS Code Dark+ colors. */
+:root {
+  --desk: #dfe4ec;
+  --paper: #ffffff;
+  --rule: #d6e3f5;
+  --margin: #e4868a;
+  --ink: #1d3a8c;
+  --red: #b3261e;
+  --green: #1b6b3a;
+  --hl: rgba(255, 214, 0, 0.45);
+  --edge: rgba(29, 58, 140, 0.35);
+  --shadow: rgba(20, 30, 60, 0.2);
+  --hand: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --display: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --mono: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+  --vs-bg: #1e1e1e;
+  --vs-fg: #d4d4d4;
+  color-scheme: light;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 32px;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sheet {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px 64px 76px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),
+    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  background-size: 44px 128px, 100% 32px;
+  background-repeat: repeat-y, repeat;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);
+  overflow-wrap: break-word;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 4px;
+  border-left: 1px solid var(--margin);
+  border-right: 1px solid var(--margin);
+}
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  .sheet { padding: 64px 12px 64px 50px; }
+  .sheet::before { left: 34px; }
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 64px;
+  color: var(--red);
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  scroll-margin-top: 16px;
+}
+.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }
+h2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }
+h3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }
+
+p { margin: 0 0 32px; }
+hr {
+  height: 32px;
+  margin: 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;
+}
+
+ul, ol { margin: 0 0 32px; }
+ul { list-style: none; padding-left: 34px; }
+ul li { position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -22px; color: var(--red); }
+ol { padding-left: 46px; }
+ol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }
+li > p { margin: 0; }
+
+strong {
+  font-weight: 600;
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* inline code and code blocks: Fira Code in VS Code Dark+ colors */
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  line-height: 0;
+  color: #9cdcfe;
+  background: var(--vs-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+pre {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: var(--vs-bg);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+  line-height: 32px;
+  color: var(--vs-fg);
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+}
+pre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }
+pre .k  { color: #569cd6; }
+pre .kc { color: #c586c0; }
+pre .f  { color: #dcdcaa; }
+pre .t  { color: #4ec9b0; }
+pre .v  { color: #9cdcfe; }
+pre .ct { color: #4fc1ff; }
+pre .s  { color: #ce9178; }
+pre .n  { color: #b5cea8; }
+pre .c  { color: #6a9955; }
+
+.tw { margin: 0 0 32px; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.tw.wide table { min-width: 640px; }
+th, td {
+  padding: 0 14px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 32px;
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+th {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--hl);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);
+}
+th:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+td:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+
+.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }
+.toc li { break-inside: avoid; }
+.toc li::before { content: none; }
+.toc a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;
+}
+.toc a:hover { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+
+.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }
+.note p { margin: 0; }
+h1 code, h2 code, h3 code { background: var(--vs-bg); }
+th code, td code { font-size: 0.85em; }
+</style>
+
+<main class="sheet">
+<h1>PYTHON CORE CONCEPTS</h1>
+<h2>Deep Learning Notes: From Objects and Scope to Reliable Code</h2>
+<div class="note"><p><strong>WHAT THESE NOTES COVER</strong></p><p>Six connected topics: (1) Mutability and immutability, (2) References, <strong>identity</strong> and copying, (3) <strong>Scope</strong> and namespaces, (4) <strong>Exceptions</strong> and error handling, (5) <strong>Context managers</strong>, (6) Common Python failure modes.</p></div>
+<h3>Learning approach</h3>
+<ul>
+<li>Understand what Python is doing, not just which syntax to memorize.</li>
+<li>Predict the output before running examples.</li>
+<li>Connect each concept to practical backend and data-processing situations.</li>
+<li>Use the revision tables and interview questions to check understanding.</li>
+</ul>
+<p>Prepared as a consolidated study resource Examples use modern Python 3 syntax.</p>
+<h2>Contents</h2>
+<div class="tw wide"><table>
+<thead><tr><th><strong>No.</strong></th><th><strong>Section</strong></th><th><strong>Coverage</strong></th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Mutability and immutability</td><td>Objects, mutation, reassignment, id(), nested mutable objects</td></tr>
+<tr><td>02</td><td>References, identity and copying</td><td>Aliasing, is vs ==, shallow copy, deep copy, function arguments</td></tr>
+<tr><td>03</td><td>Scope and namespaces</td><td>LEGB, local/global/enclosing/built-in, global, nonlocal, closures</td></tr>
+<tr><td>04</td><td>Exceptions and error handling</td><td>try/except/else/finally, raise, custom exceptions, propagation</td></tr>
+<tr><td>05</td><td>Context managers</td><td>with, __enter__, __exit__, exception suppression, contextlib</td></tr>
+<tr><td>06</td><td>Common Python failure modes</td><td>Mutable defaults, iteration bugs, shadowing, floats, iterators, types, tracebacks</td></tr>
+<tr><td>07</td><td>How the topics connect</td><td>One integrated example and practical checklist</td></tr>
+<tr><td>08</td><td>Interview and revision questions</td><td>Concept checks and scenario-based questions</td></tr>
+</tbody>
+</table></div>
+<div class="note"><p><strong>HOW TO USE THIS PDF</strong></p><p>Read one section, type the code yourself, predict its output, then run it. For every surprising result, explain the reason in your own words. Do not treat the output as something to memorize.</p></div>
+<h1 id="sec-1">01. Mutability and Immutability</h1>
+<div class="note"><p>Before discussing mutability, understand the Python object model. Python values are objects. A variable name is a binding to an object; it is not a box that permanently contains a value.</p></div>
+<h2>1.1 Objects and names</h2>
+<pre><code>name = <span class="s">"Raushan"</span>
+age = <span class="n">23</span>
+marks = [<span class="n">80</span>, <span class="n">90</span>, <span class="n">95</span>]</code></pre>
+<p>Conceptually, Python creates a string object, an integer object, and a list object. The names name, age, and marks refer to those objects. This distinction becomes important when more than one name refers to the same object.</p>
+<h3>Names refer to objects</h3>
+<pre><code>name  ----------&gt; string object: 'Raushan'
+age   ----------&gt; integer object: 23
+marks ----------&gt; list object: [80, 90, 95]</code></pre>
+<h2>1.2 Mutable objects</h2>
+<p>A <strong>mutable</strong> object can be changed after it is created. A list is <strong>mutable</strong>: methods such as <code>append()</code>, <code>extend()</code>, <code>remove()</code>, and item assignment can modify the existing list.</p>
+<pre><code>numbers = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+before = <span class="f">id</span>(numbers)
+numbers.<span class="f">append</span>(<span class="n">40</span>)
+after = <span class="f">id</span>(numbers)
+<span class="f">print</span>(numbers)
+<span class="f">print</span>(before == after)</code></pre>
+<pre><code>[<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>]
+<span class="k">True</span></code></pre>
+<p>The list changed, but its <strong>identity</strong> stayed the same.</p>
+<h2>1.3 Immutable objects</h2>
+<p>An <strong>immutable</strong> object cannot be changed in place after creation. Integers, floats, booleans, strings, bytes, and tuples are <strong>immutable</strong> types (with an important qualification about <strong>mutable</strong> objects stored inside tuples).</p>
+<pre><code>name = <span class="s">"Python"</span>
+<span class="c"># name[0] = "J" # TypeError: strings do not support item assignment</span>
+name = <span class="s">"J"</span> + name[<span class="n">1</span>:]
+<span class="f">print</span>(name)</code></pre>
+<pre><code>Jython</code></pre>
+<p>A new string is created and the name is rebound to it. The original string was not edited.</p>
+<h2>1.4 Mutation versus reassignment</h2>
+<div class="tw wide"><table>
+<thead><tr><th><strong>Operation</strong></th><th><strong>What it means</strong></th><th><strong>Example</strong></th></tr></thead>
+<tbody>
+<tr><td>Mutation</td><td>Change the existing object</td><td>numbers.append(40)</td></tr>
+<tr><td>Reassignment</td><td>Bind a name to another object</td><td>numbers = [100, 200]</td></tr>
+</tbody>
+</table></div>
+<pre><code>items = [<span class="n">1</span>, <span class="n">2</span>]
+items.<span class="f">append</span>(<span class="n">3</span>) <span class="c"># mutation: same list object</span>
+items = [<span class="n">10</span>, <span class="n">20</span>] <span class="c"># reassignment: name now refers to another list</span></code></pre>
+<h2>1.5 id() and object identity</h2>
+<p><code>id(obj)</code> returns an <strong>identity</strong> value that is unique and constant for that object's lifetime. In CPython it is commonly related to the object's memory address, but Python does not promise that <code>id()</code> is a permanent memory address.</p>
+<pre><code>items = [<span class="n">1</span>, <span class="n">2</span>]
+<span class="f">print</span>(<span class="f">id</span>(items))
+items.<span class="f">append</span>(<span class="n">3</span>)
+<span class="f">print</span>(<span class="f">id</span>(items)) <span class="c"># same identity</span>
+items = [<span class="n">4</span>, <span class="n">5</span>]
+<span class="f">print</span>(<span class="f">id</span>(items)) <span class="c"># new object identity (normally different)</span></code></pre>
+<h2>1.6 Common built-in types</h2>
+<div class="tw"><table>
+<thead><tr><th><strong>Mutable</strong></th><th><strong>Immutable</strong></th></tr></thead>
+<tbody>
+<tr><td>list, dict, set, bytearray</td><td>int, float, bool, str, tuple, bytes</td></tr>
+</tbody>
+</table></div>
+<h2>1.7 The tuple qualification</h2>
+<pre><code>record = (<span class="s">"user-7"</span>, [<span class="s">"Python"</span>, <span class="s">"SQL"</span>])
+record[<span class="n">1</span>].<span class="f">append</span>(<span class="s">"FastAPI"</span>)
+<span class="f">print</span>(record)
+<span class="c"># ('user-7', ['Python', 'SQL', 'FastAPI'])</span></code></pre>
+<p>The tuple cannot have one of its slots rebound, but the list stored in that slot is a separate <strong>mutable</strong> object. Immutability of a container does not make every object reachable through it <strong>immutable</strong>.</p>
+<div class="note"><p><strong>PRACTICAL RULE</strong></p><p>When a function receives a list or dictionary, assume it can mutate <strong>shared</strong> state unless you know otherwise. Decide deliberately whether the function should mutate the input or work on a copy.</p></div>
+<h2>1.8 When this matters</h2>
+<ul>
+<li>API payloads: a helper function may accidentally modify a dictionary that another part of the application uses.</li>
+<li>Configuration: <strong>shared</strong> <strong>mutable</strong> configuration can be changed unexpectedly by one component.</li>
+<li>Caching: changing an object after using it as cached state can make the cache inconsistent.</li>
+<li>Function defaults: a <strong>mutable</strong> default object can be <strong>shared</strong> across calls; see Part 6.</li>
+</ul>
+<h3>Interview questions</h3>
+<ol>
+<li>What does <strong>mutable</strong> mean in Python? Name four <strong>mutable</strong> built-in types.</li>
+<li>Why does appending to a list usually preserve its <code>id()</code>?</li>
+<li>What is the difference between <strong>mutation</strong> and <strong>reassignment</strong>?</li>
+<li>If a tuple contains a list, can that list be modified? Explain.</li>
+<li>Are variables objects, or names that refer to objects?</li>
+</ol>
+<h1 id="sec-2">02. References, Identity and Copying</h1>
+<div class="note"><p>This section extends the object model. Assignment binds another name to an object; it does not automatically duplicate that object.</p></div>
+<h2>2.1 Aliasing: two names, one object</h2>
+<pre><code>a = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+b = a
+<span class="f">print</span>(a <span class="kc">is</span> b) <span class="c"># True</span>
+b.<span class="f">append</span>(<span class="n">40</span>)
+<span class="f">print</span>(a) <span class="c"># [10, 20, 30, 40]</span></code></pre>
+<h3>Aliasing</h3>
+<pre><code>name a ---\
+              +--&gt; one shared list: [10, 20, 30]
+name b ---/</code></pre>
+<p><strong>Aliasing</strong> means multiple names refer to the same object. If that object is <strong>mutable</strong>, a <strong>mutation</strong> through either name is visible through the other.</p>
+<h2>2.2 is versus ==</h2>
+<div class="tw wide"><table>
+<thead><tr><th><strong>Operator</strong></th><th><strong>Question answered</strong></th><th><strong>Typical use</strong></th></tr></thead>
+<tbody>
+<tr><td>==</td><td>Do the objects compare equal in value?</td><td>Compare strings, numbers, lists, dictionaries</td></tr>
+<tr><td>is</td><td>Are these the very same object?</td><td>Identity checks; especially value is None</td></tr>
+</tbody>
+</table></div>
+<pre><code>a = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+b = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+c = a
+<span class="f">print</span>(a == b) <span class="c"># True: equal contents</span>
+<span class="f">print</span>(a <span class="kc">is</span> b) <span class="c"># False: distinct list objects</span>
+<span class="f">print</span>(a <span class="kc">is</span> c) <span class="c"># True: same object</span></code></pre>
+<div class="note"><p><strong>IMPORTANT</strong></p><p>Use <code>value is None</code>, not <code>value == None</code>. Do not use <code>is</code> to compare ordinary strings or numbers; equality is normally what you want.</p></div>
+<h2>2.3 Assignment is not copying</h2>
+<pre><code>original = [<span class="s">"red"</span>, <span class="s">"green"</span>]
+alias = original
+copy_of_list = original.<span class="f">copy</span>()
+alias.<span class="f">append</span>(<span class="s">"blue"</span>)
+<span class="f">print</span>(original) <span class="c"># ['red', 'green', 'blue']</span>
+<span class="f">print</span>(copy_of_list) <span class="c"># ['red', 'green']</span></code></pre>
+<p>The assignment creates an <strong>alias</strong>. <code>list.copy()</code> creates a new outer list. For a flat list, this is usually enough to separate later top-level mutations.</p>
+<h2>2.4 Shallow copy</h2>
+<p>A <strong>shallow copy</strong> creates a new outer container but copies references to the elements inside it. Nested <strong>mutable</strong> objects remain <strong>shared</strong>.</p>
+<pre><code><span class="kc">import</span> copy
+original = [[<span class="n">10</span>, <span class="n">20</span>], [<span class="n">30</span>, <span class="n">40</span>]]
+shallow = copy.<span class="f">copy</span>(original)
+<span class="f">print</span>(original <span class="kc">is</span> shallow) <span class="c"># False</span>
+<span class="f">print</span>(original[<span class="n">0</span>] <span class="kc">is</span> shallow[<span class="n">0</span>]) <span class="c"># True</span>
+shallow[<span class="n">0</span>].<span class="f">append</span>(<span class="n">99</span>)
+<span class="f">print</span>(original) <span class="c"># [[10, 20, 99], [30, 40]]</span></code></pre>
+<h3>Shallow copy of a nested list</h3>
+<pre><code>original outer list --&gt; inner list A --&gt; [10, 20]
+                          ^
+shallow outer list  ------+  (same inner list A)</code></pre>
+<p>Both outer lists are distinct; the nested list is <strong>shared</strong>.</p>
+<h2>2.5 Deep copy</h2>
+<p>A <strong>deep copy</strong> recursively copies nested objects where supported. It is useful when you need an independent nested structure, but it can be more expensive and may not be appropriate for every object.</p>
+<pre><code><span class="kc">import</span> copy
+original = [[<span class="n">10</span>, <span class="n">20</span>], [<span class="n">30</span>, <span class="n">40</span>]]
+deep = copy.<span class="f">deepcopy</span>(original)
+deep[<span class="n">0</span>].<span class="f">append</span>(<span class="n">99</span>)
+<span class="f">print</span>(original) <span class="c"># [[10, 20], [30, 40]]</span>
+<span class="f">print</span>(deep) <span class="c"># [[10, 20, 99], [30, 40]]</span></code></pre>
+<div class="tw wide"><table>
+<thead><tr><th><strong>Technique</strong></th><th><strong>New outer object?</strong></th><th><strong>Nested mutable objects</strong></th></tr></thead>
+<tbody>
+<tr><td>b = a</td><td>No</td><td>Shared</td></tr>
+<tr><td>a.copy(), a[:], copy.copy(a)</td><td>Yes</td><td>Usually shared</td></tr>
+<tr><td>copy.deepcopy(a)</td><td>Yes</td><td>Recursively copied where supported</td></tr>
+</tbody>
+</table></div>
+<h2>2.6 Function arguments and object references</h2>
+<p>Python's argument passing is often described as passing object references (or call-by-sharing). A function receives a local parameter name bound to the same object supplied by the caller.</p>
+<pre><code><span class="kc">def</span> <span class="f">add_item</span>(values):
+    values.<span class="f">append</span>(<span class="s">"new"</span>) <span class="c"># mutates shared list</span>
+
+<span class="kc">def</span> <span class="f">rebind</span>(values):
+    values = [<span class="s">"different"</span>] <span class="c"># rebinds only the local parameter</span>
+
+data = [<span class="s">"original"</span>]
+<span class="f">add_item</span>(data)
+<span class="f">print</span>(data) <span class="c"># ['original', 'new']</span>
+<span class="f">rebind</span>(data)
+<span class="f">print</span>(data) <span class="c"># ['original', 'new']</span></code></pre>
+<div class="note"><p><strong>DECISION CHECK</strong></p><p>If a function should not change caller-owned data, make a deliberate copy or design it to return a new value. Do not deep-copy everything automatically: copying can cost time and memory.</p></div>
+<h2>2.7 Real-world example</h2>
+<p>A service might receive a nested request dictionary and add internal metadata. If it mutates the original request, logging, validation, or another handler may see the changed data. Decide whether metadata belongs in a separate structure or a copied payload.</p>
+<h3>Interview questions</h3>
+<ol>
+<li>Why can b = a cause changes through b to appear when printing a?</li>
+<li>Explain the difference between is and == with two separate lists.</li>
+<li>What exactly does a <strong>shallow copy</strong> duplicate?</li>
+<li>Why can a nested list still be <strong>shared</strong> after <code>list.copy()</code>?</li>
+<li>When would <code>deepcopy()</code> be useful, and what is its trade-off?</li>
+<li>What happens when a function mutates a list argument versus reassigns its parameter?</li>
+</ol>
+<h1 id="sec-3">03. Scope and Namespaces</h1>
+<div class="note"><p>A <strong>namespace</strong> maps names to objects. <strong>Scope</strong> is the region in which a name can be accessed directly. Python resolves a name using the <strong>LEGB</strong> lookup order.</p></div>
+<h2>3.1 LEGB rule</h2>
+<div class="tw wide"><table>
+<thead><tr><th><strong>Letter</strong></th><th><strong>Scope</strong></th><th><strong>Meaning</strong></th></tr></thead>
+<tbody>
+<tr><td>L</td><td>Local</td><td>Names in the current function</td></tr>
+<tr><td>E</td><td>Enclosing</td><td>Names in enclosing function scopes</td></tr>
+<tr><td>G</td><td>Global</td><td>Names defined at module level</td></tr>
+<tr><td>B</td><td>Built-in</td><td>Names supplied by Python, such as print and len</td></tr>
+</tbody>
+</table></div>
+<h3>Name lookup order</h3>
+<pre><code>L - Local scope
+   |
+   v
+E - Enclosing function scope
+   |
+   v
+G - Module/global scope
+   |
+   v
+B - Built-in namespace</code></pre>
+<p>When Python evaluates a name, it searches these scopes in order. If it cannot find the name, it raises <code>NameError</code>.</p>
+<h2>3.2 Local scope</h2>
+<pre><code><span class="kc">def</span> <span class="f">greet</span>():
+    message = <span class="s">"Hello Python"</span>
+    <span class="f">print</span>(message)
+
+<span class="f">greet</span>() <span class="c"># Hello Python</span>
+<span class="c"># print(message) # NameError outside the function</span></code></pre>
+<p>A local name is created in the function's local <strong>namespace</strong>. It is not automatically visible at module level.</p>
+<h2>3.3 Reading global names</h2>
+<pre><code>language = <span class="s">"Python"</span>
+
+<span class="kc">def</span> <span class="f">show_language</span>():
+    <span class="f">print</span>(language) <span class="c"># reads the global name</span>
+
+<span class="f">show_language</span>()</code></pre>
+<p>Reading a <code>global</code> name does not require the <code>global</code> keyword. The keyword is needed when a function intends to rebind that <code>global</code> name.</p>
+<h2>3.4 Local assignment and UnboundLocalError</h2>
+<pre><code>count = <span class="n">10</span>
+
+<span class="kc">def</span> <span class="f">update</span>():
+    <span class="f">print</span>(count)
+    count = <span class="n">20</span>
+
+<span class="f">update</span>()</code></pre>
+<p>This raises <code>UnboundLocalError</code>. Because the function assigns to count, Python treats count as local throughout that function's <strong>scope</strong>. The print attempts to read the local name before it has a value.</p>
+<h2>3.5 The global keyword</h2>
+<pre><code>count = <span class="n">10</span>
+
+<span class="kc">def</span> <span class="f">update</span>():
+    <span class="kc">global</span> count
+    count = <span class="n">20</span>
+
+<span class="f">update</span>()
+<span class="f">print</span>(count) <span class="c"># 20</span></code></pre>
+<p><code>global</code> tells Python that assignments to this name inside the function should target the module-level binding.</p>
+<h2>3.6 Mutating a global object does not require global</h2>
+<pre><code>numbers = [<span class="n">1</span>, <span class="n">2</span>]
+
+<span class="kc">def</span> <span class="f">add_number</span>():
+    numbers.<span class="f">append</span>(<span class="n">3</span>) <span class="c"># mutate the existing list</span>
+
+<span class="f">add_number</span>()
+<span class="f">print</span>(numbers) <span class="c"># [1, 2, 3]</span></code></pre>
+<p>The function does not rebind numbers; it mutates the object that the <code>global</code> name already refers to. This works without <code>global</code>. It can still be poor design if many functions mutate <strong>shared</strong> state.</p>
+<h2>3.7 Enclosing scope and nonlocal</h2>
+<pre><code><span class="kc">def</span> <span class="f">outer</span>():
+    count = <span class="n">10</span>
+    <span class="kc">def</span> <span class="f">inner</span>():
+        <span class="kc">nonlocal</span> count
+        count = <span class="n">20</span>
+    <span class="f">inner</span>()
+    <span class="f">print</span>(count) <span class="c"># 20</span>
+
+<span class="f">outer</span>()</code></pre>
+<p><code>nonlocal</code> means: use a binding from an enclosing function <strong>scope</strong>, rather than creating a new local binding. It does not target the module-level <code>global</code> <strong>scope</strong>.</p>
+<div class="tw"><table>
+<thead><tr><th><strong>global</strong></th><th><strong>nonlocal</strong></th></tr></thead>
+<tbody>
+<tr><td>Targets a module-level name</td><td>Targets a name in an enclosing function</td></tr>
+<tr><td>Used to rebind a global name</td><td>Used to rebind an enclosing binding</td></tr>
+<tr><td>Cannot select an arbitrary local in another function</td><td>Must refer to an existing enclosing binding</td></tr>
+</tbody>
+</table></div>
+<h2>3.8 Closures</h2>
+<p>A <strong>closure</strong> is an inner function that retains access to names from its enclosing lexical <strong>scope</strong>, even after the outer function has returned.</p>
+<pre><code><span class="kc">def</span> <span class="f">make_multiplier</span>(factor):
+    <span class="kc">def</span> <span class="f">multiply</span>(number):
+        <span class="kc">return</span> number * factor
+    <span class="kc">return</span> multiply
+
+double = <span class="f">make_multiplier</span>(<span class="n">2</span>)
+triple = <span class="f">make_multiplier</span>(<span class="n">3</span>)
+<span class="f">print</span>(<span class="f">double</span>(<span class="n">10</span>)) <span class="c"># 20</span>
+<span class="f">print</span>(<span class="f">triple</span>(<span class="n">10</span>)) <span class="c"># 30</span></code></pre>
+<p>Each returned function retains the relevant enclosing factor binding. <strong>Closures</strong> are useful for function factories, decorators, callbacks, and encapsulating small pieces of state.</p>
+<h2>3.9 Built-in shadowing</h2>
+<pre><code><span class="c"># Avoid this:</span>
+<span class="c"># list = [1, 2, 3]</span>
+<span class="c"># list((4, 5)) # TypeError: list object is not callable</span>
+
+student_list = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+converted = <span class="f">list</span>((<span class="n">4</span>, <span class="n">5</span>))</code></pre>
+<p>A local or <code>global</code> name can <strong>shadow</strong> a built-in name. Avoid names such as list, dict, str, sum, id, type, and max for your own variables. Also avoid naming a project file random.py, json.py, or typing.py if you need to import that standard-library module.</p>
+<h3>Interview questions</h3>
+<ol>
+<li>What is the difference between <strong>scope</strong> and <strong>namespace</strong>?</li>
+<li>What does <strong>LEGB</strong> stand for, and in what order are names searched?</li>
+<li>Why does assigning to a name inside a function make it local by default?</li>
+<li>When is <code>global</code> required? When is it unnecessary?</li>
+<li>How is <code>nonlocal</code> different from <code>global</code>?</li>
+<li>What is a <strong>closure</strong>? Give one practical use.</li>
+<li>What is name <strong>shadowing</strong>, and how can it break imports?</li>
+</ol>
+<h1 id="sec-4">04. Exceptions and Error Handling</h1>
+<div class="note"><p>An <strong>exception</strong> is an object representing an abnormal condition during execution. If it is not handled, it <strong>propagates</strong> up the call stack and can terminate the current operation.</p></div>
+<h2>4.1 Common exception types</h2>
+<div class="tw"><table>
+<thead><tr><th><strong>Exception</strong></th><th><strong>Typical cause</strong></th></tr></thead>
+<tbody>
+<tr><td>TypeError</td><td>An operation is applied to an incompatible type</td></tr>
+<tr><td>ValueError</td><td>A value has the right broad type but is invalid for the operation</td></tr>
+<tr><td>NameError</td><td>A name is not defined</td></tr>
+<tr><td>IndexError</td><td>A sequence index is out of range</td></tr>
+<tr><td>KeyError</td><td>A dictionary key is missing</td></tr>
+<tr><td>ZeroDivisionError</td><td>Division by zero</td></tr>
+<tr><td>FileNotFoundError</td><td>A requested file does not exist</td></tr>
+<tr><td>AttributeError</td><td>An object does not have the requested attribute</td></tr>
+</tbody>
+</table></div>
+<p><code>SyntaxError</code> is different: Python cannot parse the code as written. The affected code must be corrected before it can execute.</p>
+<h2>4.2 try and except</h2>
+<pre><code><span class="kc">try</span>:
+    number = <span class="f">int</span>(<span class="s">"not a number"</span>)
+<span class="kc">except</span> <span class="t">ValueError</span>:
+    <span class="f">print</span>(<span class="s">"Please provide a valid integer"</span>)</code></pre>
+<pre><code>Please provide a valid integer</code></pre>
+<p>The matching <code>except</code> block handles the <code>ValueError</code>, allowing execution to continue after the handler.</p>
+<h2>4.3 Handle specific exceptions</h2>
+<pre><code><span class="kc">try</span>:
+    number = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"Enter a number: "</span>))
+    result = <span class="n">100</span> / number
+<span class="kc">except</span> <span class="t">ValueError</span>:
+    <span class="f">print</span>(<span class="s">"Input must be an integer"</span>)
+<span class="kc">except</span> <span class="t">ZeroDivisionError</span>:
+    <span class="f">print</span>(<span class="s">"Number cannot be zero"</span>)</code></pre>
+<p>Specific handlers make the recovery behavior clear. Avoid a bare <code>except</code>: because it can catch <strong>exceptions</strong> such as KeyboardInterrupt and SystemExit that generally should not be swallowed.</p>
+<h2>4.4 else and finally</h2>
+<pre><code><span class="kc">try</span>:
+    number = <span class="f">int</span>(<span class="s">"25"</span>)
+    result = <span class="n">100</span> / number
+<span class="kc">except</span> (<span class="t">ValueError</span>, <span class="t">ZeroDivisionError</span>) <span class="kc">as</span> error:
+    <span class="f">print</span>(<span class="s">"Could not calculate:"</span>, error)
+<span class="kc">else</span>:
+    <span class="f">print</span>(<span class="s">"Result:"</span>, result) <span class="c"># runs only if try succeeded</span>
+<span class="kc">finally</span>:
+    <span class="f">print</span>(<span class="s">"Cleanup / final step"</span>) <span class="c"># runs on normal exit or exception</span></code></pre>
+<div class="tw wide"><table>
+<thead><tr><th><strong>Block</strong></th><th><strong>When it runs</strong></th><th><strong>Typical purpose</strong></th></tr></thead>
+<tbody>
+<tr><td>try</td><td>First</td><td>Code that may raise an exception</td></tr>
+<tr><td>except</td><td>If a matching exception is raised</td><td>Handle a known failure</td></tr>
+<tr><td>else</td><td>If try finishes without an exception</td><td>Success-only work</td></tr>
+<tr><td>finally</td><td>When control leaves the construct, including exceptions</td><td>Cleanup</td></tr>
+</tbody>
+</table></div>
+<div class="note"><p><strong>FINALLY IS NOT MAGIC</strong></p><p><code>finally</code> normally runs during ordinary <strong>exception</strong> propagation and returns. Abrupt process termination, interpreter crashes, or forced termination can prevent cleanup code from running. Use <strong>context managers</strong> for resource management.</p></div>
+<h2>4.5 Raising exceptions</h2>
+<pre><code><span class="kc">def</span> <span class="f">withdraw</span>(balance, amount):
+    <span class="kc">if</span> amount &lt;= <span class="n">0</span>:
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">"Amount must be positive"</span>)
+    <span class="kc">if</span> amount &gt; balance:
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">"Insufficient balance"</span>)
+    <span class="kc">return</span> balance - amount
+
+<span class="f">print</span>(<span class="f">withdraw</span>(<span class="n">1000</span>, <span class="n">200</span>)) <span class="c"># 800</span></code></pre>
+<p><code>raise</code> makes an invalid condition explicit. Choose an <strong>exception</strong> type that communicates what went wrong. Do not use <strong>exceptions</strong> as a substitute for ordinary branching when a condition is expected and easy to test.</p>
+<h2>4.6 Custom exceptions</h2>
+<pre><code><span class="kc">class</span> <span class="t">InsufficientBalanceError</span>(<span class="t">Exception</span>):
+    <span class="kc">pass</span>
+
+<span class="kc">def</span> <span class="f">withdraw</span>(balance, amount):
+    <span class="kc">if</span> amount &gt; balance:
+        <span class="kc">raise</span> <span class="t">InsufficientBalanceError</span>(<span class="s">"Not enough funds"</span>)
+    <span class="kc">return</span> balance - amount
+
+<span class="kc">try</span>:
+    <span class="f">withdraw</span>(<span class="n">1000</span>, <span class="n">2000</span>)
+<span class="kc">except</span> <span class="t">InsufficientBalanceError</span> <span class="kc">as</span> error:
+    <span class="f">print</span>(error)</code></pre>
+<p>Custom <strong>exceptions</strong> let a library or application expose meaningful failure categories. They usually inherit from <strong>Exception</strong> and can carry additional attributes when needed.</p>
+<h2>4.7 Exception propagation</h2>
+<pre><code><span class="kc">def</span> <span class="f">divide</span>():
+    <span class="kc">return</span> <span class="n">10</span> / <span class="n">0</span>
+
+<span class="kc">def</span> <span class="f">calculate</span>():
+    <span class="kc">return</span> <span class="f">divide</span>()
+
+<span class="kc">def</span> <span class="f">main</span>():
+    <span class="kc">try</span>:
+        <span class="f">calculate</span>()
+    <span class="kc">except</span> <span class="t">ZeroDivisionError</span>:
+        <span class="f">print</span>(<span class="s">"Handled at the application boundary"</span>)
+
+<span class="f">main</span>()</code></pre>
+<p>The <strong>exception</strong> travels from <code>divide()</code> to <code>calculate()</code> and then to <code>main()</code>. It is handled at the first matching <code>except</code> block encountered while unwinding the call stack.</p>
+<h2>4.8 Re-raising and preserving context</h2>
+<pre><code><span class="kc">try</span>:
+    <span class="f">perform_operation</span>()
+<span class="kc">except</span> <span class="t">ValueError</span>:
+    <span class="f">log_problem</span>()
+    <span class="kc">raise</span> <span class="c"># re-raises the current exception</span></code></pre>
+<p>A bare <code>raise</code> inside an <code>except</code> block re-raises the active <strong>exception</strong> with its traceback. Use <code>raise NewError(...) from error</code> when translating one <strong>exception</strong> into another while preserving the causal relationship.</p>
+<h2>4.9 Defensive programming</h2>
+<ul>
+<li>Validate data at system boundaries: user input, files, APIs, and database results.</li>
+<li>Catch an <strong>exception</strong> only when you can handle it, add useful context, or translate it meaningfully.</li>
+<li>Do not use <code>except: pass</code>; it hides failures.</li>
+<li>Prefer clear error messages that identify the invalid condition.</li>
+<li>Log useful diagnostic information without exposing passwords, tokens, or private data.</li>
+</ul>
+<h3>Interview questions</h3>
+<ol>
+<li>What is an <strong>exception</strong>, and what happens if it is <strong>unhandled</strong>?</li>
+<li>Compare <code>TypeError</code> and <code>ValueError</code>.</li>
+<li>When does the else block execute?</li>
+<li>Why is <code>finally</code> useful?</li>
+<li>How do you define and <code>raise</code> a custom <strong>exception</strong>?</li>
+<li>What is <strong>exception</strong> propagation?</li>
+<li>What does a bare <code>raise</code> do?</li>
+<li>Why is <code>except</code>: pass dangerous?</li>
+</ol>
+<h1 id="sec-5">05. Context Managers</h1>
+<div class="note"><p>A <strong>context manager</strong> manages setup and cleanup around a block of code. It is most often used with the with statement. Files, locks, transactions, and temporary resources are common examples.</p></div>
+<h2>5.1 Why context managers?</h2>
+<p>Resources such as files and database connections should be released deterministically. Relying on garbage collection to close them is not a reliable resource-management strategy.</p>
+<pre><code><span class="kc">with</span> <span class="f">open</span>(<span class="s">"data.txt"</span>, <span class="s">"r"</span>, encoding=<span class="s">"utf-8"</span>) <span class="kc">as</span> file:
+    content = file.<span class="f">read</span>()
+<span class="c"># The file has been closed when control leaves the with block.</span></code></pre>
+<h2>5.2 The protocol: __enter__ and __exit__</h2>
+<p>A class-based <strong>context manager</strong> implements the context management protocol. <code>__enter__</code> performs setup and returns the value bound after <code>as</code>. <code>__exit__</code> performs cleanup and receives <strong>exception</strong> information.</p>
+<pre><code><span class="kc">class</span> <span class="t">ManagedResource</span>:
+    <span class="kc">def</span> <span class="f">__enter__</span>(<span class="kc">self</span>):
+        <span class="f">print</span>(<span class="s">"Setup"</span>)
+        <span class="kc">return</span> <span class="kc">self</span>
+
+    <span class="kc">def</span> <span class="f">__exit__</span>(<span class="kc">self</span>, exc_type, exc_value, traceback):
+        <span class="f">print</span>(<span class="s">"Cleanup"</span>)
+        <span class="c"># Returning None/False means do not suppress an exception.</span>
+
+<span class="kc">with</span> <span class="t">ManagedResource</span>() <span class="kc">as</span> resource:
+    <span class="f">print</span>(<span class="s">"Work inside the block"</span>)</code></pre>
+<pre><code>Setup
+Work inside the block
+Cleanup</code></pre>
+<h2>5.3 What __exit__ receives</h2>
+<div class="tw"><table>
+<thead><tr><th><strong>Argument</strong></th><th><strong>Meaning</strong></th></tr></thead>
+<tbody>
+<tr><td>exc_type</td><td>Exception class, or None if no exception occurred</td></tr>
+<tr><td>exc_value</td><td>Exception instance, or None</td></tr>
+<tr><td>traceback</td><td>Traceback object, or None</td></tr>
+</tbody>
+</table></div>
+<pre><code><span class="kc">class</span> <span class="t">InspectErrors</span>:
+    <span class="kc">def</span> <span class="f">__enter__</span>(<span class="kc">self</span>):
+        <span class="kc">return</span> <span class="kc">self</span>
+
+    <span class="kc">def</span> <span class="f">__exit__</span>(<span class="kc">self</span>, exc_type, exc_value, traceback):
+        <span class="f">print</span>(<span class="s">"type:"</span>, exc_type)
+        <span class="f">print</span>(<span class="s">"value:"</span>, exc_value)
+        <span class="f">print</span>(<span class="s">"traceback exists:"</span>, traceback <span class="kc">is</span> <span class="kc">not</span> <span class="k">None</span>)
+        <span class="kc">return</span> <span class="k">False</span>
+
+<span class="kc">with</span> <span class="t">InspectErrors</span>():
+    <span class="n">10</span> / <span class="n">0</span></code></pre>
+<p>When an <strong>exception</strong> occurs inside the with block, <code>__exit__</code> is called with its details. If <code>__exit__</code> returns a truthy value, the <strong>exception</strong> is <strong>suppressed</strong>. If it returns <code>False</code> or <code>None</code>, the <strong>exception</strong> <strong>propagates</strong>.</p>
+<h2>5.4 Exception suppression</h2>
+<pre><code><span class="kc">class</span> <span class="t">SuppressZeroDivision</span>:
+    <span class="kc">def</span> <span class="f">__enter__</span>(<span class="kc">self</span>):
+        <span class="kc">return</span> <span class="kc">self</span>
+
+    <span class="kc">def</span> <span class="f">__exit__</span>(<span class="kc">self</span>, exc_type, exc_value, traceback):
+        <span class="kc">if</span> exc_type <span class="kc">is</span> <span class="t">ZeroDivisionError</span>:
+            <span class="f">print</span>(<span class="s">"Handled deliberately"</span>)
+            <span class="kc">return</span> <span class="k">True</span>
+        <span class="kc">return</span> <span class="k">False</span>
+
+<span class="kc">with</span> <span class="t">SuppressZeroDivision</span>():
+    <span class="n">10</span> / <span class="n">0</span>
+
+<span class="f">print</span>(<span class="s">"Execution continues"</span>)</code></pre>
+<pre><code>Handled deliberately
+Execution continues</code></pre>
+<div class="note"><p><strong>CAUTION</strong></p><p>Suppressing an <strong>exception</strong> changes program behavior. Do it only when the <strong>context</strong> <strong>manager</strong> has genuinely handled the condition. Otherwise, return <code>False</code>/<code>None</code> so the failure remains visible.</p></div>
+<h2>5.5 Generator-based context managers</h2>
+<p>The contextlib.contextmanager decorator lets a generator function define setup before <code>yield</code> and cleanup after <code>yield</code>. The yielded value becomes the <code>as</code> target.</p>
+<pre><code><span class="kc">from</span> contextlib <span class="kc">import</span> contextmanager
+
+@contextmanager
+<span class="kc">def</span> <span class="f">managed</span>():
+    <span class="f">print</span>(<span class="s">"Setup"</span>)
+    <span class="kc">try</span>:
+        <span class="kc">yield</span> <span class="s">"resource"</span>
+    <span class="kc">finally</span>:
+        <span class="f">print</span>(<span class="s">"Cleanup"</span>)
+
+<span class="kc">with</span> <span class="f">managed</span>() <span class="kc">as</span> value:
+    <span class="f">print</span>(value)</code></pre>
+<pre><code>Setup
+resource
+Cleanup</code></pre>
+<p>If the with body raises an <strong>exception</strong>, the <strong>exception</strong> is thrown back into the generator at the <code>yield</code> point. The <code>finally</code> block can clean up; unless the generator catches and suppresses the <strong>exception</strong>, it continues to propagate.</p>
+<h2>5.6 Practical file manager</h2>
+<pre><code><span class="kc">class</span> <span class="t">FileManager</span>:
+    <span class="kc">def</span> <span class="f">__init__</span>(<span class="kc">self</span>, filename, mode):
+        <span class="kc">self</span>.filename = filename
+        <span class="kc">self</span>.mode = mode
+
+    <span class="kc">def</span> <span class="f">__enter__</span>(<span class="kc">self</span>):
+        <span class="kc">self</span>.file = <span class="f">open</span>(<span class="kc">self</span>.filename, <span class="kc">self</span>.mode, encoding=<span class="s">"utf-8"</span>)
+        <span class="kc">return</span> <span class="kc">self</span>.file
+
+    <span class="kc">def</span> <span class="f">__exit__</span>(<span class="kc">self</span>, exc_type, exc_value, traceback):
+        <span class="kc">self</span>.file.<span class="f">close</span>()
+
+<span class="kc">with</span> <span class="t">FileManager</span>(<span class="s">"notes.txt"</span>, <span class="s">"w"</span>) <span class="kc">as</span> file:
+    file.<span class="f">write</span>(<span class="s">"Learning context managers"</span>)</code></pre>
+<p>This demonstrates the protocol. In ordinary code, prefer Python's built-in <code>open()</code> <strong>context manager</strong> unless you need additional behavior.</p>
+<h2>5.7 Common context-manager uses</h2>
+<div class="tw"><table>
+<thead><tr><th><strong>Resource</strong></th><th><strong>What the context manager can manage</strong></th></tr></thead>
+<tbody>
+<tr><td>File</td><td>Open and close the file</td></tr>
+<tr><td>Thread lock</td><td>Acquire and release the lock</td></tr>
+<tr><td>Temporary directory</td><td>Create and remove temporary files</td></tr>
+<tr><td>Database transaction</td><td>Commit or roll back, according to library semantics</td></tr>
+<tr><td>Network/session object</td><td>Open, scope, and close/release resources</td></tr>
+</tbody>
+</table></div>
+<h3>Interview questions</h3>
+<ol>
+<li>What is a <strong>context manager</strong>?</li>
+<li>What is the role of <code>__enter__</code> and <code>__exit__</code>?</li>
+<li>What are the three <strong>exception</strong> arguments passed to <code>__exit__</code>?</li>
+<li>How can <code>__exit__</code> suppress an <strong>exception</strong>?</li>
+<li>How does contextlib.contextmanager use <code>yield</code>?</li>
+<li>Why is with <code>open(...)</code> safer than manually opening a file and hoping to close it?</li>
+<li>Give two examples of resources other than files that benefit from <strong>context</strong> <strong>managers</strong>.</li>
+</ol>
+<h1 id="sec-6">06. Common Python Failure Modes</h1>
+<div class="note"><p>A failure mode is a recurring way code can fail, behave unexpectedly, or silently produce incorrect results. The goal is to recognize the underlying cause rather than memorize a list of errors.</p></div>
+<h2>6.1 Mutable default arguments</h2>
+<pre><code><span class="kc">def</span> <span class="f">add_student</span>(name, students=[]):
+    students.<span class="f">append</span>(name)
+    <span class="kc">return</span> students
+
+<span class="f">print</span>(<span class="f">add_student</span>(<span class="s">"Rahul"</span>))
+<span class="f">print</span>(<span class="f">add_student</span>(<span class="s">"Amit"</span>))</code></pre>
+<pre><code>[<span class="s">'Rahul'</span>]
+[<span class="s">'Rahul'</span>, <span class="s">'Amit'</span>]</code></pre>
+<p>The default list is created once when the function is defined and reused by calls that omit the argument.</p>
+<pre><code><span class="kc">def</span> <span class="f">add_student</span>(name, students=<span class="k">None</span>):
+    <span class="kc">if</span> students <span class="kc">is</span> <span class="k">None</span>:
+        students = []
+    students.<span class="f">append</span>(name)
+    <span class="kc">return</span> students</code></pre>
+<p>Use <code>None</code> as a sentinel and create a fresh list inside the function. If a caller explicitly passes a list, the function still mutates that supplied list; copy it first if that is not intended.</p>
+<h2>6.2 Modifying a list while iterating</h2>
+<pre><code>numbers = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>]
+<span class="kc">for</span> number <span class="kc">in</span> numbers:
+    <span class="kc">if</span> number % <span class="n">2</span> == <span class="n">0</span>:
+        numbers.<span class="f">remove</span>(number)
+<span class="f">print</span>(numbers)</code></pre>
+<p>Removing an element shifts later positions while the iterator advances. This can cause elements to be skipped. The exact behavior depends on the <strong>mutation</strong> and iteration pattern.</p>
+<pre><code><span class="c"># Preferred filtering approach: create a new list</span>
+numbers = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>]
+numbers = [n <span class="kc">for</span> n <span class="kc">in</span> numbers <span class="kc">if</span> n % <span class="n">2</span> != <span class="n">0</span>]
+<span class="f">print</span>(numbers) <span class="c"># [1, 7]</span></code></pre>
+<p>Other safe patterns include iterating over a copy (<code>for x in items.copy()</code>) or building a separate result list.</p>
+<h2>6.3 Naming conflicts and shadowing</h2>
+<pre><code><span class="c"># Avoid:</span>
+<span class="c"># list = [1, 2, 3]</span>
+<span class="c"># list((4, 5)) # TypeError: 'list' object is not callable</span>
+
+student_list = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+converted = <span class="f">list</span>((<span class="n">4</span>, <span class="n">5</span>))</code></pre>
+<p>A variable named list <strong>shadows</strong> the built-in list constructor in that <strong>scope</strong>. Similarly, naming a file json.py can interfere with importing the standard-library json module. Use descriptive names and avoid module-name collisions.</p>
+<h2>6.4 Floating-point precision</h2>
+<pre><code><span class="f">print</span>(<span class="n">0</span>.<span class="n">1</span> + <span class="n">0</span>.<span class="n">2</span>)
+<span class="c"># 0.30000000000000004</span>
+
+<span class="kc">import</span> math
+<span class="f">print</span>(math.<span class="f">isclose</span>(<span class="n">0</span>.<span class="n">1</span> + <span class="n">0</span>.<span class="n">2</span>, <span class="n">0</span>.<span class="n">3</span>))
+<span class="c"># True</span></code></pre>
+<p>Binary floating-point uses a finite representation. Many decimal fractions, including 0.1, cannot be represented exactly. Small rounding differences are normal; do not compare computed floats for exact equality unless the problem specifically calls for it.</p>
+<pre><code><span class="kc">from</span> decimal <span class="kc">import</span> Decimal
+
+price = <span class="t">Decimal</span>(<span class="s">"0.10"</span>)
+tax = <span class="t">Decimal</span>(<span class="s">"0.20"</span>)
+<span class="f">print</span>(price + tax) <span class="c"># 0.30</span></code></pre>
+<p>For decimal money calculations, <code>Decimal</code> constructed from strings is often appropriate. Define the application's currency precision and rounding policy explicitly.</p>
+<h2>6.5 Iterator exhaustion</h2>
+<pre><code>numbers = <span class="f">iter</span>([<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>])
+<span class="f">print</span>(<span class="f">list</span>(numbers)) <span class="c"># [10, 20, 30]</span>
+<span class="f">print</span>(<span class="f">list</span>(numbers)) <span class="c"># []</span></code></pre>
+<p>An iterator is a one-pass stateful object. Once consumed, it is <strong>exhausted</strong>. The original iterable (such as a list) can create a new iterator.</p>
+<pre><code>source = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>]
+first = <span class="f">iter</span>(source)
+<span class="f">print</span>(<span class="f">list</span>(first))
+second = <span class="f">iter</span>(source)
+<span class="f">print</span>(<span class="f">list</span>(second))</code></pre>
+<p>If you need to traverse data repeatedly, keep the iterable or materialize the values into a list when the memory cost is acceptable. Generators are useful precisely because they can stream values without storing everything at once.</p>
+<h2>6.6 Incorrect data types and silent logic bugs</h2>
+<pre><code><span class="kc">def</span> <span class="f">calculate_total</span>(price, quantity):
+    <span class="kc">return</span> price * quantity
+
+<span class="f">print</span>(<span class="f">calculate_total</span>(<span class="s">"100"</span>, <span class="n">3</span>))
+<span class="c"># '100100100'</span></code></pre>
+<p>This is a particularly dangerous bug: Python successfully repeats the string rather than raising an <strong>exception</strong>. Validate data at boundaries and define expected types and ranges.</p>
+<pre><code><span class="kc">def</span> <span class="f">calculate_total</span>(price, quantity):
+    <span class="kc">if</span> <span class="f">isinstance</span>(price, bool) <span class="kc">or</span> <span class="kc">not</span> <span class="f">isinstance</span>(price, (<span class="f">int</span>, float)):
+        <span class="kc">raise</span> <span class="t">TypeError</span>(<span class="s">"price must be numeric"</span>)
+    <span class="kc">if</span> <span class="f">isinstance</span>(quantity, bool) <span class="kc">or</span> <span class="kc">not</span> <span class="f">isinstance</span>(quantity, <span class="f">int</span>):
+        <span class="kc">raise</span> <span class="t">TypeError</span>(<span class="s">"quantity must be an integer"</span>)
+    <span class="kc">return</span> price * quantity</code></pre>
+<p>In production, consider using <code>Decimal</code> for money and a validation library such as <code>Pydantic</code> for structured API input.</p>
+<h2>6.7 Resource leaks</h2>
+<p>Opening files, sockets, or connections without reliable cleanup can exhaust operating-system or application resources. Use <strong>context managers</strong> or explicit try/<code>finally</code> cleanup.</p>
+<pre><code><span class="c"># Prefer:</span>
+<span class="kc">with</span> <span class="f">open</span>(<span class="s">"data.txt"</span>, <span class="s">"r"</span>, encoding=<span class="s">"utf-8"</span>) <span class="kc">as</span> file:
+    text = file.<span class="f">read</span>()</code></pre>
+<h2>6.8 Reading tracebacks</h2>
+<pre><code><span class="kc">def</span> <span class="f">average</span>(values):
+    <span class="kc">return</span> <span class="f">sum</span>(values) / <span class="f">len</span>(values)
+
+<span class="kc">def</span> <span class="f">main</span>():
+    values = []
+    result = <span class="f">average</span>(values)
+    <span class="f">print</span>(result)
+
+<span class="f">main</span>()</code></pre>
+<p>The traceback ends with <code>ZeroDivisionError</code> because <code>len(values)</code> is zero. Read the final <strong>exception</strong> line to identify the error type, then inspect the most relevant application frame and the values used there.</p>
+<h3>A practical traceback debugging sequence</h3>
+<pre><code>1. Read the final line: exception type and message
+   |
+   v
+2. Find the application line where the failure occurred
+   |
+   v
+3. Inspect the values and types used on that line
+   |
+   v
+4. Trace backward to find why those values are invalid
+   |
+   v
+5. Fix the cause; do not merely hide the exception</code></pre>
+<pre><code><span class="kc">def</span> <span class="f">average</span>(values):
+    <span class="kc">if</span> <span class="kc">not</span> values:
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">"Cannot calculate average of an empty collection"</span>)
+    <span class="kc">return</span> <span class="f">sum</span>(values) / <span class="f">len</span>(values)</code></pre>
+<h2>6.9 Failure-mode checklist</h2>
+<div class="tw"><table>
+<thead><tr><th><strong>Failure mode</strong></th><th><strong>Typical prevention</strong></th></tr></thead>
+<tbody>
+<tr><td>Mutable default</td><td>Use None and create a fresh object</td></tr>
+<tr><td>Mutating during iteration</td><td>Filter into a new collection or iterate over a copy</td></tr>
+<tr><td>Shadowing built-ins/modules</td><td>Use descriptive variable and file names</td></tr>
+<tr><td>Float equality</td><td>Use math.isclose or Decimal where appropriate</td></tr>
+<tr><td>Exhausted iterator</td><td>Create a new iterator or retain the iterable</td></tr>
+<tr><td>Wrong type</td><td>Validate inputs and use explicit conversions</td></tr>
+<tr><td>Resource leak</td><td>Use a context manager</td></tr>
+<tr><td>Unclear traceback</td><td>Read the exception and inspect the failing frame</td></tr>
+<tr><td>Shared nested data</td><td>Understand shallow/deep copying and ownership</td></tr>
+</tbody>
+</table></div>
+<h3>Interview questions</h3>
+<ol>
+<li>Why are <strong>mutable</strong> default arguments dangerous?</li>
+<li>Why can removing list elements during iteration skip values?</li>
+<li>What is name <strong>shadowing</strong>?</li>
+<li>Why does 0.1 + 0.2 not equal exactly 0.3 as a float?</li>
+<li>What is iterator exhaustion?</li>
+<li>Why is calculate_total('100', 3) a logic bug rather than necessarily a <code>TypeError</code>?</li>
+<li>How do <strong>context managers</strong> help prevent resource leaks?</li>
+<li>What is your step-by-step method for reading a traceback?</li>
+</ol>
+<h1 id="sec-7">07. How the Six Topics Connect</h1>
+<div class="note"><p>The six topics reinforce each other. This integrated example combines <strong>mutable</strong> data, references, <strong>scope</strong>, validation, <strong>exceptions</strong>, and resource-management thinking.</p></div>
+<h2>7.1 A safer registration helper</h2>
+<pre><code><span class="kc">def</span> <span class="f">register_user</span>(name, users=<span class="k">None</span>):
+    <span class="kc">if</span> <span class="kc">not</span> <span class="f">isinstance</span>(name, <span class="f">str</span>) <span class="kc">or</span> <span class="kc">not</span> name.<span class="f">strip</span>():
+        <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">"name must be a non-empty string"</span>)
+    <span class="kc">if</span> users <span class="kc">is</span> <span class="k">None</span>:
+        users = []
+    <span class="kc">if</span> <span class="kc">not</span> <span class="f">isinstance</span>(users, <span class="f">list</span>):
+        <span class="kc">raise</span> <span class="t">TypeError</span>(<span class="s">"users must be a list"</span>)
+    users.<span class="f">append</span>(name.<span class="f">strip</span>())
+    <span class="kc">return</span> users
+
+registered = <span class="f">register_user</span>(<span class="s">"Rahul"</span>)
+registered = <span class="f">register_user</span>(<span class="s">"Amit"</span>, registered)
+<span class="f">print</span>(registered)
+<span class="c"># ['Rahul', 'Amit']</span></code></pre>
+<p>The helper creates a fresh list when no list is supplied, validates input, mutates the list it owns or receives, and returns the resulting list. The caller should understand that passing an existing list means it will be modified.</p>
+<h2>7.2 Backend workflow connection</h2>
+<h3>A typical API request lifecycle</h3>
+<pre><code>Receive request data
+   |
+   v
+Validate types and required fields
+   |
+   v
+Run business logic; avoid unintended shared mutation
+   |
+   v
+Access database or file resources with reliable cleanup
+   |
+   v
+Handle known exceptions and report useful errors
+   |
+   v
+Return a response and release resources</code></pre>
+<p>A <code>FastAPI</code> application might use <code>Pydantic</code> to validate request bodies, service functions to apply business rules, database <strong>context managers</strong> or framework-managed sessions for resources, and <strong>exception</strong> handlers to turn known failures into appropriate HTTP responses.</p>
+<h2>7.3 Code review checklist</h2>
+<ul>
+<li>Are <strong>mutable</strong> objects <strong>shared</strong> intentionally?</li>
+<li>Does this function mutate its arguments, or should it return a new object?</li>
+<li>Could a default list or dictionary persist between calls?</li>
+<li>Are variable names <strong>shadowing</strong> built-ins or modules?</li>
+<li>Are <strong>scope</strong> and <strong>closure</strong> bindings clear?</li>
+<li>Are <strong>exceptions</strong> specific and meaningful?</li>
+<li>Are resources closed on success and failure?</li>
+<li>Can iterators be consumed more than once?</li>
+<li>Are floats being compared or used for money without a clear policy?</li>
+<li>Are external inputs validated before business logic runs?</li>
+</ul>
+<h1 id="sec-8">08. Final Revision Sheet</h1>
+<div class="tw"><table>
+<thead><tr><th><strong>Concept</strong></th><th><strong>One-line reminder</strong></th></tr></thead>
+<tbody>
+<tr><td>Mutable</td><td>The object can be changed after creation.</td></tr>
+<tr><td>Immutable</td><td>The object cannot be changed in place.</td></tr>
+<tr><td>Reference / binding</td><td>A name refers to an object.</td></tr>
+<tr><td>Aliasing</td><td>Two or more names refer to the same object.</td></tr>
+<tr><td>id()</td><td>Returns an identity value for an object's lifetime.</td></tr>
+<tr><td>is</td><td>Tests object identity.</td></tr>
+<tr><td>==</td><td>Tests equality.</td></tr>
+<tr><td>Shallow copy</td><td>Creates a new outer object; nested objects may be shared.</td></tr>
+<tr><td>Deep copy</td><td>Recursively copies nested objects where supported.</td></tr>
+<tr><td>LEGB</td><td>Local -&gt; Enclosing -&gt; Global -&gt; Built-in.</td></tr>
+<tr><td>global</td><td>Declares that a name in a function refers to the module-level binding.</td></tr>
+<tr><td>nonlocal</td><td>Declares that a name refers to an enclosing function binding.</td></tr>
+<tr><td>Closure</td><td>An inner function retains access to enclosing names.</td></tr>
+<tr><td>try / except</td><td>Run risky code and handle matching exceptions.</td></tr>
+<tr><td>else</td><td>Runs if the try block completes without an exception.</td></tr>
+<tr><td>finally</td><td>Runs during normal control-flow exit and exception propagation.</td></tr>
+<tr><td>raise</td><td>Raises an exception.</td></tr>
+<tr><td>Context manager</td><td>Manages setup and cleanup around a block.</td></tr>
+<tr><td>__enter__</td><td>Sets up and returns the context value.</td></tr>
+<tr><td>__exit__</td><td>Performs cleanup and can suppress an exception.</td></tr>
+<tr><td>Iterator</td><td>A stateful object that yields values and can be exhausted.</td></tr>
+</tbody>
+</table></div>
+<h3>Interview and self-test questions</h3>
+<ol>
+<li>Explain Python's object model. What does it mean to say that variables are names bound to objects?</li>
+<li>Show the difference between <strong>mutation</strong> and <strong>reassignment</strong> using <code>id()</code>.</li>
+<li>Can an <strong>immutable</strong> tuple contain a <strong>mutable</strong> object? Demonstrate.</li>
+<li>Explain <strong>aliasing</strong> and why b = a does not copy a list.</li>
+<li>Compare is and ==. Why is <code>is None</code> recommended?</li>
+<li>Explain <strong>shallow copy</strong> and <strong>deep copy</strong> with a nested list.</li>
+<li>What happens when a <strong>mutable</strong> list is passed to a function and appended to?</li>
+<li>What is a <strong>namespace</strong>? How is it different from <strong>scope</strong>?</li>
+<li>Explain <strong>LEGB</strong> with a nested function example.</li>
+<li>Why can a function read a <code>global</code> variable without <code>global</code> but not rebind it in the same way?</li>
+<li>Compare <code>global</code> and <code>nonlocal</code>.</li>
+<li>What is a <strong>closure</strong>, and how can it be used to create a configurable function?</li>
+<li>What is the difference between <code>TypeError</code> and <code>ValueError</code>?</li>
+<li>Explain try, <code>except</code>, else, and <code>finally</code> with an example.</li>
+<li>What is <strong>exception</strong> propagation?</li>
+<li>How do you define a custom <strong>exception</strong>?</li>
+<li>What does a <strong>context manager</strong> guarantee about resource cleanup?</li>
+<li>Explain <code>__enter__</code> and <code>__exit__</code>, including the <strong>exception</strong> arguments.</li>
+<li>How does contextlib.contextmanager use <code>yield</code>?</li>
+<li>Why are <strong>mutable</strong> default arguments a common source of bugs?</li>
+<li>Why can mutating a list during iteration skip an element?</li>
+<li>Why should you avoid naming a variable list or sum?</li>
+<li>Why can floating-point calculations show small precision differences?</li>
+<li>What is iterator exhaustion, and how do you iterate again?</li>
+<li>Describe your method for debugging a traceback.</li>
+</ol>
+<p>Try answering these aloud or in writing without looking at the earlier sections.</p>
+<h2>Practical mini-project</h2>
+<p>Build a small command-line student registry. Use a list of dictionaries to store records. Validate each student's name and score; <code>raise</code> a custom <strong>exception</strong> for an invalid score; avoid <strong>shared</strong> <strong>mutable</strong> defaults; provide a function that returns a filtered copy rather than modifying the original collection; and write the final report to a file using a with statement.</p>
+<ul>
+<li>Add a student.</li>
+<li>Reject empty names and scores outside the chosen range.</li>
+<li>Find students above a threshold without modifying the source list.</li>
+<li>Demonstrate a shallow-copy issue with nested data, then correct it.</li>
+<li>Save a summary to a text file with automatic cleanup.</li>
+<li>Handle invalid user input without hiding unexpected <strong>exceptions</strong>.</li>
+</ul>
+<div class="note"><p><strong>FINAL LEARNING ADVICE</strong></p><p>The strongest sign of understanding is being able to predict what Python will do before running the code, explain why it does that, and identify the trade-off in the fix. Type each example yourself and change one detail at a time.</p></div>
+<p>End of notes · Python Core Concepts</p>
+</main>
+
+<script>
+/* Pad each code block so the text after it lands back on the ruled lines. */
+(function () {
+  function snap() {
+    document.querySelectorAll(".sheet pre").forEach(function (el) {
+      el.style.marginBottom = "";
+      var h = Math.round(el.getBoundingClientRect().height);
+      el.style.marginBottom = 32 + ((32 - (h % 32)) % 32) + "px";
+    });
+  }
+  snap();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snap); }
+  window.addEventListener("resize", snap);
+})();
+</script>

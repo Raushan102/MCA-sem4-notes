@@ -950,5 +950,464 @@
     "file": "syllabus-priority.html"
    }
   ]
+ },
+ {
+  "slug": "python",
+  "name": "Python",
+  "code": "",
+  "emoji": "🐍",
+  "units": [
+   {
+    "key": "core-concepts",
+    "n": 1,
+    "title": "Core Concepts",
+    "file": "core-concepts.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "01. Mutability and Immutability",
+      "priority": "black"
+     },
+     {
+      "id": "sec-2",
+      "title": "02. References, Identity and Copying",
+      "priority": "black"
+     },
+     {
+      "id": "sec-3",
+      "title": "03. Scope and Namespaces",
+      "priority": "black"
+     },
+     {
+      "id": "sec-4",
+      "title": "04. Exceptions and Error Handling",
+      "priority": "black"
+     },
+     {
+      "id": "sec-5",
+      "title": "05. Context Managers",
+      "priority": "black"
+     },
+     {
+      "id": "sec-6",
+      "title": "06. Common Python Failure Modes",
+      "priority": "black"
+     },
+     {
+      "id": "sec-7",
+      "title": "07. How the Six Topics Connect",
+      "priority": "black"
+     },
+     {
+      "id": "sec-8",
+      "title": "08. Final Revision Sheet",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "exceptions",
+    "n": 2,
+    "title": "Exceptions — All 33 Built-in Errors",
+    "file": "exceptions.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "1. What is an exception?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-2",
+      "title": "2. Family tree of exceptions",
+      "priority": "black"
+     },
+     {
+      "id": "sec-3",
+      "title": "3. How to memorise all 33",
+      "priority": "black"
+     },
+     {
+      "id": "sec-4",
+      "title": "Family 1: The Mother of all errors",
+      "priority": "black"
+     },
+     {
+      "id": "sec-5",
+      "title": "Family 2: Math family",
+      "priority": "black"
+     },
+     {
+      "id": "sec-6",
+      "title": "Family 3: Look-up family",
+      "priority": "black"
+     },
+     {
+      "id": "sec-7",
+      "title": "Family 4: Name family",
+      "priority": "black"
+     },
+     {
+      "id": "sec-8",
+      "title": "Family 5: Type and Value",
+      "priority": "black"
+     },
+     {
+      "id": "sec-9",
+      "title": "Family 6: Code-writing family",
+      "priority": "black"
+     },
+     {
+      "id": "sec-10",
+      "title": "Family 7: Running problems",
+      "priority": "black"
+     },
+     {
+      "id": "sec-11",
+      "title": "Family 8: Loop, input and exit",
+      "priority": "black"
+     },
+     {
+      "id": "sec-12",
+      "title": "Family 9: Unicode family",
+      "priority": "black"
+     },
+     {
+      "id": "sec-13",
+      "title": "Look-alike errors - don't mix up",
+      "priority": "black"
+     },
+     {
+      "id": "sec-14",
+      "title": "Which error is it? Ask yourself",
+      "priority": "black"
+     },
+     {
+      "id": "sec-15",
+      "title": "Bonus: 3 common errors NOT in the W3Schools list",
+      "priority": "black"
+     },
+     {
+      "id": "sec-16",
+      "title": "Cheat sheet - all 33 (A to Z)",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "modules-packages",
+    "n": 3,
+    "title": "Modules & Packages",
+    "file": "modules-packages.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "s1",
+      "title": "01. Why Modules and Packages",
+      "priority": "black"
+     },
+     {
+      "id": "s2",
+      "title": "02. Module and Script",
+      "priority": "black"
+     },
+     {
+      "id": "s3",
+      "title": "03. Import Styles",
+      "priority": "black"
+     },
+     {
+      "id": "s4",
+      "title": "04. __name__ and __main__",
+      "priority": "black"
+     },
+     {
+      "id": "s5",
+      "title": "05. Packages and __init__.py",
+      "priority": "black"
+     },
+     {
+      "id": "s6",
+      "title": "06. Absolute and Relative Imports",
+      "priority": "black"
+     },
+     {
+      "id": "s7",
+      "title": "07. Import Search Path",
+      "priority": "black"
+     },
+     {
+      "id": "s8",
+      "title": "08. Namespace and Circular Imports",
+      "priority": "black"
+     },
+     {
+      "id": "s9",
+      "title": "09. Naming and Packaging",
+      "priority": "black"
+     },
+     {
+      "id": "s10",
+      "title": "10. Production Structure and Mistakes",
+      "priority": "black"
+     },
+     {
+      "id": "s11",
+      "title": "11. Interview and Revision",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "files-paths-env-serialization",
+    "n": 4,
+    "title": "Files, Paths, Environment Variables & Serialization",
+    "file": "files-paths-env-serialization.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Part 1: File Handling in Python",
+      "priority": "black"
+     },
+     {
+      "id": "sec-2",
+      "title": "Part 2: File Paths ( os and pathlib )",
+      "priority": "black"
+     },
+     {
+      "id": "sec-3",
+      "title": "Part 3: Environment Variables & .env Files",
+      "priority": "black"
+     },
+     {
+      "id": "sec-4",
+      "title": "Part 4: JSON in Python",
+      "priority": "black"
+     },
+     {
+      "id": "sec-5",
+      "title": "Part 5: CSV in Python",
+      "priority": "black"
+     },
+     {
+      "id": "sec-6",
+      "title": "Part 6: Serialization and Deserialization in Python",
+      "priority": "black"
+     },
+     {
+      "id": "sec-7",
+      "title": "Good sources to read further",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "asyncio",
+    "n": 5,
+    "title": "Asynchronous Programming with asyncio",
+    "file": "asyncio.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "1. Introduction to Asynchronous Programming",
+      "priority": "black"
+     },
+     {
+      "id": "sec-2",
+      "title": "2. Synchronous vs Asynchronous Execution",
+      "priority": "black"
+     },
+     {
+      "id": "sec-3",
+      "title": "3. How Python Executes an Async Function",
+      "priority": "black"
+     },
+     {
+      "id": "sec-4",
+      "title": "4. What Is a Coroutine?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-5",
+      "title": "5. What Is the Event Loop?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-6",
+      "title": "6. Understanding asyncio.run()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-7",
+      "title": "7. Understanding await",
+      "priority": "black"
+     },
+     {
+      "id": "sec-8",
+      "title": "8. Understanding asyncio.create_task()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-9",
+      "title": "9. Understanding asyncio.gather()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-10",
+      "title": "10. Sequential and Concurrent Workflows",
+      "priority": "black"
+     },
+     {
+      "id": "sec-11",
+      "title": "11. Blocking vs Non-blocking Operations",
+      "priority": "black"
+     },
+     {
+      "id": "sec-12",
+      "title": "12. Why an Async Function Without await Can Still Be Scheduled",
+      "priority": "black"
+     },
+     {
+      "id": "sec-13",
+      "title": "13. Understanding asyncio.as_completed()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-14",
+      "title": "14. Understanding asyncio.TaskGroup()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-15",
+      "title": "15. Understanding asyncio.wait()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-16",
+      "title": "16. Understanding asyncio.wait_for()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-17",
+      "title": "17. Understanding Task Cancellation",
+      "priority": "black"
+     },
+     {
+      "id": "sec-18",
+      "title": "18. Understanding asyncio.Semaphore()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-19",
+      "title": "19. Understanding asyncio.Lock()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-20",
+      "title": "20. Understanding asyncio.to_thread()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-21",
+      "title": "21. Understanding asyncio.Queue()",
+      "priority": "black"
+     },
+     {
+      "id": "sec-22",
+      "title": "22. Async Generators and async for",
+      "priority": "black"
+     },
+     {
+      "id": "sec-23",
+      "title": "23. Asyncio Exception Handling",
+      "priority": "black"
+     },
+     {
+      "id": "sec-24",
+      "title": "24. Asyncio vs Multithreading vs Multiprocessing",
+      "priority": "black"
+     },
+     {
+      "id": "sec-25",
+      "title": "25. Concurrency vs Parallelism",
+      "priority": "black"
+     },
+     {
+      "id": "sec-26",
+      "title": "26. Important Asyncio Methods — Quick Reference",
+      "priority": "black"
+     },
+     {
+      "id": "sec-27",
+      "title": "27. Common Mistakes in Asyncio",
+      "priority": "black"
+     },
+     {
+      "id": "sec-28",
+      "title": "28. Interview Questions",
+      "priority": "black"
+     },
+     {
+      "id": "sec-29",
+      "title": "29. Final Summary — The Complete Execution Model",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "uv",
+    "n": 6,
+    "title": "Environments & Dependencies with uv",
+    "file": "uv.html",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "1. Why do we need environments?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-2",
+      "title": "2. What is a virtual environment?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-3",
+      "title": "3. What is uv?",
+      "priority": "black"
+     },
+     {
+      "id": "sec-4",
+      "title": "4. Install uv on Windows",
+      "priority": "black"
+     },
+     {
+      "id": "sec-5",
+      "title": "5. Create your first Python project",
+      "priority": "black"
+     },
+     {
+      "id": "sec-6",
+      "title": "6. Create a virtual environment",
+      "priority": "black"
+     },
+     {
+      "id": "sec-7",
+      "title": "Let's check your understanding",
+      "priority": "black"
+     }
+    ]
+   }
+  ],
+  "extras": [
+   {
+    "key": "handwritten-notes",
+    "title": "Exceptions — Handwritten Notes (PDF)",
+    "file": "handwritten-notes.html"
+   }
+  ]
  }
 ]
