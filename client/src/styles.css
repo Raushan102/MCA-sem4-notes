@@ -1,11 +1,15 @@
 @font-face{font-family:'Qilka';src:url('/fonts/Qilka-Bold.otf') format('opentype');font-weight:100 900;font-style:normal;font-display:swap}
 /* Paperlight · video background + transparent notes · Fira Code · by Raushan Kumar Saw */
-:root{--acc:#FFD21F;--red:#E4202D;--yel:#FFC400;--line:rgba(255,255,255,.22);--mut:rgba(255,255,255,.78);--font:'Fira Code',Consolas,'Courier New',monospace;--display:'Qilka',-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--acc:#FFD21F;--red:#E4202D;--yel:#FFC400;--line:rgba(255,255,255,.22);--mut:rgba(255,255,255,.9);--text-halo:0 1px 2px #000,0 0 5px rgba(0,0,0,.85);--font:'Fira Code',Consolas,'Courier New',monospace;--display:'Qilka',-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:#0b0b0d}
 body{margin:0;font:15px/1.65 var(--font);color:#fff;background:transparent;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
 kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:0;background:rgba(255,255,255,.18)}
-.bg{position:fixed;inset:0;z-index:-1;background:#0b0b0d}.bg video{width:100%;height:100%;object-fit:cover;display:block}.bg:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.10)}
+/* Tint the scene, not the notes: flowers stay sharp and visible without
+   competing with the words. Reading needs a little more contrast than home. */
+.bg{position:fixed;inset:0;z-index:-1;background:#0b0b0d}.bg video{width:100%;height:100%;object-fit:cover;display:block}
+.bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.36),rgba(4,6,10,.54));opacity:.72;transition:opacity .35s ease}
+.bg.reading:after{opacity:1}
 .paper{max-width:1180px;margin:0 auto;padding:0 20px 20px}
 .logo{width:28px;height:28px;display:grid;place-items:center;flex:none}
 .sp{flex:1}
@@ -74,14 +78,17 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 .rfoot b{color:var(--acc);font-weight:500}
 
 @media(max-width:860px){.fcols{grid-template-columns:1fr}.paper{padding:0 14px 14px}.row{grid-template-columns:48px 1fr;padding:20px 18px}.num{font-size:1.8rem}.open{display:none}.head{padding:24px 18px}.foot{padding:34px 20px 0}.strip b{font-size:1.5rem}.btn.glass kbd{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* text on the video */
-.hero h1,.hero p,.lab,.title,.crumbs{text-shadow:0 2px 24px rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:reduce){*,.bg:after{animation:none!important;transition:none!important}}
+/* Crisp, local separation at the letters instead of opaque content panels. */
+.paper,.rtool,.tree,.rfoot{font-weight:500;text-shadow:var(--text-halo)}
+.btn:not(.glass),.tfab,.tick,.lab i{text-shadow:none}
+.chips .red.on,.chips .red.on:hover{color:#ffb4aa}
+:where(a,button):focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 
 /* topic tree drawer (reader) */
 .tree{position:fixed;z-index:35;left:14px;top:76px;bottom:14px;width:min(360px,calc(100vw - 28px));overflow:auto;padding:18px 18px 26px 22px;background:transparent;animation:lin .35s both}
 .tree .treeh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.tree .treeh button{background:none;border:0;font-size:1.4rem;line-height:1;color:#fff}
-.tree .branched-menu{font-family:inherit}.tree .branched-menu__head{text-align:left}
+.tree .branched-menu{font-family:inherit;--bm-muted:color-mix(in srgb,var(--bm-ink) 90%,transparent)}.tree .branched-menu__head{text-align:left}
 .rtool button.on{background:none;color:var(--acc)}
 
 /* big bold words use Qilka; small and medium text stay Fira Code */
@@ -90,7 +97,9 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 /* ---- responsive reader: docked sidebar on laptop, slide-in drawer on tablet/phone ---- */
 html,body{overflow-x:hidden;overflow-x:clip}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-.rwrap{display:block}.rbody{min-width:0}
+/* Let the video show through the fixed toolbar, but clip note text below it.
+   Clipping follows the existing window scroll; the note layout and anchors do not change. */
+.rwrap{display:block}.rbody{min-width:0;clip-path:inset(calc(var(--reader-scroll,0px) + var(--reader-toolbar,64px)) -100vw -100vh)}
 .tree{display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
 .tscroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.tscroll::-webkit-scrollbar{display:none}
 .tscrim{position:fixed;inset:0;z-index:54;background:transparent}
@@ -106,7 +115,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   .rwrap{display:flex;justify-content:center;align-items:flex-start;gap:20px;padding:0 24px}
   .rwrap.dk::before{content:'';flex:0 0 300px}
   .rbody{flex:0 1 920px}
-  .tree.docked{position:fixed;top:78px;bottom:auto;left:max(24px,calc(50% - 620px));width:300px;height:auto;max-height:calc(100vh - 78px - 44px);margin:0;padding:18px 16px 20px 22px;background:transparent;overflow:visible;isolation:isolate;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .tree.docked{position:fixed;top:78px;bottom:auto;left:max(24px,calc(50% - 620px));width:300px;height:auto;max-height:calc(100vh - 78px - 44px);margin:0;padding:18px 16px 20px 22px;background:transparent;overflow:visible;isolation:isolate;text-shadow:var(--text-halo)}
   .tree.docked .tscroll{flex:0 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
 }
 @media(max-width:1199px){

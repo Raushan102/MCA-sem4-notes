@@ -31,7 +31,7 @@
     --green: #9dddb7 !important;
     --blue: #b3d3ff !important;
     --blue2: #b3d3ff !important;
-    --muted: rgba(255, 255, 255, .78) !important;
+    --muted: #e0e7f2 !important;
     --edge: rgba(255, 255, 255, .3) !important;
     --border: rgba(255, 255, 255, .3) !important;
   }
@@ -55,6 +55,61 @@
     color: #ffe27a !important;
   }
 
+  /* A glyph-sized halo separates the words from bright flowers without
+     adding a sheet, a panel, a backdrop blur or an outline to the page. */
+  .nb-body,
+  .nb-body :not(svg, svg *) {
+    text-shadow: var(--text-halo, 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, .85)) !important;
+  }
+
+  .nb-body svg,
+  .nb-body svg * {
+    text-shadow: none !important;
+  }
+
+  /* Older notes hard-code dark paper-era labels instead of using variables. */
+  .nb-body :is(h1, h4, .black, .b, .tnum, .unit-foot, .unit-foot a) {
+    color: #fff !important;
+  }
+
+  .nb-body h2,
+  .nb-body :is(.red, .redtag, .index-priority.red, .topic-priority.red, .flow b),
+  /* Legacy ERP priority labels set this red inline; keep its meaning, not its dark ink. */
+  .nb-body .note span[style*="color: rgb(179, 38, 30)"] {
+    color: #ffb4aa !important;
+  }
+
+  .nb-body h3 {
+    color: #b8ebc9 !important;
+  }
+
+  .nb-body :is(a, th, .formula, .formula-box, .math-inline, .arrow, .down) {
+    color: #bfdcff !important;
+  }
+
+  .nb-body :is(.formula, .formula-box, .math-inline) :is(strong, sub, sup) {
+    color: inherit !important;
+  }
+
+  .nb-body :is(.caption, figcaption, caption, .small, small, .eyebrow, .subtitle, .tlabel, .source-note, .resource-kind, .resource-card small, .img-fallback, .floral-divider) {
+    color: #e0e7f2 !important;
+  }
+
+  .nb-body :is(.yellow, .yellowtag, .index-priority.yellow, .topic-priority.yellow) {
+    color: #ffe59b !important;
+  }
+
+  .nb-body a:hover,
+  .nb-body a:focus-visible {
+    color: #fff !important;
+    text-decoration: underline !important;
+    text-underline-offset: .2em;
+  }
+
+  .nb-body :is(p, li, td, dd) {
+    font-weight: 500;
+  }
+
   .nb-body.nb-body {
     color: #fff !important;
     padding: 88px 16px 24px !important;
@@ -73,7 +128,7 @@
   }
 
   [id] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: max(84px, var(--reader-toolbar, 64px)) !important;
   }
 }
 
