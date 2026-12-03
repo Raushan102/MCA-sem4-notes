@@ -1,0 +1,2193 @@
+{
+  "version": 2,
+  "title": "Cloud Computing — Unit VII: Cloud Infrastructure Benchmarking",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\nhtml { background: var(--desk); }\nbody {\n  margin: 0;\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat; }\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\n.tp{margin:0 -14px 32px;padding:0 14px;border-left:5px solid;border-radius:4px}\n.tp.tr{background:rgba(179,38,30,.085);border-color:#b3261e}\n.tp.ty{background:rgba(255,214,0,.24);border-color:#e0b800}\n.tp.tb{background:rgba(0,0,0,.075);border-color:#333}\n.r,.y,.b{font-size:.72em;font-weight:700;padding:1px 7px;border-radius:3px;letter-spacing:.5px;margin-right:6px}\n.r{background:var(--red);color:#fff}.y{background:#ffd600;color:#4a3b00}.b{background:#222;color:#fff}\nmain a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}\nmain a:hover{color:var(--red)}\n.fig{margin:0 0 32px}.fig svg{display:block;width:100%;max-width:760px;margin:0 auto}\n.fig svg text{font-family:var(--hand);font-size:14px;fill:var(--ink);dominant-baseline:auto}\n.fig svg .cap{font-size:13px;fill:var(--red);font-weight:600}\n.fig svg .w{fill:#fff;font-weight:600}\n.fig svg .bx{fill:#fff;stroke:var(--ink);stroke-width:2}\n.fig svg .rx{fill:#fff;stroke:var(--red);stroke-width:2}\n.fig svg .kx{fill:var(--vs-bg);stroke:var(--vs-bg)}\n.fig svg .yx{fill:rgba(255,214,0,.45);stroke:var(--ink);stroke-width:2}\n.fig svg .ln{stroke:var(--ink);stroke-width:2;fill:none}\n.fig svg .rl{stroke:var(--red);stroke-width:2.5;fill:none}\n.fig svg .dl{stroke:var(--red);stroke-width:2.5;fill:none;stroke-dasharray:7 5}\n\n.video-help { margin: 18px 0 32px; padding: 14px 16px; border: 1px solid #b8c9e5; border-left: 4px solid #1d3a8c; border-radius: 8px; background: rgba(232, 240, 252, .72); }\n.video-help p { margin-bottom: 12px; }\n.video-help .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #111; margin: 10px 0 8px; }\n.video-help iframe { display: block; position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #111; margin: 10px 0 8px; }\n.video-help .video-note { display: block; font-size: .88em; line-height: 1.5; opacity: .9; }\n\n\n.reading-sources { margin: 18px 0 22px; padding: 12px 16px; border: 1px solid #c8d6e8; border-radius: 7px; background: rgba(255,255,255,.78); font-size: .92em; line-height: 1.65; }\n.reading-sources p { margin: 0 0 6px; }\n.reading-sources ul { margin: 0; padding-left: 24px; }\n.reading-sources ul li::before { left: -18px; }\n.reading-sources .source-note { font-size: .9em; opacity: .9; margin-top: 6px; }\n\n/* Unit VII compatibility: retain its existing diagrams, video fallbacks and source lists */\n.diagram{margin:0 0 32px;padding:14px 10px;border:1px solid var(--edge);border-radius:6px;background:rgba(255,255,255,.88);overflow-x:auto}\n.diagram .diagram text{font-family:var(--hand);fill:var(--ink);font-size:14px}\n.diagram .head{fill:var(--red);font-weight:700}\n.diagram .node{fill:#fff;stroke:#4564a0;stroke-width:1.5}\n.diagram .arrow{stroke:#4564a0;stroke-width:2;fill:none;marker-end:url(#arr)}\n.video{margin:18px 0 32px;padding:14px 16px;border:1px solid #b8c9e5;border-left:4px solid #1d3a8c;background:rgba(232,240,252,.72);border-radius:8px}\n.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:5px;background:#111;margin:10px 0}\n.video p{margin:0 0 8px}\n.source-list li{line-height:1.7;margin-bottom:5px}\n.topic{scroll-margin-top:18px}\n.priority{font-weight:700;white-space:nowrap}\n",
+  "topics": [
+    {"id":"oltp","title":"1. OLTP Benchmark","priority":"red"},
+    {"id":"bi","title":"2. Business Intelligence Benchmark","priority":"yellow"},
+    {"id":"ebiz","title":"3. E-Business Benchmark","priority":"black"},
+    {"id":"isv","title":"4. ISV Benchmarks","priority":"black"},
+    {"id":"collection","title":"5. Cloud Performance Data Collection","priority":"yellow"},
+    {"id":"commands","title":"6. Performance Monitoring Commands","priority":"black"},
+    {"id":"tools","title":"7. Benchmark Tools","priority":"black"}
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","text":"CLOUD COMPUTING"},
+      {"tag":"h2","text":"Unit VII — Cloud Infrastructure Benchmarking"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"THE CENTRAL IDEA"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Benchmarking"},
+          " means testing a system with a defined workload and measuring the results. It helps us answer: How much work can this cloud infrastructure handle? How quickly does it respond? Does performance remain stable when users increase? And what resources or cost are required?"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"PRIORITY COLOUR GUIDE"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          " Directly identified in the supplied primary MCA Semester IV paper. ",
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          " Appears in the supplied compiled question collection, but is not confirmed as a direct primary-paper question. ",
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          " No matching question identified in the checked question material. ",
+          {"tag":"strong","text":"All seven syllabus topics must still be studied."}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"HOW THESE NOTES WERE PREPARED"}]},
+        {"tag":"p","text":"Topic names and order follow the official syllabus. Exam questions and priority labels follow the supplied question collection and the previous-paper check. Explanations are rewritten in simple student-friendly language. Technical definitions and examples are cross-checked against TPC, SPEC, AWS, Microsoft Learn and Linux manual sources. A benchmark result is meaningful only when workload, configuration, software versions and test conditions are stated."}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Contents and preparation plan"},
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","text":"No."},
+              {"tag":"th","text":"Official syllabus topic"},
+              {"tag":"th","text":"Priority"},
+              {"tag":"th","text":"How to prepare"}
+            ]
+            }
+          ]
+          },
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"1"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#oltp"},"text":"OLTP Benchmark"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]},
+              {"tag":"td","text":"Master OLTP, OLAP and their benchmark differences; practise TPC-C."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"2"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#bi"},"text":"Business Intelligence Benchmark"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]},
+              {"tag":"td","text":"Understand analytical queries, data warehouses and TPC-DS."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"3"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#ebiz"},"text":"E-Business Benchmark"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]},
+              {"tag":"td","text":"Study web workload, concurrency, response time and throughput."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"4"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#isv"},"text":"ISV Benchmarks"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]},
+              {"tag":"td","text":"Learn the meaning, purpose and fair comparison of application benchmarks."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"5"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#collection"},"text":"Cloud Performance Data Collection"}
+              ]
+              },
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]},
+              {"tag":"td","text":"Memorise metric categories and the collection pipeline."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"6"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#commands"},"text":"Performance Monitoring Commands"}
+              ]
+              },
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]},
+              {"tag":"td","text":"Know the purpose and basic syntax of common Linux commands."}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"7"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#tools"},"text":"Benchmark Tools"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]},
+              {"tag":"td","text":"Match tools to CPU, database, storage, network and cloud tests."}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"KEY TERMS BEFORE STARTING"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Workload:"},
+          " the tasks given to a system during a test. ",
+          {"tag":"strong","text":"Metric:"},
+          " a number used to describe performance. ",
+          {"tag":"strong","text":"Throughput:"},
+          " completed work per unit of time. ",
+          {"tag":"strong","text":"Latency/response time:"},
+          " time taken for an operation or request. ",
+          {"tag":"strong","text":"Scalability:"},
+          " ability to handle increased workload by adding resources. ",
+          {"tag":"strong","text":"Repeatability:"},
+          " ability to obtain comparable results when the same test conditions are repeated."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"hr"},
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tr"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"oltp"},"text":"1. OLTP Benchmark"},
+        {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+        "\n",
+        {"tag":"h3","text":"1.1 What is OLTP?"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"OLTP stands for Online Transaction Processing."},
+          " It is a type of computer system designed to process a large number of short, routine transactions quickly and reliably. Each transaction usually reads or changes a small amount of data."
+        ]
+        },
+        {"tag":"p","text":"Think of a bank ATM. When a customer withdraws ₹1,000, the system checks the account, verifies the balance, deducts the amount and records the transaction. Many customers may perform such operations at the same time. This is an OLTP workload."},
+        "\n",
+        {"tag":"h3","text":"1.2 Main characteristics of OLTP"},
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Many concurrent users:"},
+            " many users perform transactions at the same time."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Short transactions:"},
+            " each transaction normally completes quickly."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Frequent read and write:"},
+            " data is inserted, updated, deleted and retrieved."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Correctness:"},
+            " transactions must preserve database consistency."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Low response time:"}," users expect a quick answer."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"High transaction rate:"},
+            " the system should complete many transactions per second or minute."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"1.3 What is an OLTP benchmark?"},
+        {
+          "tag": "p",
+          "children": [
+          "An ",
+          {"tag":"strong","text":"OLTP benchmark"},
+          " is a standardised test that runs a transaction-oriented workload against a database or complete system and measures how well it handles that workload. It helps compare database servers, CPUs, memory, storage and cloud infrastructure under similar conditions."
+        ]
+        },
+        {
+          "tag": "p",
+          "children": [
+          "A well-known example is ",
+          {"tag":"strong","text":"TPC-C"},
+          ", published by the Transaction Processing Performance Council (TPC). It models an order-entry business. Its five transaction types include New-Order, Payment, Order-Status, Delivery and Stock-Level. The principal throughput metric is ",
+          {"tag":"strong","text":"tpmC"},
+          " — New-Order transactions per minute, while the other required transaction types are also running."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"diagram fig"},
+          "children": [
+          {"svg":"<svg aria-label=\"OLTP benchmark workload flow\" role=\"img\" viewBox=\"0 0 760 220\"><defs><marker id=\"arr1\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">OLTP BENCHMARK FLOW</text><rect class=\"rx\" height=\"76\" rx=\"8\" width=\"130\" x=\"18\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"83\" y=\"99\">Concurrent</text><text text-anchor=\"middle\" x=\"83\" y=\"120\">users</text><path class=\"rl\" d=\"M148 108 H190\"></path><rect class=\"yx\" height=\"76\" rx=\"8\" width=\"150\" x=\"194\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"269\" y=\"99\">Transaction</text><text text-anchor=\"middle\" x=\"269\" y=\"120\">workload mix</text><path class=\"rl\" d=\"M344 108 H386\"></path><rect class=\"bx\" height=\"76\" rx=\"8\" width=\"145\" x=\"390\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"462\" y=\"99\">Database +</text><text text-anchor=\"middle\" x=\"462\" y=\"120\">cloud system</text><path class=\"rl\" d=\"M535 108 H577\"></path><rect class=\"yx\" height=\"76\" rx=\"8\" width=\"160\" x=\"581\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"661\" y=\"99\">Measure</text><text text-anchor=\"middle\" x=\"661\" y=\"120\">tpmC, latency</text><text text-anchor=\"middle\" x=\"380\" y=\"190\">Compare only when workload, data size and configuration are equivalent</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"1.4 OLTP benchmark metrics"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Metric"},{"tag":"th","text":"Meaning"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Transactions per second (TPS)"},
+                {"tag":"td","text":"Number of completed transactions each second."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"tpmC"},
+                {"tag":"td","text":"TPC-C New-Order transactions per minute under its defined transaction mix."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Response time"},
+                {"tag":"td","text":"Time taken for a transaction to complete from the user's perspective."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Availability"},
+                {"tag":"td","text":"Whether the service remains accessible when required."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Price/performance"},
+                {"tag":"td","text":"Cost considered alongside the achieved benchmark performance."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"1.5 OLTP vs OLAP benchmark — important difference"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"OLAP"},
+          " means Online Analytical Processing. OLTP handles daily business transactions; OLAP analyses large amounts of stored data to support decisions. OLAP workloads often execute complex queries, scans and aggregations over large datasets."
+        ]
+        },
+        {
+          "tag": "div",
+          "attrs": {"class":"tw wide"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Basis"},
+                {"tag":"th","text":"OLTP benchmark"},
+                {"tag":"th","text":"OLAP / BI benchmark"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Main purpose"},
+                {"tag":"td","text":"Measure transaction processing."},
+                {"tag":"td","text":"Measure analytical and decision-support processing."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Workload"},
+                {"tag":"td","text":"Many short read/write transactions."},
+                {"tag":"td","text":"Complex queries, joins, aggregation and reporting."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Data access"},
+                {"tag":"td","text":"Usually small records or selected rows."},
+                {"tag":"td","text":"Often scans large volumes of data."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Users"},
+                {"tag":"td","text":"Many concurrent transaction users."},
+                {"tag":"td","text":"Analysts, reporting users and query workloads."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Important metrics"},
+                {"tag":"td","text":"TPS, tpmC, response time and transaction correctness."},
+                {"tag":"td","text":"Query response time, query throughput and data-maintenance performance."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Example"},
+                {"tag":"td","text":"TPC-C."},
+                {"tag":"td","text":"TPC-DS and TPC-H."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Typical use"},
+                {"tag":"td","text":"Banking, booking, order entry and payments."},
+                {"tag":"td","text":"Business reports, trends, forecasting and decision support."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"EXAM MEMORY TIP"}]},
+          {"tag":"p","text":"OLTP = run the business. OLAP = analyse the business. OLTP benchmark = transaction speed and correctness. BI/OLAP benchmark = analytical query and data-processing performance."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"1.6 Advantages and limitations"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Advantages:"},
+          " gives measurable evidence, helps compare configurations, exposes bottlenecks, supports capacity planning and can reveal price/performance trade-offs."
+        ]
+        },
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Limitations:"},
+          " a benchmark is only a model of real work. A high score does not guarantee that every real application will be fast. Results can be misleading if data size, software tuning, cloud region, instance type or workload are different."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Embedded video:"},
+            " TPC benchmark overview covering OLTP and OLAP, including TPC-C and TPC-H."
+          ]
+          },
+          {"tag":"iframe","attrs":{"allowfullscreen":"","loading":"lazy","src":"https://www.youtube-nocookie.com/embed/c4lnxICbAhQ","title":"TPC benchmark OLTP and OLAP explanation"}},
+          {
+            "tag": "p",
+            "attrs": {"class":"small"},
+            "children": [
+            "If the player is blocked: ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=c4lnxICbAhQ","rel":"noopener","target":"_blank"},"text":"Open the video on YouTube"},
+            "."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/dbms/difference-between-olap-and-oltp-in-dbms/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Difference Between OLAP and OLTP"},
+              " (verified learning source for the comparison)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.tpc.org/tpcc/","rel":"noopener","target":"_blank"},"text":"TPC-C official benchmark"},
+              " — transaction mix and tpmC metric."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.tpc.org/tpc-bm-categories/oltp5.asp","rel":"noopener","target":"_blank"},"text":"TPC — OLTP benchmark category"},
+              " — workload characteristics."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp ty"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"bi"},"text":"2. Business Intelligence Benchmark"},
+        {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+        "\n",
+        {"tag":"h3","text":"2.1 What is Business Intelligence (BI)?"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Business Intelligence"},
+          " means collecting, organising and analysing business data so that managers and employees can make better decisions. BI systems answer questions such as: Which product sold the most? Which region's sales are falling? How did revenue change this quarter?"
+        ]
+        },
+        {"tag":"p","text":"BI commonly uses a data warehouse or analytical data platform. Data may come from sales systems, websites, finance applications and customer databases. It is cleaned and combined before analysts run reports and queries."},
+        "\n",
+        {"tag":"h3","text":"2.2 What is a Business Intelligence benchmark?"},
+        {
+          "tag": "p",
+          "children": [
+          "A ",
+          {"tag":"strong","text":"BI benchmark"},
+          " is a controlled test used to measure how efficiently a system performs analytical work. It may test large data scans, complex SQL queries, joins, aggregations, reporting, data refresh and concurrent analytical users."
+        ]
+        },
+        {
+          "tag": "p",
+          "children": [
+          "A major example is ",
+          {"tag":"strong","text":"TPC-DS"},
+          ". It models a decision-support environment for a retail business. It evaluates a range of queries and data-maintenance operations. TPC-DS reports query response time in single-user mode, query throughput in multi-user mode and data-maintenance performance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"diagram fig"},
+          "children": [
+          {"svg":"<svg aria-label=\"Business intelligence benchmark pipeline\" role=\"img\" viewBox=\"0 0 760 250\"><defs><marker id=\"arr2\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">BI / ANALYTICS WORKFLOW</text><rect class=\"rx\" height=\"66\" rx=\"8\" width=\"130\" x=\"20\" y=\"72\"></rect><text text-anchor=\"middle\" x=\"85\" y=\"99\">Business</text><text text-anchor=\"middle\" x=\"85\" y=\"119\">data sources</text><path class=\"rl\" d=\"M150 105 H188\"></path><rect class=\"yx\" height=\"66\" rx=\"8\" width=\"130\" x=\"192\" y=\"72\"></rect><text text-anchor=\"middle\" x=\"257\" y=\"99\">ETL / data</text><text text-anchor=\"middle\" x=\"257\" y=\"119\">integration</text><path class=\"rl\" d=\"M322 105 H360\"></path><rect class=\"bx\" height=\"66\" rx=\"8\" width=\"130\" x=\"364\" y=\"72\"></rect><text text-anchor=\"middle\" x=\"429\" y=\"99\">Data</text><text text-anchor=\"middle\" x=\"429\" y=\"119\">warehouse</text><path class=\"rl\" d=\"M494 105 H532\"></path><rect class=\"yx\" height=\"66\" rx=\"8\" width=\"190\" x=\"536\" y=\"72\"></rect><text text-anchor=\"middle\" x=\"631\" y=\"99\">Queries, reports</text><text text-anchor=\"middle\" x=\"631\" y=\"119\">and dashboards</text><path class=\"rl\" d=\"M631 138 V185 H429 V151\"></path><text text-anchor=\"middle\" x=\"380\" y=\"218\">Benchmark measures query time, multi-user throughput and refresh work</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"2.3 What does a BI benchmark measure?"},
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Query response time:"},
+            " how long an analytical query takes."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Query throughput:"},
+            " how many queries can be completed over a period under a defined multi-user test."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Data maintenance:"},
+            " how efficiently data can be loaded, refreshed or updated."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Scalability:"},
+            " how performance changes as data volume and users increase."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Resource use:"},
+            " CPU, memory, storage I/O and network use during the test."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"2.4 Example"},
+        {"tag":"p","text":"Suppose a retail company stores five years of sales data. A BI benchmark can run queries that calculate monthly revenue, compare product categories and identify regional trends. The test records how long the queries take and how the system behaves when several analysts run reports together."},
+        "\n",
+        {"tag":"h3","text":"2.5 BI benchmark vs OLTP benchmark"},
+        {"tag":"p","text":"BI tests are generally read-heavy and analytical, while OLTP tests focus on short operational transactions that frequently modify records. BI benchmarks help evaluate data warehouses, analytical databases and big-data platforms."},
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Video fallback:"},
+            " no directly verified topic-specific BI benchmark video was confirmed for this section. Use this targeted YouTube search rather than an unrelated embedded video."
+          ]
+          },
+          {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=business+intelligence+benchmark+TPC-DS+explained","rel":"noopener","target":"_blank"},"text":"Search YouTube: Business Intelligence benchmark and TPC-DS"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/dbms/difference-between-olap-and-oltp-in-dbms/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Difference Between OLAP and OLTP"},
+              " (related learning background for analytical workloads)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.tpc.org/tpcds/","rel":"noopener","target":"_blank"},"text":"TPC-DS official benchmark"},
+              " — decision-support workload and benchmark specification."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-ds_v2.13.0.pdf","rel":"noopener","target":"_blank"},"text":"TPC-DS standard specification (PDF)"},
+              " — technical verification."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"ebiz"},"text":"3. E-Business Benchmark"},
+        {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+        "\n",
+        {"tag":"h3","text":"3.1 Meaning of E-Business"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"E-Business"},
+          " means conducting business activities through electronic networks, especially the internet. Examples include online shopping, ticket booking, digital banking, online payment and customer portals."
+        ]
+        },
+        {"tag":"p","text":"An e-business application typically includes a web server, application server, database, network and sometimes payment or identity services. When many customers visit at once, the complete application must respond reliably."},
+        "\n",
+        {"tag":"h3","text":"3.2 What is an E-Business benchmark?"},
+        {
+          "tag": "p",
+          "children": [
+          "An ",
+          {"tag":"strong","text":"E-Business benchmark"},
+          " is a performance test that simulates realistic online business activity and measures how well the web or application infrastructure serves users. The workload may include browsing product pages, searching, adding items to a cart, logging in, checking out and submitting orders."
+        ]
+        },
+        {"tag":"p","text":"Unlike a test that measures only raw CPU speed, an end-to-end e-business benchmark considers the application stack and the interactions between web, application, database and network components."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"diagram fig"},
+          "children": [
+          {"svg":"<svg aria-label=\"E-business benchmark application flow\" role=\"img\" viewBox=\"0 0 760 235\"><defs><marker id=\"arr3\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">E-BUSINESS APPLICATION TEST</text><rect class=\"rx\" height=\"72\" rx=\"8\" width=\"130\" x=\"20\" y=\"75\"></rect><text text-anchor=\"middle\" x=\"85\" y=\"103\">Virtual</text><text text-anchor=\"middle\" x=\"85\" y=\"124\">customers</text><path class=\"rl\" d=\"M150 111 H190\"></path><rect class=\"yx\" height=\"72\" rx=\"8\" width=\"130\" x=\"194\" y=\"75\"></rect><text text-anchor=\"middle\" x=\"259\" y=\"103\">Web / load</text><text text-anchor=\"middle\" x=\"259\" y=\"124\">balancer</text><path class=\"rl\" d=\"M324 111 H364\"></path><rect class=\"bx\" height=\"72\" rx=\"8\" width=\"130\" x=\"368\" y=\"75\"></rect><text text-anchor=\"middle\" x=\"433\" y=\"103\">Application</text><text text-anchor=\"middle\" x=\"433\" y=\"124\">server</text><path class=\"rl\" d=\"M498 111 H538\"></path><rect class=\"yx\" height=\"72\" rx=\"8\" width=\"180\" x=\"542\" y=\"75\"></rect><text text-anchor=\"middle\" x=\"632\" y=\"103\">Database /</text><text text-anchor=\"middle\" x=\"632\" y=\"124\">payment services</text><text text-anchor=\"middle\" x=\"380\" y=\"190\">Measure completed requests, response time, errors and resource use</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"3.3 Important measurements"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Measurement"},{"tag":"th","text":"What it tells us"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Requests per second"},
+                {"tag":"td","text":"How many HTTP requests the system serves each second."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Transactions per second"},
+                {"tag":"td","text":"How many complete business actions are completed each second."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Response time / latency"},
+                {"tag":"td","text":"How long a user waits for a response."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Error rate"},
+                {"tag":"td","text":"Percentage or count of failed requests."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Concurrent users"},
+                {"tag":"td","text":"How many simulated users are active at the same time."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Availability"},
+                {"tag":"td","text":"Whether the service is accessible during the test."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"3.4 Example"},
+        {"tag":"p","text":"An online shopping website expects 5,000 visitors during a sale. A benchmark tool simulates users searching products, opening product pages and placing orders. If response time rises sharply or checkout requests fail, the test reveals a capacity or application bottleneck before the real sale."},
+        "\n",
+        {"tag":"h3","text":"3.5 Benefits"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Tests whether an online business can handle peak traffic."},
+          {"tag":"li","text":"Finds bottlenecks across web, application, database and network layers."},
+          {"tag":"li","text":"Helps estimate infrastructure capacity before a launch or sale."},
+          {"tag":"li","text":"Allows comparison of server or cloud configurations using the same workload."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Video fallback:"},
+            " no direct E-Business benchmark teaching video was verified. This search focuses on web-server benchmark concepts and SPECweb."
+          ]
+          },
+          {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=SPECweb+benchmark+web+server+performance+explained","rel":"noopener","target":"_blank"},"text":"Search YouTube: SPECweb and web-server benchmarking"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/software-testing/performance-testing-software-testing/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Performance Testing"},
+              " (related learning concept for workload, response time and throughput)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.spec.org/web/","rel":"noopener","target":"_blank"},"text":"SPECweb benchmark suite"},
+              " — standardised web-server performance testing (check current suite status)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.spec.org/benchmarks.html","rel":"noopener","target":"_blank"},"text":"SPEC benchmark catalogue"},
+              " — benchmark categories and specifications."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"isv"},"text":"4. ISV Benchmarks"},
+        {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+        "\n",
+        {"tag":"h3","text":"4.1 What is an ISV?"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"ISV stands for Independent Software Vendor."},
+          " An ISV is a company that develops and sells software products independently of the hardware or cloud platform on which the software runs. Examples of software categories include ERP, CRM, database, accounting, analytics and enterprise applications."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4.2 Meaning of ISV benchmark"},
+        {
+          "tag": "p",
+          "children": [
+          "An ",
+          {"tag":"strong","text":"ISV benchmark"},
+          " is a performance evaluation that uses an application or workload associated with a software vendor to assess how well a system runs that software. It may test an ERP application, database, CRM platform or other business software on a particular server or cloud configuration."
+        ]
+        },
+        {"tag":"p","text":"The goal is to understand application-level performance, not just the speed of an isolated hardware component. The benchmark should represent realistic application operations and should record the software version and system configuration."},
+        "\n",
+        {"tag":"h3","text":"4.3 How it works"},
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"Select the business application and a representative workload."},
+          {"tag":"li","text":"Prepare the test environment, including cloud instance, operating system, database and application version."},
+          {"tag":"li","text":"Load representative data and configure the application."},
+          {"tag":"li","text":"Run the same defined workload under controlled conditions."},
+          {"tag":"li","text":"Measure response time, throughput, resource use, errors and, where relevant, cost."},
+          {"tag":"li","text":"Publish the setup and results so another person can understand and reproduce the test."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"diagram fig"},
+          "children": [
+          {"svg":"<svg aria-label=\"ISV benchmark stack\" role=\"img\" viewBox=\"0 0 760 220\"><defs><marker id=\"arr4\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">APPLICATION-LEVEL BENCHMARK STACK</text><rect class=\"rx\" height=\"36\" rx=\"6\" width=\"380\" x=\"190\" y=\"45\"></rect><text text-anchor=\"middle\" x=\"380\" y=\"68\">Business application (ERP / CRM / database)</text><rect class=\"yx\" height=\"36\" rx=\"6\" width=\"380\" x=\"190\" y=\"91\"></rect><text text-anchor=\"middle\" x=\"380\" y=\"114\">Application runtime + middleware</text><rect class=\"bx\" height=\"36\" rx=\"6\" width=\"380\" x=\"190\" y=\"137\"></rect><text text-anchor=\"middle\" x=\"380\" y=\"160\">Operating system + virtual machine</text><rect class=\"yx\" height=\"30\" rx=\"6\" width=\"380\" x=\"190\" y=\"183\"></rect><text text-anchor=\"middle\" x=\"380\" y=\"203\">Cloud compute, storage and network</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4.4 Why are ISV benchmarks useful?"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Show whether a business application performs well on a proposed infrastructure."},
+          {"tag":"li","text":"Help customers size cloud resources before deployment."},
+          {"tag":"li","text":"Support comparison of hardware, virtual machines and cloud configurations."},
+          {"tag":"li","text":"Reveal application-specific bottlenecks that generic CPU tests may miss."},
+          {"tag":"li","text":"Help vendors and customers validate performance expectations."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4.5 Important caution"},
+        {"tag":"p","text":"A result for one application and version does not automatically predict the performance of another application. Even the same application may behave differently with different data sizes, user counts, configuration settings and software versions. Always read the benchmark conditions."},
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Video fallback:"},
+            " no direct, reliable ISV-benchmark video was verified. Search using a concrete enterprise application benchmark example."
+          ]
+          },
+          {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=enterprise+application+benchmark+ERP+performance+benchmark","rel":"noopener","target":"_blank"},"text":"Search YouTube: Enterprise application / ERP benchmarking"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/software-testing/performance-testing-software-testing/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Performance Testing"},
+              " (related background, not a dedicated ISV benchmark definition)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.spec.org/benchmarks.html","rel":"noopener","target":"_blank"},"text":"SPEC benchmark catalogue"},
+              " — application and system benchmark examples."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.spec.org/jEnterprise2018/","rel":"noopener","target":"_blank"},"text":"SPECjEnterprise 2018"},
+              " — example of a full-system enterprise application benchmark."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp ty"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"collection"},"text":"5. Cloud Performance Data Collection"},
+        {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+        "\n",
+        {"tag":"h3","text":"5.1 Meaning"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Cloud performance data collection"},
+          " is the process of gathering measurements from cloud resources and applications so that their performance, health, capacity and bottlenecks can be understood."
+        ]
+        },
+        {"tag":"p","text":"Cloud systems are distributed. An application may run across virtual machines, containers, databases, storage services and networks. Collecting data from these components gives a more complete picture than checking only one server."},
+        "\n",
+        {"tag":"h3","text":"5.2 Main categories of performance data"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw wide"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Category"},
+                {"tag":"th","text":"Examples"},
+                {"tag":"th","text":"What it helps identify"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"CPU"},
+                {"tag":"td","text":"CPU utilisation, load, CPU time"},
+                {"tag":"td","text":"Whether processors are busy or saturated."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Memory"},
+                {"tag":"td","text":"Used/available memory, cache, swap, page faults"},
+                {"tag":"td","text":"Memory pressure or swapping."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Storage / disk"},
+                {"tag":"td","text":"IOPS, read/write throughput, latency, queue depth, capacity"},
+                {"tag":"td","text":"Slow disks, storage saturation or lack of space."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Network"},
+                {"tag":"td","text":"Bandwidth, bytes in/out, packet loss, errors, latency"},
+                {"tag":"td","text":"Network congestion or connectivity issues."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Application"},
+                {"tag":"td","text":"Request rate, response time, error rate, active sessions"},
+                {"tag":"td","text":"Slow APIs, failing requests or application bottlenecks."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Database"},
+                {"tag":"td","text":"Query duration, connections, locks, cache hit ratio"},
+                {"tag":"td","text":"Slow queries, contention or connection exhaustion."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Cloud platform"},
+                {"tag":"td","text":"Instance health, provisioning time, scaling events"},
+                {"tag":"td","text":"Infrastructure health and elasticity behaviour."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5.3 Important performance terms"},
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Utilisation:"},
+            " percentage of a resource currently being used."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Throughput:"},
+            " amount of work completed per unit of time, such as requests/second or MB/second."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Latency:"}," time taken for one operation or request."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"IOPS:"},
+            " input/output operations per second, commonly used for storage."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Error rate:"},
+            " number or percentage of operations that fail."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Availability:"},
+            " proportion of time a service is accessible."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Queue depth:"},
+            " number of operations waiting to be processed."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5.4 Data collection process"},
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Choose objectives:"},
+            " decide what question the measurement should answer, such as whether the database is slow."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Select metrics:"},
+            " choose CPU, memory, disk, network and application metrics relevant to that question."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Collect data:"},
+            " use cloud monitoring agents, platform APIs, application instrumentation and logs."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Store and organise:"},
+            " keep timestamps, resource identifiers, regions, instance types and software versions with the measurements."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Visualise and analyse:"},
+            " use dashboards, reports and comparisons to identify trends and bottlenecks."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Alert and improve:"},
+            " define thresholds or anomaly alerts, investigate the cause and adjust resources or application design."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"diagram fig"},
+          "children": [
+          {"svg":"<svg aria-label=\"Cloud performance data collection pipeline\" role=\"img\" viewBox=\"0 0 760 245\"><defs><marker id=\"arr5\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">CLOUD PERFORMANCE DATA COLLECTION</text><rect class=\"rx\" height=\"70\" rx=\"8\" width=\"145\" x=\"18\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"90\" y=\"98\">VMs, containers,</text><text text-anchor=\"middle\" x=\"90\" y=\"119\">apps, databases</text><path class=\"rl\" d=\"M163 105 H198\"></path><rect class=\"yx\" height=\"70\" rx=\"8\" width=\"130\" x=\"202\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"267\" y=\"98\">Agents / APIs /</text><text text-anchor=\"middle\" x=\"267\" y=\"119\">instrumentation</text><path class=\"rl\" d=\"M332 105 H367\"></path><rect class=\"bx\" height=\"70\" rx=\"8\" width=\"130\" x=\"371\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"436\" y=\"98\">Metrics, logs</text><text text-anchor=\"middle\" x=\"436\" y=\"119\">and traces</text><path class=\"rl\" d=\"M501 105 H536\"></path><rect class=\"yx\" height=\"70\" rx=\"8\" width=\"195\" x=\"540\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"637\" y=\"98\">Dashboards, analysis</text><text text-anchor=\"middle\" x=\"637\" y=\"119\">and alerts</text><path class=\"rl\" d=\"M637 140 V184 H267 V144\"></path><text text-anchor=\"middle\" x=\"452\" y=\"215\">Find bottlenecks → tune resources / code → measure again</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5.5 Metrics, logs and traces — do not confuse them"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Data type"},
+                {"tag":"th","text":"Meaning"},
+                {"tag":"th","text":"Example"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Metrics"},
+                {"tag":"td","text":"Numerical measurements collected over time."},
+                {"tag":"td","text":"CPU = 78%, API latency = 240 ms."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Logs"},
+                {"tag":"td","text":"Time-stamped records of events."},
+                {"tag":"td","text":"“Payment request failed: timeout”."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Traces"},
+                {"tag":"td","text":"Show the path of one request across multiple services."},
+                {"tag":"td","text":"Request spends 20 ms in gateway and 500 ms in database."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5.6 Example using a cloud application"},
+        {"tag":"p","text":"Suppose a web application becomes slow at peak time. CPU metrics show 35% utilisation, but database query latency increases and disk I/O wait is high. This suggests the problem may be storage or database-related rather than a lack of CPU. By collecting multiple metric categories together, the administrator can investigate the correct component instead of blindly increasing virtual machine size."},
+        "\n",
+        {"tag":"h3","text":"5.7 Good practices"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Collect data before, during and after a benchmark run."},
+          {"tag":"li","text":"Use consistent time intervals and synchronised clocks."},
+          {"tag":"li","text":"Record the cloud region, instance type, storage type, software versions and workload settings."},
+          {"tag":"li","text":"Keep raw results; do not publish only a final score."},
+          {"tag":"li","text":"Collect enough samples to understand variation, not just one lucky run."},
+          {"tag":"li","text":"Avoid collecting sensitive data unnecessarily; apply access control and retention rules."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Video fallback:"},
+            " use this search for cloud observability, metrics, logs and traces."
+          ]
+          },
+          {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=cloud+performance+monitoring+metrics+logs+traces+explained","rel":"noopener","target":"_blank"},"text":"Search YouTube: Cloud performance data collection and observability"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/system-design/what-is-performance-testing/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Performance Testing"},
+              " (related learning background)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html","rel":"noopener","target":"_blank"},"text":"AWS — What is Amazon CloudWatch?"},
+              " — metrics, logs, traces and agents."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://docs.aws.amazon.com/wellarchitected/latest/framework/perf_compute_hardware_collect_compute_related_metrics.html","rel":"noopener","target":"_blank"},"text":"AWS Well-Architected — Collect compute-related metrics"},
+              " — CPU, memory, disk, network, response time and throughput."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://learn.microsoft.com/en-us/azure/azure-monitor/overview","rel":"noopener","target":"_blank"},"text":"Microsoft Learn — Azure Monitor overview"},
+              " — cloud monitoring concepts."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"commands"},"text":"6. Performance Monitoring Commands"},
+        {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 220\"><defs><marker id=\"arr-cmd\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">PERFORMANCE MONITORING WORKFLOW</text><rect class=\"rx\" height=\"72\" rx=\"8\" width=\"150\" x=\"18\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"93\" y=\"99\">Check overall</text><text text-anchor=\"middle\" x=\"93\" y=\"120\">load / uptime</text><path class=\"rl\" d=\"M168 106 H205\" marker-end=\"url(#arr-cmd)\"></path><rect class=\"yx\" height=\"72\" rx=\"8\" width=\"150\" x=\"209\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"284\" y=\"99\">Inspect CPU</text><text text-anchor=\"middle\" x=\"284\" y=\"120\">and processes</text><path class=\"rl\" d=\"M359 106 H396\" marker-end=\"url(#arr-cmd)\"></path><rect class=\"bx\" height=\"72\" rx=\"8\" width=\"150\" x=\"400\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"475\" y=\"99\">Check memory</text><text text-anchor=\"middle\" x=\"475\" y=\"120\">and disk I/O</text><path class=\"rl\" d=\"M550 106 H587\" marker-end=\"url(#arr-cmd)\"></path><rect class=\"yx\" height=\"72\" rx=\"8\" width=\"150\" x=\"591\" y=\"70\"></rect><text text-anchor=\"middle\" x=\"666\" y=\"99\">Inspect network</text><text text-anchor=\"middle\" x=\"666\" y=\"120\">and logs</text><text text-anchor=\"middle\" x=\"380\" y=\"190\">Correlate repeated samples with application response time before deciding the bottleneck</text></svg>"}
+        ]
+        },
+        {"tag":"h3","text":"6.1 Why do we need commands?"},
+        {"tag":"p","text":"Performance monitoring commands are utilities used by system administrators and developers to inspect a running machine. They help identify whether a system is limited by CPU, memory, disk, network or a particular process. In cloud virtual machines, these commands are useful because the guest operating system can reveal what is happening inside the instance."},
+        "\n",
+        {"tag":"h3","text":"6.2 Common Linux performance commands"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw wide"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Command"},
+                {"tag":"th","text":"Purpose"},
+                {"tag":"th","text":"Example"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"top"}]},
+                {"tag":"td","text":"Live view of processes, CPU, memory and system load."},
+                {"tag":"td","children":[{"tag":"code","text":"top"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"htop"}]},
+                {"tag":"td","text":"Interactive process viewer (may need installation)."},
+                {"tag":"td","children":[{"tag":"code","text":"htop"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"ps"}]},
+                {"tag":"td","text":"Snapshot of running processes."},
+                {"tag":"td","children":[{"tag":"code","text":"ps aux"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"free"}]},
+                {"tag":"td","text":"Memory and swap usage."},
+                {"tag":"td","children":[{"tag":"code","text":"free -h"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"vmstat"}]},
+                {"tag":"td","text":"Processes, memory, paging, block I/O and CPU statistics."},
+                {"tag":"td","children":[{"tag":"code","text":"vmstat 1 5"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"iostat"}]},
+                {"tag":"td","text":"CPU and disk I/O statistics, including extended device metrics."},
+                {"tag":"td","children":[{"tag":"code","text":"iostat -xz 1"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"df"}]},
+                {"tag":"td","text":"Filesystem space usage."},
+                {"tag":"td","children":[{"tag":"code","text":"df -h"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"du"}]},
+                {"tag":"td","text":"Space used by a directory or file tree."},
+                {"tag":"td","children":[{"tag":"code","text":"du -sh /var/log"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"sar"}]},
+                {"tag":"td","text":"Collects and reports historical system activity (sysstat package)."},
+                {"tag":"td","children":[{"tag":"code","text":"sar -u 1 5"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"uptime"}]},
+                {"tag":"td","text":"System running time and load averages."},
+                {"tag":"td","children":[{"tag":"code","text":"uptime"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"ss"}]},
+                {"tag":"td","text":"Socket and network connection information."},
+                {"tag":"td","children":[{"tag":"code","text":"ss -tuln"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"ip -s link"}]},
+                {"tag":"td","text":"Network interface statistics, including errors and dropped packets."},
+                {"tag":"td","children":[{"tag":"code","text":"ip -s link"}]}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","children":[{"tag":"code","text":"ping"}]},
+                {"tag":"td","text":"Checks reachability and round-trip time to a host."},
+                {"tag":"td","children":[{"tag":"code","text":"ping -c 4 example.com"}]}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"6.3 Important commands explained"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"1. top"},
+          " — displays a live summary of system load and running processes. It helps identify which process is using CPU or memory."
+        ]
+        },
+        {
+          "tag": "pre",
+          "children": [
+          {"tag":"code","text":"top\n# Press P to sort by CPU usage\n# Press M to sort by memory usage\n# Press q to quit"}
+        ]
+        },
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"2. free -h"},
+          " — shows memory and swap values in human-readable units. Pay attention to the available memory value rather than assuming that all memory shown as used is unavailable."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"free -h"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"3. vmstat 1 5"},
+          " — prints system statistics every one second, five times. It includes process, memory, swap, block I/O and CPU information. The first report can represent averages since boot; subsequent reports represent the sampling interval."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"vmstat 1 5"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"4. iostat -xz 1"},
+          " — shows extended CPU and disk I/O statistics every second. Useful columns include read/write operations per second, throughput, average queue size and await (average I/O time)."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"iostat -xz 1"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"5. df -h"},
+          " — checks whether a filesystem is running out of space."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"df -h"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"6. ss -tuln"},
+          " — displays listening TCP/UDP sockets and ports. Useful when investigating network services and port availability."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"ss -tuln"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"7. sar -u 1 5"},
+          " — reports CPU utilisation samples. The sysstat package must be installed and data collection configured for historical reports."
+        ]
+        },
+        {"tag":"pre","children":[{"tag":"code","text":"sar -u 1 5"}]},
+        "\n",
+        {"tag":"h3","text":"6.4 A simple troubleshooting sequence"},
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","children":["Run ",{"tag":"code","text":"uptime"}," to check load averages."]},
+          {"tag":"li","children":["Run ",{"tag":"code","text":"top"}," to find processes consuming CPU or memory."]},
+          {
+            "tag": "li",
+            "children": [
+            "Run ",
+            {"tag":"code","text":"free -h"},
+            " and ",
+            {"tag":"code","text":"vmstat 1"},
+            " to inspect memory pressure and swapping."
+          ]
+          },
+          {"tag":"li","children":["Run ",{"tag":"code","text":"iostat -xz 1"}," to check disk I/O and latency."]},
+          {
+            "tag": "li",
+            "children": [
+            "Run ",
+            {"tag":"code","text":"ss -s"},
+            " or ",
+            {"tag":"code","text":"ip -s link"},
+            " to inspect network activity."
+          ]
+          },
+          {"tag":"li","text":"Check application and system logs for errors and timeouts."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"IMPORTANT:"},
+            " A single high value does not always prove a bottleneck. Observe repeated samples and relate them to application response time and workload. For example, high disk latency together with a growing I/O queue is stronger evidence than one isolated reading."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Embedded video:"},
+            " Linux performance commands, including vmstat, iostat, free and load averages."
+          ]
+          },
+          {"tag":"iframe","attrs":{"allowfullscreen":"","loading":"lazy","src":"https://www.youtube-nocookie.com/embed/_VWVBdjAJk8","title":"Linux performance monitoring commands"}},
+          {
+            "tag": "p",
+            "attrs": {"class":"small"},
+            "children": [
+            "If the player is blocked: ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=_VWVBdjAJk8","rel":"noopener","target":"_blank"},"text":"Open the video on YouTube"},
+            "."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/linux-unix/iostat-command-in-linux/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — iostat Command in Linux"},
+              " (verified command explanation; other commands are cross-checked with their manuals)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://man7.org/linux/man-pages/man8/vmstat.8.html","rel":"noopener","target":"_blank"},"text":"Linux man page — vmstat"},
+              " — exact command behaviour."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/linux/troubleshoot-performance-bottlenecks-linux","rel":"noopener","target":"_blank"},"text":"Microsoft Learn — Troubleshoot Linux VM performance bottlenecks"},
+              " — practical iostat and disk metrics."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        {"tag":"h1","attrs":{"class":"topic","id":"tools"},"text":"7. Benchmark Tools"},
+        {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 250\"><defs><marker id=\"arr-tool\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto\" refX=\"6\" refY=\"3\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#4564a0\" stroke-width=\"1.4\"></path></marker></defs><text class=\"cap\" text-anchor=\"middle\" x=\"380\" y=\"22\">CHOOSE A BENCHMARK TOOL BY THE LAYER TO TEST</text><rect class=\"rx\" height=\"42\" rx=\"7\" width=\"210\" x=\"275\" y=\"42\"></rect><text text-anchor=\"middle\" x=\"380\" y=\"68\">Define workload and goal</text><path class=\"rl\" d=\"M380 84 V105\" marker-end=\"url(#arr-tool)\"></path><path class=\"rl\" d=\"M380 105 H95 V130\" marker-end=\"url(#arr-tool)\"></path><path class=\"rl\" d=\"M380 105 H285 V130\" marker-end=\"url(#arr-tool)\"></path><path class=\"rl\" d=\"M380 105 H475 V130\" marker-end=\"url(#arr-tool)\"></path><path class=\"rl\" d=\"M380 105 H665 V130\" marker-end=\"url(#arr-tool)\"></path><rect class=\"yx\" height=\"65\" rx=\"7\" width=\"155\" x=\"18\" y=\"134\"></rect><text text-anchor=\"middle\" x=\"95\" y=\"160\">Database / OLTP</text><text text-anchor=\"middle\" x=\"95\" y=\"181\">TPC-C, sysbench</text><rect class=\"bx\" height=\"65\" rx=\"7\" width=\"155\" x=\"208\" y=\"134\"></rect><text text-anchor=\"middle\" x=\"285\" y=\"160\">Analytics / BI</text><text text-anchor=\"middle\" x=\"285\" y=\"181\">TPC-DS, TPC-H</text><rect class=\"yx\" height=\"65\" rx=\"7\" width=\"155\" x=\"398\" y=\"134\"></rect><text text-anchor=\"middle\" x=\"475\" y=\"160\">Storage / network</text><text text-anchor=\"middle\" x=\"475\" y=\"181\">fio, iperf3</text><rect class=\"rx\" height=\"65\" rx=\"7\" width=\"155\" x=\"588\" y=\"134\"></rect><text text-anchor=\"middle\" x=\"665\" y=\"160\">Web / API load</text><text text-anchor=\"middle\" x=\"665\" y=\"181\">JMeter, wrk</text><text text-anchor=\"middle\" x=\"380\" y=\"232\">Run comparable tests; record configuration, latency, throughput and errors</text></svg>"}
+        ]
+        },
+        {"tag":"h3","text":"7.1 Meaning"},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Benchmark tools"},
+          " are software utilities or benchmark suites used to generate a defined workload, measure system behaviour and report performance results. Different tools test different layers. A CPU benchmark cannot by itself tell us whether a database or website will perform well."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"7.2 Common benchmark tools and suites"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw wide"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Tool / suite"},
+                {"tag":"th","text":"Area"},
+                {"tag":"th","text":"What it is used for"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"TPC-C"},
+                {"tag":"td","text":"OLTP database"},
+                {"tag":"td","text":"Standard transaction-processing workload; reports tpmC and related metrics."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"TPC-DS / TPC-H"},
+                {"tag":"td","text":"BI / decision support"},
+                {"tag":"td","text":"Analytical queries, data processing and decision-support performance."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"SPEC Cloud IaaS"},
+                {"tag":"td","text":"Cloud infrastructure"},
+                {"tag":"td","text":"Evaluates IaaS cloud performance and scalability under a defined test suite. Check benchmark version and status before using results."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"SPECweb"},
+                {"tag":"td","text":"Web server"},
+                {"tag":"td","text":"Measures web-serving performance under standardised workloads."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"SPEC CPU"},
+                {"tag":"td","text":"CPU / compute"},
+                {"tag":"td","text":"Measures compute-intensive processor and system performance."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"sysbench"},
+                {"tag":"td","text":"CPU, memory, database, threads"},
+                {"tag":"td","text":"Runs configurable tests for quick system and database comparisons."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"UnixBench"},
+                {"tag":"td","text":"General Unix/Linux system"},
+                {"tag":"td","text":"Provides a set of system performance tests; results depend on configuration."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"fio"},
+                {"tag":"td","text":"Storage I/O"},
+                {"tag":"td","text":"Generates configurable read/write workloads and measures IOPS, throughput and latency."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"iperf3"},
+                {"tag":"td","text":"Network"},
+                {"tag":"td","text":"Measures network throughput between two endpoints."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Apache JMeter"},
+                {"tag":"td","text":"Application / web load"},
+                {"tag":"td","text":"Generates load for web applications and APIs; measures response times and errors."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"wrk"},
+                {"tag":"td","text":"HTTP load"},
+                {"tag":"td","text":"Generates HTTP requests to test web-server throughput and latency."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"7.3 How to choose the right tool"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Need to test database transactions? Choose a database workload such as TPC-C or a suitable database test tool."},
+          {"tag":"li","text":"Need to test analytics? Choose TPC-DS or TPC-H style analytical workloads."},
+          {"tag":"li","text":"Need to test CPU? Use SPEC CPU or a suitable CPU test."},
+          {"tag":"li","text":"Need to test storage? Use fio with a workload matching expected reads and writes."},
+          {"tag":"li","text":"Need to test network bandwidth? Use iperf3 between endpoints."},
+          {"tag":"li","text":"Need to test a website or API under user load? Use JMeter, wrk or an equivalent load generator."},
+          {"tag":"li","text":"Need to evaluate an IaaS platform? Use a cloud benchmark suite such as SPEC Cloud IaaS, subject to its current availability and rules."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"7.4 Steps for a fair benchmark"},
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"Define the purpose and choose a representative workload."},
+          {"tag":"li","text":"Use equivalent hardware, software versions, data size and configuration when comparing systems."},
+          {"tag":"li","text":"Record cloud region, instance type, storage type, network settings and prices where relevant."},
+          {"tag":"li","text":"Warm up the system if the benchmark methodology requires it."},
+          {"tag":"li","text":"Run the test multiple times and retain raw output."},
+          {"tag":"li","text":"Measure throughput, latency, errors and resource utilisation."},
+          {"tag":"li","text":"Report the methodology and limitations, not just the highest score."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"7.5 Benchmarking mistakes to avoid"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Comparing different workload sizes as if they were equal."},
+          {"tag":"li","text":"Changing several configuration variables at once."},
+          {"tag":"li","text":"Reporting only peak throughput while hiding poor response times or errors."},
+          {"tag":"li","text":"Ignoring cost, region, storage and network differences in cloud comparisons."},
+          {"tag":"li","text":"Using a synthetic test that does not represent the real application."},
+          {"tag":"li","text":"Failing to repeat tests or disclose the environment."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Video study"},
+        {
+          "tag": "div",
+          "attrs": {"class":"video-help"},
+          "children": [
+          {
+            "tag": "p",
+            "children": [
+            {"tag":"strong","text":"Video fallback:"},
+            " no single verified video covers the full range of benchmark tools. Use the targeted search to find practical demonstrations of fio, iperf3, sysbench and JMeter."
+          ]
+          },
+          {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=cloud+benchmarking+tools+fio+iperf3+sysbench+JMeter+explained","rel":"noopener","target":"_blank"},"text":"Search YouTube: Cloud benchmarking tools"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"reading-sources"},
+          "children": [
+          {"tag":"h3","text":"Read more / verify this topic"},
+          {
+            "tag": "ul",
+            "attrs": {"class":"source-list"},
+            "children": [
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/software-testing/performance-testing-software-testing/","rel":"noopener","target":"_blank"},"text":"GeeksforGeeks — Performance Testing"},
+              " (general learning background)."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.spec.org/cloud/","rel":"noopener","target":"_blank"},"text":"SPEC Cloud benchmark suite"},
+              " — cloud infrastructure benchmark details and status."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://www.tpc.org/information/benchmarks5.asp","rel":"noopener","target":"_blank"},"text":"TPC — benchmark overview"},
+              " — official database benchmark descriptions."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://fio.readthedocs.io/en/latest/","rel":"noopener","target":"_blank"},"text":"fio documentation"},
+              " — storage workload tool."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://iperf.fr/","rel":"noopener","target":"_blank"},"text":"iPerf3 project"},
+              " — network performance testing."
+            ]
+            },
+            {
+              "tag": "li",
+              "children": [
+              {"tag":"a","attrs":{"href":"https://jmeter.apache.org/","rel":"noopener","target":"_blank"},"text":"Apache JMeter"},
+              " — load testing tool."
+            ]
+            }
+          ]
+          },
+          {"tag":"p","attrs":{"class":"source-note"},"text":"Learning references are listed first; technical specifications and official documentation are included for verification."}
+        ]
+        },
+        "\n",
+        {"tag":"hr"}
+      ]
+      },
+      {
+        "tag": "section",
+        "attrs": {"id":"exam"},
+        "children": [
+        {"tag":"h1","text":"Quick Revision — Unit VII"},
+        {"tag":"h3","text":"One-line definitions"},
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Term"},{"tag":"th","text":"Remember"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"OLTP"},
+                {"tag":"td","text":"Online Transaction Processing; handles routine business transactions."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"OLAP"},
+                {"tag":"td","text":"Online Analytical Processing; analyses large datasets."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Benchmark"},
+                {"tag":"td","text":"Controlled test used to measure and compare performance."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"BI benchmark"},
+                {"tag":"td","text":"Measures analytical query and decision-support performance."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"E-Business benchmark"},
+                {"tag":"td","text":"Measures online business application performance under user load."}
+              ]
+              },
+              {"tag":"tr","children":[{"tag":"td","text":"ISV"},{"tag":"td","text":"Independent Software Vendor."}]},
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Throughput"},
+                {"tag":"td","text":"Completed work per unit of time."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Latency"},
+                {"tag":"td","text":"Time taken for an operation or request."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"IOPS"},
+                {"tag":"td","text":"Input/output operations per second."}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Performance monitoring"},
+                {"tag":"td","text":"Continuous or periodic observation of system health and performance."}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Most important comparisons"},
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"OLTP vs OLAP:"},
+            " transactions vs analytics; short read/write operations vs complex data queries."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Metrics vs logs vs traces:"},
+            " numerical time-series vs event records vs end-to-end request path."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Benchmark vs monitoring:"},
+            " controlled test for comparison vs observation of a running system over time."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Exam preparation — questions from supplied collection"},
+        {"tag":"p","attrs":{"class":"small exam-box"},"text":"Provenance note: these are reproduced from the supplied compiled question collection. The RED label marks the OLTP/OLAP comparison as directly identified in the supplied primary paper check. YELLOW questions are in the compiled collection and are not all confirmed primary-paper questions. Priority labels are not predictions."},
+        "\n",
+        {"tag":"h3","text":"1-mark questions"},
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"What is OLTP?"},
+          {"tag":"li","text":"Expand OLTP."},
+          {"tag":"li","text":"What is OLAP?"},
+          {"tag":"li","text":"Expand OLAP."},
+          {"tag":"li","text":"What is a Benchmark?"},
+          {"tag":"li","text":"What is a Business Intelligence Benchmark?"},
+          {"tag":"li","text":"What is an E-Business Benchmark?"},
+          {"tag":"li","text":"What is an ISV Benchmark?"},
+          {"tag":"li","text":"What is performance monitoring?"},
+          {"tag":"li","text":"What is throughput?"},
+          {"tag":"li","text":"What is response time?"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5-mark questions"},
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+            "Differentiate between OLTP and OLAP Benchmark."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain Business Intelligence Benchmark."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain E-Business Benchmark."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Write a short note on ISV Benchmarks."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain Cloud Performance Data Collection."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain the importance of performance benchmarking in Cloud Computing."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"15-mark questions"},
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+            "Differentiate between OLTP and OLAP Benchmark in Cloud Computing."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain the different types of Cloud Infrastructure Benchmarks."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain Business Intelligence and E-Business Benchmarks."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "What are ISV Benchmarks? Explain their importance."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+            "Explain Cloud Performance Data Collection and the parameters used to measure cloud performance."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"FINAL STUDY ORDER"}]},
+          {"tag":"p","text":"1. OLTP Benchmark and OLTP vs OLAP comparison. 2. Business Intelligence Benchmark. 3. Cloud Performance Data Collection and metrics. 4. E-Business Benchmark. 5. ISV Benchmarks. 6. Performance Monitoring Commands. 7. Benchmark Tools. Study BLACK topics too; their priority only means no matching question was found in the checked material."}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Technical source list"},
+        {
+          "tag": "ul",
+          "attrs": {"class":"source-list"},
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.tpc.org/","rel":"noopener","target":"_blank"},"text":"Transaction Processing Performance Council (TPC)"},
+            " — database benchmark standards."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.spec.org/","rel":"noopener","target":"_blank"},"text":"Standard Performance Evaluation Corporation (SPEC)"},
+            " — system, application and cloud benchmarks."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html","rel":"noopener","target":"_blank"},"text":"AWS CloudWatch documentation"},
+            " — cloud monitoring."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://learn.microsoft.com/en-us/azure/azure-monitor/overview","rel":"noopener","target":"_blank"},"text":"Microsoft Azure Monitor"},
+            " — metrics, logs and monitoring."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://man7.org/linux/man-pages/","rel":"noopener","target":"_blank"},"text":"Linux man-pages project"},
+            " — command reference."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"small"},
+          "children": [
+          {"tag":"strong","text":"End of Unit VII — Cloud Infrastructure Benchmarking."},
+          " This completes the seven-unit Cloud Computing syllabus notes set."
+        ]
+        },
+        "\n"
+      ]
+      }
+    ]
+    }
+  ]
+}
+

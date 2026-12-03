@@ -1,8 +1,6 @@
 # Note JSON format
 
-A note is one JSON file, `content/<subject>/<unit>.json`. It holds only the information: the title block, the intro panels, and the topics (each a heading with its answer). `client/src/notes/NoteTemplate.jsx` turns it into the page and `client/src/notes/note.css` styles it, so every JSON note looks like the HTML notes the site was built from.
-
-The reader adds what is not information: the floral divider, the `Topic N of M` label, the `RED PRIORITY` badge, the index cards and the `Next → … ↑ Back to index` line are all generated from the topic list.
+A note is one JSON file, `content/<subject>/<unit>.json`. It holds the body of the page as a tree of nodes, the stylesheet the page is shown with, the font stylesheets it loads and its topic list. `client/src/notes/NoteTemplate.jsx` turns it into the page with React, so a JSON note looks exactly like the HTML page it was converted from.
 
 ## Add a note
 
@@ -10,264 +8,116 @@ The reader adds what is not information: the floral divider, the `Topic N of M` 
 2. Point the unit at it in `server/config.js`: `['unit-9', 'Title of the unit', 'unit-9.json']`.
 3. `npm run seed`, then restart the server. For the static site run `npm run build:static`.
 
-The sidebar, the subject page and search read `topics[].id`, `topics[].title` and `topics[].priority`, so a note only has to list its topics to be searchable.
-
 ## The note
 
 ```json
 {
-  "version": 1,
-  "eyebrow": "Core Course C10 · CCMCA403",
-  "title": "UNIT I — INTRODUCTION",
-  "subtitle": "What this unit covers and how to revise it.",
-  "chips": [{ "text": "7 Topics" }, { "text": "UNIT PRIORITY: HIGH", "hot": true }],
-  "intro": [ /* blocks */ ],
-  "index": { "title": "✿ Quick Index — Unit I ✿", "label": "Unit I topic index" },
-  "topics": [ /* topics */ ],
-  "outro": [ /* blocks */ ]
+  "version": 2,
+  "title": "Computer Graphics — Unit I: Introduction",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap"],
+  "css": "body { margin: 0; background: #dfe4ec; }\n.sheet { max-width: 880px; margin: 0 auto; }",
+  "topics": [{ "id": "topic1-start", "title": "Raster Graphics Basics", "priority": "red" }],
+  "body": [ /* nodes */ ]
 }
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `version` | Always `1`. |
-| `eyebrow`, `title`, `subtitle` | The three lines of the page header. |
-| `chips` | Small labels under the header. `hot: true` highlights one. |
-| `intro` | Blocks shown above the index (the panels). |
-| `index` | Heading of the topic index. Omit it to show the topics without an index. |
-| `topics` | The topics, in order. |
-| `outro` | Blocks shown after the last topic. |
+| `version` | Always `2`. |
+| `title` | The page title (`<title>`). Optional. |
+| `links` | The stylesheets the page loads (`<link rel="stylesheet">`), usually its fonts. The reader adds them to the page. |
+| `css` | The note's own stylesheet: every `<style>` of the page, joined with a newline. The reader shows the note inside a shadow root and scopes `html`, `body` and `:root` to it, so these styles cannot leak into the rest of the site. |
+| `topics` | The topic list used by the sidebar, the subject page and search: `{ id, title, priority }`. `id` is the anchor of the topic inside the page; `priority` is `red`, `yellow`, `black` or `mixed`. A note without topics is fine. |
+| `body` | The nodes of the page body, in order. |
 
-## A topic
+## Nodes
 
-```json
-{
-  "id": "topic1-start",
-  "n": 1,
-  "title": "Basic Raster Graphics Algorithms",
-  "priority": "mixed",
-  "divider": true,
-  "summary": "One line shown on the index card.",
-  "priorityNote": "Why this priority",
-  "blocks": [ /* blocks */ ]
-}
-```
-
-| Field | Meaning |
-| --- | --- |
-| `id` | Anchor of the topic. The reader links to it as `#/<subject>/<unit>/<id>`. |
-| `n` | Topic number, shown in the header and on the index card. |
-| `title` | The heading. |
-| `priority` | `red`, `yellow`, `black` or `mixed`. |
-| `divider` | `true` puts the floral divider above the header. |
-| `summary` | The sentence on the index card. |
-| `priorityNote` | The coloured line on the index card. |
-| `blocks` | The answer: everything between the heading and the next topic. |
-
-## Blocks
-
-Every block has a `type`. Unknown types are ignored, so check the spelling.
-
-| `type` | Fields | Renders as |
+| Node | JSON | Renders as |
 | --- | --- | --- |
-| `heading` | `level` (`2` or `3`), `text`, `id`? | `<h2>` / `<h3>` |
-| `paragraph` | `content`, `variant`? (`small` or `source-note`), `align`? (`center`) | `<p>` |
-| `evidence` | `title`, `content` | A bold label followed by text |
-| `list` | `items`, `ordered`? | `<ul>` / `<ol>` |
-| `table` | `rows`, `head`?, `wrap`? (`tw` or `wide`) | `<table>`, optionally in a scrollable box |
-| `code` | `content` | `<pre><code>`; spaces and line breaks are kept |
-| `formula` | `content` | A centred formula |
-| `note` | `blocks`, `title`? | A note box |
-| `priority` | `level`, `tag`, `content`?, `blocks`? | A coloured priority box |
-| `priority-note` | `level`, `title`, `content` | A `Why RED?` line |
-| `answer` | `blocks` | An answer block |
-| `exam-box` | `blocks` | An exam box |
-| `section` | `blocks`, `id`?, `priority`? | A nested section |
-| `panel` | `title`, `blocks`? or `legend`?, `focus`? | An intro panel |
-| `resources` | `groups`, `blocks`? | A panel of resource cards |
-| `resource-card` | `blocks` | A single resource card |
-| `reading` | `blocks`, `panel`? | A reading-sources box |
-| `video` | `title`, `description`, `links`, `badge`?, `embed`? | A video card |
-| `diagram` | `svg`, `caption` | An inline SVG with a caption |
-| `figure` | `svg`, `caption`? | An inline SVG figure |
-| `rule` | — | A horizontal line |
-| `divider` | — | The floral divider |
-| `unit-end` | `title`, `blocks`, `link` (`text`, `href`) | The closing box |
+| Text | `"A pixel is the smallest addressable point."` | the text, exactly as written |
+| Element with text | `{ "tag": "p", "attrs": { "class": "caption" }, "text": "Figure 1" }` | `<p class="caption">Figure 1</p>` |
+| Element with children | `{ "tag": "ul", "children": [ { "tag": "li", "text": "Raster scan" } ] }` | `<ul><li>Raster scan</li></ul>` |
+| Empty element | `{ "tag": "hr" }` | `<hr>` |
+| Diagram | `{ "svg": "<svg viewBox=\"0 0 10 10\">…</svg>" }` | the SVG, inserted as markup |
+| Image with a fallback | `{ "tag": "img", "attrs": { "src": "…", "alt": "…" }, "fallback": { "tag": "p", "attrs": { "class": "note img-fallback" }, "text": "Image could not be loaded." } }` | the image; if it fails to load, the fallback element takes its place |
+| Comment | `"comment": "TOPIC 1"` on the element it precedes | an HTML comment, which renders nothing |
 
-`level` and `priority` take `red`, `yellow` or `black`.
-
-A `resources` block is a list of groups, each a heading and a row of cards:
-
-```json
-{
-  "type": "resources",
-  "groups": [
-    {
-      "title": "Video lectures",
-      "items": [
-        { "kind": "VIDEO", "title": "DDA Line Drawing", "text": "Hindi · 12 min", "href": "https://example.com/dda", "video": true }
-      ]
-    }
-  ]
-}
-```
-
-A `video` block embeds one video and lists extra links:
-
-```json
-{
-  "type": "video",
-  "title": "DDA Line Drawing Algorithm — Gate Smashers",
-  "badge": { "level": "red", "text": "HIGH PRIORITY CHANNEL" },
-  "description": "Language: Hindi · Level: Beginner",
-  "embed": { "src": "https://www.youtube.com/embed/abc", "title": "DDA Line Drawing Algorithm" },
-  "links": [
-    { "text": "Watch on YouTube", "href": "https://www.youtube.com/watch?v=abc" },
-    { "text": "Notes PDF", "href": "https://example.com/notes.pdf" }
-  ]
-}
-```
-
-`svg` is the SVG markup as a string. It is inserted as markup, so only use SVG you wrote or converted.
-
-## Inline content
-
-Fields such as `content`, `items` and table cells hold inline content. Write it as a plain string when there is nothing to mark up:
-
-```json
-"content": "A pixel is the smallest addressable point on the screen."
-```
-
-Otherwise write a list of runs. A run is a string, a line break `{ "br": true }`, or an object with the text in `t` and any of these marks:
-
-| Mark | Value | Renders as |
-| --- | --- | --- |
-| `b` | `true` | bold |
-| `code` | `true` | inline code |
-| `math` | `true` | a maths span |
-| `sub`, `sup` | `true` | subscript, superscript |
-| `k`, `f`, `c` | `true` | code highlighting (keyword, function, comment) |
-| `prio` | `red`, `yellow` or `black` | coloured text |
-| `tag` | `red`, `yellow` or `black` | a coloured tag |
-| `href` | a URL | a link |
-
-```json
-"content": [
-  "where ",
-  { "t": "m", "b": true },
-  " is the slope, and the centre is ",
-  { "t": "(x", "math": true },
-  { "t": "c", "math": true, "sub": true },
-  { "t": ", y", "math": true },
-  { "t": "c", "math": true, "sub": true },
-  { "t": ")", "math": true },
-  "."
-]
-```
-
-Neighbouring runs that share a mark are wrapped in one element, so the maths runs above become a single `<span class="math-inline">(x<sub>c</sub>, y<sub>c</sub>)</span>`. A mark can also be combined with a text-only run: `{ "t": "x", "b": true, "sub": true }` is `x` in bold subscript.
-
-Links that start with `http://` or `https://` open in a new tab; other links (such as `#top`) stay in the page.
+- `attrs` uses HTML attribute names (`class`, `for`, `colspan`, `allowfullscreen`, `referrerpolicy`, …) and string values, exactly as in HTML: `"allowfullscreen": ""` is the attribute without a value. `style` is CSS text, as in HTML.
+- Use `text` when an element holds nothing but text, `children` when it holds other nodes. Text between elements is kept, because a space between two inline elements is visible.
+- `<script>` and `<style>` elements are kept with their text in `text`. A script is not run.
+- Event handler attributes (`onclick` and the like) cannot be stored. The image fallback is the one exception: it is what `<img onerror="this.outerHTML='…'">` does.
 
 ## A complete example
 
 ```json
 {
-  "version": 1,
-  "eyebrow": "Core Course C10 · CCMCA403",
-  "title": "UNIT I — INTRODUCTION",
-  "subtitle": "Raster graphics, primitives and basic drawing algorithms.",
-  "chips": [{ "text": "2 Topics" }, { "text": "UNIT PRIORITY: HIGH", "hot": true }],
-  "intro": [
-    {
-      "type": "panel",
-      "title": "✿ Official Unit I syllabus ✿",
-      "blocks": [
-        { "type": "paragraph", "content": "Basic raster graphics algorithms for drawing 2D primitives." }
-      ]
-    }
-  ],
-  "index": { "title": "✿ Quick Index — Unit I ✿", "label": "Unit I topic index" },
+  "version": 2,
+  "title": "Computer Graphics — Unit I: Introduction",
+  "links": [],
+  "css": "body { margin: 0; background: #dfe4ec; font: 16px/1.6 Georgia, serif; }\n.sheet { max-width: 720px; margin: 0 auto; padding: 32px; background: #fff; }\n.red { color: #b3261e; font-weight: 700; }",
   "topics": [
+    { "id": "topic1-start", "title": "Raster Graphics Basics", "priority": "red" },
+    { "id": "topic2-start", "title": "Scan Converting Lines", "priority": "yellow" }
+  ],
+  "body": [
+    { "comment": "TOPIC 1" },
     {
-      "id": "topic1-start",
-      "n": 1,
-      "title": "Raster Graphics Basics",
-      "priority": "red",
-      "divider": true,
-      "summary": "Pixels, frame buffer and scan conversion.",
-      "priorityNote": "Asked directly in the 2022–24 paper.",
-      "blocks": [
-        { "type": "heading", "level": 2, "text": "1.1 What is a pixel?" },
+      "tag": "main",
+      "attrs": { "id": "top", "class": "sheet" },
+      "children": [
+        { "tag": "h1", "text": "UNIT I — INTRODUCTION" },
         {
-          "type": "paragraph",
-          "content": [
+          "tag": "p",
+          "children": [
             "A ",
-            { "t": "pixel", "b": true },
+            { "tag": "strong", "text": "pixel" },
             " is the smallest addressable point on the screen."
           ]
         },
         {
-          "type": "list",
-          "items": ["Raster scan display", "Random scan display", "Frame buffer"]
-        },
-        {
-          "type": "table",
-          "head": [["Term", "Meaning"]],
-          "rows": [["Pixel", "Smallest screen element"], ["Resolution", "Pixels per unit length"]]
-        },
-        {
-          "type": "priority",
-          "level": "red",
-          "tag": "RED — DIRECT MCA PYQ EVIDENCE",
-          "blocks": [
-            { "type": "paragraph", "content": "The 2022–24 paper asks for a definition with a diagram." }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic2-start",
-      "n": 2,
-      "title": "Scan Converting Lines",
-      "priority": "yellow",
-      "divider": true,
-      "summary": "DDA and Bresenham line algorithms.",
-      "priorityNote": "Related to questions on drawing primitives.",
-      "blocks": [
-        { "type": "heading", "level": 2, "text": "2.1 DDA algorithm" },
-        {
-          "type": "code",
-          "content": [
-            "dx = x2 - x1\n",
-            { "t": "for", "k": true },
-            " i in range(steps):\n    x += xinc\n    y += yinc\n"
+          "tag": "section",
+          "attrs": { "id": "topic1-start" },
+          "children": [
+            { "tag": "h2", "text": "1. Raster Graphics Basics" },
+            { "tag": "p", "attrs": { "class": "red" }, "text": "Asked directly in the 2022–24 paper." },
+            {
+              "tag": "ul",
+              "children": [
+                { "tag": "li", "text": "Raster scan display" },
+                { "tag": "li", "text": "Random scan display" }
+              ]
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "thead",
+                  "children": [
+                    { "tag": "tr", "children": [ { "tag": "th", "text": "Term" }, { "tag": "th", "text": "Meaning" } ] }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "children": [
+                    { "tag": "tr", "children": [ { "tag": "td", "text": "Pixel" }, { "tag": "td", "text": "Smallest screen element" } ] }
+                  ]
+                }
+              ]
+            }
           ]
         },
-        {
-          "type": "priority-note",
-          "level": "yellow",
-          "title": "Why YELLOW?",
-          "content": "No direct question on this complete topic was found in the supplied papers."
-        }
+        { "tag": "section", "attrs": { "id": "topic2-start" }, "children": [ { "tag": "h2", "text": "2. Scan Converting Lines" }, { "tag": "hr" } ] }
       ]
-    }
-  ],
-  "outro": [
-    {
-      "type": "unit-end",
-      "title": "✿ Unit I — Complete! ✿",
-      "blocks": [{ "type": "paragraph", "content": "Move on to Unit II." }],
-      "link": { "text": "↑ Back to index", "href": "#top" }
     }
   ]
 }
 ```
 
-## Convert an existing HTML note
+## Convert an existing HTML page
 
     node scripts/html-to-json.js content/computer-graphics/unit-1.html            # writes unit-1.json
     node scripts/html-to-json.js <note.html> --force                               # overwrite an existing .json
     node scripts/html-to-json.js <note.html> --stdout                              # print instead of writing
+    node scripts/verify-note.js content/computer-graphics/unit-1.html              # compare the JSON with the HTML
 
-The converter never guesses. Any element, class or attribute it does not recognise stops the conversion with the place in the HTML where it was found, so a note cannot silently lose content. It also checks that the index cards and the `Next →` lines in the HTML agree with the topics, because the template generates them.
+The converter never guesses. Any element or attribute it does not recognise stops the conversion with the place in the HTML where it was found, so a note cannot silently lose content. The verifier renders the JSON with the real template and compares the result, node by node, with the body of the HTML page, and also compares the stylesheet, the font stylesheets, the title and the topic list.

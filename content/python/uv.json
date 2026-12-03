@@ -1,0 +1,609 @@
+{
+  "version": 2,
+  "title": "uv Notebook",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n/* Layout: one white ruled notebook sheet on a desk. A 32px baseline grid keeps text on the rules.\n   Deliberately single-theme: white paper in every viewer theme, code blocks in VS Code Dark+ colors. */\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\n\nbody {\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\n\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\n\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\n\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\n\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\n\n/* inline code and code blocks: Fira Code in VS Code Dark+ colors */\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a {\n  color: var(--ink);\n  text-decoration: none;\n  background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;\n}\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n",
+  "topics": [
+    {"id":"sec-1","title":"1. Why do we need environments?","priority":"black"},
+    {"id":"sec-2","title":"2. What is a virtual environment?","priority":"black"},
+    {"id":"sec-3","title":"3. What is uv?","priority":"black"},
+    {"id":"sec-4","title":"4. Install uv on Windows","priority":"black"},
+    {"id":"sec-5","title":"5. Create your first Python project","priority":"black"},
+    {"id":"sec-6","title":"6. Create a virtual environment","priority":"black"},
+    {"id":"sec-7","title":"Let's check your understanding","priority":"black"}
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","children":["Python Environments & Dependencies with ",{"tag":"code","text":"uv"}]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Let's start a new topic: managing Python projects professionally using ",
+        {"tag":"code","text":"uv"},
+        "."
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"We'll learn this from a practical developer's perspective. The goal is that you can create a Python project, install libraries, manage versions, share it with another developer, and make sure the project works consistently on another computer."},
+      "\n",
+      {"tag":"p","text":"We'll cover these concepts step by step:"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is a Python environment, and why do we need one?"},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "What is ",
+          {"tag":"code","text":"uv"},
+          ", and how is it different from ",
+          {"tag":"code","text":"pip"},
+          " and ",
+          {"tag":"code","text":"venv"},
+          "?"
+        ]
+        },
+        "\n",
+        {"tag":"li","text":"Creating and managing virtual environments."},
+        "\n",
+        {"tag":"li","text":"Installing and removing dependencies."},
+        "\n",
+        {"tag":"li","children":["Understanding ",{"tag":"code","text":"pyproject.toml"},"."]},
+        "\n",
+        {"tag":"li","children":["Understanding ",{"tag":"code","text":"uv.lock"}," and dependency locking."]},
+        "\n",
+        {"tag":"li","text":"Reproducible environments."},
+        "\n",
+        {"tag":"li","text":"A complete real-world project workflow."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"p","children":["Let's begin with the problem that ",{"tag":"code","text":"uv"}," solves."]},
+      "\n",
+      {
+        "tag": "nav",
+        "attrs": {"class":"toc","aria-label":"Contents"},
+        "children": [
+        {"tag":"h2","text":"Contents"},
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","children":[{"tag":"a","attrs":{"href":"#sec-1"},"text":"1. Why do we need environments?"}]},
+          {"tag":"li","children":[{"tag":"a","attrs":{"href":"#sec-2"},"text":"2. What is a virtual environment?"}]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"#sec-3"},"children":["3. What is ",{"tag":"code","text":"uv"},"?"]}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"#sec-4"},"children":["4. Install ",{"tag":"code","text":"uv"}," on Windows"]}
+          ]
+          },
+          {"tag":"li","children":[{"tag":"a","attrs":{"href":"#sec-5"},"text":"5. Create your first Python project"}]},
+          {"tag":"li","children":[{"tag":"a","attrs":{"href":"#sec-6"},"text":"6. Create a virtual environment"}]},
+          {"tag":"li","children":[{"tag":"a","attrs":{"href":"#sec-7"},"text":"Let's check your understanding"}]}
+        ]
+        }
+      ]
+      },
+      {"tag":"hr"},
+      {"tag":"h1","attrs":{"id":"sec-1"},"text":"1. Why do we need environments?"},
+      "\n",
+      {"tag":"p","text":"Imagine you are working on two Python projects."},
+      "\n",
+      {"tag":"p","text":"Project A — Tinder Clone"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"FastAPI 0.100"},
+        "\n",
+        {"tag":"li","text":"Pydantic 2.0"},
+        "\n",
+        {"tag":"li","text":"Python 3.11"},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Project B — AI Chatbot"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"FastAPI 0.120"},
+        "\n",
+        {"tag":"li","text":"Pydantic 2.8"},
+        "\n",
+        {"tag":"li","text":"Python 3.12"},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Notice something: both projects use FastAPI and Pydantic, but they require different versions."},
+      "\n",
+      {"tag":"p","text":"What happens if you install all these packages into the same global Python environment?"},
+      "\n",
+      {"tag":"p","text":"For example:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"pip install fastapi==0.100\n"}]},
+      "\n",
+      {"tag":"p","text":"Later, for Project B:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"pip install fastapi==0.120\n"}]},
+      "\n",
+      {"tag":"p","text":"Now your globally installed FastAPI version has changed. Project A might stop working because it expects the older version."},
+      "\n",
+      {"tag":"p","text":"This is called a dependency conflict."},
+      "\n",
+      {"tag":"p","text":"A dependency is an external package or library that your project needs to work."},
+      "\n",
+      {"tag":"p","text":"For example:"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " ",
+          {"tag":"span","attrs":{"class":"t"},"text":"fastapi"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " ",
+          {"tag":"span","attrs":{"class":"t"},"text":"pandas"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " ",
+          {"tag":"span","attrs":{"class":"t"},"text":"numpy"},
+          "\n\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Here, FastAPI, pandas, and NumPy are dependencies of your project."},
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-2"},"text":"2. What is a virtual environment?"},
+      "\n",
+      {"tag":"p","text":"A virtual environment is an isolated Python environment created for a particular project."},
+      "\n",
+      {"tag":"p","text":"Instead of installing every project's packages into one shared location, each project gets its own environment."},
+      "\n",
+      {"tag":"p","text":"For example:"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"MyProjects/\n│\n├── tinder_clone/\n│   ├── .venv/\n│   │   └── FastAPI 0.100\n│   │   └── Pydantic 2.0\n│   │\n│   └── main.py\n│\n└── ai_chatbot/\n    ├── .venv/\n    │   └── FastAPI 0.120\n    │   └── Pydantic 2.8\n    │\n    └── main.py\n"}
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Each project has its own installed packages."},
+      "\n",
+      {"tag":"p","text":"Important: A virtual environment does not necessarily install a completely separate Python interpreter. It provides an isolated package-installation environment and references a Python interpreter."},
+      "\n",
+      {"tag":"h2","text":"Why is this useful?"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Project A can use FastAPI 0.100."},
+        "\n",
+        {"tag":"li","text":"Project B can use FastAPI 0.120."},
+        "\n",
+        {"tag":"li","text":"Installing packages in one environment won't normally change the other."},
+        "\n",
+        {"tag":"li","text":"You can work on multiple projects without dependency conflicts."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-3"},"children":["3. What is ",{"tag":"code","text":"uv"},"?"]},
+      "\n",
+      {"tag":"p","text":"uv"},
+      "\n",
+      {"tag":"p","text":"A fast Python package and project manager developed by Astral."},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Website: ",
+        {"tag":"a","attrs":{"href":"https://docs.astral.sh/uv/?utm_source=chatgpt.com"},"text":"Official uv documentation"}
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Previously, Python developers commonly used separate tools:"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            "\n",
+            {"tag":"tr","children":["\n",{"tag":"th","text":"Tool"},"\n",{"tag":"th","text":"Main purpose"},"\n"]},
+            "\n"
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"pip"}]},
+              "\n",
+              {"tag":"td","text":"Install Python packages"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"venv"}]},
+              "\n",
+              {"tag":"td","text":"Create virtual environments"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"pip-tools"}]},
+              "\n",
+              {"tag":"td","text":"Compile and lock dependencies"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"pyenv"}]},
+              "\n",
+              {"tag":"td","text":"Manage Python versions"},
+              "\n"
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"code","text":"uv"}," brings many of these project-management tasks together."]},
+      "\n",
+      {"tag":"p","children":["With ",{"tag":"code","text":"uv"},", you can:"]},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Create virtual environments."},
+        "\n",
+        {"tag":"li","text":"Install and remove dependencies."},
+        "\n",
+        {"tag":"li","text":"Manage Python versions."},
+        "\n",
+        {"tag":"li","text":"Create Python projects."},
+        "\n",
+        {"tag":"li","text":"Generate dependency lock files."},
+        "\n",
+        {"tag":"li","text":"Recreate environments from locked dependencies."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Think of ",
+        {"tag":"code","text":"uv"},
+        " as a tool that manages much of your Python project's environment and dependencies from one place."
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-4"},"children":["4. Install ",{"tag":"code","text":"uv"}," on Windows"]},
+      "\n",
+      {"tag":"p","text":"Since you're using Windows, open PowerShell or the VS Code terminal."},
+      "\n",
+      {"tag":"p","text":"Recommended installation:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"winget install --id=astral-sh.uv -e\n"}]},
+      "\n",
+      {"tag":"p","text":"Alternatively, use the official installer:"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"\n"}
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"After installation, close and reopen your terminal."},
+      "\n",
+      {"tag":"p","text":"Verify the installation:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"uv --version\n"}]},
+      "\n",
+      {"tag":"p","text":"If it prints a version, installation was successful."},
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-5"},"text":"5. Create your first Python project"},
+      "\n",
+      {"tag":"p","children":["Let's create a project named ",{"tag":"code","text":"uv_practice"},"."]},
+      "\n",
+      {"tag":"p","text":"Run:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"uv init uv_practice\n"}]},
+      "\n",
+      {"tag":"p","text":"Move into the project:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"cd uv_practice\n"}]},
+      "\n",
+      {"tag":"p","text":"Now inspect the files:"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"uv_practice/\n│\n├── .gitignore\n├── .python-version\n├── main.py\n├── pyproject.toml\n└── README.md\n"}
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Let's understand the important files."},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            "\n",
+            {"tag":"tr","children":["\n",{"tag":"th","text":"File"},"\n",{"tag":"th","text":"Purpose"},"\n"]},
+            "\n"
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"main.py"}]},
+              "\n",
+              {"tag":"td","text":"Your Python application code"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":".python-version"}]},
+              "\n",
+              {"tag":"td","text":"Specifies the project's Python version"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"pyproject.toml"}]},
+              "\n",
+              {"tag":"td","text":"Stores project configuration and dependency requirements"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":"README.md"}]},
+              "\n",
+              {"tag":"td","text":"Project documentation"},
+              "\n"
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              "\n",
+              {"tag":"td","children":[{"tag":"code","text":".gitignore"}]},
+              "\n",
+              {"tag":"td","text":"Specifies files Git should ignore"},
+              "\n"
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "You may notice that ",
+        {"tag":"code","text":"uv.lock"},
+        " and ",
+        {"tag":"code","text":".venv"},
+        " are not present yet. We'll create them in the next steps."
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-6"},"text":"6. Create a virtual environment"},
+      "\n",
+      {"tag":"p","text":"Inside your project directory, run:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"uv venv\n"}]},
+      "\n",
+      {"tag":"p","children":["This creates a virtual environment in a folder named ",{"tag":"code","text":".venv"},"."]},
+      "\n",
+      {"tag":"p","text":"Your project now looks like this:"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"uv_practice/\n│\n├── .venv/\n├── main.py\n├── pyproject.toml\n└── .python-version\n"}
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"What exactly happened?"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","children":[{"tag":"code","text":"uv"}," created an isolated environment."]},
+        "\n",
+        {"tag":"li","text":"It selected a suitable Python interpreter."},
+        "\n",
+        {"tag":"li","text":"It prepared the environment where your project's packages will be installed."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"You can also specify a Python version:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"uv venv --python 3.12\n"}]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "This asks ",
+        {"tag":"code","text":"uv"},
+        " to create the environment using Python 3.12. If that version isn't available, ",
+        {"tag":"code","text":"uv"},
+        " can help download it."
+      ]
+      },
+      "\n",
+      {"tag":"h2","children":["Do we need to activate ",{"tag":"code","text":".venv"},"?"]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "With traditional ",
+        {"tag":"code","text":"venv"},
+        ", developers often activate the environment first:"
+      ]
+      },
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":".venv\\Scripts\\Activate.ps1\n"}]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "With ",
+        {"tag":"code","text":"uv"},
+        ", activation is optional. You can run commands through ",
+        {"tag":"code","text":"uv"},
+        " without manually activating it."
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"For example:"},
+      "\n",
+      {"tag":"pre","children":[{"tag":"code","text":"uv run main.py\n"}]},
+      "\n",
+      {"tag":"p","children":[{"tag":"code","text":"uv"}," can automatically use the project's environment."]},
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-7"},"text":"Let's check your understanding"},
+      "\n",
+      {"tag":"p","text":"Question 1: Suppose you have two Python projects. Both require different versions of FastAPI."},
+      "\n",
+      {"tag":"p","text":"Why should you create separate virtual environments?"},
+      "\n",
+      {"tag":"p","text":"Because Python cannot install two packages in one project."},
+      "\n",
+      {"tag":"p","text":"Because each project can maintain its own package versions without interfering with the other."},
+      "\n",
+      {"tag":"p","text":"Because virtual environments make Python code execute faster."},
+      "\n",
+      {"tag":"p","text":"Check answer"},
+      "\n",
+      {"tag":"p","text":"Correct!"},
+      "\n",
+      {"tag":"p","text":"Each project gets its own isolated package environment."},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Your first practical task: Install ",
+        {"tag":"code","text":"uv"},
+        ", create ",
+        {"tag":"code","text":"uv_practice"},
+        ", and run ",
+        {"tag":"code","text":"uv venv"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Once you've done that, we'll move to the most important part: installing dependencies with ",
+        {"tag":"code","text":"uv add"},
+        ", understanding what changes in ",
+        {"tag":"code","text":"pyproject.toml"},
+        ", and how ",
+        {"tag":"code","text":"uv.lock"},
+        " gets generated."
+      ]
+      },
+      "\n"
+    ]
+    },
+    "\n\n",
+    {"tag":"script","text":"\n/* Pad each code block so the text after it lands back on the ruled lines. */\n(function () {\n  function snap() {\n    document.querySelectorAll(\".sheet pre\").forEach(function (el) {\n      el.style.marginBottom = \"\";\n      var h = Math.round(el.getBoundingClientRect().height);\n      el.style.marginBottom = 32 + ((32 - (h % 32)) % 32) + \"px\";\n    });\n  }\n  snap();\n  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snap); }\n  window.addEventListener(\"resize\", snap);\n})();\n"},
+    "\n"
+  ]
+}
+

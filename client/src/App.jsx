@@ -4,8 +4,7 @@ import {flushSync} from 'react-dom';
 import {ChevronDown,Menu,X} from 'lucide-react';
 import BranchedMenu from './BranchedMenu.jsx';
 import NoteTemplate from './notes/NoteTemplate.jsx';
-import noteCss from './notes/note.css?raw';
-const STATIC=import.meta.env.VITE_STATIC==='1',API_SUBJECTS=STATIC?'/data/subjects.json':'/api/subjects',noteUrl=(s,u)=>STATIC?`/notes/${s}/${u.key}.${u.format==='json'?'json':'html'}`:`/notes/${s}/${u.key}`;
+const STATIC=import.meta.env.VITE_STATIC==='1',API_SUBJECTS=STATIC?'/data/subjects.json':'/api/subjects',noteUrl=(s,u)=>STATIC?`/notes/${s}/${u.key}.json`:`/notes/${s}/${u.key}`;
 let SX;async function search(q){if(!STATIC)return fetch('/api/search?q='+encodeURIComponent(q)).then(r=>r.json());SX=SX||await fetch('/data/search.json').then(r=>r.json());
   const v=q.toLowerCase().trim(),out=[];for(const s of SX.meta)for(const u of s.units){const lab=`Unit ${u.n}: ${u.title}`;if(lab.toLowerCase().includes(v))out.push({subject:s.name,unit:lab,title:lab,to:`${s.slug}/${u.key}`});for(const t of u.topics)if(t.title.toLowerCase().includes(v))out.push({subject:s.name,unit:lab,title:t.title,priority:t.priority,to:`${s.slug}/${u.key}/${t.id}`})}
   const seen=new Set(out.map(o=>o.to.split('/').slice(0,2).join('/')));for(const s of SX.meta)for(const u of [...s.units,...(s.extras||[])]){const k=s.slug+'/'+u.key;if(!seen.has(k)&&SX.texts[k]&&SX.texts[k].includes(v))out.push({subject:s.name,unit:'Mentioned in',title:u.n?`Unit ${u.n}: ${u.title}`:u.title,to:k})}return out.slice(0,30)}
@@ -68,34 +67,23 @@ function Subject({s,done}){const[f,setF]=useState('all'),all=allTopics(s),c=tall
 
 // A note's page-level selectors (html, body, :root) are scoped to the shadow root it is shown in.
 const scopeCss=css=>css.replace(/:root/g,':host').replace(/(^|[\s,{}])html(?=[\s,{:.\\[])/g,'$1:host').replace(/(^|[\s,{}])body(?=[\s,{:.\\[])/g,'$1.nb-body');
-const NOTE_CSS=":host{display:block;max-width:100%;overflow-x:clip;scrollbar-width:none}*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:transparent!important}:host .nb-body,.nb-body.nb-body{background:transparent!important;background-image:none!important;padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
-// Every JSON note shares one stylesheet (client/src/notes/note.css) and the code fonts its pages used to load.
-const JSON_NOTE_CSS=scopeCss(noteCss)+'\n'+NOTE_CSS;
-const NOTE_FONTS='https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap';
-const loadFonts=()=>{if(!document.querySelector(`link[href="${NOTE_FONTS}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=NOTE_FONTS;document.head.appendChild(l)}};
+const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:transparent!important}:host .nb-body,.nb-body.nb-body{background:transparent!important;background-image:none!important;padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
+// The stylesheets a note's page used to load (its code fonts).
+const loadStylesheets=links=>{for(const href of links||[])if(!document.querySelector(`link[href="${href}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}};
 // In-page links (#topic, #top) scroll instead of reloading; the reader also jumps to the topic in the URL.
 const anchorJump=(root,api,topic)=>{const jump=(id,smooth)=>{const el=id&&root.getElementById(decodeURIComponent(id));el&&el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})};jump.root=root;api.current=jump;
   root.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();jump(a.getAttribute('href').slice(1),true)}});setTimeout(()=>jump(topic),80)};
 
-// Notes stored as JSON: the one React template renders them inside the same style-isolated shadow root.
-function JsonNoteView({url,topic,api}){const host=useRef(),[err,setErr]=useState(null);
+// Notes are stored as JSON (docs/note-format.md): the one React template renders them with the note's own
+// stylesheet, inside the same style-isolated shadow root.
+function NoteView({url,topic,api}){const host=useRef(),[err,setErr]=useState(null);
   useEffect(()=>{let dead=false,root=null;fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(note=>{if(dead)return;
-    loadFonts();
+    loadStylesheets(note.links);
     const sr=host.current.shadowRoot||host.current.attachShadow({mode:'open'}),mount=document.createElement('div');sr.replaceChildren(mount);
-    root=createRoot(mount);flushSync(()=>root.render(<><style>{JSON_NOTE_CSS}</style><NoteTemplate note={note}/></>));
+    root=createRoot(mount);flushSync(()=>root.render(<><style dangerouslySetInnerHTML={{__html:scopeCss(note.css||'')+'\n'+NOTE_CSS}}/><NoteTemplate note={note}/></>));
     anchorJump(sr,api,topic)}).catch(()=>{if(!dead)setErr(true)});
     return()=>{dead=true;if(root)setTimeout(()=>root.unmount())}},[url]);
-  return err?<div className="sub">Could not load these notes.</div>:<div ref={host}/>}
-
-// Notes still stored as full HTML documents: injected as they are, with their own <style>.
-function HtmlNoteView({url,topic,api}){const host=useRef(),[err,setErr]=useState(null);
-  useEffect(()=>{let dead=false;fetch(url).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{if(dead)return;const d=new DOMParser().parseFromString(h,'text/html');
-    d.querySelectorAll('link[rel=stylesheet]').forEach(l=>{if(!document.querySelector(`link[href="${l.href}"]`)){const n=document.createElement('link');n.rel='stylesheet';n.href=l.href;document.head.appendChild(n)}});
-    const css=scopeCss([...d.querySelectorAll('style')].map(s=>s.textContent).join('\n'));
-    const root=host.current.shadowRoot||host.current.attachShadow({mode:'open'});root.innerHTML=`<style>${css}\n${NOTE_CSS}</style><div class="nb-body">${d.body.innerHTML}</div>`;
-    anchorJump(root,api,topic)}).catch(()=>setErr(true));return()=>{dead=true}},[url]);
-  return err?<div className="sub">Could not load these notes.</div>:<div ref={host}/>}
-const NoteView=({format,...p})=>format==='json'?<JsonNoteView {...p}/>:<HtmlNoteView {...p}/>;
+  return err?<div className="sub">Could not load these notes.</div>:<div ref={host} className="block max-w-full overflow-x-clip [scrollbar-width:none]"/>}
 
 function TopicTree({s,k,act,onPick}){const units=ready(s).filter(u=>u.topics?.length),
   items=[...units.map(u=>({label:`Unit ${ROMAN[u.n-1]} · ${u.title}`,children:u.topics.map(t=>({value:u.key+'/'+t.id,label:t.title.replace(/^(Topic\s*)?\d+[.:]?\s*/i,''),icon:<i className={'dot '+t.priority} style={{margin:0,width:8,height:8}}/>}))})),
@@ -118,7 +106,7 @@ function Reader({s,k,topic,done,setDone}){const api=useRef(),[act,setAct]=useSta
    <button className={'tbtn'+(tree?' on':'')} onClick={()=>setTree(t=>!t)} aria-expanded={tree}>☰ Topics</button>
    {u.n&&<button className={done.includes(id)?'on':''} onClick={()=>setDone(done.includes(id)?done.filter(x=>x!==id):[...done,id])}>{done.includes(id)?'✓ Revised':'Mark revised'}</button>}
    {prev&&<Go to={s.slug+'/'+prev.key} className="arrow">←</Go>}{next&&<Go to={s.slug+'/'+next.key} className="arrow">→</Go>}<i className="prog" style={{width:p+'%'}}/></div>
-   <div className={'rwrap'+(tree&&wide?' dk':'')}>{aside}<div className="rbody"><NoteView key={k} format={u.format} url={noteUrl(s.slug,u)} topic={topic} api={api}/><div className="rfoot">Designed &amp; developed by <b>{AUTHOR}</b></div></div></div>
+   <div className={'rwrap'+(tree&&wide?' dk':'')}>{aside}<div className="rbody"><NoteView key={k} url={noteUrl(s.slug,u)} topic={topic} api={api}/><div className="rfoot">Designed &amp; developed by <b>{AUTHOR}</b></div></div></div>
    {!tree&&<button className="tfab" onClick={()=>setTree(true)}>☰ Topics</button>}</>}
 
 export default function App(){const r=useRoute(),[subjects,setSubjects]=useState(null),[done,setDone]=useLocal('done',[]),[pal,setPal]=useState(false);

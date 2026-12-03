@@ -1,0 +1,639 @@
+{
+  "version": 2,
+  "title": "ERP (ECMCA402B) — Syllabus, Priority and Predicted Questions",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\nhtml { color-scheme: light; }\n\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\nhtml { background: var(--desk); }\nbody {\n  margin: 0;\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 36px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 35px, var(--rule) 35px, var(--rule) 36px);\n  background-size: 44px 144px, 100% 36px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 36px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 36px; color: var(--green); }\np { margin: 0 0 36px; }\nhr {\n  height: 36px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\nul, ol { margin: 0 0 36px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 36px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\nmain a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}\nmain a:hover{color:var(--red)}\n.exam-box{padding:16px 20px;border:1px solid var(--edge);border-radius:6px;background:rgba(255,255,255,.78);margin-bottom:32px}\n\n/* Quick navigation index */\n.quick-index{margin:24px 0 40px;padding:20px 22px;border:2px solid #9fb4d5;border-radius:12px;background:linear-gradient(135deg,rgba(232,240,252,.96),rgba(255,255,255,.96));box-shadow:0 5px 16px rgba(20,30,60,.08)}\n.quick-index h2{margin:0 0 12px}\n.index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}\n.index-card{display:block;padding:14px 15px;border:1px solid #c5d3e7;border-left:6px solid #555;border-radius:9px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.65;box-shadow:0 2px 7px rgba(20,30,60,.06);transition:transform .15s ease,box-shadow .15s ease}\n.index-card:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(20,30,60,.12);color:var(--red)}\n.index-card.red-card{border-left-color:#b3261e;background:#fff4f2}\n.index-card.yellow-card{border-left-color:#d6ad00;background:#fffbea}\n.index-card.black-card{border-left-color:#333;background:#f4f4f4}\n.index-card strong{display:block;margin-bottom:4px;background:none}\n.index-card .index-priority{display:inline-block;margin-top:7px;padding:1px 8px;border-radius:4px;font-size:.78em;font-weight:700;line-height:1.6}\n.index-card .index-priority.red{background:#b3261e;color:white}\n.index-card .index-priority.yellow{background:#ffe27a;color:#4a3b00}\n.index-card .index-priority.black{background:#333;color:white}\n@media(max-width:520px){.quick-index{padding:15px}.index-grid{grid-template-columns:1fr}}\n\n/* Mathematical expressions: yellow notebook-paper panel with blue handwritten-style ink. */\n.formula {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  box-sizing: border-box;\n  margin: 16px auto 24px;\n  padding: 12px 20px;\n  border: 1px solid #eadb91;\n  border-left: 4px solid #e5c64b;\n  border-radius: 7px;\n  background: #fff4b8;\n  color: #164b91;\n  font-family: var(--hand, \"Comic Sans MS\", \"Segoe Print\", cursive);\n  font-size: 1.13rem;\n  font-weight: 700;\n  line-height: 1.95;\n  letter-spacing: .015em;\n  text-align: center;\n  box-shadow: 0 2px 5px rgba(70,55,10,.10);\n  overflow-wrap: anywhere;\n}\n.formula p { margin: 0 0 6px; }\n.formula p:last-child { margin-bottom: 0; }\n.formula strong, .formula sub, .formula sup { color: #164b91; }\n.formula strong { background: transparent; padding: 0; }\n@media(max-width:520px) {\n  .formula { font-size: 1rem; padding: 9px 12px; line-height: 1.8; }\n}\n\n/* ===== Final polish: Unit VI (matching Unit V model) ===== */\nhtml{scroll-behavior:smooth}\nsection[id]{scroll-margin-top:16px}\nfigure{margin:0}img{max-width:100%;height:auto}\nh4{margin:0;font-family:var(--display);font-size:1.05rem;line-height:36px;color:var(--ink)}\n.small{font-size:.9em}\n\n/* hero */\n.hero{position:relative;margin:-24px -8px 32px 0;padding:28px 26px 22px;border-radius:14px;color:#fff;overflow:hidden;\n  background:radial-gradient(circle at 92% 12%,rgba(255,214,0,.35),transparent 42%),linear-gradient(135deg,#1d3a8c 0%,#2b4fb8 55%,#b3261e 140%);\n  box-shadow:0 8px 22px -8px rgba(20,30,60,.55)}\n.hero::after{content:\"VI\";position:absolute;right:14px;bottom:-34px;font:800 9rem/1 var(--display);color:rgba(255,255,255,.12);pointer-events:none}\n.hero .eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85;line-height:24px}\n.hero h1{color:#fff;text-decoration:none;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.25;margin:6px 0 4px}\n.hero .sub{margin:0 0 14px;font-size:1.05rem;line-height:28px;color:#ffe27a;font-weight:600}\n.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}\n.chip{display:inline-block;padding:2px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-size:.8rem;line-height:26px;font-weight:600}\n.chip.hot{background:#ffd600;color:#463900;border-color:#ffd600}\n\n/* cards */\n.panel{margin:0 0 32px;padding:16px 20px 6px;border:1px solid #c8d6e8;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(20,30,60,.07)}\n.panel h2{margin:0 0 6px;font-size:1.15rem}\n.panel p,.panel ul{margin-bottom:14px}\n.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}\n.legend div{padding:8px 12px;border-radius:8px;border-left:6px solid;line-height:1.5;font-size:.9em}\n.legend .lr{background:rgba(179,38,30,.1);border-color:#b3261e}\n.legend .ly{background:rgba(255,214,0,.28);border-color:#d2a900}\n.legend .lb{background:rgba(35,39,48,.1);border-color:#333}\n.legend b{display:inline-block;margin-right:6px;padding:0 8px;border-radius:4px;font-size:.78em;line-height:1.7;color:#fff;background:#b3261e}\n.legend .ly b{background:#ffd600;color:#463900}.legend .lb b{background:#222}\n.focus li{line-height:1.6;margin-bottom:4px}\n\n/* index */\n.quick-index{margin:0 0 40px}\n.index-card{position:relative;padding-left:62px}\n.index-card .num{position:absolute;left:12px;top:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem/1 var(--display);color:#fff;background:#555}\n.index-card.red-card .num{background:#b3261e}.index-card.yellow-card .num{background:#e0b800;color:#3d3100}.index-card.black-card .num{background:#222}\n\n/* topic sections */\n.topic-section.tp{position:relative;margin:52px -14px 60px;padding:20px 24px 6px;border:1px solid rgba(29,58,140,.18);border-left:9px solid;border-radius:14px;box-shadow:0 6px 20px rgba(20,30,60,.09)}\n.topic-section.tp::before{display:none}\n.tp.tr{background:linear-gradient(135deg,rgba(179,38,30,.16),rgba(179,38,30,.07));border-color:#b3261e}\n.tp.ty{background:linear-gradient(135deg,rgba(255,214,0,.34),rgba(255,214,0,.13));border-color:#d2a900}\n.tp.tb{background:linear-gradient(135deg,rgba(35,39,48,.15),rgba(35,39,48,.06));border-color:#333}\n.topic-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px dashed currentColor;line-height:1.35;font-size:1.5rem}\n.tnum{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 1.7rem/1 var(--display);color:#fff;background:var(--red);box-shadow:0 0 0 4px rgba(255,255,255,.75),0 3px 8px rgba(0,0,0,.25)}\n.tp.ty .tnum{background:#e0b800;color:#3d3100}.tp.tb .tnum{background:#222}\n.tlabel{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#455;line-height:1.2}\n.tprio{margin-left:auto;padding:2px 12px;border-radius:6px;font-size:.5em;letter-spacing:.8px;line-height:1.9;white-space:nowrap;background:#b3261e;color:#fff}\n.tp.ty .tprio{background:#ffd600;color:#463900}.tp.tb .tprio{background:#222}\n.evidence{margin:0 0 28px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.7);font-size:.9em;line-height:1.6;border:1px dashed var(--edge)}\n.tp h3{margin-top:8px;color:var(--green);border-left:4px solid currentColor;padding-left:10px}\n.tp .exam-box h3{border:0;padding:0;margin-top:0}\n.exam-box{break-inside:avoid;border-left:5px solid var(--green);background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(20,30,60,.08)}\n.exam-box h3::before{content:\"★ \";color:#e0b800}\n.tw{background:rgba(255,255,255,.8);border-radius:6px}\n.floral-divider{text-align:center;color:var(--red);letter-spacing:6px;line-height:36px;margin:0 0 6px}\n.tp.ty .floral-divider{color:#9a7900}.tp.tb .floral-divider{color:#444}\n.back-top{margin:0 0 30px;font-size:.9em;text-align:right}\n.unit-end{margin:40px 0 0;padding:16px;text-align:center;border-radius:12px;background:linear-gradient(135deg,#e8f0fc,#fff4b8);border:1px solid #c8d6e8;line-height:1.7}\n@media(max-width:520px){.hero{margin-right:0;padding:20px 16px}.hero::after{font-size:6rem}.topic-section.tp{margin:40px -8px 48px;padding:14px 12px 4px}.tnum{width:42px;height:42px;font-size:1.3rem}.topic-title{font-size:1.2rem}.tprio{margin-left:0}}\n@media print{html,body{background:#fff}body{padding:0}.sheet{box-shadow:none;max-width:none}.topic-section{break-before:page}.back-top{display:none}pre,.exam-box,.hero{break-inside:avoid}.hero,.tp,.tnum,.tprio{-webkit-print-color-adjust:exact;print-color-adjust:exact}}\n\n\nbody{background:#f3eee5;color:#28364a;font-family:Georgia,'Times New Roman',serif;line-height:1.62}\nmain{max-width:980px;margin:28px auto;padding:34px 42px;background:#fffdf8;border:1px solid #e8dfd1;box-shadow:0 8px 30px #55452b12}\nh1,h2,h3{color:#26364b;line-height:1.25}h1{text-align:center;font-size:2rem;margin:12px 0}\n.subtitle{text-align:center;color:#687486;margin-bottom:24px}\n.rule{border:0;border-top:1px solid #e6d9c8;margin:26px 0}\n.legend{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 24px;padding:14px;border:1px solid #e4d8c8;border-radius:12px}\n.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}\n.red .dot{background:#c94b45}.yellow .dot{background:#d6a62c}.black .dot{background:#343434}\n.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}\n.index a{display:block;padding:13px 15px;border:1px solid #e9e0d3;border-radius:10px;background:#fff;color:inherit;text-decoration:none}\n.index a.red{border-left:4px solid #c94b45}.index a.yellow{border-left:4px solid #d6a62c}\n.priority{display:inline-block;margin:8px 0 14px;padding:5px 10px;border-radius:7px;font-size:.78rem;font-weight:bold}\n.priority.red{background:#fbe7e5;color:#a8322c;border-left:4px solid #c94b45}\n.priority.yellow{background:#fff4d6;color:#8b6500;border-left:4px solid #d6a62c}\n.unit{padding:20px 0;border-bottom:1px dashed #d9cdbd;scroll-margin-top:20px}\n.q{padding:12px 15px;margin:10px 0;border-radius:9px;background:#fff;border:1px solid #eee4d8}\n.q.red{border-left:4px solid #c94b45}.q.yellow{border-left:4px solid #d6a62c}\n.tag{font-size:.76rem;font-weight:bold}.tag.red{color:#a8322c}.tag.yellow{color:#8b6500}\nli{margin:5px 0}.note{padding:14px 16px;background:#f8f4ed;border-radius:9px;border-left:3px solid #c9b99f;margin:16px 0}\n.small{font-size:.9rem;color:#687486}\n@media(max-width:650px){main{margin:0;padding:22px 18px}h1{font-size:1.6rem}}\n",
+  "topics": [
+
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "children": [
+      "\n",
+      {"tag":"div","attrs":{"class":"subtitle"},"text":"RANCHI UNIVERSITY · MCA CBCS · SEMESTER IV"},
+      "\n",
+      {"tag":"h1","text":"Enterprise Resource Planning (ERP)"},
+      "\n",
+      {"tag":"div","attrs":{"class":"subtitle"},"text":"Paper Code: ECMCA402B · GE-III · 5 Credits · 60 Theory Lectures + 15 Tutorial Hours"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"b","text":"Examination pattern:"},
+        " End-Semester: 70 marks, 3 hours. Group A is compulsory: five 1-mark questions and one 5-mark question. Group B: six 15-mark questions, answer any four. Mid-Semester: 20 written marks: five 1-mark questions and five 5-mark questions (answer any three), plus attendance and assignment components."
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Priority Colour Legend"},
+      {
+        "tag": "div",
+        "attrs": {"class":"legend"},
+        "children": [
+        {
+          "tag": "span",
+          "attrs": {"class":"red"},
+          "children": [
+          {"tag":"i","attrs":{"class":"dot"}},
+          {"tag":"b","text":"RED:"},
+          " Supported by Ranchi PYQ or repeated external ERP-paper evidence"
+        ]
+        },
+        {
+          "tag": "span",
+          "attrs": {"class":"yellow"},
+          "children": [
+          {"tag":"i","attrs":{"class":"dot"}},
+          {"tag":"b","text":"YELLOW:"},
+          " Predicted from syllabus and recurring exam patterns"
+        ]
+        },
+        {
+          "tag": "span",
+          "attrs": {"class":"black"},
+          "children": [
+          {"tag":"i","attrs":{"class":"dot"}},
+          {"tag":"b","text":"BLACK:"},
+          " No specific question evidence identified / lower priority"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Quick Index"},
+      {
+        "tag": "nav",
+        "attrs": {"class":"index"},
+        "children": [
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit1"},
+          "children": [
+          {"tag":"b","text":"Unit I – Introduction to ERP"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct / repeated external-paper evidence: ERP definition, advantages and failure"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"yellow","href":"#unit2"},
+          "children": [
+          {"tag":"b","text":"Unit II – Enterprise: An Overview"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Related external-paper evidence: integrated information and business modelling"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit3"},
+          "children": [
+          {"tag":"b","text":"Unit III – ERP and Related Technologies"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct Ranchi 2022–24 evidence: BRP, DSS and MIS"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit4"},
+          "children": [
+          {"tag":"b","text":"Unit IV – A Manufacturing Perspective"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct Ranchi 2022–24 evidence: DRP compared with MRP"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit5"},
+          "children": [
+          {"tag":"b","text":"Unit V – Product Data Management"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct Ranchi 2022–24 evidence: PDM benefits and Plant Maintenance"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit6"},
+          "children": [
+          {"tag":"b","text":"Unit VI – Benefits of ERP and ERP Market"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct Ranchi 2022–24 evidence: BAAN"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "a",
+          "attrs": {"class":"red","href":"#unit7"},
+          "children": [
+          {"tag":"b","text":"Unit VII – Vendors, Consultants and Users"},
+          {"tag":"div","attrs":{"class":"small"},"text":"Direct Ranchi 2022–24 evidence: ERP implementation life cycle"}
+        ]
+        },
+        "\n"
+      ]
+      },
+      {"tag":"hr","attrs":{"class":"rule"}},
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit1"},
+        "children": [
+        {"tag":"h2","text":"Unit I – Introduction to ERP"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct / repeated external-paper evidence: ERP definition, advantages and failure"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"Evolution of ERP"},
+          "\n",
+          {"tag":"li","text":"What is ERP"},
+          "\n",
+          {"tag":"li","text":"Reasons for the growth of the ERP market"},
+          "\n",
+          {"tag":"li","text":"Advantages of ERP"},
+          "\n",
+          {"tag":"li","text":"Reasons of Failure"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 1–5 marks · recurring external ERP-paper question"},
+          "Define ERP and explain how it differs from legacy or siloed systems."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 5–15 marks · recurring external ERP-paper question"},
+          "Explain the advantages and benefits of ERP."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain the evolution of ERP and reasons for the growth of the ERP market."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Discuss the major reasons for ERP implementation failure."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit2"},
+        "children": [
+        {"tag":"h2","text":"Unit II – Enterprise: An Overview"},
+        {"tag":"div","attrs":{"class":"priority yellow"},"text":"Related external-paper evidence: integrated information and business modelling"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"Integrated Management Information"},
+          "\n",
+          {"tag":"li","text":"Business Modeling"},
+          "\n",
+          {"tag":"li","text":"Integrated Data Model"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 10–15 marks · external ERP-paper evidence"},
+          "Explain business modelling and the integrated data model with a suitable example."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 5–10 marks · external ERP-paper evidence"},
+          "What is integrated management information? Explain its need and importance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain how an integrated data model supports information sharing across departments."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit3"},
+        "children": [
+        {"tag":"h2","text":"Unit III – ERP and Related Technologies"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct Ranchi 2022–24 evidence: BRP, DSS and MIS"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"BRP (Business Process Reengineering) [syllabus spelling; commonly written BPR]"},
+          "\n",
+          {"tag":"li","text":"MIS (Management Information System)"},
+          "\n",
+          {"tag":"li","text":"DSS (Decision Support System)"},
+          "\n",
+          {"tag":"li","text":"EIS (Executive Information System)"},
+          "\n",
+          {"tag":"li","text":"OLAP"},
+          "\n",
+          {"tag":"li","text":"Supply Chain Management"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 15 marks · Ranchi 2022–24"},
+          "What is BRP? When does it become necessary? What are its different phases?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 15 marks · Ranchi 2022–24"},
+          "Discuss DSS and its key components and features."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 15 marks · Ranchi 2022–24"},
+          "“MIS plays a vital role in modern organizations.” Discuss MIS and its functions in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 5–8 marks · external ERP-paper evidence"},
+          "Differentiate between OLTP and OLAP."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain EIS and compare MIS, DSS and EIS."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain the role of SCM in ERP and its relationship with business processes."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit4"},
+        "children": [
+        {"tag":"h2","text":"Unit IV – A Manufacturing Perspective"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct Ranchi 2022–24 evidence: DRP compared with MRP"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"ERP"},
+          "\n",
+          {"tag":"li","text":"CAD/CAM"},
+          "\n",
+          {"tag":"li","text":"MRP (Material Requirement Planning)"},
+          "\n",
+          {"tag":"li","text":"Bill of Material"},
+          "\n",
+          {"tag":"li","text":"Closed Loop MRP"},
+          "\n",
+          {"tag":"li","text":"MRP-II"},
+          "\n",
+          {"tag":"li","text":"DRP (Distributed Requirement Planning)"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 15 marks · Ranchi 2022–24"},
+          "What is DRP? Compare and contrast it with MRP."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 5–10 marks · external ERP-paper evidence"},
+          "Explain Bill of Material (BOM) and its role in material planning."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain the evolution from MRP to Closed Loop MRP and MRP-II."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain the role of CAD/CAM and ERP in a manufacturing organization."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit5"},
+        "children": [
+        {"tag":"h2","text":"Unit V – Product Data Management"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct Ranchi 2022–24 evidence: PDM benefits and Plant Maintenance"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"Product Data Management"},
+          "\n",
+          {"tag":"li","text":"Data Management"},
+          "\n",
+          {"tag":"li","text":"Benefits of PDM"},
+          "\n",
+          {"tag":"li","text":"ERP Units: Finance"},
+          "\n",
+          {"tag":"li","text":"Plant Maintenance"},
+          "\n",
+          {"tag":"li","text":"Quality Management"},
+          "\n",
+          {"tag":"li","text":"Material Management"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 7.5 marks each · Ranchi 2022–24"},
+          "Write short notes on benefits of PDM and Plant Maintenance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 10–15 marks · external ERP-paper evidence"},
+          "Explain the major functions of Finance, Quality Management and Material Management modules."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "What is Product Data Management? Explain its benefits and relationship with ERP."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Describe the major functional units/modules of an ERP system."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit6"},
+        "children": [
+        {"tag":"h2","text":"Unit VI – Benefits of ERP and ERP Market"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct Ranchi 2022–24 evidence: BAAN"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"SAP"},
+          "\n",
+          {"tag":"li","text":"BAAN"},
+          "\n",
+          {"tag":"li","text":"Oracle Corporation"},
+          "\n",
+          {"tag":"li","text":"PeopleSoft"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 7.5 marks · Ranchi 2022–24"},
+          "Write a short note on BAAN."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Discuss the benefits of ERP and explain its impact on organizational performance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Compare major ERP vendors: SAP, BAAN, Oracle and PeopleSoft."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"unit","id":"unit7"},
+        "children": [
+        {"tag":"h2","text":"Unit VII – Vendors, Consultants and Users"},
+        {"tag":"div","attrs":{"class":"priority red"},"text":"Direct Ranchi 2022–24 evidence: ERP implementation life cycle"},
+        {"tag":"h3","text":"Official syllabus topics"},
+        {
+          "tag": "ul",
+          "children": [
+          "\n",
+          {"tag":"li","text":"In-house Implementation – pros and cons"},
+          "\n",
+          {"tag":"li","text":"Vendors"},
+          "\n",
+          {"tag":"li","text":"Consultants"},
+          "\n",
+          {"tag":"li","text":"End-users"},
+          "\n",
+          {"tag":"li","text":"ERP Implementation Life Cycle"},
+          "\n",
+          {"tag":"li","text":"ERP Case Studies"},
+          "\n"
+        ]
+        },
+        {"tag":"h3","text":"Question priority"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 15 marks · Ranchi 2022–24"},
+          "What do you understand by ERP implementation life cycle? With a neat diagram, discuss its different phases."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q red"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag red"},"text":"RED · 5–10 marks · external ERP-paper evidence"},
+          "Explain the roles of vendors, consultants and end users in ERP implementation."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Discuss the advantages and disadvantages of in-house ERP implementation."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"q yellow"},
+          "children": [
+          {"tag":"div","attrs":{"class":"tag yellow"},"text":"YELLOW · 10–15 marks · predicted"},
+          "Explain planning, selection, BPR, configuration, data migration, testing, training, go-live and post-implementation stages."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"How to prepare for the paper"},
+      {
+        "tag": "ul",
+        "children": [
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"b","text":"1 mark:"},
+          " definitions, full forms, key terms, components and basic distinctions."
+        ]
+        },
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"b","text":"5 marks:"},
+          " short explanations, comparisons, benefits, roles and short notes."
+        ]
+        },
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"b","text":"15 marks:"},
+          " explain concepts in depth, show phases or steps, draw a neat diagram where useful, and add examples."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"b","text":"Important:"},
+        " RED questions are supported by actual question-paper evidence; YELLOW questions are predictions, not confirmed PYQs. The supplied Ranchi 2022–24 paper specifically asks about ERP advantages, BRP, DSS, ERP implementation life cycle, DRP vs MRP, MIS, PDM benefits, Plant Maintenance and BAAN."
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Sources and evidence"},
+      {"tag":"p","attrs":{"class":"small"},"text":"Official syllabus: Ranchi University MCA CBCS Curriculum, Semester IV, ECMCA402B, pages 43–44. Supplied question-paper collection: ERP paper ECMCA-402B, 2022–24, pages 11–14."},
+      "\n",
+      {"tag":"p","attrs":{"class":"small"},"text":"External pattern references (other universities, not Ranchi PYQs): Anna University ERP paper (2016); BIT Mesra MCA ERP paper (2018); University of Mumbai ERP paper (2018); other ERP papers. These support recurring themes such as ERP vs legacy systems, OLTP vs OLAP, BPR, business modelling, ERP selection, data warehousing and implementation roles."},
+      "\n",
+      {"tag":"hr","attrs":{"class":"rule"}},
+      {"tag":"p","attrs":{"class":"subtitle"},"text":"End of ERP syllabus and question-priority plan"}
+    ]
+    }
+  ]
+}
+

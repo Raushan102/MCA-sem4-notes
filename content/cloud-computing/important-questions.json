@@ -1,0 +1,2061 @@
+{
+  "version": 2,
+  "title": "Cloud Computing — Important Questions & Syllabus Priority",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\nhtml { background: var(--desk); }\nbody {\n  margin: 0;\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat; }\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\n.r,.y,.b{font-size:.72em;font-weight:700;padding:1px 7px;border-radius:3px;letter-spacing:.5px;margin-right:6px}\n.r{background:var(--red);color:#fff}\n.y{background:#ffd600;color:#4a3b00}\n.b{background:#222;color:#fff}\n",
+  "topics": [
+    {"id":"sn","title":"08. Additional Short Notes","priority":"black"},
+    {"id":"prep","title":"09. What to Prepare First","priority":"black"},
+    {"id":"syl","title":"10. Chapter-wise Syllabus with Priority","priority":"black"},
+    {"id":"u1","title":"01. Unit I. Introduction","priority":"black"},
+    {"id":"u2","title":"02. Unit II. Cloud Models and Cloud as a Service","priority":"black"},
+    {"id":"u3","title":"03. Unit III. Cloud Solutions","priority":"black"},
+    {"id":"u4","title":"04. Unit IV. Cloud Offerings and Management","priority":"black"},
+    {"id":"u5","title":"05. Unit V. Cloud Virtualization Technology","priority":"black"},
+    {"id":"u6","title":"06. Unit VI. Cloud and SOA","priority":"black"},
+    {"id":"u7","title":"07. Unit VII. Cloud Infrastructure Benchmarking","priority":"black"}
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","text":"CLOUD COMPUTING"},
+      "\n",
+      {"tag":"h2","text":"MCA Semester IV: Most Important Questions and Syllabus Priority"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"COLOUR GUIDE"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          {"tag":"strong","text":"Important"},
+          ": directly asked in previous papers. Study properly. ",
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          {"tag":"strong","text":"Related"},
+          ": related questions appeared. Study the basics. ",
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          {"tag":"strong","text":"Low priority"},
+          ": not directly asked. Read once."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"PAPER PATTERN"}]},
+        {"tag":"p","text":"Questions are grouped by unit and by marks: 1-mark, 5-mark and 15-mark. Official ESE pattern: five 1-mark questions, one 5-mark question and four 15-mark answers from the descriptive section. Practise both short and long answers."}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Contents"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {"tag":"thead","children":[{"tag":"tr","children":[{"tag":"th","text":"No."},{"tag":"th","text":"Section"}]}]},
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"01"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#u1"},"text":"Unit I. Introduction"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"02"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#u2"},"text":"Unit II. Cloud Models and Cloud as a Service"}
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"03"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#u3"},"text":"Unit III. Cloud Solutions"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"04"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#u4"},"text":"Unit IV. Cloud Offerings and Management"}
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"05"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#u5"},"text":"Unit V. Cloud Virtualization Technology"}
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"06"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#u6"},"text":"Unit VI. Cloud and SOA"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"07"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#u7"},"text":"Unit VII. Cloud Infrastructure Benchmarking"}
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"08"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#sn"},"text":"Additional short notes"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"09"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#prep"},"text":"What to prepare first"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"10"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#syl"},"text":"Chapter-wise syllabus with priority"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u1"},"text":"01. Unit I. Introduction"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Define Cloud Computing."},
+        "\n",
+        {"tag":"li","text":"What is Cluster Computing?"},
+        "\n",
+        {"tag":"li","text":"What is Grid Computing?"},
+        "\n",
+        {"tag":"li","text":"Name any three Cloud stakeholders."},
+        "\n",
+        {"tag":"li","text":"What is virtualization?"},
+        "\n",
+        {"tag":"li","text":"What is resource pooling?"},
+        "\n",
+        {"tag":"li","text":"What is on-demand self-service?"},
+        "\n",
+        {"tag":"li","text":"What is dynamic infrastructure?"},
+        "\n",
+        {"tag":"li","text":"What is cloud adoption?"},
+        "\n",
+        {"tag":"li","text":"Write any two characteristics of Cloud Computing."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain the benefits and need for Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What is Cloud Computing? Explain its types."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Compare Cloud Computing with the traditional Client/Server system."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the main characteristics of Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the relationship between Cloud Computing and virtualization."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What is Cloud Computing? Explain its benefits and limitations in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain the need and benefits of Cloud Computing with suitable examples."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the essential characteristics of Cloud Computing in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the role of virtualization in Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Compare Cloud Computing, Grid Computing and Cluster Computing."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u2"},"text":"02. Unit II. Cloud Models and Cloud as a Service"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is Public Cloud?"},
+        "\n",
+        {"tag":"li","text":"What is Private Cloud?"},
+        "\n",
+        {"tag":"li","text":"What is Hybrid Cloud?"},
+        "\n",
+        {"tag":"li","text":"What is Community Cloud?"},
+        "\n",
+        {"tag":"li","text":"What is measured service?"},
+        "\n",
+        {"tag":"li","text":"What is self-service in Cloud Computing?"},
+        "\n",
+        {"tag":"li","text":"What is SaaS?"},
+        "\n",
+        {"tag":"li","text":"What is PaaS?"},
+        "\n",
+        {"tag":"li","text":"What is IaaS?"},
+        "\n",
+        {"tag":"li","text":"Expand SaaS, PaaS and IaaS."},
+        "\n",
+        {"tag":"li","text":"What is SOA?"},
+        "\n",
+        {"tag":"li","text":"Give one example of a Cloud Service Provider."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What do you mean by Cloud Computing? Explain its types."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the different deployment models of Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the different service models of Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Differentiate between Public Cloud and Private Cloud."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain measured service and on-demand self-service."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Write a short note on security in a Public Cloud."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain the different Cloud Models in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain the different Service Models of Cloud Computing with suitable examples."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "How does Cloud Computing work? Discuss its Deployment Models."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Differentiate between PaaS and IaaS. How can a third party manage SaaS?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Differentiate between Public Cloud and Private Cloud."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the security concerns and challenges in a Public Cloud."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Design and Implementation using SOA."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the conceptual Cloud Model and its components."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u3"},"text":"03. Unit III. Cloud Solutions"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is Cloud Ecosystem?"},
+        "\n",
+        {"tag":"li","text":"Who is a Cloud Service Provider?"},
+        "\n",
+        {"tag":"li","text":"What is Business Process Management (BPM)?"},
+        "\n",
+        {"tag":"li","text":"What is Cloud BPM?"},
+        "\n",
+        {"tag":"li","text":"What is Cloud Service Management?"},
+        "\n",
+        {"tag":"li","text":"What is Cloud Stack?"},
+        "\n",
+        {"tag":"li","text":"What is Computing on Demand (COD)?"},
+        "\n",
+        {"tag":"li","text":"What is Cloud Sourcing?"},
+        "\n",
+        {"tag":"li","text":"What is an SLA?"},
+        "\n",
+        {"tag":"li","text":"Name three Cloud stakeholders."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the components of a Cloud Ecosystem."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Write a short note on Cloud Service Providers."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Service Management."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain Computing on Demand."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Write a short note on Cloud Sourcing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the role of SLA in Cloud Computing."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Who are Cloud Service Providers? Explain the main components of the Cloud Ecosystem."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What is Business Process Management (BPM) in Cloud Computing? Why is Cloud BPM software needed?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Define SOA in Cloud Computing. What do you mean by Cloud Ecosystem?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the Cloud Ecosystem and its different stakeholders in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Service Management and its major functions."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Stack and its different layers."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Computing on Demand and Cloud Sourcing."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u4"},"text":"04. Unit IV. Cloud Offerings and Management"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is Cloud Security?"},
+        "\n",
+        {"tag":"li","text":"What is Data Security?"},
+        "\n",
+        {"tag":"li","text":"What is Network-Level Security?"},
+        "\n",
+        {"tag":"li","text":"What is Host-Level Security?"},
+        "\n",
+        {"tag":"li","text":"What is Application-Level Security?"},
+        "\n",
+        {"tag":"li","text":"What is Virtual Desktop Infrastructure (VDI)?"},
+        "\n",
+        {"tag":"li","text":"What is Storage Cloud?"},
+        "\n",
+        {"tag":"li","text":"What is cloud provisioning?"},
+        "\n",
+        {"tag":"li","text":"What is Cloud Governance?"},
+        "\n",
+        {"tag":"li","text":"What is High Availability?"},
+        "\n",
+        {"tag":"li","text":"What is Disaster Recovery?"},
+        "\n",
+        {"tag":"li","text":"What is cloud metering?"},
+        "\n",
+        {"tag":"li","text":"What is cloud billing?"},
+        "\n",
+        {"tag":"li","text":"What is cloud resiliency?"},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the primary security concerns in Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Differentiate between Host-Level Security and Application-Level Security."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Network-Level Security and Data Security."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Write a short note on Virtual Desktop Infrastructure."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Governance and its importance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain High Availability and Disaster Recovery."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain cloud charging models and metering."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "How does Cloud Security work? What are the primary concerns of Cloud Security?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "How is Host-Level Security different from Application-Level Security?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What is Cloud Governance? Explain the principles of Cloud Governance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the different levels of security required in Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Information Storage, Retrieval, Archive and Protection in Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Storage Cloud and its benefits."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain High Availability, Disaster Recovery and Resiliency."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain cloud provisioning, asset management and resource allocation."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain charging models, usage reporting, billing and metering."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u5"},"text":"05. Unit V. Cloud Virtualization Technology"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Define Virtualization."},
+        "\n",
+        {"tag":"li","text":"What is a Virtual Machine?"},
+        "\n",
+        {"tag":"li","text":"What is Server Virtualization?"},
+        "\n",
+        {"tag":"li","text":"What is a Hypervisor?"},
+        "\n",
+        {"tag":"li","text":"What is x86 architecture?"},
+        "\n",
+        {"tag":"li","text":"What is LPAR?"},
+        "\n",
+        {"tag":"li","text":"What is a VIO Server?"},
+        "\n",
+        {"tag":"li","text":"What is Storage Virtualization?"},
+        "\n",
+        {"tag":"li","text":"What is SAN?"},
+        "\n",
+        {"tag":"li","text":"What is NAS?"},
+        "\n",
+        {"tag":"li","text":"What is a Virtualized Data Center?"},
+        "\n",
+        {"tag":"li","text":"Name the virtualization techniques used in x86 architecture."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the benefits of virtualization."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Differentiate between Type 1 and Type 2 Hypervisors."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain Server Virtualization."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the different x86 virtualization techniques."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Differentiate between SAN and NAS."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain Storage Virtualization."]},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "What is a Virtualized Data Center? Explain virtualization in x86 architecture."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain x86 architecture and the different virtualization techniques used in it."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Define virtualization. Explain its benefits and types in detail."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Server Virtualization and the role of Hypervisor Management Software."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Storage Virtualization, SAN and NAS."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain LPAR and VIO Server."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Discuss the requirements of a Virtual Infrastructure."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Server Virtualization and its benefits."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u6"},"text":"06. Unit VI. Cloud and SOA"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is SOA?"},
+        "\n",
+        {"tag":"li","text":"Expand SOA."},
+        "\n",
+        {"tag":"li","text":"What is a service in SOA?"},
+        "\n",
+        {"tag":"li","text":"What is a Service Provider?"},
+        "\n",
+        {"tag":"li","text":"What is a Service Consumer?"},
+        "\n",
+        {"tag":"li","text":"What is a Service Registry?"},
+        "\n",
+        {"tag":"li","text":"What is IaaS?"},
+        "\n",
+        {"tag":"li","text":"What is loose coupling?"},
+        "\n",
+        {"tag":"li","text":"What is service reusability?"},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"},"Define SOA in Cloud Computing."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the relationship between SOA and Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the basic principles of SOA."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Differentiate between SOA and traditional architecture."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the relationship between SOA and IaaS."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Define SOA in Cloud Computing. What do you mean by Cloud Ecosystem?"
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Explain SOA and its relationship with Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the journey of SOA to infrastructure."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain SOA and IaaS in detail."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Describe the steps involved in SOA-based Cloud Infrastructure."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain SOA Business Services and IT Services."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"u7"},"text":"07. Unit VII. Cloud Infrastructure Benchmarking"},
+      "\n",
+      {"tag":"h2","text":"1-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"What is OLTP?"},
+        "\n",
+        {"tag":"li","text":"Expand OLTP."},
+        "\n",
+        {"tag":"li","text":"What is OLAP?"},
+        "\n",
+        {"tag":"li","text":"Expand OLAP."},
+        "\n",
+        {"tag":"li","text":"What is a Benchmark?"},
+        "\n",
+        {"tag":"li","text":"What is a Business Intelligence Benchmark?"},
+        "\n",
+        {"tag":"li","text":"What is an E-Business Benchmark?"},
+        "\n",
+        {"tag":"li","text":"What is an ISV Benchmark?"},
+        "\n",
+        {"tag":"li","text":"What is performance monitoring?"},
+        "\n",
+        {"tag":"li","text":"What is throughput?"},
+        "\n",
+        {"tag":"li","text":"What is response time?"},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Differentiate between OLTP and OLAP Benchmark."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Business Intelligence Benchmark."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Explain E-Business Benchmark."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Write a short note on ISV Benchmarks."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Performance Data Collection."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the importance of performance benchmarking in Cloud Computing."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"15-mark questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Differentiate between OLTP and OLAP Benchmark in Cloud Computing."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain the different types of Cloud Infrastructure Benchmarks."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Business Intelligence and E-Business Benchmarks."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "What are ISV Benchmarks? Explain their importance."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Explain Cloud Performance Data Collection and the parameters used to measure cloud performance."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sn"},"text":"08. Additional Short Notes"},
+      "\n",
+      {"tag":"p","text":"These topics appeared in supplementary papers or help cover the syllabus."},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Microsoft Azure"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Cloud Service Providers"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Service Level Agreement (SLA)"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Grid Computing"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Distributed Computing"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Cloud Architecture"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Cloud Security"]},
+        "\n",
+        {"tag":"li","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Hybrid Cloud"]},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"prep"},"text":"09. What to Prepare First"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Unit II:"},
+          " Cloud Models, Deployment Models and Service Models."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Unit IV:"}," Cloud Security and Cloud Governance."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Unit V:"},
+          " Virtualization, x86 Architecture and Virtualized Data Center."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Unit III:"}," Cloud Ecosystem and Cloud BPM."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Unit VI:"}," SOA and Cloud."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Unit I:"}," Benefits, Need and Characteristics."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Unit VII:"}," OLTP vs OLAP Benchmark."]},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"IMPORTANT CLARIFICATION"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "questions are based on questions directly seen in previous papers. ",
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "questions are related or predicted from the syllabus. They are ",
+          {"tag":"strong","text":"not confirmed"},
+          " future exam questions. Prepare RED first, but do not skip the rest."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"syl"},"text":"10. Chapter-wise Syllabus with Priority"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"HOW TO PREPARE"}]},
+        {"tag":"p","text":"Finish all RED topics first, then YELLOW topics. Give BLACK topics one reading so you know their basic meaning. These priorities come from the previous papers reviewed, not a guarantee for the next exam. Topics are retained from the Ranchi University syllabus PDF."}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit I. Introduction"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Essentials of Cloud Computing"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Benefits of Cloud Computing"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Need for Cloud Computing"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Business and IT Perspective"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud and Virtualization"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Services Requirements"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud and Dynamic Infrastructure"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Computing Characteristics"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Adoption"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit II-A. Cloud Models"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Characteristics"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Measured Service"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Models"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Security in a Public Cloud"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Public Versus Private Clouds"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Infrastructure Self-Service"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit II-B. Cloud as a Service"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Gamut of Cloud Solutions"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Principal Technologies"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Strategy"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Design and Implementation Using SOA"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Conceptual Cloud Model"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Service Defined"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit III. Cloud Solutions"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Ecosystem"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Business Process Management"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Service Management"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Stack"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Computing on Demand (COD)"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Sourcing"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit IV. Cloud Offerings and Management"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Information Storage, Retrieval, Archive and Protection"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Analytics"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Testing Under Cloud"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Information Security"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtual Desktop Infrastructure"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Storage Cloud"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Resiliency"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Provisioning"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Asset Management"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Governance"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"High Availability and Disaster Recovery"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Charging Models"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Usage Reporting, Billing and Metering"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit V. Cloud Virtualization Technology"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtualization Defined"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtualization Benefits"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Server Virtualization"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtualization for x86 Architecture"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Hypervisor Management Software"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Logical Partitioning (LPAR)"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"VIO Server"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtual Infrastructure Requirements"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Storage Virtualization"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Storage Area Networks (SAN)"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Network-Attached Storage (NAS)"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Server Virtualization"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Virtualized Data Center"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit VI. Cloud and SOA"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA Journey to Infrastructure"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA and Cloud"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA Defined"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA and IaaS"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA-Based Cloud Infrastructure Steps"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SOA Business and IT Services"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Unit VII. Cloud Infrastructure Benchmarking"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syllabus topic"},{"tag":"th","text":"Priority"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"OLTP Benchmark"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Business Intelligence Benchmark"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"E-Business Benchmark"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ISV Benchmarks"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Cloud Performance Data Collection"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Performance Monitoring Commands"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Benchmark Tools"},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            "\n"
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n"
+    ]
+    },
+    "\n\n\n"
+  ]
+}
+

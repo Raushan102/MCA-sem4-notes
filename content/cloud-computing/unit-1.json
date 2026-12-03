@@ -1,0 +1,3072 @@
+{
+  "version": 2,
+  "title": "Cloud Computing — Unit I Notes",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\nhtml { background: var(--desk); }\nbody {\n  margin: 0;\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat; }\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\n.tp{margin:0 -14px 32px;padding:0 14px;border-left:5px solid;border-radius:4px}\n.tp.tr{background:rgba(179,38,30,.085);border-color:#b3261e}\n.tp.ty{background:rgba(255,214,0,.24);border-color:#e0b800}\n.tp.tb{background:rgba(0,0,0,.075);border-color:#333}\n.sw{display:inline-block;width:42px;height:20px;vertical-align:middle;border-radius:3px;border-left:5px solid;margin-right:8px}\n.r,.y,.b{display:inline-block;font-size:.72em;line-height:20px;vertical-align:middle;font-weight:700;padding:0 7px;border-radius:3px;letter-spacing:.5px;margin-right:6px}\n.r{background:var(--red);color:#fff}.y{background:#ffd600;color:#4a3b00}.b{background:#222;color:#fff}\nmain a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;overflow-wrap:anywhere}\nmain a:hover{color:var(--red)}\n.fig{margin:0 0 32px}.fig svg{display:block;width:100%;max-width:760px;margin:0 auto}\n.fig svg text{font-family:var(--hand);font-size:14px;fill:var(--ink)}\n.fig svg .cap{font-size:13px;fill:var(--red);font-weight:600}\n.fig svg .w{fill:#fff;font-weight:600}\n.fig svg .bx{fill:#fff;stroke:var(--ink);stroke-width:2}\n.fig svg .rx{fill:#fff;stroke:var(--red);stroke-width:2}\n.fig svg .kx{fill:var(--vs-bg);stroke:var(--vs-bg)}\n.fig svg .yx{fill:rgba(255,214,0,.45);stroke:var(--ink);stroke-width:2}\n.fig svg .ln{stroke:var(--ink);stroke-width:2;fill:none}\n.fig svg .rl{stroke:var(--red);stroke-width:2.5;fill:none}\n.fig svg .dl{stroke:var(--red);stroke-width:2.5;fill:none;stroke-dasharray:7 5}\n\n/* diagram text: narrower sans font so labels fit inside their boxes */\n.fig svg text,.diagram svg text,figure svg text,svg.s text{font-family:Inter,'Segoe UI',Arial,sans-serif!important}\n",
+  "topics": [
+    {"id":"t1","title":"Topic 1. Essentials of Cloud Computing","priority":"black"},
+    {"id":"t2","title":"Topic 2. Benefits and Need for Cloud Computing","priority":"red"},
+    {"id":"t3","title":"Topic 4. Cloud and Virtualization","priority":"yellow"},
+    {"id":"t4","title":"Topic 5. Cloud Services Requirements","priority":"black"},
+    {"id":"t5","title":"Topic 6. Cloud and Dynamic Infrastructure","priority":"black"},
+    {"id":"t6","title":"Topic 7. Cloud Computing Characteristics","priority":"yellow"}
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","text":"CLOUD COMPUTING"},
+      "\n",
+      {"tag":"h2","text":"Unit I: Introduction to Cloud Computing, Study Notes"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"BACKGROUND TINT OF EACH TOPIC"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"sw","style":"background:rgba(179,38,30,.16);border-color:#b3261e"}},
+          "Light red = RED topic. ",
+          {"tag":"span","attrs":{"class":"sw","style":"background:rgba(255,214,0,.4);border-color:#e0b800"}},
+          "Light yellow = YELLOW topic. ",
+          {"tag":"span","attrs":{"class":"sw","style":"background:rgba(0,0,0,.12);border-color:#333"}},
+          "Light grey = BLACK topic."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"COLOUR GUIDE"}]},
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          "Directly asked in previous papers: study thoroughly. ",
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          "Related to previous questions: understand properly. ",
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          "Not directly asked in the papers checked: read once, but do not skip."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Contents"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","text":"Topic"},
+              {"tag":"th","text":"Name"},
+              {"tag":"th","text":"Priority"}
+            ]
+            }
+          ]
+          },
+          {
+            "tag": "tbody",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"1"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#t1"},"text":"Essentials of Cloud Computing"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"2"},
+              {
+                "tag": "td",
+                "children": [
+                {"tag":"a","attrs":{"href":"#t2"},"text":"Benefits and Need for Cloud Computing"}
+              ]
+              },
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"}]}
+            ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"4"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#t3"},"text":"Cloud and Virtualization"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"5"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#t4"},"text":"Cloud Services Requirements"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"6"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#t5"},"text":"Cloud and Dynamic Infrastructure"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"b"},"text":"BLACK"}]}
+            ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"7"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#t6"},"text":"Cloud Computing Characteristics"}]},
+              {"tag":"td","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"}]}
+            ]
+            }
+          ]
+          }
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t1"},"text":"Topic 1. Essentials of Cloud Computing"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          {"tag":"strong","text":"BLACK priority"},
+          ": one-time reading, but understand the fundamentals"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY STUDY THIS TOPIC?"}]},
+          {"tag":"p","text":"It was not directly asked in the previous papers, but it is the foundation for the rest of Unit I. Understand the basic meaning, how cloud computing works and what resources it provides."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"How much depth is needed?"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","children":[{"tag":"strong","text":"1 mark:"}," Define Cloud Computing; explain the term Cloud."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"5 marks:"},
+            " Explain Cloud Computing with basic working and examples; know its basic types."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"15 marks:"},
+            " Not a confirmed direct 15-mark question. Cover the fundamentals, then study benefits, need and characteristics separately."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.1 Meaning of Cloud Computing"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Cloud:"},
+          " the word ",
+          {"tag":"em","text":"cloud"},
+          " generally refers to resources and services available through a network, usually the Internet. They are hosted at remote locations, not only on your personal computer."
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Computing:"},
+          " using computer resources to process data, store files, run applications and manage databases."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Definition"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Cloud Computing is a technology that provides computing resources such as servers, storage, databases, networking and software over the Internet whenever users need them."}
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"These resources are generally managed by a cloud service provider. Users access them remotely without buying and maintaining all the hardware themselves."},
+        "\n",
+        {"tag":"h3","text":"Real-life example: Google Drive"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"You open Google Drive on your mobile phone."},
+          {"tag":"li","text":"You upload a photo using the Internet."},
+          {"tag":"li","text":"Google stores the photo on its remote infrastructure."},
+          {"tag":"li","text":"Later, you open Google Drive on your laptop."},
+          {"tag":"li","text":"You access the same photo without transferring it manually."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"IMPORTANT"}]},
+          {"tag":"p","text":"The cloud does not mean data is stored somewhere in the sky. Data and computing resources are hosted on remote computers, usually inside large data centres."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.2 What does Cloud Computing provide?"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Resource"},
+                {"tag":"th","text":"Meaning"},
+                {"tag":"th","text":"Example"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Computing power"},
+                {"tag":"td","text":"Processing capacity to run applications"},
+                {"tag":"td","text":"Virtual CPU"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Storage"},
+                {"tag":"td","text":"Space to save files and data"},
+                {"tag":"td","text":"Google Drive"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Database"},
+                {"tag":"td","text":"System to store and manage data"},
+                {"tag":"td","text":"Cloud-hosted database"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Networking"},
+                {"tag":"td","text":"Connectivity between computers and services"},
+                {"tag":"td","text":"Virtual network"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Software"},
+                {"tag":"td","text":"Ready-to-use applications over the Internet"},
+                {"tag":"td","text":"Gmail"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Development tools"},
+                {"tag":"td","text":"Tools to build applications"},
+                {"tag":"td","text":"Cloud development platform"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Google Drive example\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"70\" width=\"150\" height=\"80\" rx=\"8\" class=\"yx\"></rect><text x=\"95.0\" y=\"97.0\" text-anchor=\"middle\" class=\"\">Mobile phone</text><text x=\"95.0\" y=\"115.0\" text-anchor=\"middle\" class=\"\">1. upload</text><text x=\"95.0\" y=\"133.0\" text-anchor=\"middle\" class=\"\">photo</text><ellipse cx=\"380\" cy=\"110\" rx=\"105\" ry=\"62\" class=\"rx\"></ellipse><text x=\"380\" y=\"97\" text-anchor=\"middle\" class=\"cap\">Google cloud</text><text x=\"380\" y=\"115\" text-anchor=\"middle\" class=\"cap\">(remote data centre)</text><text x=\"380\" y=\"133\" text-anchor=\"middle\" class=\"cap\">photo stored here</text><rect x=\"590\" y=\"70\" width=\"150\" height=\"80\" rx=\"8\" class=\"yx\"></rect><text x=\"665.0\" y=\"97.0\" text-anchor=\"middle\" class=\"\">Laptop</text><text x=\"665.0\" y=\"115.0\" text-anchor=\"middle\" class=\"\">2. open same</text><text x=\"665.0\" y=\"133.0\" text-anchor=\"middle\" class=\"\">photo</text><line x1=\"172\" y1=\"96\" x2=\"273\" y2=\"96\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"487\" y1=\"96\" x2=\"588\" y2=\"96\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><text x=\"222\" y=\"87\" text-anchor=\"middle\" class=\"cap\">Internet</text><text x=\"538\" y=\"87\" text-anchor=\"middle\" class=\"cap\">Internet</text><text x=\"380\" y=\"205\" text-anchor=\"middle\" class=\"cap\">Data lives on remote servers, so any device can reach it</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: Google Drive as a cloud example"}]},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Cloud resources\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><ellipse cx=\"380\" cy=\"144.0\" rx=\"92\" ry=\"34\" class=\"rx\"></ellipse><text x=\"380\" y=\"140.0\" text-anchor=\"middle\" class=\"cap\">CLOUD</text><text x=\"380\" y=\"158.0\" text-anchor=\"middle\" class=\"cap\">RESOURCES</text><rect x=\"108\" y=\"10\" width=\"172\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"194.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Computing power</text><text x=\"194.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">(virtual CPU)</text><line x1=\"380\" y1=\"114.0\" x2=\"194\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"294\" y=\"10\" width=\"172\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"380.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Storage</text><text x=\"380.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">(Google Drive)</text><line x1=\"380\" y1=\"114.0\" x2=\"380\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"480\" y=\"10\" width=\"172\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"566.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Database</text><text x=\"566.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">(cloud-hosted)</text><line x1=\"380\" y1=\"114.0\" x2=\"566\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"108\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"194.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Networking</text><text x=\"194.0\" y=\"267.0\" text-anchor=\"middle\" class=\"\">(virtual network)</text><line x1=\"380\" y1=\"174.0\" x2=\"194\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"294\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Software</text><text x=\"380.0\" y=\"267.0\" text-anchor=\"middle\" class=\"\">(Gmail)</text><line x1=\"380\" y1=\"174.0\" x2=\"380\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"480\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"566.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Development</text><text x=\"566.0\" y=\"267.0\" text-anchor=\"middle\" class=\"\">tools</text><line x1=\"380\" y1=\"174.0\" x2=\"566\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: What cloud computing provides"}]},
+        "\n",
+        {"tag":"h2","text":"1.3 How does Cloud Computing work?"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Traditional local computing:"},
+          " the user installs software and stores files on their own computer or the organization’s own servers."
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Cloud computing:"},
+          " the user connects to a cloud provider over a network and uses resources hosted by that provider."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"Basic working steps"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"User request:"},
+            " a user opens a cloud application or requests a resource."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Internet connection:"},
+            " the request travels through the Internet to the provider."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Cloud infrastructure:"},
+            " the provider’s servers process the request or retrieve the data."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Response:"}," the result is sent back to the user’s device."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Resource management:"},
+            " the provider manages the infrastructure; the user’s responsibilities depend on the service used."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Example:"},
+          " when you open Gmail, your browser sends a request to Google’s systems, which process it and return your emails."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.4 Basic components"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Client or Front End:"},
+            " the device or interface used to access cloud services (mobile, laptop, web browser)."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Internet or Network:"},
+            " connects the user’s device to the cloud infrastructure."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Cloud Infrastructure or Back End:"},
+            " remote servers, storage, databases and software that provide the services."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Example with Google Drive: your laptop is the client, your Internet connection carries the request, and Google’s cloud infrastructure stores and retrieves your files."},
+        "\n",
+        {
+          "tag": "pre",
+          "children": [
+          {"tag":"code","text":"[ Client ] <----- Internet -----> [ Cloud Infrastructure ]\n laptop / mobile                   servers, storage, database"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 192\" style=\"height:192px\" role=\"img\" aria-label=\"Client, Internet and cloud infrastructure\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"50\" width=\"150\" height=\"90\" rx=\"8\" class=\"yx\"></rect><text x=\"95.0\" y=\"73.0\" text-anchor=\"middle\" class=\"\">Client</text><text x=\"95.0\" y=\"91.0\" text-anchor=\"middle\" class=\"\">(front end)</text><text x=\"95.0\" y=\"109.0\" text-anchor=\"middle\" class=\"\">laptop, mobile,</text><text x=\"95.0\" y=\"127.0\" text-anchor=\"middle\" class=\"\">browser</text><ellipse cx=\"360\" cy=\"95\" rx=\"90\" ry=\"50\" class=\"bx\"></ellipse><text x=\"360\" y=\"91\" text-anchor=\"middle\" class=\"\">Internet</text><text x=\"360\" y=\"109\" text-anchor=\"middle\" class=\"\">(network)</text><rect x=\"550\" y=\"12\" width=\"190\" height=\"170\" rx=\"8\" class=\"rx\"></rect><text x=\"645.0\" y=\"102.0\" text-anchor=\"middle\" class=\"\"></text><text x=\"645\" y=\"39\" text-anchor=\"middle\" class=\"cap\">Cloud Infrastructure</text><text x=\"645\" y=\"59\" text-anchor=\"middle\" class=\"\">(back end)</text><rect x=\"570\" y=\"70\" width=\"150\" height=\"30\" rx=\"8\" class=\"bx\"></rect><text x=\"645.0\" y=\"90.0\" text-anchor=\"middle\" class=\"\">Servers</text><rect x=\"570\" y=\"108\" width=\"150\" height=\"30\" rx=\"8\" class=\"bx\"></rect><text x=\"645.0\" y=\"128.0\" text-anchor=\"middle\" class=\"\">Storage</text><rect x=\"570\" y=\"146\" width=\"150\" height=\"30\" rx=\"8\" class=\"bx\"></rect><text x=\"645.0\" y=\"166.0\" text-anchor=\"middle\" class=\"\">Database</text><line x1=\"172\" y1=\"80\" x2=\"268\" y2=\"80\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><line x1=\"452\" y1=\"80\" x2=\"548\" y2=\"80\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><text x=\"220\" y=\"69\" text-anchor=\"middle\" class=\"cap\">request</text><text x=\"500\" y=\"69\" text-anchor=\"middle\" class=\"cap\">response</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Basic components of cloud computing"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.5 Important terms"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Term"},{"tag":"th","text":"Simple meaning"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Cloud Service Provider (CSP)"},
+                {"tag":"td","text":"Company providing cloud services: AWS, Google Cloud, Microsoft Azure"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Data Centre"},
+                {"tag":"td","text":"Facility containing servers, storage and networking equipment"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Remote Server"},
+                {"tag":"td","text":"Server accessed through a network, not used directly on your own machine"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"On-Premises"},
+                {"tag":"td","text":"IT infrastructure installed and managed at the organization’s own location"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Pay-as-you-go"},
+                {"tag":"td","text":"Paying according to the resources or services used"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.6 Three main service models (basic introduction)"},
+        "\n",
+        {"tag":"p","text":"Studied in detail in Unit II. Remember only the basic meanings now."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Model"},
+                {"tag":"th","text":"Full form"},
+                {"tag":"th","text":"What it provides"},
+                {"tag":"th","text":"Example"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"IaaS"},
+                {"tag":"td","text":"Infrastructure as a Service"},
+                {"tag":"td","text":"Virtual servers, storage, networking"},
+                {"tag":"td","text":"Amazon EC2"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"PaaS"},
+                {"tag":"td","text":"Platform as a Service"},
+                {"tag":"td","text":"Platform to develop and deploy applications"},
+                {"tag":"td","text":"Google App Engine"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"SaaS"},
+                {"tag":"td","text":"Software as a Service"},
+                {"tag":"td","text":"Ready-to-use software over the Internet"},
+                {"tag":"td","text":"Gmail"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Service models\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"30\" y=\"10\" width=\"430\" height=\"80\" rx=\"8\" class=\"yx\"></rect><text x=\"245.0\" y=\"37.0\" text-anchor=\"middle\" class=\"\">SaaS</text><text x=\"245.0\" y=\"55.0\" text-anchor=\"middle\" class=\"\">Software as a Service</text><text x=\"245.0\" y=\"73.0\" text-anchor=\"middle\" class=\"\">ready-to-use software</text><rect x=\"540\" y=\"30\" width=\"190\" height=\"40\" rx=\"8\" class=\"kx\"></rect><text x=\"635.0\" y=\"55.0\" text-anchor=\"middle\" class=\"w\">Gmail</text><line x1=\"462\" y1=\"50\" x2=\"538\" y2=\"50\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"30\" y=\"102\" width=\"430\" height=\"80\" rx=\"8\" class=\"bx\"></rect><text x=\"245.0\" y=\"129.0\" text-anchor=\"middle\" class=\"\">PaaS</text><text x=\"245.0\" y=\"147.0\" text-anchor=\"middle\" class=\"\">Platform as a Service</text><text x=\"245.0\" y=\"165.0\" text-anchor=\"middle\" class=\"\">build and deploy applications</text><rect x=\"540\" y=\"122\" width=\"190\" height=\"40\" rx=\"8\" class=\"kx\"></rect><text x=\"635.0\" y=\"147.0\" text-anchor=\"middle\" class=\"w\">Google App Engine</text><line x1=\"462\" y1=\"142\" x2=\"538\" y2=\"142\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"30\" y=\"194\" width=\"430\" height=\"80\" rx=\"8\" class=\"rx\"></rect><text x=\"245.0\" y=\"221.0\" text-anchor=\"middle\" class=\"\">IaaS</text><text x=\"245.0\" y=\"239.0\" text-anchor=\"middle\" class=\"\">Infrastructure as a Service</text><text x=\"245.0\" y=\"257.0\" text-anchor=\"middle\" class=\"\">servers, storage, networking</text><rect x=\"540\" y=\"214\" width=\"190\" height=\"40\" rx=\"8\" class=\"kx\"></rect><text x=\"635.0\" y=\"239.0\" text-anchor=\"middle\" class=\"w\">Amazon EC2</text><line x1=\"462\" y1=\"234\" x2=\"538\" y2=\"234\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"500\" y=\"7\" text-anchor=\"middle\" class=\"\"></text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: IaaS, PaaS and SaaS with examples"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.7 Exam preparation"},
+        "\n",
+        {"tag":"h3","text":"1-mark answer"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. Define Cloud Computing."},
+          {"tag":"br"},
+          "Cloud Computing is a technology that provides computing resources such as servers, storage, databases and software over the Internet on demand."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5-mark answer"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. What is Cloud Computing? Explain its basic working."},
+          {"tag":"br"},
+          "Cloud Computing is a technology that provides computing resources such as servers, storage, databases, networking and software over the Internet. It lets users access resources hosted on remote servers without buying and maintaining all the physical infrastructure themselves."
+        ]
+        },
+        "\n",
+        {"tag":"p","children":[{"tag":"strong","text":"Working:"}]},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"The user sends a request through a device."},
+          {"tag":"li","text":"The request travels through the Internet."},
+          {"tag":"li","text":"The cloud provider’s infrastructure processes the request."},
+          {"tag":"li","text":"The required data or service is returned to the user."},
+          {"tag":"li","text":"The provider manages the underlying infrastructure."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Example:"},
+          " Google Drive lets users store files on remote servers and access them through the Internet."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"1.8 Quick revision"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Cloud generally refers to remote computing resources accessible through a network."},
+          {"tag":"li","text":"Cloud Computing provides computing resources over the Internet."},
+          {"tag":"li","text":"Resources include servers, storage, databases, networking and software."},
+          {"tag":"li","text":"A cloud service provider manages the underlying infrastructure."},
+          {"tag":"li","text":"Google Drive and Gmail are familiar examples."},
+          {"tag":"li","text":"IaaS, PaaS and SaaS are the three main service models."}
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tr"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t2"},"text":"Topic 2. Benefits and Need for Cloud Computing"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"r"},"text":"RED"},
+          {"tag":"strong","text":"RED priority"},
+          ": directly asked in the MCA Semester IV previous paper (5 marks)"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY THIS TOPIC?"}]},
+          {"tag":"p","text":"It deserves more detail than Topic 1. Prepare it so you can answer a 5-mark question confidently and also expand it into a longer answer."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.1 Why do we need Cloud Computing?"},
+        "\n",
+        {"tag":"p","text":"Before cloud computing, organizations generally bought and maintained their own IT infrastructure. A company launching an online shop needs physical servers, storage devices, networking equipment, software and databases, plus IT professionals to install, manage and maintain everything."},
+        "\n",
+        {"tag":"h3","text":"Problems with traditional computing"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"High initial investment:"},
+            " servers, storage, networking equipment and software must be purchased before starting."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Maintenance responsibility:"},
+            " IT staff must maintain hardware, install updates, monitor systems and solve problems."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Difficulty handling changing demand:"},
+            " a website with 1,000 visitors a day may get 100,000 during a festival sale, and existing servers may not cope."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Resource wastage:"},
+            " extra hardware bought for peak demand is wasted if unused."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Limited accessibility:"},
+            " local infrastructure makes remote access need extra arrangements."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Slow infrastructure setup:"},
+            " buying, installing and configuring servers takes time."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"How Cloud Computing solves these problems"},
+        "\n",
+        {"tag":"p","text":"Organizations rent computing resources from providers instead of buying and maintaining all the hardware."},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Start with the resources you need."},
+          {"tag":"li","text":"Increase or decrease resources when demand changes."},
+          {"tag":"li","text":"Pay according to the selected pricing model and usage."},
+          {"tag":"li","text":"The provider manages the physical infrastructure."},
+          {"tag":"li","text":"Applications and data are accessed remotely through a network."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 192\" style=\"height:192px\" role=\"img\" aria-label=\"Problems and cloud solution\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"10\" y=\"10\" width=\"230\" height=\"160\" rx=\"8\" class=\"rx\"></rect><text x=\"125.0\" y=\"41.0\" text-anchor=\"middle\" class=\"\">Traditional problems</text><text x=\"125.0\" y=\"59.0\" text-anchor=\"middle\" class=\"\">1. High initial cost</text><text x=\"125.0\" y=\"77.0\" text-anchor=\"middle\" class=\"\">2. Maintenance burden</text><text x=\"125.0\" y=\"95.0\" text-anchor=\"middle\" class=\"\">3. Changing demand</text><text x=\"125.0\" y=\"113.0\" text-anchor=\"middle\" class=\"\">4. Resource wastage</text><text x=\"125.0\" y=\"131.0\" text-anchor=\"middle\" class=\"\">5. Limited access</text><text x=\"125.0\" y=\"149.0\" text-anchor=\"middle\" class=\"\">6. Slow setup</text><line x1=\"242\" y1=\"90\" x2=\"298\" y2=\"90\" class=\"ln\" marker-end=\"url(#ae)\"></line><ellipse cx=\"380\" cy=\"90\" rx=\"78\" ry=\"40\" class=\"yx\"></ellipse><text x=\"380\" y=\"86\" text-anchor=\"middle\" class=\"cap\">CLOUD</text><text x=\"380\" y=\"104\" text-anchor=\"middle\" class=\"cap\">COMPUTING</text><line x1=\"458\" y1=\"90\" x2=\"518\" y2=\"90\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"520\" y=\"10\" width=\"230\" height=\"160\" rx=\"8\" class=\"bx\"></rect><text x=\"635.0\" y=\"50.0\" text-anchor=\"middle\" class=\"\">Cloud solutions</text><text x=\"635.0\" y=\"68.0\" text-anchor=\"middle\" class=\"\">Rent resources</text><text x=\"635.0\" y=\"86.0\" text-anchor=\"middle\" class=\"\">Scale up and down</text><text x=\"635.0\" y=\"104.0\" text-anchor=\"middle\" class=\"\">Pay by usage</text><text x=\"635.0\" y=\"122.0\" text-anchor=\"middle\" class=\"\">Provider runs hardware</text><text x=\"635.0\" y=\"140.0\" text-anchor=\"middle\" class=\"\">Access over Internet</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Problems of traditional computing and how cloud solves them"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.2 Benefits of Cloud Computing"},
+        "\n",
+        {"tag":"p","children":[{"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},"Important for 5 and 15 marks"]},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Ten benefits\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><ellipse cx=\"380\" cy=\"144.0\" rx=\"92\" ry=\"34\" class=\"rx\"></ellipse><text x=\"380\" y=\"140.0\" text-anchor=\"middle\" class=\"cap\">CLOUD</text><text x=\"380\" y=\"158.0\" text-anchor=\"middle\" class=\"cap\">BENEFITS</text><rect x=\"20\" y=\"10\" width=\"133\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"86.5\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Cost</text><text x=\"86.5\" y=\"49.0\" text-anchor=\"middle\" class=\"\">Savings</text><line x1=\"380\" y1=\"114.0\" x2=\"86\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"167\" y=\"10\" width=\"133\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"233.5\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Scalability</text><line x1=\"380\" y1=\"114.0\" x2=\"233\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"314\" y=\"10\" width=\"133\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"380.5\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Flexibility</text><line x1=\"380\" y1=\"114.0\" x2=\"380\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"460\" y=\"10\" width=\"133\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"526.5\" y=\"31.0\" text-anchor=\"middle\" class=\"\">High</text><text x=\"526.5\" y=\"49.0\" text-anchor=\"middle\" class=\"\">Accessibility</text><line x1=\"380\" y1=\"114.0\" x2=\"527\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"607\" y=\"10\" width=\"133\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"673.5\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Reliability</text><line x1=\"380\" y1=\"114.0\" x2=\"674\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"20\" y=\"228\" width=\"133\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"86.5\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Faster</text><text x=\"86.5\" y=\"267.0\" text-anchor=\"middle\" class=\"\">Deployment</text><line x1=\"380\" y1=\"174.0\" x2=\"86\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"167\" y=\"228\" width=\"133\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"233.5\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Easy</text><text x=\"233.5\" y=\"267.0\" text-anchor=\"middle\" class=\"\">Collaboration</text><line x1=\"380\" y1=\"174.0\" x2=\"233\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"314\" y=\"228\" width=\"133\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"380.5\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Backup and</text><text x=\"380.5\" y=\"267.0\" text-anchor=\"middle\" class=\"\">Recovery</text><line x1=\"380\" y1=\"174.0\" x2=\"380\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"460\" y=\"228\" width=\"133\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"526.5\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Reduced</text><text x=\"526.5\" y=\"267.0\" text-anchor=\"middle\" class=\"\">Maintenance</text><line x1=\"380\" y1=\"174.0\" x2=\"527\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"607\" y=\"228\" width=\"133\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"673.5\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Global</text><text x=\"673.5\" y=\"267.0\" text-anchor=\"middle\" class=\"\">Reach</text><line x1=\"380\" y1=\"174.0\" x2=\"674\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: Ten benefits of cloud computing"}]},
+        "\n",
+        {"tag":"h3","text":"1. Cost savings"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Reduces the need to buy expensive servers, storage and networking equipment. Rent resources and pay by usage instead of a large initial investment.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a startup rents a virtual server from AWS instead of buying a physical one.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Remember:"},
+          " cloud is not always free or cheaper. Poor resource management can also increase costs."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"2. Scalability"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "The ability to increase or decrease computing resources according to requirements.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " during a festival sale an e-commerce site adds server capacity, then reduces it after the sale."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"3. Flexibility"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "The ability to use and adjust resources according to changing requirements, without buying new physical infrastructure each time.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a software company uses extra cloud storage or computing power for a new project."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4. High accessibility"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Services can be accessed from different locations and devices through the Internet.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " upload a document to Google Drive from your phone, open it on your laptop."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5. Reliability"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Providers generally use backup systems, redundant infrastructure and data replication to reduce the impact of hardware failures.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " if one storage device fails, a properly configured system retrieves the data from another copy.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Important:"},
+          " reliability depends on the provider’s design and the customer’s configuration. Cloud does not guarantee zero downtime."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"6. Faster deployment and speed"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Cloud resources can be created much faster than buying and installing hardware.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a developer creates a virtual machine within minutes."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"7. Easy collaboration"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Multiple users can work on shared files and applications from different locations.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " several students edit the same Google Docs document."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"8. Data backup and disaster recovery"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Backup and recovery services help restore information if hardware is damaged or data is deleted.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a company keeps cloud backups of its business database to recover after a server failure."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"9. Automatic updates and reduced maintenance"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Providers handle many infrastructure tasks such as hardware maintenance and certain software updates, reducing the IT team’s workload.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a managed cloud database. Customers may still update their own applications and manage their data."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"10. Global reach"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Providers have infrastructure in multiple regions, so applications can be deployed closer to users, improving accessibility and reducing delay.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " an Indian company deploys its application in an AWS region closer to European customers."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Demand versus capacity\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"190\" class=\"ln\"></line><line x1=\"60\" y1=\"190\" x2=\"720\" y2=\"190\" class=\"ln\"></line><text x=\"64\" y=\"16\" class=\"cap\">Demand / resources</text><text x=\"690\" y=\"212\" class=\"cap\" text-anchor=\"middle\">Time</text><polyline points=\"70,165 200,165 280,150 360,70 440,50 520,70 600,140 710,165\" class=\"ln\" style=\"stroke-width:3\"></polyline><polyline points=\"70,128 710,128\" class=\"dl\" style=\"stroke:#555\"></polyline><polyline points=\"70,158 250,158 250,138 330,138 330,38 520,38 520,100 620,100 620,155 710,155\" class=\"rl\"></polyline><text x=\"72\" y=\"120\" class=\"cap\" style=\"fill:#555\">Traditional: fixed capacity</text><text x=\"440\" y=\"26\" class=\"cap\" text-anchor=\"middle\">Festival sale peak</text><text x=\"640\" y=\"72\" class=\"cap\" text-anchor=\"middle\">Cloud capacity scales up,</text><text x=\"640\" y=\"88\" class=\"cap\" text-anchor=\"middle\">then back down</text><text x=\"76\" y=\"184\">Blue = demand</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Traditional fixed capacity (dashed) vs cloud scaling (red line follows the blue demand line)"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.3 Business and IT reasons for adopting Cloud Computing"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Business perspective"},{"tag":"th","text":"IT perspective"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Reduce infrastructure expenses"},
+                {"tag":"td","text":"Reduce physical hardware requirements"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Start business operations faster"},
+                {"tag":"td","text":"Provision servers quickly"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Support business growth"},
+                {"tag":"td","text":"Scale computing resources"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Improve employee collaboration"},
+                {"tag":"td","text":"Provide shared applications and storage"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Expand into new markets"},
+                {"tag":"td","text":"Deploy services in different regions"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Reduce infrastructure management workload"},
+                {"tag":"td","text":"Use managed cloud services"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.4 Traditional computing vs Cloud computing"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Basis"},
+                {"tag":"th","text":"Traditional computing"},
+                {"tag":"th","text":"Cloud computing"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Infrastructure"},
+                {"tag":"td","text":"Bought and maintained by the organization"},
+                {"tag":"td","text":"Provided by a cloud provider"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Initial investment"},
+                {"tag":"td","text":"Generally high"},
+                {"tag":"td","text":"Can be lower"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Maintenance"},
+                {"tag":"td","text":"Organization manages it"},
+                {"tag":"td","text":"Provider manages physical infrastructure"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Scalability"},
+                {"tag":"td","text":"Needs extra hardware"},
+                {"tag":"td","text":"Resources increased or decreased more easily"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Accessibility"},
+                {"tag":"td","text":"Depends on local infrastructure or network arrangements"},
+                {"tag":"td","text":"Accessible through the Internet"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Payment"},
+                {"tag":"td","text":"Hardware purchase and maintenance costs"},
+                {"tag":"td","text":"Usage-based or subscription pricing"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Deployment"},
+                {"tag":"td","text":"Hardware setup takes time"},
+                {"tag":"td","text":"Resources provisioned quickly"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Traditional vs cloud\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"30\" y=\"10\" width=\"320\" height=\"34\" rx=\"8\" class=\"rx\"></rect><text x=\"190.0\" y=\"32.0\" text-anchor=\"middle\" class=\"\">TRADITIONAL</text><rect x=\"410\" y=\"10\" width=\"320\" height=\"34\" rx=\"8\" class=\"yx\"></rect><text x=\"570.0\" y=\"32.0\" text-anchor=\"middle\" class=\"\">CLOUD</text><rect x=\"30\" y=\"60\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"78.0\" text-anchor=\"middle\" class=\"\">Buy servers, storage</text><text x=\"190.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">(CapEx)</text><rect x=\"410\" y=\"60\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"78.0\" text-anchor=\"middle\" class=\"\">Rent resources</text><text x=\"570.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">(OpEx, pay as you go)</text><line x1=\"190\" y1=\"104\" x2=\"190\" y2=\"114\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"570\" y1=\"104\" x2=\"570\" y2=\"114\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"30\" y=\"114\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"132.0\" text-anchor=\"middle\" class=\"\">Install and maintain</text><text x=\"190.0\" y=\"150.0\" text-anchor=\"middle\" class=\"\">by own IT team</text><rect x=\"410\" y=\"114\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"132.0\" text-anchor=\"middle\" class=\"\">Provider manages</text><text x=\"570.0\" y=\"150.0\" text-anchor=\"middle\" class=\"\">physical infrastructure</text><line x1=\"190\" y1=\"158\" x2=\"190\" y2=\"168\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"570\" y1=\"158\" x2=\"570\" y2=\"168\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"30\" y=\"168\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"186.0\" text-anchor=\"middle\" class=\"\">Fixed capacity</text><text x=\"190.0\" y=\"204.0\" text-anchor=\"middle\" class=\"\">needs new hardware</text><rect x=\"410\" y=\"168\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"186.0\" text-anchor=\"middle\" class=\"\">Scale up or down</text><text x=\"570.0\" y=\"204.0\" text-anchor=\"middle\" class=\"\">on demand</text><line x1=\"190\" y1=\"212\" x2=\"190\" y2=\"222\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"570\" y1=\"212\" x2=\"570\" y2=\"222\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"30\" y=\"222\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Slow setup</text><rect x=\"410\" y=\"222\" width=\"320\" height=\"44\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Resources in minutes</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Traditional computing vs cloud computing"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.5 Important terms"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Term"},{"tag":"th","text":"Meaning"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Capital Expenditure (CapEx)"},
+                {"tag":"td","text":"Money spent buying long-term assets such as physical servers"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Operational Expenditure (OpEx)"},
+                {"tag":"td","text":"Regular expenses of running business operations"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Scalability"},
+                {"tag":"td","text":"Ability to increase or decrease resources"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Reliability"},
+                {"tag":"td","text":"Ability to provide services consistently"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Resource Provisioning"},
+                {"tag":"td","text":"Making resources available when required"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Disaster Recovery"},
+                {"tag":"td","text":"Restoring systems and data after a failure"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Pay-as-you-go"},
+                {"tag":"td","text":"Paying according to resources consumed"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"CapEx vs OpEx:"},
+          " traditional computing needs more upfront investment in physical infrastructure (CapEx). Cloud computing can shift some of this spending to ongoing operational expenses (OpEx), depending on the pricing arrangement."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.6 Exam-ready answers"},
+        "\n",
+        {"tag":"h3","text":"1-mark question"},
+        "\n",
+        {"tag":"p","children":[{"tag":"strong","text":"Q. Write any two benefits of Cloud Computing."}]},
+        "\n",
+        {"tag":"ol","children":[{"tag":"li","text":"Cost savings."},{"tag":"li","text":"Scalability."}]},
+        "\n",
+        {"tag":"p","text":"Other acceptable answers: flexibility, accessibility, reliability."},
+        "\n",
+        {"tag":"h3","text":"5-mark question (previous paper)"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. Explain the benefits and need for Cloud Computing."},
+          {"tag":"br"},
+          "Cloud Computing provides computing resources such as servers, storage, databases and software over the Internet. Organizations need it because traditional IT infrastructure requires high initial investment, regular maintenance and extra hardware for increasing workloads."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"The major benefits are:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Cost Savings:"},
+            " reduces the need to buy expensive hardware."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Scalability:"},
+            " resources increase or decrease according to demand."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Flexibility:"},
+            " different resources according to business requirements."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Accessibility:"},
+            " access applications and data from different locations."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Reliability:"},
+            " backup and redundant systems reduce service interruptions."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Faster Deployment:"}," resources provisioned quickly."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Easy Collaboration:"},
+            " multiple users work on shared applications and data."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Disaster Recovery:"},
+            " important data recovered through backups."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Thus, cloud computing helps organizations reduce infrastructure management effort, improve flexibility and use resources according to their requirements."},
+        "\n",
+        {"tag":"h3","text":"15-mark preparation"},
+        "\n",
+        {"tag":"p","text":"Expand using this structure:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"Introduction and definition of Cloud Computing."},
+          {"tag":"li","text":"Need for Cloud Computing."},
+          {"tag":"li","text":"Problems with traditional computing."},
+          {"tag":"li","text":"Ten benefits explained with examples."},
+          {"tag":"li","text":"Traditional vs Cloud Computing comparison."},
+          {"tag":"li","text":"Conclusion."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"2.7 Quick revision"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Cloud reduces the need for large upfront hardware investment."},
+          {"tag":"li","text":"Scalability: resources increase or decrease with demand."},
+          {"tag":"li","text":"Flexibility: adjust resources to changing requirements."},
+          {"tag":"li","text":"Accessibility: use services remotely."},
+          {"tag":"li","text":"Reliability improves through redundancy and backup."},
+          {"tag":"li","text":"Faster deployment helps start projects quickly."},
+          {"tag":"li","text":"Cloud backup supports disaster recovery."},
+          {"tag":"li","text":"Cloud can reduce maintenance responsibilities."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"YouTube videos"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Great Learning: Cloud Computing Tutorial for Beginners in Hindi."},
+            " Covers fundamentals, models and why cloud is used. ",
+            {"tag":"a","attrs":{"href":"https://www.classcentral.com/course/youtube-cloud-computing-tutorial-for-beginners-in-hindi-what-is-cloud-computing-great-learning-99099","target":"_blank","rel":"noopener"},"text":"Open course and video"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Gate Smashers: What is cloud computing and why use it today?"},
+            " Hindi, explained with real-life examples. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=3X4JfYf06_g","target":"_blank","rel":"noopener"},"text":"Watch on YouTube"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Search: Benefits and advantages of cloud computing (Hindi)."},
+            " A YouTube search link, because I could not verify one single video for this exact heading. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=advantages+of+cloud+computing+hindi","target":"_blank","rel":"noopener"},"text":"Open search"}
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"Sources"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/advantages-of-cloud-computing/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Advantages of Cloud Computing"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.w3schools.in/cloud-computing/advantages","target":"_blank","rel":"noopener"},"text":"W3Schools.in: Advantages of Cloud Computing"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.w3schools.com/aws/aws_cloudessentials_benefits.php","target":"_blank","rel":"noopener"},"text":"W3Schools.com: AWS Cloud Benefits"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.tutorialspoint.com/cloud_computing/index.htm","target":"_blank","rel":"noopener"},"text":"TutorialsPoint: Cloud Computing Tutorial"}
+          ]
+          },
+          {"tag":"li","text":"TutorialsPoint PDF categories: cost effectiveness, reliability, flexibility, location independence, utility-style costing and high scalability."}
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp ty"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t3"},"text":"Topic 4. Cloud and Virtualization"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          {"tag":"strong","text":"YELLOW priority"},
+          ": related to previous-paper questions, understand properly"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY IMPORTANT?"}]},
+          {"tag":"p","text":"Virtualization is one of the technologies that makes cloud computing possible. It helps providers use physical hardware efficiently and give virtual resources to multiple users."},
+          {"tag":"p","text":"Covered here: meaning of virtualization, meaning of cloud, relationship between them, how virtualization works, role of the hypervisor, difference, advantages and limitations."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.1 What is Virtualization?"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Virtualization is a technology that creates virtual versions of computing resources, such as computers, servers, operating systems, storage and networks, using software."}
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"It lets multiple virtual environments run on a single physical machine. Instead of buying separate computers for different tasks, one powerful computer creates multiple virtual computers."},
+        "\n",
+        {"tag":"h3","text":"Example"},
+        "\n",
+        {"tag":"p","text":"A company has one powerful server and wants to run Application A (Linux), Application B (Windows Server) and Application C (another Linux environment). Without virtualization it may need three physical servers. With virtualization it creates three virtual machines on one server. Each VM behaves like an independent computer with its own operating system and applications."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Virtual machines on one physical server\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"40\" y=\"196\" width=\"680\" height=\"56\" rx=\"8\" class=\"kx\"></rect><text x=\"380.0\" y=\"229.0\" text-anchor=\"middle\" class=\"w\">Physical Server  (CPU, RAM, Storage)</text><rect x=\"40\" y=\"138\" width=\"680\" height=\"44\" rx=\"8\" class=\"rx\"></rect><text x=\"380.0\" y=\"165.0\" text-anchor=\"middle\" class=\"\">Hypervisor  (creates and manages VMs)</text><rect x=\"40\" y=\"20\" width=\"216\" height=\"100\" rx=\"8\" class=\"yx\"></rect><text x=\"148.0\" y=\"57.0\" text-anchor=\"middle\" class=\"\">VM 1</text><text x=\"148.0\" y=\"75.0\" text-anchor=\"middle\" class=\"\">Linux</text><text x=\"148.0\" y=\"93.0\" text-anchor=\"middle\" class=\"\">Application A</text><line x1=\"148\" y1=\"138\" x2=\"148\" y2=\"122\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><rect x=\"272\" y=\"20\" width=\"216\" height=\"100\" rx=\"8\" class=\"yx\"></rect><text x=\"380.0\" y=\"57.0\" text-anchor=\"middle\" class=\"\">VM 2</text><text x=\"380.0\" y=\"75.0\" text-anchor=\"middle\" class=\"\">Windows Server</text><text x=\"380.0\" y=\"93.0\" text-anchor=\"middle\" class=\"\">Application B</text><line x1=\"380\" y1=\"138\" x2=\"380\" y2=\"122\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><rect x=\"504\" y=\"20\" width=\"216\" height=\"100\" rx=\"8\" class=\"yx\"></rect><text x=\"612.0\" y=\"57.0\" text-anchor=\"middle\" class=\"\">VM 3</text><text x=\"612.0\" y=\"75.0\" text-anchor=\"middle\" class=\"\">Linux</text><text x=\"612.0\" y=\"93.0\" text-anchor=\"middle\" class=\"\">Application C</text><line x1=\"612\" y1=\"138\" x2=\"612\" y2=\"122\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Virtualization: three VMs on one physical server"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.2 What is a Virtual Machine (VM)?"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "A ",
+          {"tag":"strong","text":"Virtual Machine"},
+          " is a software-based computer that behaves like a physical computer. It has virtual CPU, RAM, storage, network interface and an operating system."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Example: on a Windows laptop you create a VM to run Ubuntu Linux."},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","children":[{"tag":"strong","text":"Host machine"}," = the actual physical computer."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Guest machine"},
+            " = the virtual computer running on the host."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 256\" style=\"height:256px\" role=\"img\" aria-label=\"Host and guest\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"10\" width=\"720\" height=\"232\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"131.0\" text-anchor=\"middle\" class=\"\"></text><text x=\"380\" y=\"35\" text-anchor=\"middle\" class=\"cap\">HOST MACHINE: physical Windows laptop (CPU, RAM, storage)</text><rect x=\"60\" y=\"48\" width=\"640\" height=\"180\" rx=\"8\" class=\"rx\"></rect><text x=\"380.0\" y=\"143.0\" text-anchor=\"middle\" class=\"\"></text><text x=\"380\" y=\"71\" text-anchor=\"middle\" class=\"cap\">Hypervisor (VirtualBox)</text><rect x=\"110\" y=\"84\" width=\"230\" height=\"120\" rx=\"8\" class=\"yx\"></rect><text x=\"225.0\" y=\"122.0\" text-anchor=\"middle\" class=\"\">GUEST</text><text x=\"225.0\" y=\"140.0\" text-anchor=\"middle\" class=\"\">virtual machine</text><text x=\"225.0\" y=\"158.0\" text-anchor=\"middle\" class=\"\">Ubuntu Linux</text><text x=\"225.0\" y=\"176.0\" text-anchor=\"middle\" class=\"\">virtual CPU, RAM, disk</text><rect x=\"400\" y=\"100\" width=\"270\" height=\"90\" rx=\"8\" class=\"bx\"></rect><text x=\"535.0\" y=\"132.0\" text-anchor=\"middle\" class=\"\">Host = actual physical computer</text><text x=\"535.0\" y=\"150.0\" text-anchor=\"middle\" class=\"\">Guest = virtual computer</text><text x=\"535.0\" y=\"168.0\" text-anchor=\"middle\" class=\"\">running on the host</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Host machine and guest virtual machine"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.3 What is a Hypervisor?"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "A ",
+          {"tag":"strong","text":"Hypervisor"},
+          " is software (or a software layer supported by hardware) that creates and manages virtual machines. It allocates physical CPU, RAM and storage to different VMs."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Example: a server with 16 CPU cores, 64 GB RAM and 1 TB storage. The hypervisor allocates different portions to multiple VMs, manages the allocation and keeps VMs isolated from one another."},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Type 1 and Type 2 hypervisors are studied in detail in Unit V.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Examples:"},
+          " VMware ESXi, Microsoft Hyper-V, Oracle VirtualBox."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Hypervisor allocation\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"10\" y=\"50\" width=\"170\" height=\"130\" rx=\"8\" class=\"kx\"></rect><text x=\"95.0\" y=\"93.0\" text-anchor=\"middle\" class=\"w\">Physical server</text><text x=\"95.0\" y=\"111.0\" text-anchor=\"middle\" class=\"w\">16 CPU cores</text><text x=\"95.0\" y=\"129.0\" text-anchor=\"middle\" class=\"w\">64 GB RAM</text><text x=\"95.0\" y=\"147.0\" text-anchor=\"middle\" class=\"w\">1 TB storage</text><line x1=\"182\" y1=\"115\" x2=\"238\" y2=\"115\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"240\" y=\"70\" width=\"130\" height=\"90\" rx=\"8\" class=\"rx\"></rect><text x=\"305.0\" y=\"102.0\" text-anchor=\"middle\" class=\"\">Hypervisor</text><text x=\"305.0\" y=\"120.0\" text-anchor=\"middle\" class=\"\">allocates</text><text x=\"305.0\" y=\"138.0\" text-anchor=\"middle\" class=\"\">resources</text><rect x=\"450\" y=\"10\" width=\"300\" height=\"52\" rx=\"8\" class=\"yx\"></rect><text x=\"600.0\" y=\"41.0\" text-anchor=\"middle\" class=\"\">VM 1: 4 cores, 16 GB, 250 GB</text><line x1=\"372\" y1=\"115\" x2=\"448\" y2=\"36\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"450\" y=\"82\" width=\"300\" height=\"52\" rx=\"8\" class=\"yx\"></rect><text x=\"600.0\" y=\"113.0\" text-anchor=\"middle\" class=\"\">VM 2: 8 cores, 32 GB, 500 GB</text><line x1=\"372\" y1=\"115\" x2=\"448\" y2=\"108\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"450\" y=\"154\" width=\"300\" height=\"52\" rx=\"8\" class=\"yx\"></rect><text x=\"600.0\" y=\"185.0\" text-anchor=\"middle\" class=\"\">VM 3: 4 cores, 16 GB, 250 GB</text><line x1=\"372\" y1=\"115\" x2=\"448\" y2=\"180\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"380\" y=\"220\" text-anchor=\"middle\" class=\"cap\">(example split of one physical server)</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Hypervisor dividing server resources among VMs"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.4 What is Cloud Computing?"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Cloud Computing provides computing resources such as servers, storage, databases and networking over the Internet whenever users need them. Instead of buying and maintaining physical infrastructure, users access resources provided by a cloud service provider.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " Amazon EC2 lets users create and use virtual servers through AWS."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.5 Relationship between Cloud Computing and Virtualization"},
+        "\n",
+        {"tag":"p","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"},"Most important part of this topic"]},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "They are related but not the same. ",
+          {"tag":"strong","text":"Virtualization is a technology, whereas cloud computing is a way of delivering computing resources as services."}
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Virtualization creates multiple virtual resources from physical hardware. Cloud computing uses virtualization, resource pooling, automation and network access to deliver those resources on demand."},
+        "\n",
+        {"tag":"h3","text":"How are they connected? (AWS example)"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"AWS has physical servers in its data centres."},
+          {"tag":"li","text":"Virtualization divides their resources into virtual computing environments."},
+          {"tag":"li","text":"The cloud platform manages and allocates these resources."},
+          {"tag":"li","text":"Users request virtual servers when required."},
+          {"tag":"li","text":"Users access them through the Internet and pay according to the pricing model."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 256\" style=\"height:256px\" role=\"img\" aria-label=\"Layers linking cloud and virtualization\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"130\" y=\"10\" width=\"500\" height=\"42\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"36.0\" text-anchor=\"middle\" class=\"\">Users: laptop, mobile, browser</text><rect x=\"130\" y=\"68\" width=\"500\" height=\"42\" rx=\"8\" class=\"rx\"></rect><text x=\"380.0\" y=\"94.0\" text-anchor=\"middle\" class=\"\">Cloud platform (allocation, automation, billing)</text><rect x=\"130\" y=\"126\" width=\"500\" height=\"42\" rx=\"8\" class=\"yx\"></rect><text x=\"380.0\" y=\"152.0\" text-anchor=\"middle\" class=\"\">Virtualization layer (hypervisor, virtual resources)</text><rect x=\"130\" y=\"184\" width=\"500\" height=\"42\" rx=\"8\" class=\"kx\"></rect><text x=\"380.0\" y=\"210.0\" text-anchor=\"middle\" class=\"w\">Physical servers in data centres</text><line x1=\"380\" y1=\"52\" x2=\"380\" y2=\"68\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><line x1=\"380\" y1=\"110\" x2=\"380\" y2=\"126\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line><line x1=\"380\" y1=\"168\" x2=\"380\" y2=\"184\" class=\"ln\" marker-end=\"url(#ae)\" marker-start=\"url(#as)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: How virtualization supports cloud computing"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.6 Difference between Cloud Computing and Virtualization"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Basis"},
+                {"tag":"th","text":"Virtualization"},
+                {"tag":"th","text":"Cloud Computing"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Meaning"},
+                {"tag":"td","text":"Creates virtual versions of computing resources"},
+                {"tag":"td","text":"Delivers computing resources as services"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Nature"},
+                {"tag":"td","text":"Technology"},
+                {"tag":"td","text":"Service delivery model"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Main purpose"},
+                {"tag":"td","text":"Uses physical hardware efficiently"},
+                {"tag":"td","text":"Provides resources on demand"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Access"},
+                {"tag":"td","text":"Can work within a local network"},
+                {"tag":"td","text":"Commonly accessed over the Internet"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Resource management"},
+                {"tag":"td","text":"Virtualization software"},
+                {"tag":"td","text":"Cloud platforms and automation"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Example"},
+                {"tag":"td","text":"Running Ubuntu in VirtualBox"},
+                {"tag":"td","text":"Creating a virtual server on AWS EC2"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Important:"},
+          " virtualization can exist without cloud computing. VirtualBox on your own laptop uses no cloud service."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 256\" style=\"height:256px\" role=\"img\" aria-label=\"Venn diagram\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><circle cx=\"305\" cy=\"124\" r=\"112\" style=\"fill:rgba(255,214,0,.35);stroke:#1d3a8c;stroke-width:2\"></circle><circle cx=\"455\" cy=\"124\" r=\"112\" style=\"fill:rgba(179,38,30,.12);stroke:#b3261e;stroke-width:2\"></circle><text x=\"235\" y=\"69\" text-anchor=\"middle\" class=\"\">VIRTUALIZATION</text><text x=\"235\" y=\"87\" text-anchor=\"middle\" class=\"\">a technology</text><text x=\"235\" y=\"105\" text-anchor=\"middle\" class=\"\">creates virtual</text><text x=\"235\" y=\"123\" text-anchor=\"middle\" class=\"\">versions of</text><text x=\"235\" y=\"141\" text-anchor=\"middle\" class=\"\">resources</text><text x=\"525\" y=\"78\" text-anchor=\"middle\" class=\"\">CLOUD COMPUTING</text><text x=\"525\" y=\"96\" text-anchor=\"middle\" class=\"\">a service model</text><text x=\"525\" y=\"114\" text-anchor=\"middle\" class=\"\">delivers resources</text><text x=\"525\" y=\"132\" text-anchor=\"middle\" class=\"\">on demand</text><text x=\"380\" y=\"114\" text-anchor=\"middle\" class=\"cap\">enables</text><text x=\"380\" y=\"132\" text-anchor=\"middle\" class=\"cap\">cloud</text><text x=\"380\" y=\"253\" text-anchor=\"middle\" class=\"cap\">Virtualization can exist without cloud (VirtualBox on your laptop)</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Virtualization and cloud computing overlap"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.7 Benefits of Virtualization"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Better hardware utilization:"},
+            " multiple VMs share one physical server."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Cost reduction:"}," fewer physical servers needed."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Isolation:"}," each VM operates in a separate environment."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Flexibility:"},
+            " different operating systems on the same machine."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Easy management:"},
+            " VMs created, configured and managed through software."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Scalability:"},
+            " virtual resources adjusted within available hardware capacity."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Testing and development:"},
+            " test applications on different operating systems without extra computers."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Virtualization benefits\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><ellipse cx=\"380\" cy=\"144.0\" rx=\"92\" ry=\"34\" class=\"rx\"></ellipse><text x=\"380\" y=\"140.0\" text-anchor=\"middle\" class=\"cap\">VIRTUALIZATION</text><text x=\"380\" y=\"158.0\" text-anchor=\"middle\" class=\"cap\">BENEFITS</text><rect x=\"20\" y=\"10\" width=\"170\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"105.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Better hardware</text><text x=\"105.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">utilization</text><line x1=\"380\" y1=\"114.0\" x2=\"105\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"204\" y=\"10\" width=\"170\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"289.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Cost</text><text x=\"289.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">reduction</text><line x1=\"380\" y1=\"114.0\" x2=\"288\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"387\" y=\"10\" width=\"170\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"472.0\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Isolation</text><line x1=\"380\" y1=\"114.0\" x2=\"472\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"570\" y=\"10\" width=\"170\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"655.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Flexibility</text><text x=\"655.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">(many OS)</text><line x1=\"380\" y1=\"114.0\" x2=\"655\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"108\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"194.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Easy</text><text x=\"194.0\" y=\"267.0\" text-anchor=\"middle\" class=\"\">management</text><line x1=\"380\" y1=\"174.0\" x2=\"194\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"294\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"258.0\" text-anchor=\"middle\" class=\"\">Scalability</text><line x1=\"380\" y1=\"174.0\" x2=\"380\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"480\" y=\"228\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"566.0\" y=\"249.0\" text-anchor=\"middle\" class=\"\">Testing and</text><text x=\"566.0\" y=\"267.0\" text-anchor=\"middle\" class=\"\">development</text><line x1=\"380\" y1=\"174.0\" x2=\"566\" y2=\"228\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: Benefits of virtualization"}]},
+        "\n",
+        {"tag":"h2","text":"4.8 Limitations of Virtualization"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Performance overhead:"},
+            " VMs may be slower than running directly on hardware."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Resource competition:"},
+            " VMs may compete for CPU, RAM and storage."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Management complexity:"},
+            " managing many VMs can become complicated."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Host failure:"},
+            " if the physical host fails, its VMs may become unavailable unless recovery arrangements exist."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Security risks:"},
+            " a hypervisor vulnerability can potentially affect multiple VMs."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"4.9 Exam-ready answers"},
+        "\n",
+        {"tag":"h3","text":"1-mark question"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. What is Virtualization?"},
+          {"tag":"br"},
+          "Virtualization is a technology that creates virtual versions of computing resources, such as servers, operating systems and storage, using software."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5-mark question"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. Explain the relationship between Cloud Computing and Virtualization."},
+          {"tag":"br"},
+          "Virtualization creates multiple virtual computing environments from a single physical machine, allowing multiple virtual machines to share its resources. Cloud Computing provides computing resources such as servers, storage and databases over the Internet on demand."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Virtualization supports cloud computing as follows:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"It lets multiple virtual machines run on one physical server."},
+          {"tag":"li","text":"It improves hardware utilization."},
+          {"tag":"li","text":"It helps cloud providers create virtual computing resources."},
+          {"tag":"li","text":"It supports resource sharing and allocation."},
+          {"tag":"li","text":"It helps provide resources quickly according to user requirements."}
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"For example, AWS uses virtualization technologies to provide virtual servers through EC2. Thus, virtualization is an important enabling technology for cloud computing, while cloud computing delivers resources as services to users."},
+        "\n",
+        {"tag":"h3","text":"15-mark preparation"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"Introduction to virtualization."},
+          {"tag":"li","text":"Definition and explanation of virtual machines."},
+          {"tag":"li","text":"Hypervisor and its role."},
+          {"tag":"li","text":"Relationship between cloud computing and virtualization."},
+          {"tag":"li","text":"Architecture diagram."},
+          {"tag":"li","text":"Difference between cloud computing and virtualization."},
+          {"tag":"li","text":"Benefits and limitations."},
+          {"tag":"li","text":"Conclusion."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"YouTube videos (top 3)"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"GeeksforGeeks: Virtualization in Cloud Computing."},
+            " Recommended first. About 8 minutes, concept and benefits. ",
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/videos/virtualization-in-cloud-computing/","target":"_blank","rel":"noopener"},"text":"Watch on GeeksforGeeks"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Great Learning: What is Virtualization in Cloud Computing?"},
+            " Good for beginners. English, virtualization, hypervisor and types. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=s8cPheRCltc","target":"_blank","rel":"noopener"},"text":"Watch on YouTube"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Jeremy’s IT Lab: How Do Virtualization and Cloud Computing Work?"},
+            " Deeper understanding. English, how virtualization connects with cloud computing. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=_S3greGajJA","target":"_blank","rel":"noopener"},"text":"Watch on YouTube"}
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"Sources"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/virtualization-cloud-computing-types/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Virtualization in Cloud Computing, types"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/computer-networks/difference-between-cloud-computing-and-virtualization/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Difference between Cloud Computing and Virtualization"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.w3schools.in/cloud-computing/cloud-virtualization","target":"_blank","rel":"noopener"},"text":"W3Schools.in: Cloud Virtualization"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/the-architecture-of-virtualization-in-cloud-computing/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Architecture of Virtualization"}
+          ]
+          }
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t4"},"text":"Topic 5. Cloud Services Requirements"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          {"tag":"strong","text":"BLACK priority"},
+          ": short notes, one-time reading"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY STUDY THIS TOPIC?"}]},
+          {"tag":"p","text":"Before choosing a cloud service, an organization must identify what it expects from it. A banking application, for example, needs strong security, high availability and reliable performance. These expectations are the Cloud Services Requirements."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"5.1 Meaning"},
+        "\n",
+        {"tag":"p","text":"Cloud Services Requirements are the technical and operational conditions a cloud service must satisfy to meet the needs of its users or organizations. In simple words: what a cloud service must provide to work properly, securely and reliably."},
+        "\n",
+        {"tag":"h2","text":"5.2 Major requirements"},
+        "\n",
+        {"tag":"h3","text":"1. Security"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Protect data and applications from unauthorized access, theft and cyberattacks.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a cloud database uses authentication and encryption to protect customer information."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"2. Availability"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "The service should be accessible whenever users need it.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " an online banking application remains accessible throughout the day."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"3. Reliability"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "The service should work consistently and correctly without frequent failures.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " cloud storage stores and retrieves files without unexpected data loss."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4. Scalability"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Resources should increase or decrease with changing workloads.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " an online shop handles extra visitors during festival sales."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5. Performance"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Acceptable response time, processing speed and network performance.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a cloud application responds without unnecessary delays."
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"6. Network connectivity"},
+        "\n",
+        {"tag":"p","text":"Reliable network connectivity so users can communicate with cloud servers and access applications."},
+        "\n",
+        {"tag":"h3","text":"7. Backup and disaster recovery"},
+        "\n",
+        {"tag":"p","text":"Support data backup and recovery so important information can be restored after failures or disasters."},
+        "\n",
+        {"tag":"h3","text":"8. Interoperability and portability"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Interoperability:"},
+            " different systems and cloud services can communicate and work together."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Portability:"},
+            " data and applications can move between compatible environments with minimum difficulty."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 320\" style=\"height:320px\" role=\"img\" aria-label=\"Cloud service requirements\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"290\" y=\"120\" width=\"180\" height=\"70\" rx=\"10\" class=\"rx\"></rect><text x=\"380\" y=\"151\" text-anchor=\"middle\" class=\"cap\">Cloud Service</text><text x=\"380\" y=\"169\" text-anchor=\"middle\" class=\"cap\">+ SLA</text><rect x=\"20\" y=\"12\" width=\"160\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"100.0\" y=\"42.0\" text-anchor=\"middle\" class=\"\">Security</text><line x1=\"100\" y1=\"62\" x2=\"380\" y2=\"120\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"204\" y=\"12\" width=\"160\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"284.0\" y=\"42.0\" text-anchor=\"middle\" class=\"\">Availability</text><line x1=\"284\" y1=\"62\" x2=\"380\" y2=\"120\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"388\" y=\"12\" width=\"160\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"468.0\" y=\"42.0\" text-anchor=\"middle\" class=\"\">Reliability</text><line x1=\"468\" y1=\"62\" x2=\"380\" y2=\"120\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"572\" y=\"12\" width=\"160\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"652.0\" y=\"42.0\" text-anchor=\"middle\" class=\"\">Scalability</text><line x1=\"652\" y1=\"62\" x2=\"380\" y2=\"120\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"20\" y=\"232\" width=\"160\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"100.0\" y=\"262.0\" text-anchor=\"middle\" class=\"\">Performance</text><line x1=\"100\" y1=\"232\" x2=\"380\" y2=\"190\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"204\" y=\"232\" width=\"160\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"284.0\" y=\"262.0\" text-anchor=\"middle\" class=\"\">Connectivity</text><line x1=\"284\" y1=\"232\" x2=\"380\" y2=\"190\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"388\" y=\"232\" width=\"160\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"468.0\" y=\"253.0\" text-anchor=\"middle\" class=\"\">Backup and</text><text x=\"468.0\" y=\"271.0\" text-anchor=\"middle\" class=\"\">Recovery</text><line x1=\"468\" y1=\"232\" x2=\"380\" y2=\"190\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"572\" y=\"232\" width=\"160\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"652.0\" y=\"253.0\" text-anchor=\"middle\" class=\"\">Interoperability</text><text x=\"652.0\" y=\"271.0\" text-anchor=\"middle\" class=\"\">and Portability</text><line x1=\"652\" y1=\"232\" x2=\"380\" y2=\"190\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Major requirements of cloud services"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"5.3 Service Level Agreement (SLA)"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "An ",
+          {"tag":"strong","text":"SLA"},
+          " is an agreement between a cloud service provider and a customer that defines the expected service level. It may include:"
+        ]
+        },
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {"tag":"li","text":"Service availability."},
+          {"tag":"li","text":"Response time and performance."},
+          {"tag":"li","text":"Security responsibilities."},
+          {"tag":"li","text":"Support and maintenance."},
+          {"tag":"li","text":"Backup and recovery arrangements."},
+          {"tag":"li","text":"Compensation or service credits if agreed targets are not achieved."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Example:"},
+          " a provider promises a particular monthly availability percentage. An SLA helps both parties understand their responsibilities and expected service quality."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"SLA\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"10\" y=\"60\" width=\"150\" height=\"90\" rx=\"8\" class=\"yx\"></rect><text x=\"85.0\" y=\"101.0\" text-anchor=\"middle\" class=\"\">Cloud Service</text><text x=\"85.0\" y=\"119.0\" text-anchor=\"middle\" class=\"\">Provider</text><rect x=\"600\" y=\"60\" width=\"150\" height=\"90\" rx=\"8\" class=\"yx\"></rect><text x=\"675.0\" y=\"110.0\" text-anchor=\"middle\" class=\"\">Customer</text><rect x=\"250\" y=\"6\" width=\"260\" height=\"196\" rx=\"8\" class=\"rx\"></rect><text x=\"380.0\" y=\"55.0\" text-anchor=\"middle\" class=\"\">SLA</text><text x=\"380.0\" y=\"73.0\" text-anchor=\"middle\" class=\"\">availability</text><text x=\"380.0\" y=\"91.0\" text-anchor=\"middle\" class=\"\">response time, performance</text><text x=\"380.0\" y=\"109.0\" text-anchor=\"middle\" class=\"\">security responsibilities</text><text x=\"380.0\" y=\"127.0\" text-anchor=\"middle\" class=\"\">support and maintenance</text><text x=\"380.0\" y=\"145.0\" text-anchor=\"middle\" class=\"\">backup and recovery</text><text x=\"380.0\" y=\"163.0\" text-anchor=\"middle\" class=\"\">service credits</text><line x1=\"162\" y1=\"105\" x2=\"248\" y2=\"105\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"598\" y1=\"105\" x2=\"512\" y2=\"105\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"205\" y=\"97\" text-anchor=\"middle\" class=\"cap\">agrees</text><text x=\"555\" y=\"97\" text-anchor=\"middle\" class=\"cap\">agrees</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Service Level Agreement between provider and customer"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"5.4 Quick revision table"},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Requirement"},{"tag":"th","text":"Meaning"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Security"},
+                {"tag":"td","text":"Protect data and applications"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Availability"},
+                {"tag":"td","text":"Keep services accessible"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Reliability"},
+                {"tag":"td","text":"Ensure consistent operation"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Scalability"},
+                {"tag":"td","text":"Adjust resources according to demand"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Performance"},
+                {"tag":"td","text":"Good response time and speed"}
+              ]
+              },
+              {"tag":"tr","children":[{"tag":"td","text":"Connectivity"},{"tag":"td","text":"Maintain network access"}]},
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Backup and Recovery"},
+                {"tag":"td","text":"Restore data after failures"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Interoperability"},
+                {"tag":"td","text":"Different systems work together"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Portability"},
+                {"tag":"td","text":"Data and applications can move"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"5.5 Exam-ready answer"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. What are Cloud Services Requirements? Explain the major requirements."},
+          {"tag":"br"},
+          "Cloud Services Requirements are the technical and operational conditions that a cloud service must satisfy to meet the needs of its users."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"The major requirements are:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Security:"},
+            " protects data and applications from unauthorized access."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Availability:"}," services are accessible when required."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Reliability:"}," consistent and correct operation."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Scalability:"},
+            " resources increase or decrease according to demand."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Performance:"},
+            " acceptable response time and processing speed."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Connectivity:"}," reliable network access."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Backup and Recovery:"}," restore data after failures."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Interoperability:"},
+            " different systems communicate with each other."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"An SLA defines the expected service quality and the responsibilities of the provider and customer. Thus, cloud service requirements help ensure that services are secure, reliable, available and suitable for users."},
+        "\n",
+        {"tag":"h2","text":"YouTube videos (Hindi)"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"5 Minutes Engineering: Complete Cloud Computing Course."},
+            " Recommended. Includes SLA and performance monitoring around 3:30:26. ",
+            {"tag":"a","attrs":{"href":"https://www.classcentral.com/course/youtube-complete-cloud-computing-in-oneshot-4-hours-explained-in-hindi-semester-exams-496113","target":"_blank","rel":"noopener"},"text":"Open course and video"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Great Learning: Cloud Computing for Beginners."},
+            " Basic cloud concepts and service models. ",
+            {"tag":"a","attrs":{"href":"https://www.classcentral.com/course/youtube-cloud-computing-tutorial-for-beginners-in-hindi-what-is-cloud-computing-great-learning-99099","target":"_blank","rel":"noopener"},"text":"Open course and video"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"SLA and Quality of Service, Hindi video search."},
+            " Explanations of availability, reliability and SLA. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/results?search_query=Cloud+Computing+SLA+QoS+Hindi","target":"_blank","rel":"noopener"},"text":"Find Hindi videos on YouTube"}
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"Sources"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.itu.int/rec/dologin_pub.asp?id=T-REC-Y.3501-201305-S!!PDF-E&lang=e&type=items","target":"_blank","rel":"noopener"},"text":"ITU-T: Cloud Computing Framework and High-Level Requirements"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://dev.tutorialspoint.com/cloud_computing/cloud_computing_planning.htm","target":"_blank","rel":"noopener"},"text":"TutorialsPoint: Cloud Computing Planning"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.tutorialspoint.com/cloud_computing/cloud_computing_service_level_agreements.htm","target":"_blank","rel":"noopener"},"text":"TutorialsPoint: Service Level Agreements"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/service-level-agreements-in-cloud-computing/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Service Level Agreements in Cloud Computing"}
+          ]
+          }
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp tb"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t5"},"text":"Topic 6. Cloud and Dynamic Infrastructure"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"b"},"text":"BLACK"},
+          {"tag":"strong","text":"BLACK priority"},
+          ": short notes, one-time reading"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY STUDY THIS TOPIC?"}]},
+          {"tag":"p","text":"Traditional IT infrastructure is often fixed: the organization buys servers and decides how many resources it needs. Cloud infrastructure is flexible: resources can be allocated, adjusted and released as requirements change. This dynamic management is the central idea of the topic."}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.1 Meaning of Dynamic Infrastructure"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Dynamic Infrastructure"},
+          " is an IT infrastructure in which computing resources such as servers, storage and networks can be allocated, adjusted and released according to changing requirements."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"In simple words: instead of keeping the same amount of resources all the time, an organization changes them whenever needed."},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Example:"},
+          " a shopping website normally gets 1,000 visitors a day, but 50,000 during a festival sale. Cloud infrastructure provides extra servers for the increased traffic and releases them when demand falls."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.2 What is Cloud Infrastructure?"},
+        "\n",
+        {"tag":"p","text":"The hardware and software resources required to provide cloud services. Main components:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","children":[{"tag":"strong","text":"Servers:"}," process requests and run applications."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Storage:"}," stores files, databases and other information."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Networking:"}," connects users, servers and cloud services."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Virtualization:"},
+            " creates virtual resources from physical hardware."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Management software:"},
+            " controls resource allocation, monitoring and provisioning."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 256\" style=\"height:256px\" role=\"img\" aria-label=\"Cloud infrastructure\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"40\" y=\"10\" width=\"680\" height=\"48\" rx=\"8\" class=\"rx\"></rect><text x=\"380.0\" y=\"39.0\" text-anchor=\"middle\" class=\"\">Management software (provisioning, monitoring, allocation)</text><rect x=\"40\" y=\"74\" width=\"680\" height=\"48\" rx=\"8\" class=\"yx\"></rect><text x=\"380.0\" y=\"103.0\" text-anchor=\"middle\" class=\"\">Virtualization (creates virtual resources)</text><rect x=\"40\" y=\"140\" width=\"208\" height=\"76\" rx=\"8\" class=\"bx\"></rect><text x=\"144.0\" y=\"174.0\" text-anchor=\"middle\" class=\"\">Servers</text><text x=\"144.0\" y=\"192.0\" text-anchor=\"middle\" class=\"\">process requests</text><rect x=\"276\" y=\"140\" width=\"208\" height=\"76\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"174.0\" text-anchor=\"middle\" class=\"\">Storage</text><text x=\"380.0\" y=\"192.0\" text-anchor=\"middle\" class=\"\">files and databases</text><rect x=\"512\" y=\"140\" width=\"208\" height=\"76\" rx=\"8\" class=\"bx\"></rect><text x=\"616.0\" y=\"174.0\" text-anchor=\"middle\" class=\"\">Networking</text><text x=\"616.0\" y=\"192.0\" text-anchor=\"middle\" class=\"\">connects everything</text><line x1=\"144\" y1=\"138\" x2=\"144\" y2=\"124\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"380\" y1=\"138\" x2=\"380\" y2=\"124\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"616\" y1=\"138\" x2=\"616\" y2=\"124\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"380\" y1=\"72\" x2=\"380\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Components of cloud infrastructure"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.3 How does Dynamic Infrastructure work?"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Monitor demand:"},
+            " the system monitors CPU, memory and network traffic."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Allocate resources:"},
+            " additional resources are provided when required."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Scale infrastructure:"},
+            " server capacity or storage is increased or decreased."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Release resources:"},
+            " unnecessary resources are released when demand falls."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"This process can be automated using cloud management tools."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Dynamic infrastructure cycle\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"30\" width=\"160\" height=\"80\" rx=\"8\" class=\"yx\"></rect><text x=\"100.0\" y=\"66.0\" text-anchor=\"middle\" class=\"\">1. Monitor</text><text x=\"100.0\" y=\"84.0\" text-anchor=\"middle\" class=\"\">demand</text><rect x=\"205\" y=\"30\" width=\"160\" height=\"80\" rx=\"8\" class=\"bx\"></rect><text x=\"285.0\" y=\"66.0\" text-anchor=\"middle\" class=\"\">2. Allocate</text><text x=\"285.0\" y=\"84.0\" text-anchor=\"middle\" class=\"\">resources</text><rect x=\"390\" y=\"30\" width=\"160\" height=\"80\" rx=\"8\" class=\"yx\"></rect><text x=\"470.0\" y=\"66.0\" text-anchor=\"middle\" class=\"\">3. Scale</text><text x=\"470.0\" y=\"84.0\" text-anchor=\"middle\" class=\"\">up or down</text><rect x=\"575\" y=\"30\" width=\"160\" height=\"80\" rx=\"8\" class=\"bx\"></rect><text x=\"655.0\" y=\"66.0\" text-anchor=\"middle\" class=\"\">4. Release</text><text x=\"655.0\" y=\"84.0\" text-anchor=\"middle\" class=\"\">unused resources</text><line x1=\"182\" y1=\"70\" x2=\"203\" y2=\"70\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"367\" y1=\"70\" x2=\"388\" y2=\"70\" class=\"ln\" marker-end=\"url(#ae)\"></line><line x1=\"552\" y1=\"70\" x2=\"573\" y2=\"70\" class=\"ln\" marker-end=\"url(#ae)\"></line><path d=\"M600 112 L600 170 L100 170 L100 114\" class=\"rl\" marker-end=\"url(#ae)\"></path><text x=\"350\" y=\"197\" text-anchor=\"middle\" class=\"cap\">repeats continuously, can be automated</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Working of dynamic infrastructure"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.4 Role of virtualization and automation"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Virtualization:"},
+            " separates computing resources from physical hardware and creates virtual machines or other virtual resources."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Automation:"},
+            " automatically provisions, configures and manages resources according to predefined requirements."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Together they help providers deliver resources quickly and efficiently."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 256\" style=\"height:256px\" role=\"img\" aria-label=\"Elastic infrastructure\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><line x1=\"60\" y1=\"190\" x2=\"720\" y2=\"190\" class=\"ln\"></line><rect x=\"110\" y=\"166\" width=\"100\" height=\"24\" class=\"yx\"></rect><text x=\"160\" y=\"161\" text-anchor=\"middle\" class=\"cap\">2 servers</text><text x=\"160\" y=\"208\" text-anchor=\"middle\" class=\"\">Normal day</text><text x=\"160\" y=\"226\" text-anchor=\"middle\" class=\"\">1,000 visitors</text><rect x=\"330\" y=\"40\" width=\"100\" height=\"150\" class=\"yx\"></rect><text x=\"380\" y=\"35\" text-anchor=\"middle\" class=\"cap\">20 servers</text><text x=\"380\" y=\"208\" text-anchor=\"middle\" class=\"\">Festival sale</text><text x=\"380\" y=\"226\" text-anchor=\"middle\" class=\"\">50,000 visitors</text><rect x=\"550\" y=\"166\" width=\"100\" height=\"24\" class=\"yx\"></rect><text x=\"600\" y=\"161\" text-anchor=\"middle\" class=\"cap\">2 servers</text><text x=\"600\" y=\"208\" text-anchor=\"middle\" class=\"\">After sale</text><text x=\"600\" y=\"226\" text-anchor=\"middle\" class=\"\">resources released</text><line x1=\"222\" y1=\"150\" x2=\"326\" y2=\"120\" class=\"rl\" marker-end=\"url(#ae)\"></line><line x1=\"432\" y1=\"120\" x2=\"546\" y2=\"150\" class=\"rl\" marker-end=\"url(#ae)\"></line><text x=\"250\" y=\"131\" text-anchor=\"middle\" class=\"cap\">add</text><text x=\"500\" y=\"131\" text-anchor=\"middle\" class=\"cap\">release</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Dynamic infrastructure: resources follow demand (example numbers)"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.5 Benefits of Dynamic Infrastructure"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Flexibility:"},
+            " resources change according to requirements."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Scalability:"}," supports increasing workloads."]},
+          {"tag":"li","children":[{"tag":"strong","text":"Better resource utilization:"}," fewer idle resources."]},
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Cost efficiency:"},
+            " avoid paying for unused resources when pricing is usage-based."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Faster deployment:"},
+            " new computing environments created quickly."
+          ]
+          },
+          {"tag":"li","children":[{"tag":"strong","text":"Automation:"}," less manual infrastructure management."]}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"6.6 Exam-ready answer"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. What is Cloud and Dynamic Infrastructure?"},
+          {"tag":"br"},
+          "Dynamic Infrastructure is an IT infrastructure in which computing resources such as servers, storage and networks can be allocated, adjusted and released according to changing requirements. Cloud infrastructure consists of servers, storage, networking, virtualization and management software."
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"Dynamic infrastructure works through these steps:"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {"tag":"li","text":"Monitoring resource requirements."},
+          {"tag":"li","text":"Allocating resources according to demand."},
+          {"tag":"li","text":"Increasing or decreasing computing capacity."},
+          {"tag":"li","text":"Releasing unnecessary resources."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Virtualization and automation play important roles in managing it.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " an e-commerce website uses extra cloud servers during festival sales and reduces them when traffic decreases.",
+          {"tag":"br"},
+          "Thus, dynamic infrastructure makes cloud computing flexible, scalable and efficient."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"YouTube videos (Hindi)"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Jayesh Umre: Cloud Dynamic Infrastructure."},
+            " Best match, covers this exact topic. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=sUP4acrumfY","target":"_blank","rel":"noopener"},"text":"Watch on YouTube"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"5 Minutes Engineering: Complete Cloud Computing."},
+            " Beginner-level course. ",
+            {"tag":"a","attrs":{"href":"https://www.classcentral.com/course/youtube-complete-cloud-computing-in-oneshot-4-hours-explained-in-hindi-semester-exams-496113","target":"_blank","rel":"noopener"},"text":"Open course"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Gate Smashers: Cloud Computing Complete Course."},
+            " Broader concepts. ",
+            {"tag":"a","attrs":{"href":"https://playlistduration.com/playlist/PLxCzCOWd7aiHRHVUtR-O52MsrdUSrzuy4","target":"_blank","rel":"noopener"},"text":"Open YouTube playlist"}
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"Sources"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/cloud-computing/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Introduction to Cloud Computing"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.w3schools.in/cloud-computing","target":"_blank","rel":"noopener"},"text":"W3Schools.in: Cloud Computing"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.pnsset.ac.in/public/uploads/lres-315.pdf","target":"_blank","rel":"noopener"},"text":"Cloud and Dynamic Infrastructure, study material (PDF)"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.oreilly.com/library/view/infrastructure-as-code/9781491924334/ch02.html","target":"_blank","rel":"noopener"},"text":"O’Reilly: Dynamic Infrastructure Platforms"}
+          ]
+          }
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "section",
+        "attrs": {"class":"tp ty"},
+        "children": [
+        "\n",
+        {"tag":"h1","attrs":{"id":"t6"},"text":"Topic 7. Cloud Computing Characteristics"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"span","attrs":{"class":"y"},"text":"YELLOW"},
+          {"tag":"strong","text":"YELLOW priority"},
+          ": moderate detail, important fundamentals"
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"note"},
+          "children": [
+          {"tag":"p","children":[{"tag":"strong","text":"WHY IMPORTANT?"}]},
+          {
+            "tag": "p",
+            "children": [
+            "Cloud Computing has special features that distinguish it from traditional computing. They explain how resources are accessed, shared, increased or decreased, and billed. The most important exam point is the ",
+            {"tag":"strong","text":"five essential characteristics defined by NIST"},
+            " (National Institute of Standards and Technology). Learn these five carefully."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"7.1 Meaning"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Cloud Computing Characteristics"},
+          " are the special features that describe how cloud services work and how they provide resources to users. In simple words, they explain what makes cloud computing different from traditional computing. According to NIST, cloud computing has five essential characteristics."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"7.2 Five essential characteristics"},
+        "\n",
+        {"tag":"p","children":[{"tag":"span","attrs":{"class":"r"},"text":"RED"},"Important: learn all five"]},
+        "\n",
+        {"tag":"h3","text":"1. On-demand self-service"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Users obtain computing resources such as servers and storage whenever needed, without contacting the provider’s staff.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " you create a virtual server on AWS yourself through its website.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Remember:"},
+          " the user requests the resource and the cloud platform provides it automatically."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"On-demand self-service\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"yx\"></rect><text x=\"108.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">User</text><text x=\"108.0\" y=\"114.0\" text-anchor=\"middle\" class=\"\">requests a server</text><line x1=\"198\" y1=\"100\" x2=\"290\" y2=\"100\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"244\" y=\"89\" text-anchor=\"middle\" class=\"cap\">request</text><rect x=\"292\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">Cloud platform</text><text x=\"380.0\" y=\"114.0\" text-anchor=\"middle\" class=\"\">self-service portal</text><line x1=\"470\" y1=\"100\" x2=\"562\" y2=\"100\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"516\" y=\"89\" text-anchor=\"middle\" class=\"cap\">provision</text><rect x=\"564\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"yx\"></rect><text x=\"652.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">Virtual server</text><text x=\"652.0\" y=\"114.0\" text-anchor=\"middle\" class=\"\">created automatically</text><text x=\"380\" y=\"191\" text-anchor=\"middle\" class=\"cap\">No provider staff needed: the platform does it automatically</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: On-demand self-service"}]},
+        "\n",
+        {"tag":"h3","text":"2. Broad network access"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Cloud services are available over a network and can be accessed through different devices using standard network mechanisms.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " Google Drive from a mobile phone, laptop, tablet or desktop."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Broad network access\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><ellipse cx=\"380\" cy=\"112.0\" rx=\"92\" ry=\"34\" class=\"rx\"></ellipse><text x=\"380\" y=\"108.0\" text-anchor=\"middle\" class=\"cap\">CLOUD</text><text x=\"380\" y=\"126.0\" text-anchor=\"middle\" class=\"cap\">SERVICE</text><rect x=\"201\" y=\"10\" width=\"172\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"287.0\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Mobile phone</text><line x1=\"380\" y1=\"82.0\" x2=\"287\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"387\" y=\"10\" width=\"172\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"473.0\" y=\"40.0\" text-anchor=\"middle\" class=\"\">Laptop</text><line x1=\"380\" y1=\"82.0\" x2=\"473\" y2=\"60\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"201\" y=\"164\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"287.0\" y=\"194.0\" text-anchor=\"middle\" class=\"\">Tablet</text><line x1=\"380\" y1=\"142.0\" x2=\"287\" y2=\"164\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"387\" y=\"164\" width=\"172\" height=\"50\" rx=\"8\" class=\"bx\"></rect><text x=\"473.0\" y=\"194.0\" text-anchor=\"middle\" class=\"\">Desktop</text><line x1=\"380\" y1=\"142.0\" x2=\"473\" y2=\"164\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Broad network access: one service, many devices"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"3. Resource pooling"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "The provider combines its computing resources (servers, storage, processing power, network resources) into a shared pool and provides them to multiple customers according to their requirements.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " one provider uses a large shared infrastructure to serve different companies.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Remember:"},
+          " multiple customers share a common pool, while their environments are logically separated."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Resource pooling\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"50\" width=\"230\" height=\"130\" rx=\"8\" class=\"rx\"></rect><text x=\"135.0\" y=\"93.0\" text-anchor=\"middle\" class=\"\">Shared resource pool</text><text x=\"135.0\" y=\"111.0\" text-anchor=\"middle\" class=\"\">servers, storage,</text><text x=\"135.0\" y=\"129.0\" text-anchor=\"middle\" class=\"\">processing power,</text><text x=\"135.0\" y=\"147.0\" text-anchor=\"middle\" class=\"\">network</text><rect x=\"490\" y=\"10\" width=\"250\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"615.0\" y=\"31.0\" text-anchor=\"middle\" class=\"\">Company A</text><text x=\"615.0\" y=\"49.0\" text-anchor=\"middle\" class=\"\">(logically separated)</text><line x1=\"252\" y1=\"115\" x2=\"488\" y2=\"35\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"490\" y=\"76\" width=\"250\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"615.0\" y=\"97.0\" text-anchor=\"middle\" class=\"\">Company B</text><text x=\"615.0\" y=\"115.0\" text-anchor=\"middle\" class=\"\">(logically separated)</text><line x1=\"252\" y1=\"115\" x2=\"488\" y2=\"101\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"490\" y=\"142\" width=\"250\" height=\"50\" rx=\"8\" class=\"yx\"></rect><text x=\"615.0\" y=\"163.0\" text-anchor=\"middle\" class=\"\">Company C</text><text x=\"615.0\" y=\"181.0\" text-anchor=\"middle\" class=\"\">(logically separated)</text><line x1=\"252\" y1=\"115\" x2=\"488\" y2=\"167\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Resource pooling: many customers share one pool"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"4. Rapid elasticity"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Resources can be quickly increased or decreased according to changing demand.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " a shopping site normally has 1,000 visitors a day, 50,000 during a festival sale. The cloud adds resources for the extra traffic and reduces them later.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Remember:"},
+          " scale up = increase resources, scale down = decrease resources."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 192\" style=\"height:192px\" role=\"img\" aria-label=\"Rapid elasticity\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"50\" width=\"170\" height=\"90\" rx=\"8\" class=\"bx\"></rect><text x=\"105.0\" y=\"91.0\" text-anchor=\"middle\" class=\"\">Low demand</text><text x=\"105.0\" y=\"109.0\" text-anchor=\"middle\" class=\"\">few resources</text><rect x=\"295\" y=\"40\" width=\"170\" height=\"110\" rx=\"8\" class=\"yx\"></rect><text x=\"380.0\" y=\"91.0\" text-anchor=\"middle\" class=\"\">High demand</text><text x=\"380.0\" y=\"109.0\" text-anchor=\"middle\" class=\"\">more resources</text><rect x=\"570\" y=\"50\" width=\"170\" height=\"90\" rx=\"8\" class=\"bx\"></rect><text x=\"655.0\" y=\"91.0\" text-anchor=\"middle\" class=\"\">Low demand</text><text x=\"655.0\" y=\"109.0\" text-anchor=\"middle\" class=\"\">few resources</text><line x1=\"192\" y1=\"80\" x2=\"293\" y2=\"80\" class=\"rl\" marker-end=\"url(#ae)\"></line><line x1=\"467\" y1=\"110\" x2=\"568\" y2=\"110\" class=\"rl\" marker-end=\"url(#ae)\"></line><text x=\"242\" y=\"69\" text-anchor=\"middle\" class=\"cap\">scale up</text><text x=\"517\" y=\"99\" text-anchor=\"middle\" class=\"cap\">scale down</text></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Rapid elasticity: scale up and scale down"}
+        ]
+        },
+        "\n",
+        {"tag":"h3","text":"5. Measured service"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Resource usage is monitored, measured and reported by the provider. Customers can track consumption and are often charged according to use.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Example:"},
+          " if you use 100 GB of cloud storage, the provider measures it and calculates charges by its pricing model.",
+          {"tag":"br"},
+          {"tag":"strong","text":"Remember:"},
+          " it works somewhat like an electricity meter."
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 224\" style=\"height:224px\" role=\"img\" aria-label=\"Measured service\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"20\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"yx\"></rect><text x=\"108.0\" y=\"96.0\" text-anchor=\"middle\" class=\"\">Usage</text><text x=\"108.0\" y=\"114.0\" text-anchor=\"middle\" class=\"\">100 GB storage</text><line x1=\"198\" y1=\"100\" x2=\"290\" y2=\"100\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"244\" y=\"89\" text-anchor=\"middle\" class=\"cap\">used</text><rect x=\"292\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"bx\"></rect><text x=\"380.0\" y=\"87.0\" text-anchor=\"middle\" class=\"\">Provider meters</text><text x=\"380.0\" y=\"105.0\" text-anchor=\"middle\" class=\"\">monitors, measures,</text><text x=\"380.0\" y=\"123.0\" text-anchor=\"middle\" class=\"\">reports</text><line x1=\"470\" y1=\"100\" x2=\"562\" y2=\"100\" class=\"ln\" marker-end=\"url(#ae)\"></line><text x=\"516\" y=\"89\" text-anchor=\"middle\" class=\"cap\">measured</text><rect x=\"564\" y=\"58\" width=\"176\" height=\"84\" rx=\"8\" class=\"yx\"></rect><text x=\"652.0\" y=\"87.0\" text-anchor=\"middle\" class=\"\">Bill</text><text x=\"652.0\" y=\"105.0\" text-anchor=\"middle\" class=\"\">charged by</text><text x=\"652.0\" y=\"123.0\" text-anchor=\"middle\" class=\"\">pricing model</text><text x=\"380\" y=\"191\" text-anchor=\"middle\" class=\"cap\">Works like an electricity meter</text></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: Measured service"}]},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 320\" style=\"height:320px\" role=\"img\" aria-label=\"Five NIST characteristics\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><ellipse cx=\"380\" cy=\"155\" rx=\"80\" ry=\"38\" class=\"rx\"></ellipse><text x=\"380\" y=\"151\" text-anchor=\"middle\" class=\"cap\">CLOUD</text><text x=\"380\" y=\"169\" text-anchor=\"middle\" class=\"cap\">COMPUTING</text><rect x=\"30\" y=\"20\" width=\"170\" height=\"56\" rx=\"8\" class=\"yx\"></rect><text x=\"115.0\" y=\"44.0\" text-anchor=\"middle\" class=\"\">1. On-Demand</text><text x=\"115.0\" y=\"62.0\" text-anchor=\"middle\" class=\"\">Self-Service</text><line x1=\"380\" y1=\"120.8\" x2=\"115.0\" y2=\"76\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"300\" y=\"12\" width=\"170\" height=\"56\" rx=\"8\" class=\"yx\"></rect><text x=\"385.0\" y=\"36.0\" text-anchor=\"middle\" class=\"\">2. Broad</text><text x=\"385.0\" y=\"54.0\" text-anchor=\"middle\" class=\"\">Network Access</text><line x1=\"380\" y1=\"120.8\" x2=\"385.0\" y2=\"68\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"570\" y=\"20\" width=\"170\" height=\"56\" rx=\"8\" class=\"yx\"></rect><text x=\"655.0\" y=\"44.0\" text-anchor=\"middle\" class=\"\">3. Resource</text><text x=\"655.0\" y=\"62.0\" text-anchor=\"middle\" class=\"\">Pooling</text><line x1=\"380\" y1=\"120.8\" x2=\"655.0\" y2=\"76\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"100\" y=\"244\" width=\"170\" height=\"56\" rx=\"8\" class=\"yx\"></rect><text x=\"185.0\" y=\"268.0\" text-anchor=\"middle\" class=\"\">4. Rapid</text><text x=\"185.0\" y=\"286.0\" text-anchor=\"middle\" class=\"\">Elasticity</text><line x1=\"380\" y1=\"189.2\" x2=\"185.0\" y2=\"244\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"500\" y=\"244\" width=\"170\" height=\"56\" rx=\"8\" class=\"yx\"></rect><text x=\"585.0\" y=\"268.0\" text-anchor=\"middle\" class=\"\">5. Measured</text><text x=\"585.0\" y=\"286.0\" text-anchor=\"middle\" class=\"\">Service</text><line x1=\"380\" y1=\"189.2\" x2=\"585.0\" y2=\"244\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {
+          "tag": "p",
+          "attrs": {"class":"cap-p"},
+          "children": [
+          {"tag":"em","text":"Figure: Five essential characteristics of cloud computing (NIST)"}
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"7.3 Additional common characteristics"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          "Some sources list more than five. They are useful extras, but when a question asks for the five essential characteristics, ",
+          {"tag":"strong","text":"NIST’s five are the standard answer."}
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"th","text":"Additional characteristic"},
+                {"tag":"th","text":"Simple meaning"}
+              ]
+              }
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Multi-tenancy"},
+                {"tag":"td","text":"Multiple customers use shared infrastructure with logical separation"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Virtualization"},
+                {"tag":"td","text":"Creates virtual computing resources from physical hardware"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Automation"},
+                {"tag":"td","text":"Performs resource management tasks automatically"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Reliability"},
+                {"tag":"td","text":"Helps provide consistent services"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Security"},
+                {"tag":"td","text":"Protects data, applications and infrastructure"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Flexibility"},
+                {"tag":"td","text":"Users choose resources according to their needs"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"7.4 Characteristics vs Benefits"},
+        "\n",
+        {"tag":"p","text":"Do not confuse these two terms."},
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"tw"},
+          "children": [
+          {
+            "tag": "table",
+            "children": [
+            {
+              "tag": "thead",
+              "children": [
+              {"tag":"tr","children":[{"tag":"th","text":"Characteristics"},{"tag":"th","text":"Benefits"}]}
+            ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Describe how cloud computing works"},
+                {"tag":"td","text":"Describe what advantages it provides"}
+              ]
+              },
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Resource pooling"},
+                {"tag":"td","text":"Better resource utilization"}
+              ]
+              },
+              {"tag":"tr","children":[{"tag":"td","text":"Rapid elasticity"},{"tag":"td","text":"Easy scalability"}]},
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"Measured service"},
+                {"tag":"td","text":"Usage-based cost management"}
+              ]
+              },
+              {"tag":"tr","children":[{"tag":"td","text":"Broad network access"},{"tag":"td","text":"Accessibility"}]},
+              {
+                "tag": "tr",
+                "children": [
+                {"tag":"td","text":"On-demand self-service"},
+                {"tag":"td","text":"Faster resource provisioning"}
+              ]
+              }
+            ]
+            }
+          ]
+          }
+        ]
+        },
+        "\n",
+        {
+          "tag": "div",
+          "attrs": {"class":"fig"},
+          "children": [
+          {"svg":"<svg viewBox=\"0 0 760 288\" style=\"height:288px\" role=\"img\" aria-label=\"Characteristics versus benefits\"><defs><marker id=\"ae\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker><marker id=\"as\" viewBox=\"0 0 10 10\" refX=\"1\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"></path></marker></defs><rect x=\"40\" y=\"6\" width=\"300\" height=\"34\" rx=\"8\" class=\"rx\"></rect><text x=\"190.0\" y=\"28.0\" text-anchor=\"middle\" class=\"\">CHARACTERISTIC (how it works)</text><rect x=\"420\" y=\"6\" width=\"300\" height=\"34\" rx=\"8\" class=\"yx\"></rect><text x=\"570.0\" y=\"28.0\" text-anchor=\"middle\" class=\"\">BENEFIT (what you gain)</text><rect x=\"40\" y=\"50\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"73.0\" text-anchor=\"middle\" class=\"\">On-demand self-service</text><rect x=\"420\" y=\"50\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"73.0\" text-anchor=\"middle\" class=\"\">Faster provisioning</text><line x1=\"342\" y1=\"68\" x2=\"418\" y2=\"68\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"40\" y=\"96\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"119.0\" text-anchor=\"middle\" class=\"\">Broad network access</text><rect x=\"420\" y=\"96\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"119.0\" text-anchor=\"middle\" class=\"\">Accessibility</text><line x1=\"342\" y1=\"114\" x2=\"418\" y2=\"114\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"40\" y=\"142\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"165.0\" text-anchor=\"middle\" class=\"\">Resource pooling</text><rect x=\"420\" y=\"142\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"165.0\" text-anchor=\"middle\" class=\"\">Better utilization</text><line x1=\"342\" y1=\"160\" x2=\"418\" y2=\"160\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"40\" y=\"188\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"211.0\" text-anchor=\"middle\" class=\"\">Rapid elasticity</text><rect x=\"420\" y=\"188\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"211.0\" text-anchor=\"middle\" class=\"\">Easy scalability</text><line x1=\"342\" y1=\"206\" x2=\"418\" y2=\"206\" class=\"ln\" marker-end=\"url(#ae)\"></line><rect x=\"40\" y=\"234\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"190.0\" y=\"257.0\" text-anchor=\"middle\" class=\"\">Measured service</text><rect x=\"420\" y=\"234\" width=\"300\" height=\"36\" rx=\"8\" class=\"bx\"></rect><text x=\"570.0\" y=\"257.0\" text-anchor=\"middle\" class=\"\">Usage-based cost</text><line x1=\"342\" y1=\"252\" x2=\"418\" y2=\"252\" class=\"ln\" marker-end=\"url(#ae)\"></line></svg>"}
+        ]
+        },
+        "\n",
+        {"tag":"p","attrs":{"class":"cap-p"},"children":[{"tag":"em","text":"Figure: Characteristics vs benefits"}]},
+        "\n",
+        {"tag":"h2","text":"7.5 Exam-ready answers"},
+        "\n",
+        {"tag":"h3","text":"1-mark question"},
+        "\n",
+        {"tag":"p","children":[{"tag":"strong","text":"Q. Name any two characteristics of Cloud Computing."}]},
+        "\n",
+        {"tag":"ol","children":[{"tag":"li","text":"On-Demand Self-Service."},{"tag":"li","text":"Resource Pooling."}]},
+        "\n",
+        {"tag":"h3","text":"5-mark question"},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Q. Explain the five essential characteristics of Cloud Computing."},
+          {"tag":"br"},
+          "According to NIST, cloud computing has five essential characteristics:"
+        ]
+        },
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"On-Demand Self-Service:"},
+            " users obtain resources whenever required without contacting the provider."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Broad Network Access:"},
+            " services are accessed through devices such as laptops, mobiles and tablets."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Resource Pooling:"},
+            " resources are shared among multiple customers according to their requirements."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Rapid Elasticity:"},
+            " resources are quickly increased or decreased according to demand."
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Measured Service:"},
+            " resource usage is monitored and measured for transparency and billing."
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"p","text":"These characteristics make cloud computing flexible, accessible and efficient."},
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"15-mark preparation:"},
+          " understand the five characteristics with definitions, examples and a diagram. A separate lengthy 15-mark answer is not needed unless your teacher emphasizes it."
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"YouTube videos (Hindi / Hinglish, top 3)"},
+        "\n",
+        {
+          "tag": "ol",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Easy Engineering Classes: Characteristics of Cloud Computing."},
+            " Best for MCA exams. On-demand service, resource pooling, elasticity and measured service. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=jIgL8oD0rhU","target":"_blank","rel":"noopener"},"text":"Watch video"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"CS & IT Engineering Gyan: Characteristics of Cloud Computing."},
+            " Easy explanation with simple examples. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=pb6Fq-lVYWc","target":"_blank","rel":"noopener"},"text":"Watch video"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"strong","text":"Ankit Sir Ki Class: Five NIST Characteristics."},
+            " Focused on the five essential NIST characteristics. ",
+            {"tag":"a","attrs":{"href":"https://www.youtube.com/watch?v=_SH5i80NZcc","target":"_blank","rel":"noopener"},"text":"Watch video"}
+          ]
+          }
+        ]
+        },
+        "\n",
+        {"tag":"h2","text":"Sources"},
+        "\n",
+        {
+          "tag": "ul",
+          "children": [
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.geeksforgeeks.org/cloud-computing/characteristics-of-cloud-computing/","target":"_blank","rel":"noopener"},"text":"GeeksforGeeks: Characteristics of Cloud Computing"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://www.tutorialspoint.com/cloud_computing/cloud_computing_characteristics.htm","target":"_blank","rel":"noopener"},"text":"TutorialsPoint: Cloud Computing Characteristics"}
+          ]
+          },
+          {
+            "tag": "li",
+            "children": [
+            {"tag":"a","attrs":{"href":"https://csrc.nist.gov/pubs/sp/800/145/final","target":"_blank","rel":"noopener"},"text":"NIST: The NIST Definition of Cloud Computing (SP 800-145)"}
+          ]
+          }
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n"
+    ]
+    },
+    "\n\n\n"
+  ]
+}
+
