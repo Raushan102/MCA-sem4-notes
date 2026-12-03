@@ -25,9 +25,9 @@ const scrollTo_=id=>document.getElementById(id)?.scrollIntoView({behavior:'smoot
 const spin={type:'spring',stiffness:260,damping:16};   // the diamond logo turns a quarter on hover
 
 // the background video eases in, then breathes very slowly
-const Bg=()=>{const v=useRef();useEffect(()=>{const el=v.current,f=()=>{if(el)el.playbackRate=.4};f();el?.addEventListener("loadedmetadata",f);el?.addEventListener("play",f);
+const Bg=({reading})=>{const v=useRef();useEffect(()=>{const el=v.current,f=()=>{if(el)el.playbackRate=.4};f();el?.addEventListener("loadedmetadata",f);el?.addEventListener("play",f);
   const ctx=reducedMotion()?null:gsap.context(()=>{gsap.fromTo(el,{scale:1.16},{scale:1,duration:2.8,ease:'power2.out'});gsap.to(el,{scale:1.05,duration:16,ease:'sine.inOut',repeat:-1,yoyo:true,delay:2.8})});
-  return()=>{ctx?.revert();el?.removeEventListener("loadedmetadata",f);el?.removeEventListener("play",f)}},[]);return<div className="bg"><video ref={v} src="/hero.mp4" autoPlay loop muted playsInline/></div>};
+  return()=>{ctx?.revert();el?.removeEventListener("loadedmetadata",f);el?.removeEventListener("play",f)}},[]);return<div className={'bg'+(reading?' reading':'')} aria-hidden="true"><video ref={v} src="/hero.mp4" autoPlay loop muted playsInline/></div>};
 
 function Palette({onClose}){const[q,setQ]=useState(''),[res,setRes]=useState([]);
   useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
@@ -150,13 +150,17 @@ function TopicTree({s,k,act,onPick}){const units=ready(s).filter(u=>u.topics?.le
   items=[...units.map(u=>({label:`Unit ${ROMAN[u.n-1]} · ${u.title}`,children:u.topics.map(t=>({value:u.key+'/'+t.id,label:t.title.replace(/^(Topic\s*)?\d+[.:]?\s*/i,''),icon:<i className={'dot '+t.priority} style={{margin:0,width:8,height:8}}/>}))})),
    ...(s.extras||[]).map(e=>({label:e.title,value:'x/'+e.key}))],
   cur=units.findIndex(u=>u.key===k),first=units[cur]?.topics?.[0];
-  return<BranchedMenu key={s.slug+k} items={items} width={310} rowHeight={34} indent={34} fontSize={13} color="#ffffff" accentColor="#FFD21F" lineColor="#8c8c94"
+  return<BranchedMenu key={s.slug+k} items={items} width={310} rowHeight={34} indent={34} fontSize={14} color="#ffffff" accentColor="#FFD21F" lineColor="#8c8c94"
    defaultOpen={cur>=0?cur:-1} defaultActive={cur>=0?k+'/'+(act||first?.id):''} active={act&&cur>=0?k+'/'+act:undefined} onSelect={(v)=>{const[a,b]=v.split('/');onPick(a==='x'?{extra:b}:{unit:a,topic:b})}}/>}
 
 const useWide=()=>{const q='(min-width:1200px)',[w,set]=useState(()=>matchMedia(q).matches);useEffect(()=>{const m=matchMedia(q),f=()=>set(m.matches);m.addEventListener('change',f);return()=>m.removeEventListener('change',f)},[]);return w};
 
-function Reader({s,k,topic,done,setDone}){const api=useRef(),[act,setAct]=useState(null),wide=useWide(),[tree,setTree]=useState(()=>innerWidth>=1200),all=[...ready(s),...s.extras||[]],i=all.findIndex(u=>u.key===k),u=all[i],id=s.slug+'/'+k,
-  {scrollYProgress}=useScroll(),prog=useSpring(scrollYProgress,{stiffness:180,damping:30,restDelta:.001});
+function Reader({s,k,topic,done,setDone}){const api=useRef(),toolbar=useRef(),[toolbarHeight,setToolbarHeight]=useState(64),[act,setAct]=useState(null),wide=useWide(),[tree,setTree]=useState(()=>innerWidth>=1200),all=[...ready(s),...s.extras||[]],i=all.findIndex(u=>u.key===k),u=all[i],id=s.slug+'/'+k,
+  {scrollY,scrollYProgress}=useScroll(),readerScroll=useTransform(scrollY,y=>y+'px'),prog=useSpring(scrollYProgress,{stiffness:180,damping:30,restDelta:.001});
+  // Clip only the scrolled note under the transparent toolbar, not the video.
+  // Measure wrapping on tablet too, so the two sets of text never overlap.
+  useEffect(()=>{const el=toolbar.current;if(!el)return;const measure=()=>setToolbarHeight(el.offsetHeight);measure();
+    const observer=new ResizeObserver(measure);observer.observe(el);return()=>observer.disconnect()},[u?.key]);
   useEffect(()=>{setAct(null);const f=()=>{const R=api.current&&api.current.root;if(R&&u&&u.topics){let a=null;for(const t of u.topics){const el=R.getElementById(t.id);if(el&&el.getBoundingClientRect().top<170)a=t.id}setAct(a)}};addEventListener('scroll',f);return()=>removeEventListener('scroll',f)},[k]);
   useEffect(()=>{setTree(wide)},[wide]);
   useEffect(()=>{if(!tree||wide)return;const k=e=>e.key==='Escape'&&setTree(false);addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[tree,wide]);
@@ -164,7 +168,7 @@ function Reader({s,k,topic,done,setDone}){const api=useRef(),[act,setAct]=useSta
   const pick=({unit,topic:t,extra})=>{if(!wide)setTree(false);if(extra)location.hash='#/'+s.slug+'/'+extra;else if(unit===k&&api.current)api.current(t,true);else location.hash='#/'+s.slug+'/'+unit+'/'+t};
   return<>
    <AnimatePresence>{tree&&!wide&&<motion.div className="tscrim" onClick={()=>setTree(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}}/>}</AnimatePresence>
-   <motion.div className={'rtool'+(tree&&wide?' dk':'')+(tree&&!wide?' topics-open':'')} initial={{y:-30,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.6,ease:EASE}}>
+   <motion.div ref={toolbar} className={'rtool'+(tree&&wide?' dk':'')+(tree&&!wide?' topics-open':'')} initial={{y:-30,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.6,ease:EASE}}>
     <Go to="" className="logo"><motion.span className="inline-flex" whileHover={{rotate:90,scale:1.12}} transition={spin}><Diamond/></motion.span></Go><Go to="" className="homebtn">⌂ Home</Go><Go to={s.slug} className="csub">{s.name}</Go><b className="ctitle">{u.n?`Unit ${ROMAN[u.n-1]} · `:''}{u.title}</b><span className="sp"/>
     <motion.button className={'tbtn'+(tree?' on':'')} onClick={()=>setTree(t=>!t)} aria-expanded={tree} whileHover={{y:-1}} whileTap={{scale:.95}}>☰ Topics</motion.button>
     {u.n&&<motion.button className={done.includes(id)?'on':''} onClick={()=>setDone(done.includes(id)?done.filter(x=>x!==id):[...done,id])} whileHover={{y:-1}} whileTap={{scale:.95}}>{done.includes(id)?'✓ Revised':'Mark revised'}</motion.button>}
@@ -172,14 +176,14 @@ function Reader({s,k,topic,done,setDone}){const api=useRef(),[act,setAct]=useSta
    <div className={'rwrap'+(tree&&wide?' dk':'')+(tree&&!wide?' topics-open':'')}>
     <AnimatePresence>{tree&&<motion.aside className={'tree'+(wide?' docked':'')} aria-label="Topics" initial={{x:wide?-40:'-100%',opacity:wide?0:1}} animate={{x:0,opacity:1}} exit={{x:wide?-40:'-100%',opacity:wide?0:1}} transition={{type:'spring',stiffness:300,damping:32}}>
       <div className="treeh"><b>{s.name}</b><button onClick={()=>setTree(false)} aria-label="Close topic tree">×</button></div><div className="tscroll"><TopicTree s={s} k={k} act={act} onPick={pick}/></div></motion.aside>}</AnimatePresence>
-    <div className="rbody"><NoteView key={k} url={noteUrl(s.slug,u)} topic={topic} api={api}/><motion.div className="rfoot" initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true}} transition={{duration:.8}}>Designed &amp; developed by <b>{AUTHOR}</b></motion.div></div></div>
+    <motion.div className="rbody" style={{'--reader-scroll':readerScroll,'--reader-toolbar':(toolbarHeight+8)+'px'}}><NoteView key={k} url={noteUrl(s.slug,u)} topic={topic} api={api}/><motion.div className="rfoot" initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true}} transition={{duration:.8}}>Designed &amp; developed by <b>{AUTHOR}</b></motion.div></motion.div></div>
    <AnimatePresence>{!tree&&<motion.button className="tfab" onClick={()=>setTree(true)} initial={{scale:.5,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:.5,opacity:0}} whileHover={{scale:1.07}} whileTap={{scale:.94}} transition={{type:'spring',stiffness:400,damping:24}}>☰ Topics</motion.button>}</AnimatePresence></>}
 
 export default function App(){const r=useRoute(),[subjects,setSubjects]=useState(null),[done,setDone]=useLocal('done',[]),[pal,setPal]=useState(false);
   useEffect(()=>{fetch(API_SUBJECTS).then(x=>x.json()).then(setSubjects)},[]);
   useEffect(()=>{const k=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setPal(true)}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const s=subjects?.find(x=>x.slug===r[0]),reading=s&&r[1];
-  return<MotionConfig reducedMotion="user"><Bg/><CursorGlow show={!reading}/><ScrollProgress show={!reading}/>
+  return<MotionConfig reducedMotion="user"><Bg reading={Boolean(reading)}/><CursorGlow show={!reading}/><ScrollProgress show={!reading}/>
    <AnimatePresence>{pal&&<Palette onClose={()=>setPal(false)}/>}</AnimatePresence>
    {!subjects?<div className="paper"><motion.div className="sub" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.4}}>Loading…</motion.div></div>
     :<AnimatePresence mode="wait" initial={false}>{reading
