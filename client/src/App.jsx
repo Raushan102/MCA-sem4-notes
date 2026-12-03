@@ -25,9 +25,9 @@ const scrollTo_=id=>document.getElementById(id)?.scrollIntoView({behavior:'smoot
 const spin={type:'spring',stiffness:260,damping:16};   // the diamond logo turns a quarter on hover
 
 // the background video eases in, then breathes very slowly
-const Bg=({reading})=>{const v=useRef();useEffect(()=>{const el=v.current,f=()=>{if(el)el.playbackRate=.4};f();el?.addEventListener("loadedmetadata",f);el?.addEventListener("play",f);
+const Bg=({mode='home'})=>{const v=useRef();useEffect(()=>{const el=v.current,f=()=>{if(el)el.playbackRate=.4};f();el?.addEventListener("loadedmetadata",f);el?.addEventListener("play",f);
   const ctx=reducedMotion()?null:gsap.context(()=>{gsap.fromTo(el,{scale:1.16},{scale:1,duration:2.8,ease:'power2.out'});gsap.to(el,{scale:1.05,duration:16,ease:'sine.inOut',repeat:-1,yoyo:true,delay:2.8})});
-  return()=>{ctx?.revert();el?.removeEventListener("loadedmetadata",f);el?.removeEventListener("play",f)}},[]);return<div className={'bg'+(reading?' reading':'')} aria-hidden="true"><video ref={v} src="/hero.mp4" autoPlay loop muted playsInline/></div>};
+  return()=>{ctx?.revert();el?.removeEventListener("loadedmetadata",f);el?.removeEventListener("play",f)}},[]);return<div className={'bg '+mode} aria-hidden="true"><video ref={v} src="/hero.mp4" autoPlay loop muted playsInline/></div>};
 
 function Palette({onClose}){const[q,setQ]=useState(''),[res,setRes]=useState([]);
   useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
@@ -66,10 +66,10 @@ const Nav=({subjects,open})=>{const[m,setM]=useState(null),[mob,setMob]=useState
      {n.to!==undefined?<Go to={n.to} onClick={()=>setMob(false)} className="block text-white text-base font-medium">{n.label}</Go>:<button onClick={()=>n.sec?sec(n.sec):null} className="block text-white text-base font-medium">{n.label}</button>}
      {n.list&&<ul className="mt-2 ml-4 flex flex-col gap-2">{n.list.map(l=><li key={l.to}><Go to={l.to} onClick={()=>setMob(false)} className="block text-white/70 hover:text-white text-sm">{l.label}</Go></li>)}</ul>}</li>)}</ul>
     <div className="mt-5 pt-5 border-t border-white/10 flex items-center gap-4"><button onClick={()=>{setMob(false);open()}} className="text-white/90 text-sm font-medium">Search</button>{first&&<Go to={first.slug} onClick={()=>setMob(false)} className="bg-[#2C221C] rounded-none px-5 py-2 text-white text-sm font-medium">Open notes</Go>}</div></div></motion.div>}</AnimatePresence></nav>};
-const Foot=({subjects})=><motion.footer className="foot" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.9,ease:EASE}}><div className="fcols"><div><b className="fb">{BRAND}</b><p>Exam-priority notes for MCA Semester IV, Ranchi University.</p></div>
+const Foot=({subjects})=><motion.footer className="foot" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.9,ease:EASE}}><div className="fcols"><div><b className="fb">{BRAND}</b><p>Study notes and learning resources, collected by {AUTHOR}. A personal space to learn, explore, and revisit.</p></div>
   <div><h5>Subjects</h5>{subjects?.map(s=><Go key={s.slug} to={s.slug}>{s.name}</Go>)}</div>
   <div><h5>Resources</h5>{subjects?.flatMap(s=>(s.extras||[]).map(e=><Go key={s.slug+e.key} to={s.slug+'/'+e.key}>{e.title}</Go>))}</div></div>
-  <div className="fbar"><span>Designed &amp; developed by <b>{AUTHOR}</b></span><span>© {new Date().getFullYear()} · MCA Semester IV</span></div></motion.footer>;
+  <div className="fbar"><span>Designed &amp; developed by <b>{AUTHOR}</b></span><span>© {new Date().getFullYear()} · {AUTHOR}’s notes</span></div></motion.footer>;
 
 // a subject card on the home page: tilts towards the pointer, lifts on hover, its progress bar fills when seen
 function SubjectCard({s,i,done}){const ok=ready(s),d=ok.filter(u=>done.includes(s.slug+'/'+u.key)).length,pct=ok.length?Math.round(100*d/ok.length):0,{ref,tilt,glare}=useTilt();
@@ -81,7 +81,7 @@ function SubjectCard({s,i,done}){const ok=ready(s),d=ok.filter(u=>done.includes(
     <div className="meta">{pct}% revised</div><span className="go">Open notes →</span></MGo>}
 
 function Home({subjects,done,open}){const first=subjects[0],topics=subjects.flatMap(allTopics),units=subjects.flatMap(ready).length,
-  how=[['Search everything','Find any topic across the full text of all notes.',open,'Try search'],['Spot the red topics','Red marks topics asked directly in past papers. Start there.',null,'Open notes',first.slug],['Track revision','Mark each unit as revised and watch your progress grow.',()=>scrollTo_('subjects'),'See progress']];
+  how=[['Search my notes','Find a topic across my collection of study notes.',open,'Try search'],['Spot the red topics','Red marks topics asked directly in past papers. Start there.',null,'Open notes',first.slug],['Track revision','Mark each unit as revised and watch your progress grow.',()=>scrollTo_('subjects'),'See progress']];
   // the hero intro: the headline flips up line by line, then the lead, the buttons and the counters
   const hero=useGsap(()=>{if(reducedMotion())return;
     gsap.set('h1',{transformPerspective:900});
@@ -95,15 +95,15 @@ function Home({subjects,done,open}){const first=subjects[0],topics=subjects.flat
   const{scrollYProgress}=useScroll({target:hero,offset:['start start','end start']}),calm=useReducedMotion(),
     y=useTransform(scrollYProgress,[0,1],[0,-90]);
   return<><section className="hero" ref={hero}><motion.div className="hero-in" style={calm?undefined:{y}}>
-    <div className="eyebrow"><span>MCA Semester IV · Ranchi University</span></div>
-    <h1><span className="ln"><span>Revise</span></span><span className="ln"><span><em>what matters.</em></span></span></h1>
-    <p className="lead">Exam-priority notes for every subject, colour-coded so you always know where to start.</p>
-    <div className="cta"><Magnetic><Go to={first.slug} className="btn">Open notes →</Go></Magnetic><Magnetic><button className="btn" onClick={open}>Search topics <kbd>Ctrl K</kbd></button></Magnetic></div>
+    <div className="eyebrow"><span>My notes. My learning journey.</span></div>
+    <h1><span className="ln"><span>Welcome to</span></span>{' '}<span className="ln"><span><em>{AUTHOR}’s</em></span></span>{' '}<span className="ln"><span>notes.</span></span></h1>
+    <p className="lead">All my study notes and learning resources, together in one place. Explore a subject, find a topic, and learn at your own pace.</p>
+    <div className="cta"><Magnetic><button className="btn" onClick={()=>scrollTo_('subjects')}>Explore my notes →</button></Magnetic><Magnetic><button className="btn" onClick={open}>Search topics <kbd>Ctrl K</kbd></button></Magnetic></div>
     <div className="strip">{[[topics.length,'topics'],[units,'units'],[subjects.length,'subjects']].map(([n,l])=><div key={l}><b><Counter value={n}/></b><span>{l}</span></div>)}</div>
    </motion.div></section>
   <section className="sec" id="how"><motion.div className="lab" initial={{opacity:0,x:-24}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.5}} transition={{duration:.7,ease:EASE}}><motion.i initial={{rotate:-90,scale:.5}} whileInView={{rotate:0,scale:1}} viewport={{once:true,amount:.5}} transition={{type:'spring',stiffness:260,damping:17,delay:.15}}>01</motion.i>How to use</motion.div>
    <InView className="g3" each={.12}>{how.map(([t,d,fn,l,to],i)=><motion.div key={i} className="how" variants={rise} whileHover={{y:-6}}><span className="stepn">0{i+1}</span><h4>{t}</h4><p>{d}</p>{fn?<button onClick={fn}>{l} →</button>:<Go to={to}>{l} →</Go>}</motion.div>)}</InView></section>
-  <section className="sec" id="subjects"><motion.div className="lab" initial={{opacity:0,x:-24}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.5}} transition={{duration:.7,ease:EASE}}><motion.i initial={{rotate:-90,scale:.5}} whileInView={{rotate:0,scale:1}} viewport={{once:true,amount:.5}} transition={{type:'spring',stiffness:260,damping:17,delay:.15}}>02</motion.i>Subjects</motion.div>
+  <section className="sec" id="subjects"><motion.div className="lab" initial={{opacity:0,x:-24}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.5}} transition={{duration:.7,ease:EASE}}><motion.i initial={{rotate:-90,scale:.5}} whileInView={{rotate:0,scale:1}} viewport={{once:true,amount:.5}} transition={{type:'spring',stiffness:260,damping:17,delay:.15}}>02</motion.i>Explore my notes</motion.div>
    <InView className="g3" each={.1}>{subjects.map((s,i)=><SubjectCard key={s.slug} s={s} i={i} done={done}/>)}</InView></section></>}
 
 const rowV={hidden:{opacity:0,y:28},visible:{opacity:1,y:0,transition:{duration:.7,ease:EASE,staggerChildren:.028,delayChildren:.12}}},   // a unit row, then its topic chips one by one
@@ -183,7 +183,7 @@ export default function App(){const r=useRoute(),[subjects,setSubjects]=useState
   useEffect(()=>{fetch(API_SUBJECTS).then(x=>x.json()).then(setSubjects)},[]);
   useEffect(()=>{const k=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setPal(true)}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   const s=subjects?.find(x=>x.slug===r[0]),reading=s&&r[1];
-  return<MotionConfig reducedMotion="user"><Bg reading={Boolean(reading)}/><CursorGlow show={!reading}/><ScrollProgress show={!reading}/>
+  return<MotionConfig reducedMotion="user"><Bg mode={reading?'reading':s?'subject':'home'}/><CursorGlow show={!reading}/><ScrollProgress show={!reading}/>
    <AnimatePresence>{pal&&<Palette onClose={()=>setPal(false)}/>}</AnimatePresence>
    {!subjects?<div className="paper"><motion.div className="sub" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.4}}>Loading…</motion.div></div>
     :<AnimatePresence mode="wait" initial={false}>{reading

@@ -5,11 +5,12 @@
 body{margin:0;font:15px/1.65 var(--font);color:#fff;background:transparent;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
 kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:0;background:rgba(255,255,255,.18)}
-/* Tint the scene, not the notes: flowers stay sharp and visible without
-   competing with the words. Reading needs a little more contrast than home. */
+/* Home shows the untouched video. Subject indexes keep the soft tint;
+   actual reading pages add just a little more contrast. No note panel fills. */
 .bg{position:fixed;inset:0;z-index:-1;background:#0b0b0d}.bg video{width:100%;height:100%;object-fit:cover;display:block}
-.bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.36),rgba(4,6,10,.54));opacity:.72;transition:opacity .35s ease}
-.bg.reading:after{opacity:1}
+.bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,10,.36),rgba(4,6,10,.54));opacity:0;transition:opacity .35s ease}
+.bg.subject:after{opacity:.72}
+.bg.reading:after{background:linear-gradient(180deg,rgba(4,6,10,.40),rgba(4,6,10,.58));opacity:1}
 .paper{max-width:1180px;margin:0 auto;padding:0 20px 20px}
 .logo{width:28px;height:28px;display:grid;place-items:center;flex:none}
 .sp{flex:1}
@@ -27,7 +28,7 @@ kbd{font-family:inherit;font-weight:500;font-size:.68rem;padding:1px 6px;border:
 /* the hero content moves as one block when the page scrolls; each headline line rises out of its own mask */
 .hero-in{display:flex;flex-direction:column;align-items:center;width:100%}.ln{display:block;overflow:hidden;padding:.1em .16em .16em;margin:-.1em -.16em -.16em}
 .eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;border:0;background:none;margin-bottom:34px}.nblur{display:inline-block}
-.hero h1{margin:0;font-weight:500;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.02em}
+.hero h1{max-width:100%;margin:0;font-weight:500;font-size:clamp(2rem,6vw,4.8rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .hero h1 em,.title em{font-style:normal;color:var(--acc)}
 .hero p{max-width:480px;margin:28px auto 0;color:#fff;opacity:.9;font-size:clamp(.9rem,1.6vw,1.05rem)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
