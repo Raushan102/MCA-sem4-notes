@@ -32,7 +32,7 @@ function Palette({onClose}){const[q,setQ]=useState(''),[res,setRes]=useState([])
   useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
   useEffect(()=>{if(q.trim().length<2)return setRes([]);const t=setTimeout(()=>search(q).then(setRes),150);return()=>clearTimeout(t)},[q]);
   const state=q.trim().length<2?'empty':res.length?'hits':'none';
-  // the backdrop only dims (its blur stays on while it fades); the box springs in and the results slide in after it
+  // the backdrop only dims; the box springs in and the results slide in after it
   return<motion.div className="scrim" onClick={onClose} initial={{backgroundColor:'rgba(0,0,0,0)'}} animate={{backgroundColor:'rgba(0,0,0,0.6)'}} exit={{backgroundColor:'rgba(0,0,0,0)'}} transition={{duration:.25}}>
    <motion.div className="palette" onClick={e=>e.stopPropagation()} initial={{opacity:0,scale:.94,y:-22}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.96,y:-12}} transition={{type:'spring',stiffness:420,damping:32}}>
     <input autoFocus value={q} onChange={e=>setQ(e.target.value)} placeholder="Search topics, e.g. Bresenham, SLA, hypervisor…"/>
@@ -54,17 +54,17 @@ const Nav=({subjects,open})=>{const[m,setM]=useState(null),[mob,setMob]=useState
     <motion.div className="hidden md:flex items-center gap-6 lg:gap-8" initial="hidden" animate="visible" variants={cascade(.07,.15)}>{items.map(n=><motion.div key={n.label} className="relative" variants={dropIn} onMouseEnter={()=>n.list&&setM(n.label)} onMouseLeave={()=>setM(null)}>
       {n.to!==undefined?<Go to={n.to} className="text-white/90 hover:text-white text-sm font-medium transition-colors">{n.label}</Go>:
       <button onClick={()=>n.sec&&sec(n.sec)} className="flex items-center gap-1 text-white/90 hover:text-white text-sm font-medium transition-colors">{n.label}{n.list&&<ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${m===n.label?'rotate-180':''}`}/>}</button>}
-      <AnimatePresence>{n.list&&m===n.label&&<motion.div className="liquid-glass !absolute top-full left-0 rounded-none py-3 px-2 min-w-[200px] shadow-xl z-30" initial="hidden" animate="visible" exit="exit" variants={menu}>
+      <AnimatePresence>{n.list&&m===n.label&&<motion.div className="bg-[#2C221C] !absolute top-full left-0 rounded-none py-3 px-2 min-w-[200px] shadow-xl z-30" initial="hidden" animate="visible" exit="exit" variants={menu}>
         {n.list.map(l=><MGo key={l.to} href={'#/'+l.to} onClick={()=>setM(null)} className="block px-3 py-2 text-white/80 hover:text-white text-sm rounded-none hover:bg-white/5 transition-colors" variants={menuItem}>{l.label}</MGo>)}
       </motion.div>}</AnimatePresence></motion.div>)}</motion.div></div>
    <motion.div className="hidden md:flex items-center gap-5" initial="hidden" animate="visible" variants={cascade(.07,.3)}>
     <motion.button variants={dropIn} onClick={open} className="text-white/90 hover:text-white text-sm font-medium transition-colors flex items-center gap-2">Search <kbd>Ctrl K</kbd></motion.button>
-    {first&&<MGo variants={dropIn} href={'#/'+first.slug} className="liquid-glass rounded-none px-5 py-2 text-white text-sm font-medium">Open notes</MGo>}</motion.div>
+    {first&&<MGo variants={dropIn} href={'#/'+first.slug} className="bg-[#2C221C] rounded-none px-5 py-2 text-white text-sm font-medium">Open notes</MGo>}</motion.div>
    <button className="md:hidden relative w-8 h-8 text-white" onClick={()=>setMob(o=>!o)} aria-label={mob?'Close menu':'Open menu'}><Menu className={`absolute inset-0 m-auto w-6 h-6 transition-all duration-300 ${mob?'opacity-0 rotate-90 scale-50':'opacity-100 rotate-0 scale-100'}`}/><X className={`absolute inset-0 m-auto w-6 h-6 transition-all duration-300 ${mob?'opacity-100 rotate-0 scale-100':'opacity-0 -rotate-90 scale-50'}`}/></button>
-   <AnimatePresence>{mob&&<motion.div className="md:hidden absolute top-full left-0 right-0 mx-5 sm:mx-6" initial={{opacity:0,y:-16,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-16,scale:.98}} transition={{duration:.28,ease:EASE}}><div className="bg-[#2C221C]/95 backdrop-blur-xl rounded-none p-6"><ul className="flex flex-col gap-4">{items.map(n=><li key={n.label}>
+   <AnimatePresence>{mob&&<motion.div className="md:hidden absolute top-full left-0 right-0 mx-5 sm:mx-6" initial={{opacity:0,y:-16,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-16,scale:.98}} transition={{duration:.28,ease:EASE}}><div className="bg-[#2C221C] rounded-none p-6"><ul className="flex flex-col gap-4">{items.map(n=><li key={n.label}>
      {n.to!==undefined?<Go to={n.to} onClick={()=>setMob(false)} className="block text-white text-base font-medium">{n.label}</Go>:<button onClick={()=>n.sec?sec(n.sec):null} className="block text-white text-base font-medium">{n.label}</button>}
      {n.list&&<ul className="mt-2 ml-4 flex flex-col gap-2">{n.list.map(l=><li key={l.to}><Go to={l.to} onClick={()=>setMob(false)} className="block text-white/70 hover:text-white text-sm">{l.label}</Go></li>)}</ul>}</li>)}</ul>
-    <div className="mt-5 pt-5 border-t border-white/10 flex items-center gap-4"><button onClick={()=>{setMob(false);open()}} className="text-white/90 text-sm font-medium">Search</button>{first&&<Go to={first.slug} onClick={()=>setMob(false)} className="liquid-glass rounded-none px-5 py-2 text-white text-sm font-medium">Open notes</Go>}</div></div></motion.div>}</AnimatePresence></nav>};
+    <div className="mt-5 pt-5 border-t border-white/10 flex items-center gap-4"><button onClick={()=>{setMob(false);open()}} className="text-white/90 text-sm font-medium">Search</button>{first&&<Go to={first.slug} onClick={()=>setMob(false)} className="bg-[#2C221C] rounded-none px-5 py-2 text-white text-sm font-medium">Open notes</Go>}</div></div></motion.div>}</AnimatePresence></nav>};
 const Foot=({subjects})=><motion.footer className="foot" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.9,ease:EASE}}><div className="fcols"><div><b className="fb">{BRAND}</b><p>Exam-priority notes for MCA Semester IV, Ranchi University.</p></div>
   <div><h5>Subjects</h5>{subjects?.map(s=><Go key={s.slug} to={s.slug}>{s.name}</Go>)}</div>
   <div><h5>Resources</h5>{subjects?.flatMap(s=>(s.extras||[]).map(e=><Go key={s.slug+e.key} to={s.slug+'/'+e.key}>{e.title}</Go>))}</div></div>
@@ -90,14 +90,14 @@ function Home({subjects,done,open}){const first=subjects[0],topics=subjects.flat
       .from('.lead',{y:26,opacity:0,duration:.8},'-=.7')
       .from('.cta > *',{y:24,opacity:0,scale:.9,duration:.7,ease:'back.out(1.8)',stagger:.1,clearProps:'opacity'},'-=.6')   // keeps the transform the magnetic effect owns
       .from('.strip > div',{y:30,opacity:0,duration:.8,stagger:.1},'-=.55')});
-  // the hero drifts up as the page scrolls past it (a translation only, so the glass panels keep their blur)
+  // the hero drifts up as the page scrolls past it
   const{scrollYProgress}=useScroll({target:hero,offset:['start start','end start']}),calm=useReducedMotion(),
     y=useTransform(scrollYProgress,[0,1],[0,-90]);
   return<><section className="hero" ref={hero}><motion.div className="hero-in" style={calm?undefined:{y}}>
     <div className="eyebrow"><span>MCA Semester IV · Ranchi University</span></div>
     <h1><span className="ln"><span>Revise</span></span><span className="ln"><span><em>what matters.</em></span></span></h1>
     <p className="lead">Exam-priority notes for every subject, colour-coded so you always know where to start.</p>
-    <div className="cta"><Magnetic><Go to={first.slug} className="btn">Open notes →</Go></Magnetic><Magnetic><button className="btn glass" onClick={open}>Search topics <kbd>Ctrl K</kbd></button></Magnetic></div>
+    <div className="cta"><Magnetic><Go to={first.slug} className="btn">Open notes →</Go></Magnetic><Magnetic><button className="btn" onClick={open}>Search topics <kbd>Ctrl K</kbd></button></Magnetic></div>
     <div className="strip">{[[topics.length,'topics'],[units,'units'],[subjects.length,'subjects']].map(([n,l])=><div key={l}><b><Counter value={n}/></b><span>{l}</span></div>)}</div>
    </motion.div></section>
   <section className="sec" id="how"><motion.div className="lab" initial={{opacity:0,x:-24}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.5}} transition={{duration:.7,ease:EASE}}><motion.i initial={{rotate:-90,scale:.5}} whileInView={{rotate:0,scale:1}} viewport={{once:true,amount:.5}} transition={{type:'spring',stiffness:260,damping:17,delay:.15}}>01</motion.i>How to use</motion.div>
@@ -109,7 +109,7 @@ const rowV={hidden:{opacity:0,y:28},visible:{opacity:1,y:0,transition:{duration:
   chipV={hidden:{opacity:0,y:10},visible:{opacity:1,y:0,transition:{duration:.4,ease:EASE}}};
 function Subject({s,done}){const[f,setF]=useState('all'),all=allTopics(s),c=tally(all);
   return<div className="sub"><motion.div className="head" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7,ease:EASE}}><div className="crumbs"><Go to="">Home</Go> / {s.name}</div>
-    <motion.h1 className="title" initial={{opacity:0,y:16,filter:'blur(10px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{duration:.9,delay:.1,ease:EASE}}>{s.name}</motion.h1>
+    <motion.h1 className="title" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.1,ease:EASE}}>{s.name}</motion.h1>
     <p className="meta">{s.code&&s.code+' · '}{ready(s).length} units ready · {all.length} topics</p><Stack topics={all}/>
     <div className="chips">{[['all','All topics'],['red',`Red · ${c.red}`],['yellow',`Yellow · ${c.yellow}`],['black',`Black · ${c.black}`]].map(([k,l])=><button key={k} className={(f===k?'on ':'')+k} onClick={()=>setF(k)}>{f===k&&<motion.span layoutId="chip" className={'chip-on '+k} transition={{type:'spring',stiffness:420,damping:32}}/>}<span>{l}</span></button>)}</div></motion.div>
   <div className="rows">{s.units.map(u=>{const ts=u.topics.filter(t=>f==='all'||t.priority===f);if(f!=='all'&&!ts.length)return null;const id=s.slug+'/'+u.key;
@@ -120,7 +120,7 @@ function Subject({s,done}){const[f,setF]=useState('all'),all=allTopics(s),c=tall
 
 // A note's page-level selectors (html, body, :root) are scoped to the shadow root it is shown in.
 const scopeCss=css=>css.replace(/:root/g,':host').replace(/(^|[\s,{}])html(?=[\s,{:.\\[])/g,'$1:host').replace(/(^|[\s,{}])body(?=[\s,{:.\\[])/g,'$1.nb-body');
-const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:transparent!important}:host .nb-body,.nb-body.nb-body{background:transparent!important;background-image:none!important;padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
+const NOTE_CSS="*{scrollbar-width:none}*::-webkit-scrollbar{display:none}:host{background:#0b0b0d!important}:host .nb-body,.nb-body.nb-body{background:#fff!important;padding:88px 16px 24px!important}.nb-body.nb-body>.ux-side,.nb-body>.ux-menu,.nb-body>.ux-progress{display:none!important}[id]{scroll-margin-top:84px}";   // notes keep their own original fonts and paper look; only the empty surround shows the video
 // The stylesheets a note's page used to load (its code fonts).
 const loadStylesheets=links=>{for(const href of links||[])if(!document.querySelector(`link[href="${href}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}};
 // In-page links (#topic, #top) scroll instead of reloading; the reader also jumps to the topic in the URL.
