@@ -1,7 +1,7 @@
 // slug, name, code, emoji, units: [key, title, file|null]  (null = notes not added yet)
 module.exports = [
  {slug:'computer-graphics',name:'Computer Graphics',code:'CCMCA403',emoji:'🎨',units:[
-  ['unit-1','Introduction','unit-1.html'],['unit-2','Graphics Hardware and Input Devices','unit-2.html'],['unit-3','Interaction','unit-3.html'],
+  ['unit-1','Introduction','unit-1.json'],['unit-2','Graphics Hardware and Input Devices','unit-2.html'],['unit-3','Interaction','unit-3.html'],
   ['unit-4','Geometrical Transformation','unit-4.html'],['unit-5','3D Transformation','unit-5.html'],
   ['unit-6','Viewing in 3D','unit-6.html'],['unit-7','Achromatic and Coloured Light','unit-7.html'],['unit-8','Visible-Surface Determination','unit-8.html']]},
  {slug:'cloud-computing',name:'Cloud Computing',code:'',emoji:'☁️',units:[

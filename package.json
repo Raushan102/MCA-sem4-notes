@@ -7,10 +7,14 @@
   "build": "npm --prefix client install && npm --prefix client run build",
   "start": "node server/index.js",
   "dev:client": "npm --prefix client run dev",
-  "build:static": "node scripts/export-static.js && npm --prefix client install && npm --prefix client run build:static"
+  "build:static": "node scripts/export-static.js && npm --prefix client install && npm --prefix client run build:static",
+  "verify:note": "node scripts/verify-note.js"
  },
  "dependencies": {
   "express": "^4.19.2",
   "mongoose": "^8.5.0"
+ },
+ "devDependencies": {
+  "jsdom": "^31.0.1"
  }
 }

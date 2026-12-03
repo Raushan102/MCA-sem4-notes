@@ -9,8 +9,9 @@
     "key": "unit-1",
     "n": 1,
     "title": "Introduction",
-    "file": "unit-1.html",
+    "file": "unit-1.json",
     "missing": false,
+    "format": "json",
     "topics": [
      {
       "id": "topic1-start",
