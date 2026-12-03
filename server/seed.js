@@ -1,6 +1,7 @@
 // Reads /content, writes server/data/meta.json and (if MONGODB_URI is set) upserts every note into MongoDB.
 const fs=require('fs'),path=require('path'),subjects=require('./config');
 const txt=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const dec=s=>s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,e)=>{if(e[0]==='#')return String.fromCodePoint(/^#x/i.test(e)?parseInt(e.slice(2),16):+e.slice(1));return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '}[e.toLowerCase()]||m});
 const P={tr:'red',ty:'yellow',tb:'black',tm:'mixed'};
 function topics(h){const out=[];let m;
  const a=/<section id="([^"]+)" class="topic-section tp (\w+)">[\s\S]*?<\/span>([^<]*)<\/span><span class="tprio">/g;   // finished-design notes
@@ -25,6 +26,7 @@ function topics(h){const out=[];let m;
   const priority=P[token]||({red:'red',yellow:'yellow',black:'black',mixed:'mixed',redtopic:'red'}[token])||(marker&&marker[1])||'black';
   out.push({id,title,priority});seen.add(id);
  }
+ if(!out.length){const e=/<h1\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h1>/g;while((m=e.exec(h)))out.push({id:m[1],title:dec(txt(m[2])),priority:'black'})}                                         // notebook notes: every <h1 id="..."> heading is a topic
  out.sort((a,b)=>Number(a.id.replace(/\D/g,''))-Number(b.id.replace(/\D/g,'')));
  return out}
 const read=(s,f)=>fs.readFileSync(path.join(__dirname,'..','content',s,f),'utf8');

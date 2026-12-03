@@ -13,6 +13,10 @@ Express + React (Vite) + optional MongoDB (Mongoose). Notes live in `content/<su
 1. Drop the file in `content/<subject>/` and set its file name in `server/config.js` (replace `null`).
 2. `npm run seed` then restart.
 
+## Python notes
+The `python` subject in `server/config.js` lists one HTML notebook per unit in `content/python/`. Every `<h1 id="...">` heading in a notebook becomes a topic in the sidebar and in search, so give new section headings an `id`.
+The handwritten PDF is a static asset, `client/public/files/python-exceptions-handwritten-notes.pdf`, embedded by the extra page `content/python/handwritten-notes.html`.
+
 ## Deploy (Render / Railway / Fly)
 Build command: `npm install && npm run build && npm run seed`   Start command: `npm start`   Env: MONGODB_URI (optional)
 

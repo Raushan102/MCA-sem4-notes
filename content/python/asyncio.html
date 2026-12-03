@@ -1,0 +1,1790 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Asyncio Notebook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap">
+<style>
+/* Layout: one white ruled notebook sheet on a desk. A 32px baseline grid keeps text on the rules.
+   Deliberately single-theme: white paper in every viewer theme, code blocks in VS Code Dark+ colors. */
+:root {
+  --desk: #dfe4ec;
+  --paper: #ffffff;
+  --rule: #d6e3f5;
+  --margin: #e4868a;
+  --ink: #1d3a8c;
+  --red: #b3261e;
+  --green: #1b6b3a;
+  --hl: rgba(255, 214, 0, 0.45);
+  --edge: rgba(29, 58, 140, 0.35);
+  --shadow: rgba(20, 30, 60, 0.2);
+  --hand: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --display: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --mono: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+  --vs-bg: #1e1e1e;
+  --vs-fg: #d4d4d4;
+  color-scheme: light;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 32px;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sheet {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px 64px 76px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),
+    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  background-size: 44px 128px, 100% 32px;
+  background-repeat: repeat-y, repeat;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);
+  overflow-wrap: break-word;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 4px;
+  border-left: 1px solid var(--margin);
+  border-right: 1px solid var(--margin);
+}
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  .sheet { padding: 64px 12px 64px 50px; }
+  .sheet::before { left: 34px; }
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 64px;
+  color: var(--red);
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  scroll-margin-top: 16px;
+}
+.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }
+h2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }
+h3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }
+
+p { margin: 0 0 32px; }
+hr {
+  height: 32px;
+  margin: 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;
+}
+
+ul, ol { margin: 0 0 32px; }
+ul { list-style: none; padding-left: 34px; }
+ul li { position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -22px; color: var(--red); }
+ol { padding-left: 46px; }
+ol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }
+li > p { margin: 0; }
+
+strong {
+  font-weight: 600;
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* inline code and code blocks: Fira Code in VS Code Dark+ colors */
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  line-height: 0;
+  color: #9cdcfe;
+  background: var(--vs-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+pre {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: var(--vs-bg);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+  line-height: 32px;
+  color: var(--vs-fg);
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+}
+pre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }
+pre .k  { color: #569cd6; }
+pre .kc { color: #c586c0; }
+pre .f  { color: #dcdcaa; }
+pre .t  { color: #4ec9b0; }
+pre .v  { color: #9cdcfe; }
+pre .ct { color: #4fc1ff; }
+pre .s  { color: #ce9178; }
+pre .n  { color: #b5cea8; }
+pre .c  { color: #6a9955; }
+
+.tw { margin: 0 0 32px; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.tw.wide table { min-width: 640px; }
+th, td {
+  padding: 0 14px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 32px;
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+th {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--hl);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);
+}
+th:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+td:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+
+.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }
+.toc li { break-inside: avoid; }
+.toc li::before { content: none; }
+.toc a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;
+}
+.toc a:hover { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+</style>
+
+<main class="sheet">
+<h1>Python Asynchronous Programming — Complete Notes</h1>
+<p><strong>Topic:</strong> Understanding Asyncio, Coroutines, Event Loops, Concurrency and Practical Methods</p>
+<hr /><nav class="toc" aria-label="Contents"><h2>Contents</h2><ul><li><a href="#sec-1">1. Introduction to Asynchronous Programming</a></li><li><a href="#sec-2">2. Synchronous vs Asynchronous Execution</a></li><li><a href="#sec-3">3. How Python Executes an Async Function</a></li><li><a href="#sec-4">4. What Is a Coroutine?</a></li><li><a href="#sec-5">5. What Is the Event Loop?</a></li><li><a href="#sec-6">6. Understanding asyncio.run()</a></li><li><a href="#sec-7">7. Understanding await</a></li><li><a href="#sec-8">8. Understanding asyncio.create_task()</a></li><li><a href="#sec-9">9. Understanding asyncio.gather()</a></li><li><a href="#sec-10">10. Sequential and Concurrent Workflows</a></li><li><a href="#sec-11">11. Blocking vs Non-blocking Operations</a></li><li><a href="#sec-12">12. Why an Async Function Without await Can Still Be Scheduled</a></li><li><a href="#sec-13">13. Understanding asyncio.as_completed()</a></li><li><a href="#sec-14">14. Understanding asyncio.TaskGroup()</a></li><li><a href="#sec-15">15. Understanding asyncio.wait()</a></li><li><a href="#sec-16">16. Understanding asyncio.wait_for()</a></li><li><a href="#sec-17">17. Understanding Task Cancellation</a></li><li><a href="#sec-18">18. Understanding asyncio.Semaphore()</a></li><li><a href="#sec-19">19. Understanding asyncio.Lock()</a></li><li><a href="#sec-20">20. Understanding asyncio.to_thread()</a></li><li><a href="#sec-21">21. Understanding asyncio.Queue()</a></li><li><a href="#sec-22">22. Async Generators and async for</a></li><li><a href="#sec-23">23. Asyncio Exception Handling</a></li><li><a href="#sec-24">24. Asyncio vs Multithreading vs Multiprocessing</a></li><li><a href="#sec-25">25. Concurrency vs Parallelism</a></li><li><a href="#sec-26">26. Important Asyncio Methods — Quick Reference</a></li><li><a href="#sec-27">27. Common Mistakes in Asyncio</a></li><li><a href="#sec-28">28. Interview Questions</a></li><li><a href="#sec-29">29. Final Summary — The Complete Execution Model</a></li></ul></nav><hr />
+<h1 id="sec-1">1. Introduction to Asynchronous Programming</h1>
+<h2>What is asynchronous programming?</h2>
+<p>Asynchronous programming is a programming approach that allows an application to manage multiple operations without unnecessarily blocking its execution thread while waiting for slow operations to finish.</p>
+<p>It is especially useful for I/O-bound operations, such as:</p>
+<ul>
+<li>Database queries</li>
+<li>API requests</li>
+<li>Downloading files</li>
+<li>Reading and writing files</li>
+<li>WebSocket connections</li>
+<li>Network communication</li>
+</ul>
+<h3>Why do we need asynchronous programming?</h3>
+<p>Imagine a backend application that needs to fetch information from three different APIs.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch user information</td>
+<td>3 seconds</td>
+</tr>
+<tr>
+<td>Fetch payment information</td>
+<td>4 seconds</td>
+</tr>
+<tr>
+<td>Fetch order information</td>
+<td>2 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>In ordinary sequential execution:</p>
+<pre><code><span class="v">user</span> = <span class="f">fetch_user</span>()
+<span class="v">payment</span> = <span class="f">fetch_payment</span>()
+<span class="v">orders</span> = <span class="f">fetch_orders</span>()
+
+</code></pre>
+<p>The application waits for each operation to finish before starting the next one.</p>
+<p>Total time:</p>
+<p><code>3 + 4 + 2 = 9 seconds</code></p>
+<p>With asynchronous execution, independent operations can make progress concurrently.</p>
+<p>Approximate total time:</p>
+<p><code>max(3, 4, 2) = 4 seconds</code></p>
+<p><strong>Main idea:</strong> Asynchronous programming uses waiting time efficiently instead of keeping an application thread blocked during I/O operations.</p>
+<p>It does not necessarily keep the CPU busy. The CPU may still be idle while external systems process requests.</p>
+<hr />
+<h1 id="sec-2">2. Synchronous vs Asynchronous Execution</h1>
+<h2>Synchronous execution</h2>
+<p>Synchronous execution means operations execute in sequence.</p>
+<pre><code><span class="kc">import</span> <span class="t">time</span>
+
+<span class="k">def</span> <span class="f">task_a</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task A started</span><span class="s">"</span>)
+    <span class="t">time</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task A completed</span><span class="s">"</span>)
+
+<span class="k">def</span> <span class="f">task_b</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task B started</span><span class="s">"</span>)
+    <span class="t">time</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task B completed</span><span class="s">"</span>)
+
+<span class="f">task_a</span>()
+<span class="f">task_b</span>()
+
+</code></pre>
+<p>Execution:</p>
+<ol>
+<li>Task A starts.</li>
+<li>Python waits for three seconds.</li>
+<li>Task A finishes.</li>
+<li>Task B starts.</li>
+<li>Python waits for two seconds.</li>
+<li>Task B finishes.</li>
+</ol>
+<p>Total time: approximately 5 seconds.</p>
+<h2>Asynchronous execution</h2>
+<p>Asynchronous execution allows a coroutine to suspend during an operation and give the event loop an opportunity to run other scheduled tasks.</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">task_a</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task A started</span><span class="s">"</span>)
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task A completed</span><span class="s">"</span>)
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">task_b</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task B started</span><span class="s">"</span>)
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Task B completed</span><span class="s">"</span>)
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        <span class="f">task_a</span>(),
+        <span class="f">task_b</span>()
+    )
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Total time: approximately 3 seconds.</p>
+<p>Why?</p>
+<p>Both operations can progress concurrently. When one coroutine suspends, the event loop can execute another ready coroutine.</p>
+<hr />
+<h1 id="sec-3">3. How Python Executes an Async Function</h1>
+<p>This is one of the most important concepts in asyncio.</p>
+<h2>3.1 Normal Python function</h2>
+<pre><code><span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Fetching user</span><span class="s">"</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="v">result</span> = <span class="f">fetch_user</span>()
+<span class="f">print</span>(<span class="v">result</span>)
+
+</code></pre>
+<p>When we call a normal function:</p>
+<ol>
+<li>Python enters the function.</li>
+<li>Executes its body.</li>
+<li>Returns the result.</li>
+</ol>
+<p>The function executes immediately when called.</p>
+<h2>3.2 Asynchronous Python function</h2>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Fetching user</span><span class="s">"</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="v">result</span> = <span class="f">fetch_user</span>()
+
+<span class="f">print</span>(<span class="v">result</span>)
+
+</code></pre>
+<p>The output will look similar to:</p>
+<pre><code>&lt;coroutine object fetch_user at ...&gt;
+</code></pre>
+<p>Why?</p>
+<p>Calling an <code>async def</code> function creates a <strong>coroutine object</strong>. It does not immediately execute the function body.</p>
+<p>A coroutine object represents asynchronous work that can be awaited or scheduled.</p>
+<h3>Important distinction</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What happens?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def function()</code></td>
+<td>Defines a normal function</td>
+</tr>
+<tr>
+<td><code>async def function()</code></td>
+<td>Defines a coroutine function</td>
+</tr>
+<tr>
+<td><code>function()</code></td>
+<td>Executes a normal function</td>
+</tr>
+<tr>
+<td><code>async_function()</code></td>
+<td>Creates a coroutine object</td>
+</tr>
+<tr>
+<td><code>await async_function()</code></td>
+<td>Awaits its execution</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="sec-4">4. What Is a Coroutine?</h1>
+<p>A coroutine is a special object representing an asynchronous computation.</p>
+<p>It can:</p>
+<ul>
+<li>Start executing.</li>
+<li>Suspend at an asynchronous suspension point.</li>
+<li>Give control back to the event loop.</li>
+<li>Resume later.</li>
+<li>Return a result.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Fetching user</span><span class="s">"</span>)
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+    <span class="f">print</span>(<span class="s">"</span><span class="s">User fetched</span><span class="s">"</span>)
+
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+</code></pre>
+<p>When this function reaches <code>await asyncio.sleep(2)</code>, it can suspend while the timer is pending.</p>
+<p>The event loop can use that time to execute other scheduled tasks.</p>
+<p><strong>Remember:</strong> A coroutine does not automatically execute concurrently just because it was defined using <code>async def</code>.</p>
+<hr />
+<h1 id="sec-5">5. What Is the Event Loop?</h1>
+<p>The event loop is the central component of asyncio.</p>
+<p>Its responsibility is to manage asynchronous tasks and resume coroutines when their awaited operations become ready.</p>
+<p>Think of the event loop as a manager responsible for several jobs.</p>
+<p>Suppose there are three tasks:</p>
+<ul>
+<li>Task A is waiting for a database response.</li>
+<li>Task B is waiting for an API response.</li>
+<li>Task C is ready to execute.</li>
+</ul>
+<p>The event loop can execute Task C instead of leaving the application thread blocked while A and B wait.</p>
+<h3>Basic execution flow</h3>
+<pre><code>async def function
+       |
+       v
+Calling the function
+       |
+       v
+Coroutine object created
+       |
+       v
+Event loop executes coroutine
+       |
+       v
+Coroutine reaches await
+       |
+       v
+Coroutine suspends
+       |
+       v
+Event loop executes other ready tasks
+       |
+       v
+Original coroutine resumes
+       |
+       v
+Coroutine completes
+</code></pre>
+<h3>How do we start the event loop?</h3>
+<p>We use:</p>
+<pre><code><span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<hr />
+<h1 id="sec-6">6. Understanding asyncio.run()</h1>
+<h3>Method: <code>asyncio.run(coro)</code></h3>
+<p>Purpose: Execute a top-level coroutine by creating and managing an event loop.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Main started</span><span class="s">"</span>)
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Main completed</span><span class="s">"</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>What happens?</p>
+<ol>
+<li><code>main()</code> creates a coroutine object.</li>
+<li><code>asyncio.run()</code> creates and manages an event loop.</li>
+<li>The event loop executes <code>main()</code>.</li>
+<li>The coroutine finishes.</li>
+<li>The event loop is shut down.</li>
+<li><code>asyncio.run()</code> returns.</li>
+</ol>
+<h3>Important</h3>
+<p>Consider:</p>
+<pre><code><span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+<span class="f">print</span>(<span class="s">"</span><span class="s">Program finished</span><span class="s">"</span>)
+
+</code></pre>
+<p><code>print("Program finished")</code> executes only after <code>main()</code> completes.</p>
+<p><code>asyncio.run()</code> is a blocking call from the perspective of the surrounding synchronous program.</p>
+<p>It should generally be used at the entry point of a standalone script, not inside an already-running event loop.</p>
+<hr />
+<h1 id="sec-7">7. Understanding await</h1>
+<p><code>await</code> is used inside an asynchronous function to wait for an awaitable operation.</p>
+<p>Example:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Fetching user</span><span class="s">"</span>)
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+    <span class="f">print</span>(<span class="s">"</span><span class="s">User fetched</span><span class="s">"</span>)
+
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+</code></pre>
+<h3>What happens at await?</h3>
+<ol>
+<li>The coroutine starts executing.</li>
+<li>It reaches <code>await asyncio.sleep(2)</code>.</li>
+<li>The coroutine suspends while the sleep is pending.</li>
+<li>Control returns to the event loop.</li>
+<li>The event loop can execute other ready tasks.</li>
+<li>After two seconds, the original coroutine resumes.</li>
+</ol>
+<h3>Important distinction</h3>
+<p><code>await</code> does not automatically create concurrency.</p>
+<p>Consider:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">user</span> = <span class="kc">await</span> <span class="f">fetch_user</span>()
+
+    <span class="v">profile</span> = <span class="kc">await</span> <span class="f">fetch_profile</span>()
+
+</code></pre>
+<p>These operations are sequential because the second function starts only after the first finishes.</p>
+<p>But:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">user</span>, <span class="v">profile</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        <span class="f">fetch_user</span>(),
+        <span class="f">fetch_profile</span>()
+    )
+
+</code></pre>
+<p>These operations can make progress concurrently.</p>
+<p><strong>Remember:</strong> <code>await</code> means wait for an awaitable, while allowing the event loop to run other work when the awaited operation suspends.</p>
+<p>An awaitable that completes immediately does not necessarily cause a scheduling switch.</p>
+<hr />
+<h1 id="sec-8">8. Understanding asyncio.create_task()</h1>
+<p>This method is used to schedule a coroutine as a Task on the running event loop.</p>
+<h3>Method: <code>asyncio.create_task(coro)</code></h3>
+<ul>
+<li>Argument: A coroutine object.</li>
+<li>Returns: A Task object.</li>
+<li>Purpose: Schedule a coroutine for execution.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">User started</span><span class="s">"</span>)
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="f">print</span>(<span class="s">"</span><span class="s">User completed</span><span class="s">"</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">task</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_user</span>())
+
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Main continues</span><span class="s">"</span>)
+
+    <span class="v">result</span> = <span class="kc">await</span> <span class="v">task</span>
+
+    <span class="f">print</span>(<span class="v">result</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>Important distinction</h3>
+<p><code>create_task()</code> schedules the coroutine.</p>
+<p>It does not mean the task must execute immediately at that exact line. The event loop executes it when it gets an opportunity.</p>
+<h3>Scheduling and waiting are different</h3>
+<pre><code><span class="v">task1</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_user</span>())
+<span class="v">task2</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_profile</span>())
+
+<span class="v">result1</span> = <span class="kc">await</span> <span class="v">task1</span>
+<span class="v">result2</span> = <span class="kc">await</span> <span class="v">task2</span>
+
+</code></pre>
+<p>Both tasks are scheduled before either is awaited.</p>
+<p>Therefore, they can make progress concurrently.</p>
+<p>Even though we await Task 1 first, Task 2 does not have to wait for Task 1 to finish.</p>
+<p>This is one of the most important concepts in asyncio.</p>
+<hr />
+<h1 id="sec-9">9. Understanding asyncio.gather()</h1>
+<p><code>asyncio.gather()</code> is used to coordinate multiple awaitables and collect their results.</p>
+<h3>Method: <code>asyncio.gather(*aws, return_exceptions=False)</code></h3>
+<ul>
+<li><code>*aws</code>: Multiple coroutine objects or other awaitables.</li>
+<li><code>return_exceptions</code>: Controls how exceptions are returned.</li>
+<li>Returns: An awaitable that produces a list of results.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">4</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_friends</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="kc">return</span> [<span class="s">"</span><span class="s">John</span><span class="s">"</span>, <span class="s">"</span><span class="s">Sam</span><span class="s">"</span>]
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">results</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        <span class="f">fetch_user</span>(),
+        <span class="f">fetch_profile</span>(),
+        <span class="f">fetch_friends</span>()
+    )
+
+    <span class="f">print</span>(<span class="v">results</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Approximate execution time: 4 seconds.</p>
+<p>Why?</p>
+<p>The three operations run concurrently, and the slowest takes four seconds.</p>
+<h3>Important: Result ordering</h3>
+<p>Even if the friends request finishes first, the returned results preserve the original argument order.</p>
+<pre><code><span class="v">results</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+    <span class="f">fetch_user</span>(),
+    <span class="f">fetch_profile</span>(),
+    <span class="f">fetch_friends</span>()
+)
+
+</code></pre>
+<p>Result:</p>
+<pre><code>[
+    {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>},
+    {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>},
+    [<span class="s">"</span><span class="s">John</span><span class="s">"</span>, <span class="s">"</span><span class="s">Sam</span><span class="s">"</span>]
+]
+
+</code></pre>
+<h3>gather() vs create_task()</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>gather()</th>
+<th>create_task()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coordinates multiple awaitables</td>
+<td>Schedules an individual coroutine</td>
+</tr>
+<tr>
+<td>Convenient for collecting results</td>
+<td>Useful for independent task management</td>
+</tr>
+<tr>
+<td>Results preserve input order</td>
+<td>Returns a Task object</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: <code>gather()</code> automatically schedules coroutine arguments as Tasks. You do not need to call <code>create_task()</code> for every coroutine when using <code>gather()</code>.</p>
+<hr />
+<h1 id="sec-10">10. Sequential and Concurrent Workflows</h1>
+<p>Real applications often combine sequential and concurrent execution.</p>
+<p>Imagine a dashboard that needs:</p>
+<ol>
+<li>User information.</li>
+<li>Profile picture.</li>
+<li>Friends list.</li>
+</ol>
+<p>The profile picture and friends list both require the user ID.</p>
+<p>Therefore:</p>
+<ul>
+<li>First fetch user information.</li>
+<li>Then fetch profile picture and friends list concurrently.</li>
+<li>Finally merge the results.</li>
+</ul>
+<h3>Complete example</h3>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>, <span class="s">"</span><span class="s">name</span><span class="s">"</span>: <span class="s">"</span><span class="s">Alex</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile_picture</span>(<span class="v">user_id</span>):
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_friends</span>(<span class="v">user_id</span>):
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">4</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">friends</span><span class="s">"</span>: [<span class="s">"</span><span class="s">John</span><span class="s">"</span>, <span class="s">"</span><span class="s">Sam</span><span class="s">"</span>]}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="c"># Step 1: Sequential</span>
+    <span class="v">user</span> = <span class="kc">await</span> <span class="f">fetch_user</span>()
+
+    <span class="c"># Step 2: Concurrent</span>
+    <span class="v">profile</span>, <span class="v">friends</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        <span class="f">fetch_profile_picture</span>(<span class="v">user</span>[<span class="s">"</span><span class="s">id</span><span class="s">"</span>]),
+        <span class="f">fetch_friends</span>(<span class="v">user</span>[<span class="s">"</span><span class="s">id</span><span class="s">"</span>])
+    )
+
+    <span class="c"># Step 3: Merge</span>
+    <span class="v">final_result</span> = {
+        <span class="s">"</span><span class="s">user</span><span class="s">"</span>: <span class="v">user</span>,
+        <span class="s">"</span><span class="s">profile</span><span class="s">"</span>: <span class="v">profile</span>,
+        <span class="s">"</span><span class="s">friends</span><span class="s">"</span>: <span class="v">friends</span>
+    }
+
+    <span class="f">print</span>(<span class="v">final_result</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Total execution time:</p>
+<p><code>2 + max(3, 4) = approximately 6 seconds</code></p>
+<h3>General rule</h3>
+<ul>
+<li>If Task B depends on Task A, execute A first.</li>
+<li>If Tasks C and D are independent, execute them concurrently.</li>
+<li>Merge the results when the required operations finish.</li>
+</ul>
+<p>This is called dependency-based execution.</p>
+<hr />
+<h1 id="sec-11">11. Blocking vs Non-blocking Operations</h1>
+<p>This is another fundamental concept.</p>
+<h2>Blocking operation</h2>
+<p>A blocking operation prevents the current thread from continuing until the operation finishes.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">requests</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>():
+
+    <span class="v">response</span> = <span class="t">requests</span>.<span class="f">get</span>(
+        <span class="s">"</span><span class="s">https://httpbin.org/delay/5</span><span class="s">"</span>
+    )
+
+    <span class="kc">return</span> <span class="v">response</span>.<span class="f">json</span>()
+
+</code></pre>
+<p>Although the function is declared using <code>async def</code>, <code>requests.get()</code> is synchronous.</p>
+<p>It blocks the event-loop thread while waiting for the network response.</p>
+<p>Other coroutines cannot run on that event-loop thread during this blocking operation.</p>
+<h2>Non-blocking asynchronous operation</h2>
+<p>Use an asynchronous HTTP client such as HTTPX.</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+<span class="kc">import</span> <span class="t">httpx</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>(<span class="v">client</span>):
+
+    <span class="v">response</span> = <span class="kc">await</span> <span class="v">client</span>.<span class="f">get</span>(
+        <span class="s">"</span><span class="s">https://httpbin.org/delay/5</span><span class="s">"</span>
+    )
+
+    <span class="kc">return</span> <span class="v">response</span>.<span class="f">json</span>()
+
+</code></pre>
+<p>Here:</p>
+<ul>
+<li><code>client.get()</code> performs an asynchronous HTTP request.</li>
+<li><code>await</code> suspends the coroutine while waiting for network I/O.</li>
+<li>The event loop can run other scheduled tasks.</li>
+</ul>
+<h3>Comparison</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time.sleep(5)</code></td>
+<td>Blocks current thread</td>
+</tr>
+<tr>
+<td><code>await asyncio.sleep(5)</code></td>
+<td>Suspends coroutine</td>
+</tr>
+<tr>
+<td><code>requests.get(url)</code></td>
+<td>Blocking network request</td>
+</tr>
+<tr>
+<td><code>await client.get(url)</code></td>
+<td>Asynchronous network request</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Complete HTTPX example</h3>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+<span class="kc">import</span> <span class="t">httpx</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>(<span class="v">client</span>):
+
+    <span class="v">response</span> = <span class="kc">await</span> <span class="v">client</span>.<span class="f">get</span>(
+        <span class="s">"</span><span class="s">https://httpbin.org/delay/5</span><span class="s">"</span>
+    )
+
+    <span class="v">response</span>.<span class="f">raise_for_status</span>()
+
+    <span class="kc">return</span> <span class="v">response</span>.<span class="f">json</span>()
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile</span>():
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="k">async</span> <span class="kc">with</span> <span class="t">httpx</span>.<span class="t">AsyncClient</span>() <span class="kc">as</span> <span class="v">client</span>:
+
+        <span class="v">user</span>, <span class="v">profile</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+            <span class="f">fetch_user</span>(<span class="v">client</span>),
+            <span class="f">fetch_profile</span>()
+        )
+
+        <span class="f">print</span>(<span class="v">user</span>)
+        <span class="f">print</span>(<span class="v">profile</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>Understand these HTTPX concepts</h3>
+<p><strong><code>httpx.AsyncClient()</code></strong></p>
+<p>Creates an asynchronous HTTP client.</p>
+<p><strong><code>async with</code></strong></p>
+<p>Uses an asynchronous context manager to manage the client's lifecycle and close its resources.</p>
+<p><strong><code>client.get(url)</code></strong></p>
+<p>Performs an HTTP GET request.</p>
+<p><strong><code>await client.get(url)</code></strong></p>
+<p>Waits asynchronously for the HTTP response.</p>
+<p><strong><code>response.raise_for_status()</code></strong></p>
+<p>Raises an HTTP status exception for unsuccessful HTTP status codes.</p>
+<p><strong><code>response.json()</code></strong></p>
+<p>Converts a JSON response body into Python data.</p>
+<hr />
+<h1 id="sec-12">12. Why an Async Function Without await Can Still Be Scheduled</h1>
+<p>Consider:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile</span>():
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Profile started</span><span class="s">"</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+</code></pre>
+<p>This function has no <code>await</code>.</p>
+<p>When scheduled as a Task, it can still execute normally.</p>
+<p>It does not need <code>asyncio.sleep()</code> to be scheduled.</p>
+<p>However, once the event loop starts executing its body, it runs until completion because it has no suspension point.</p>
+<p>Example:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">5</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile</span>():
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">task1</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_user</span>())
+    <span class="v">task2</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_profile</span>())
+
+    <span class="v">user</span> = <span class="kc">await</span> <span class="v">task1</span>
+    <span class="v">profile</span> = <span class="kc">await</span> <span class="v">task2</span>
+
+    <span class="f">print</span>(<span class="v">user</span>, <span class="v">profile</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>The profile task can finish while the user task is sleeping.</p>
+<p>Important distinction:</p>
+<ul>
+<li><code>async def</code> makes a coroutine function.</li>
+<li><code>create_task()</code> schedules its coroutine.</li>
+<li><code>await</code> on a pending asynchronous operation allows cooperative suspension.</li>
+<li>Ordinary synchronous code inside a coroutine runs until it finishes or reaches a suspension point.</li>
+</ul>
+<hr />
+<h1 id="sec-13">13. Understanding asyncio.as_completed()</h1>
+<p>Sometimes we want to process results as soon as each operation finishes.</p>
+<p>For this, we use <code>asyncio.as_completed()</code>.</p>
+<h3>Method: <code>asyncio.as_completed(aws)</code></h3>
+<ul>
+<li>Argument: An iterable of awaitables.</li>
+<li>Purpose: Obtain results in completion order.</li>
+<li>Useful when faster results should be processed without waiting for slower ones.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>(<span class="v">name</span>, <span class="v">delay</span>):
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="v">delay</span>)
+
+    <span class="kc">return</span> <span class="s">f</span><span class="s">"</span><span class="k">{</span><span class="v">name</span><span class="k">}</span><span class="s"> completed</span><span class="s">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">tasks</span> = [
+        <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_data</span>(<span class="s">"</span><span class="s">A</span><span class="s">"</span>, <span class="n">5</span>)),
+        <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_data</span>(<span class="s">"</span><span class="s">B</span><span class="s">"</span>, <span class="n">2</span>)),
+        <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_data</span>(<span class="s">"</span><span class="s">C</span><span class="s">"</span>, <span class="n">3</span>))
+    ]
+
+    <span class="kc">for</span> <span class="v">completed</span> in <span class="t">asyncio</span>.<span class="f">as_completed</span>(<span class="v">tasks</span>):
+
+        <span class="v">result</span> = <span class="kc">await</span> <span class="v">completed</span>
+
+        <span class="f">print</span>(<span class="v">result</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Expected completion order:</p>
+<pre><code>B completed
+C completed
+A completed
+</code></pre>
+<h3>gather() vs as_completed()</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>gather()</th>
+<th>as_completed()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collects all results</td>
+<td>Processes results as they finish</td>
+</tr>
+<tr>
+<td>Preserves input order</td>
+<td>Completion order</td>
+</tr>
+<tr>
+<td>Good for batch operations</td>
+<td>Good for progressive processing</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="sec-14">14. Understanding asyncio.TaskGroup()</h1>
+<p>Python 3.11 introduced TaskGroup.</p>
+<p>It provides structured concurrency: related tasks are managed together.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">id</span><span class="s">"</span>: <span class="n">101</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_orders</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+    <span class="kc">return</span> [<span class="s">"</span><span class="s">Order 1</span><span class="s">"</span>, <span class="s">"</span><span class="s">Order 2</span><span class="s">"</span>]
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="k">async</span> <span class="kc">with</span> <span class="t">asyncio</span>.<span class="t">TaskGroup</span>() <span class="kc">as</span> <span class="v">group</span>:
+
+        <span class="v">user_task</span> = <span class="v">group</span>.<span class="f">create_task</span>(<span class="f">fetch_user</span>())
+
+        <span class="v">orders_task</span> = <span class="v">group</span>.<span class="f">create_task</span>(<span class="f">fetch_orders</span>())
+
+    <span class="f">print</span>(<span class="v">user_task</span>.<span class="f">result</span>())
+    <span class="f">print</span>(<span class="v">orders_task</span>.<span class="f">result</span>())
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>Understand the methods</h3>
+<p><strong><code>asyncio.TaskGroup()</code></strong></p>
+<p>Creates a group for managing related tasks.</p>
+<p><strong><code>group.create_task(coro)</code></strong></p>
+<p>Schedules a coroutine within the group and returns a Task.</p>
+<p><strong><code>task.result()</code></strong></p>
+<p>Returns the completed task's result. It does not wait for completion.</p>
+<p><strong><code>async with</code></strong></p>
+<p>When leaving the block, the TaskGroup waits for its tasks to finish.</p>
+<h3>Error handling</h3>
+<p>If a child task raises an ordinary exception, the TaskGroup normally cancels its remaining tasks and raises an <code>ExceptionGroup</code>.</p>
+<p>Use TaskGroup when related operations should have a shared lifecycle.</p>
+<hr />
+<h1 id="sec-15">15. Understanding asyncio.wait()</h1>
+<p><code>asyncio.wait()</code> allows you to wait for tasks according to a condition.</p>
+<h3>Method</h3>
+<pre><code><span class="v">done</span>, <span class="v">pending</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">wait</span>(
+    <span class="v">tasks</span>,
+    <span class="v">timeout</span>=<span class="n">3</span>
+)
+
+</code></pre>
+<p>Arguments:</p>
+<ul>
+<li><code>tasks</code>: Collection of Tasks or Futures.</li>
+<li><code>timeout</code>: Maximum time to wait.</li>
+<li><code>return_when</code>: Determines when to return.</li>
+</ul>
+<p>It returns two sets:</p>
+<ul>
+<li><code>done</code>: Tasks that have completed.</li>
+<li><code>pending</code>: Tasks that have not completed.</li>
+</ul>
+<h3>Important return_when options</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALL_COMPLETED</code></td>
+<td>Wait for all tasks</td>
+</tr>
+<tr>
+<td><code>FIRST_COMPLETED</code></td>
+<td>Return when any task completes</td>
+</tr>
+<tr>
+<td><code>FIRST_EXCEPTION</code></td>
+<td>Return when a task raises an exception; otherwise wait for all</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>(<span class="v">delay</span>):
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="v">delay</span>)
+    <span class="kc">return</span> <span class="s">"</span><span class="s">Completed</span><span class="s">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">tasks</span> = {
+        <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_data</span>(<span class="n">2</span>)),
+        <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">fetch_data</span>(<span class="n">5</span>))
+    }
+
+    <span class="v">done</span>, <span class="v">pending</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">wait</span>(
+        <span class="v">tasks</span>,
+        <span class="v">timeout</span>=<span class="n">3</span>
+    )
+
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Done:</span><span class="s">"</span>, <span class="f">len</span>(<span class="v">done</span>))
+    <span class="f">print</span>(<span class="s">"</span><span class="s">Pending:</span><span class="s">"</span>, <span class="f">len</span>(<span class="v">pending</span>))
+
+    <span class="kc">for</span> <span class="v">task</span> in <span class="v">pending</span>:
+        <span class="v">task</span>.<span class="f">cancel</span>()
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        *<span class="v">pending</span>,
+        <span class="v">return_exceptions</span>=<span class="k">True</span>
+    )
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Important: <code>asyncio.wait()</code> does not automatically cancel pending tasks when a timeout expires.</p>
+<hr />
+<h1 id="sec-16">16. Understanding asyncio.wait_for()</h1>
+<p>Sometimes an API or database operation takes too long.</p>
+<p>We can use <code>asyncio.wait_for()</code> to apply a timeout.</p>
+<h3>Method: <code>asyncio.wait_for(aw, timeout)</code></h3>
+<ul>
+<li><code>aw</code>: Awaitable operation.</li>
+<li><code>timeout</code>: Maximum allowed time.</li>
+<li>Returns: The operation's result if it completes in time.</li>
+<li>Raises: <code>TimeoutError</code> if the timeout expires.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">payment_api</span>():
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">10</span>)
+
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">status</span><span class="s">"</span>: <span class="s">"</span><span class="s">success</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="kc">try</span>:
+
+        <span class="v">result</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">wait_for</span>(
+            <span class="f">payment_api</span>(),
+            <span class="v">timeout</span>=<span class="n">3</span>
+        )
+
+        <span class="f">print</span>(<span class="v">result</span>)
+
+    <span class="kc">except</span> <span class="t">TimeoutError</span>:
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Payment API took too long</span><span class="s">"</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>The operation is normally cancelled when the timeout expires.</p>
+<p>Real-world use:</p>
+<ul>
+<li>API timeouts</li>
+<li>Database timeouts</li>
+<li>Payment service requests</li>
+<li>External service communication</li>
+</ul>
+<hr />
+<h1 id="sec-17">17. Understanding Task Cancellation</h1>
+<p>Sometimes we need to stop an asynchronous operation.</p>
+<p>For example, a user cancels a download.</p>
+<h3>Method: <code>task.cancel()</code></h3>
+<p>Requests cancellation of a Task.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">download_file</span>():
+
+    <span class="kc">try</span>:
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Download started</span><span class="s">"</span>)
+
+        <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">10</span>)
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Download completed</span><span class="s">"</span>)
+
+    <span class="kc">except</span> <span class="t">asyncio</span>.<span class="t">CancelledError</span>:
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Download cancelled</span><span class="s">"</span>)
+
+        <span class="kc">raise</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">task</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">download_file</span>())
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+    <span class="v">task</span>.<span class="f">cancel</span>()
+
+    <span class="kc">try</span>:
+        <span class="kc">await</span> <span class="v">task</span>
+
+    <span class="kc">except</span> <span class="t">asyncio</span>.<span class="t">CancelledError</span>:
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Task stopped</span><span class="s">"</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>Important</h3>
+<p>Cancellation is cooperative.</p>
+<p><code>task.cancel()</code> requests cancellation; it does not forcibly kill a coroutine.</p>
+<p>The cancellation is normally delivered when the coroutine reaches an appropriate suspension point.</p>
+<p>Use <code>CancelledError</code> to perform cleanup when necessary, then normally re-raise it.</p>
+<hr />
+<h1 id="sec-18">18. Understanding asyncio.Semaphore()</h1>
+<p>A Semaphore limits how many operations can execute a protected section concurrently.</p>
+<p>Imagine you have 1,000 URLs to download.</p>
+<p>You don't necessarily want to send 1,000 requests simultaneously.</p>
+<p>Suppose you want only five operations running at a time.</p>
+<h3>Method: <code>asyncio.Semaphore(value)</code></h3>
+<ul>
+<li>Argument: Maximum number of simultaneous acquisitions.</li>
+<li>Returns: A Semaphore object.</li>
+<li>Purpose: Limit concurrent access.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="v">semaphore</span> = <span class="t">asyncio</span>.<span class="t">Semaphore</span>(<span class="n">5</span>)
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>(<span class="v">url</span>):
+
+    <span class="k">async</span> <span class="kc">with</span> <span class="v">semaphore</span>:
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Fetching:</span><span class="s">"</span>, <span class="v">url</span>)
+
+        <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+        <span class="kc">return</span> <span class="s">f</span><span class="s">"</span><span class="s">Completed: </span><span class="k">{</span><span class="v">url</span><span class="k">}</span><span class="s">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">urls</span> = [
+        <span class="s">f</span><span class="s">"</span><span class="s">URL-</span><span class="k">{</span><span class="v">i</span><span class="k">}</span><span class="s">"</span>
+        <span class="kc">for</span> <span class="v">i</span> in <span class="f">range</span>(<span class="n">1</span>, <span class="n">21</span>)
+    ]
+
+    <span class="v">results</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        *(<span class="f">fetch_data</span>(<span class="v">url</span>) <span class="kc">for</span> <span class="v">url</span> in <span class="v">urls</span>)
+    )
+
+    <span class="f">print</span>(<span class="v">results</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Only five operations can hold the semaphore at a time.</p>
+<p>Real-world use:</p>
+<ul>
+<li>Limit API requests.</li>
+<li>Control database connections.</li>
+<li>Limit simultaneous downloads.</li>
+<li>Avoid overloading external services.</li>
+</ul>
+<hr />
+<h1 id="sec-19">19. Understanding asyncio.Lock()</h1>
+<p>When multiple coroutines access shared data, we may need to protect that data.</p>
+<p>A lock allows only one coroutine at a time to enter a protected section.</p>
+<h3>Method: <code>asyncio.Lock()</code></h3>
+<p>Creates a lock for coordinating coroutines.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="v">counter</span> = <span class="n">0</span>
+
+<span class="v">lock</span> = <span class="t">asyncio</span>.<span class="t">Lock</span>()
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">update_counter</span>():
+
+    <span class="k">global</span> <span class="v">counter</span>
+
+    <span class="k">async</span> <span class="kc">with</span> <span class="v">lock</span>:
+
+        <span class="v">current</span> = <span class="v">counter</span>
+
+        <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">0.1</span>)
+
+        <span class="v">counter</span> = <span class="v">current</span> + <span class="n">1</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+        *(<span class="f">update_counter</span>() <span class="kc">for</span> <span class="v">_</span> in <span class="f">range</span>(<span class="n">10</span>))
+    )
+
+    <span class="f">print</span>(<span class="v">counter</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Output:</p>
+<pre><code>10
+</code></pre>
+<h3>Important</h3>
+<p><code>async with lock</code>:</p>
+<ol>
+<li>Acquires the lock.</li>
+<li>Waits if another coroutine owns it.</li>
+<li>Executes the protected code.</li>
+<li>Releases the lock automatically.</li>
+</ol>
+<p>Real-world use:</p>
+<ul>
+<li>Shared in-memory counters.</li>
+<li>Shared application state.</li>
+<li>Coordinating access to shared resources.</li>
+</ul>
+<p>Note: <code>asyncio.Lock</code> is for coroutines, not for synchronization across OS threads.</p>
+<hr />
+<h1 id="sec-20">20. Understanding asyncio.to_thread()</h1>
+<p>Sometimes you need to use an existing synchronous library that doesn't provide asynchronous methods.</p>
+<p>For example, the <code>requests</code> library.</p>
+<p>We already know that:</p>
+<pre><code><span class="t">requests</span>.<span class="f">get</span>(<span class="v">url</span>)
+
+</code></pre>
+<p>blocks the event-loop thread.</p>
+<p>We can use <code>asyncio.to_thread()</code> to run the blocking function in a worker thread.</p>
+<h3>Method: <code>asyncio.to_thread(func, *args, **kwargs)</code></h3>
+<ul>
+<li><code>func</code>: Synchronous function to execute.</li>
+<li><code>*args</code>: Positional arguments.</li>
+<li><code>**kwargs</code>: Keyword arguments.</li>
+<li>Returns: An awaitable containing the function's result.</li>
+</ul>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+<span class="kc">import</span> <span class="t">requests</span>
+
+<span class="k">def</span> <span class="f">fetch_data</span>():
+
+    <span class="v">response</span> = <span class="t">requests</span>.<span class="f">get</span>(
+        <span class="s">"</span><span class="s">https://httpbin.org/delay/5</span><span class="s">"</span>
+    )
+
+    <span class="kc">return</span> <span class="v">response</span>.<span class="f">json</span>()
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">result</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">to_thread</span>(<span class="v">fetch_data</span>)
+
+    <span class="f">print</span>(<span class="v">result</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>What happens?</p>
+<ol>
+<li>The synchronous function runs in a worker thread.</li>
+<li>The event-loop thread remains free to run other coroutines.</li>
+<li>When the function completes, its result becomes available.</li>
+</ol>
+<p>Real-world use:</p>
+<p>When you need to integrate older synchronous libraries into an async application.</p>
+<p>Important: <code>to_thread()</code> is mainly useful for blocking I/O. It does not generally provide parallel execution of pure Python CPU-heavy code in standard GIL-enabled CPython.</p>
+<hr />
+<h1 id="sec-21">21. Understanding asyncio.Queue()</h1>
+<p>A queue allows coroutines to communicate through a shared collection of jobs.</p>
+<p>It is especially useful in producer-consumer architectures.</p>
+<h3>Method: <code>asyncio.Queue()</code></h3>
+<p>Creates an asynchronous FIFO queue.</p>
+<p>FIFO means First In, First Out.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">producer</span>(<span class="v">queue</span>):
+
+    <span class="kc">for</span> <span class="v">i</span> in <span class="f">range</span>(<span class="n">5</span>):
+
+        <span class="v">job</span> = <span class="s">f</span><span class="s">"</span><span class="s">Job </span><span class="k">{</span><span class="v">i</span><span class="k">}</span><span class="s">"</span>
+
+        <span class="kc">await</span> <span class="v">queue</span>.<span class="f">put</span>(<span class="v">job</span>)
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Produced:</span><span class="s">"</span>, <span class="v">job</span>)
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">consumer</span>(<span class="v">queue</span>):
+
+    <span class="kc">while</span> <span class="k">True</span>:
+
+        <span class="v">job</span> = <span class="kc">await</span> <span class="v">queue</span>.<span class="f">get</span>()
+
+        <span class="kc">try</span>:
+
+            <span class="f">print</span>(<span class="s">"</span><span class="s">Processing:</span><span class="s">"</span>, <span class="v">job</span>)
+
+            <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">1</span>)
+
+        <span class="kc">finally</span>:
+
+            <span class="v">queue</span>.<span class="f">task_done</span>()
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="v">queue</span> = <span class="t">asyncio</span>.<span class="t">Queue</span>()
+
+    <span class="v">consumer_task</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(
+        <span class="f">consumer</span>(<span class="v">queue</span>)
+    )
+
+    <span class="kc">await</span> <span class="f">producer</span>(<span class="v">queue</span>)
+
+    <span class="kc">await</span> <span class="v">queue</span>.<span class="f">join</span>()
+
+    <span class="v">consumer_task</span>.<span class="f">cancel</span>()
+
+    <span class="kc">try</span>:
+        <span class="kc">await</span> <span class="v">consumer_task</span>
+
+    <span class="kc">except</span> <span class="t">asyncio</span>.<span class="t">CancelledError</span>:
+        <span class="kc">pass</span>
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>Important methods</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asyncio.Queue()</code></td>
+<td>Creates an asynchronous queue</td>
+</tr>
+<tr>
+<td><code>queue.put(item)</code></td>
+<td>Adds an item</td>
+</tr>
+<tr>
+<td><code>queue.get()</code></td>
+<td>Retrieves an item</td>
+</tr>
+<tr>
+<td><code>queue.task_done()</code></td>
+<td>Marks an item as processed</td>
+</tr>
+<tr>
+<td><code>queue.join()</code></td>
+<td>Waits until all queued items are marked complete</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real-world use:</p>
+<ul>
+<li>Background job processing.</li>
+<li>Image-processing pipelines.</li>
+<li>Message processing.</li>
+<li>Producer-consumer architectures.</li>
+</ul>
+<p>A bounded queue can also provide backpressure by making producers wait when the queue is full.</p>
+<hr />
+<h1 id="sec-22">22. Async Generators and async for</h1>
+<p>Python also supports asynchronous generators.</p>
+<p>They are useful when producing data gradually, especially when each item requires asynchronous I/O.</p>
+<p>Example:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_pages</span>():
+
+    <span class="kc">for</span> <span class="v">page</span> in <span class="f">range</span>(<span class="n">1</span>, <span class="n">4</span>):
+
+        <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">1</span>)
+
+        <span class="kc">yield</span> <span class="s">f</span><span class="s">"</span><span class="s">Page </span><span class="k">{</span><span class="v">page</span><span class="k">}</span><span class="s"> data</span><span class="s">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="k">async</span> <span class="kc">for</span> <span class="v">page</span> in <span class="f">fetch_pages</span>():
+
+        <span class="f">print</span>(<span class="v">page</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Output:</p>
+<pre><code>Page 1 data
+Page 2 data
+Page 3 data
+</code></pre>
+<h3>Important concepts</h3>
+<p><strong><code>yield</code></strong></p>
+<p>Produces a value while preserving the generator's execution state.</p>
+<p><strong><code>async for</code></strong></p>
+<p>Iterates over an asynchronous iterable, awaiting each next value when needed.</p>
+<p>Real-world use:</p>
+<ul>
+<li>Streaming API responses.</li>
+<li>Processing large datasets in batches.</li>
+<li>Reading asynchronous database results.</li>
+<li>Streaming records without loading everything into memory.</li>
+</ul>
+<hr />
+<h1 id="sec-23">23. Asyncio Exception Handling</h1>
+<p>Error handling is essential in production applications.</p>
+<p>Consider:</p>
+<pre><code><span class="kc">import</span> <span class="t">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_user</span>():
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">2</span>)
+
+    <span class="kc">raise</span> <span class="t">ValueError</span>(<span class="s">"</span><span class="s">User service failed</span><span class="s">"</span>)
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">fetch_profile</span>():
+
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">3</span>)
+
+    <span class="kc">return</span> {<span class="s">"</span><span class="s">image</span><span class="s">"</span>: <span class="s">"</span><span class="s">profile.jpg</span><span class="s">"</span>}
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>():
+
+    <span class="kc">try</span>:
+
+        <span class="v">user</span>, <span class="v">profile</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+            <span class="f">fetch_user</span>(),
+            <span class="f">fetch_profile</span>()
+        )
+
+    <span class="kc">except</span> <span class="t">ValueError</span> <span class="kc">as</span> <span class="v">error</span>:
+
+        <span class="f">print</span>(<span class="s">"</span><span class="s">Error:</span><span class="s">"</span>, <span class="v">error</span>)
+
+<span class="t">asyncio</span>.<span class="f">run</span>(<span class="f">main</span>())
+
+</code></pre>
+<h3>What happens?</h3>
+<p>By default, <code>gather()</code> propagates the first exception it encounters.</p>
+<p>Other submitted awaitables are not automatically cancelled just because one raises an exception. They may continue running.</p>
+<p>If you want exceptions to be returned as result values, use:</p>
+<pre><code><span class="v">results</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+    <span class="f">fetch_user</span>(),
+    <span class="f">fetch_profile</span>(),
+    <span class="v">return_exceptions</span>=<span class="k">True</span>
+)
+
+</code></pre>
+<p>Now you must inspect the results and check whether any of them are exceptions.</p>
+<p>For related operations where failures should cancel sibling tasks, consider <code>TaskGroup</code>.</p>
+<hr />
+<h1 id="sec-24">24. Asyncio vs Multithreading vs Multiprocessing</h1>
+<p>This is an important distinction.</p>
+<h2>Asyncio</h2>
+<p>Purpose: Efficiently manage many concurrent I/O operations using an event loop, usually on one thread.</p>
+<p>Examples:</p>
+<ul>
+<li>Many API requests.</li>
+<li>Database communication.</li>
+<li>WebSocket connections.</li>
+<li>Asynchronous network applications.</li>
+</ul>
+<h2>Multithreading</h2>
+<p>Purpose: Use multiple OS threads within one process.</p>
+<p>Examples:</p>
+<ul>
+<li>Running blocking I/O operations concurrently.</li>
+<li>Integrating synchronous libraries.</li>
+<li>Background work that benefits from separate threads.</li>
+</ul>
+<p>In standard GIL-enabled CPython, multiple threads generally cannot execute pure Python bytecode in parallel.</p>
+<p>However, threads can overlap I/O, and some native libraries release the GIL.</p>
+<h2>Multiprocessing</h2>
+<p>Purpose: Use separate processes to achieve CPU parallelism.</p>
+<p>Examples:</p>
+<ul>
+<li>Image processing.</li>
+<li>CPU-heavy calculations.</li>
+<li>Large-scale data processing.</li>
+<li>Simulations.</li>
+</ul>
+<h3>Comparison</h3>
+<div class="tw wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Asyncio</th>
+<th>Multithreading</th>
+<th>Multiprocessing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main mechanism</td>
+<td>Event loop</td>
+<td>OS threads</td>
+<td>OS processes</td>
+</tr>
+<tr>
+<td>Execution units</td>
+<td>Coroutines and Tasks</td>
+<td>Threads</td>
+<td>Processes</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>I/O concurrency</td>
+<td>I/O and thread-based workloads</td>
+<td>CPU parallelism</td>
+</tr>
+<tr>
+<td>Shared memory</td>
+<td>Same process</td>
+<td>Shared process memory</td>
+<td>Separate process memory by default</td>
+</tr>
+<tr>
+<td>Pure Python CPU parallelism</td>
+<td>No</td>
+<td>Generally no with standard GIL</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Management overhead</td>
+<td>Relatively low</td>
+<td>Higher than coroutines</td>
+<td>Generally higher</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Simple analogy</h3>
+<ul>
+<li>Asyncio: One worker manages many jobs and switches whenever a job is waiting.</li>
+<li>Multithreading: Multiple workers operate using separate threads.</li>
+<li>Multiprocessing: Multiple independent workers operate using separate processes and can use different CPU cores.</li>
+</ul>
+<hr />
+<h1 id="sec-25">25. Concurrency vs Parallelism</h1>
+<p>These terms are related but different.</p>
+<h2>Concurrency</h2>
+<p>Multiple tasks make progress during overlapping periods.</p>
+<p>They do not necessarily execute at the exact same moment.</p>
+<p>Asyncio is a common example.</p>
+<h2>Parallelism</h2>
+<p>Multiple operations actually execute at the same time, typically on different CPU cores.</p>
+<p>Multiprocessing is a common example.</p>
+<h3>Remember</h3>
+<p>Concurrency is about managing multiple tasks.</p>
+<p>Parallelism is about executing multiple operations simultaneously.</p>
+<hr />
+<h1 id="sec-26">26. Important Asyncio Methods — Quick Reference</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asyncio.run()</code></td>
+<td>Start and manage the top-level event loop</td>
+</tr>
+<tr>
+<td><code>asyncio.create_task()</code></td>
+<td>Schedule a coroutine as a Task</td>
+</tr>
+<tr>
+<td><code>asyncio.gather()</code></td>
+<td>Coordinate multiple awaitables and collect results</td>
+</tr>
+<tr>
+<td><code>asyncio.as_completed()</code></td>
+<td>Process results in completion order</td>
+</tr>
+<tr>
+<td><code>asyncio.TaskGroup()</code></td>
+<td>Manage related tasks together</td>
+</tr>
+<tr>
+<td><code>asyncio.wait()</code></td>
+<td>Wait for tasks using a condition</td>
+</tr>
+<tr>
+<td><code>asyncio.wait_for()</code></td>
+<td>Apply a timeout to an operation</td>
+</tr>
+<tr>
+<td><code>task.cancel()</code></td>
+<td>Request Task cancellation</td>
+</tr>
+<tr>
+<td><code>asyncio.Semaphore()</code></td>
+<td>Limit concurrent access</td>
+</tr>
+<tr>
+<td><code>asyncio.Lock()</code></td>
+<td>Coordinate access to shared data</td>
+</tr>
+<tr>
+<td><code>asyncio.to_thread()</code></td>
+<td>Run blocking synchronous functions in a worker thread</td>
+</tr>
+<tr>
+<td><code>asyncio.Queue()</code></td>
+<td>Asynchronous producer-consumer communication</td>
+</tr>
+<tr>
+<td><code>asyncio.sleep()</code></td>
+<td>Suspend a coroutine without blocking the event-loop thread</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="sec-27">27. Common Mistakes in Asyncio</h1>
+<h3>Mistake 1: Assuming async def automatically creates concurrency</h3>
+<p>Incorrect assumption:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">fetch_data</span>():
+    <span class="v">response</span> = <span class="t">requests</span>.<span class="f">get</span>(<span class="v">url</span>)
+
+</code></pre>
+<p>The synchronous request still blocks the event-loop thread.</p>
+<h3>Mistake 2: Awaiting independent operations sequentially</h3>
+<pre><code><span class="v">user</span> = <span class="kc">await</span> <span class="f">fetch_user</span>()
+<span class="v">profile</span> = <span class="kc">await</span> <span class="f">fetch_profile</span>()
+<span class="v">orders</span> = <span class="kc">await</span> <span class="f">fetch_orders</span>()
+
+</code></pre>
+<p>These calls are sequential.</p>
+<p>For independent operations:</p>
+<pre><code><span class="v">user</span>, <span class="v">profile</span>, <span class="v">orders</span> = <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">gather</span>(
+    <span class="f">fetch_user</span>(),
+    <span class="f">fetch_profile</span>(),
+    <span class="f">fetch_orders</span>()
+)
+
+</code></pre>
+<h3>Mistake 3: Calling create_task outside a running event loop</h3>
+<p>This generally fails in a normal standalone script:</p>
+<pre><code><span class="v">task</span> = <span class="t">asyncio</span>.<span class="f">create_task</span>(<span class="f">main</span>())
+
+</code></pre>
+<p>Use it inside a coroutine running on an event loop.</p>
+<h3>Mistake 4: Using time.sleep() inside async functions</h3>
+<p>Incorrect:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">task</span>():
+    <span class="t">time</span>.<span class="f">sleep</span>(<span class="n">5</span>)
+
+</code></pre>
+<p>Correct:</p>
+<pre><code><span class="k">async</span> <span class="k">def</span> <span class="f">task</span>():
+    <span class="kc">await</span> <span class="t">asyncio</span>.<span class="f">sleep</span>(<span class="n">5</span>)
+
+</code></pre>
+<h3>Mistake 5: Assuming await creates a new thread</h3>
+<p>It does not.</p>
+<p><code>await</code> suspends the current coroutine when its awaited operation is pending and allows the event loop to run other work.</p>
+<h3>Mistake 6: Assuming all async functions must contain await</h3>
+<p>An async function can have no <code>await</code> at all.</p>
+<p>It can still be scheduled and executed as a Task, but it will not voluntarily suspend during its body.</p>
+<hr />
+<h1 id="sec-28">28. Interview Questions</h1>
+<h2>Basic questions</h2>
+<ol>
+<li>What is asynchronous programming?</li>
+<li>What is the difference between synchronous and asynchronous execution?</li>
+<li>What is a coroutine?</li>
+<li>What happens when you call an async function?</li>
+<li>What is an event loop?</li>
+<li>What is the purpose of asyncio.run()?</li>
+<li>What does await do?</li>
+<li>Does await create a new thread?</li>
+<li>What is an asyncio Task?</li>
+<li>What is the difference between a coroutine and a Task?</li>
+</ol>
+<h2>Intermediate questions</h2>
+<ol start="11">
+<li>What is the difference between asyncio.gather() and asyncio.create_task()?</li>
+<li>What happens if an async function does not contain await?</li>
+<li>Can a synchronous function block an event loop?</li>
+<li>Why should we avoid requests.get() inside async functions?</li>
+<li>What is the difference between asyncio.sleep() and time.sleep()?</li>
+<li>What happens if one coroutine raises an exception inside gather()?</li>
+<li>What is the purpose of TaskGroup?</li>
+<li>What is the difference between gather() and as_completed()?</li>
+<li>What is the purpose of Semaphore?</li>
+<li>How does asyncio.to_thread() work?</li>
+</ol>
+<h2>Practical questions</h2>
+<ol start="21">
+<li>How would you fetch data from three independent APIs concurrently?</li>
+<li>How would you limit concurrent API requests to five?</li>
+<li>How would you handle an API timeout?</li>
+<li>How would you cancel an asynchronous download?</li>
+<li>How would you combine sequential and concurrent operations?</li>
+<li>How would you handle a synchronous library inside an async application?</li>
+<li>How would you implement a producer-consumer system using asyncio.Queue()?</li>
+<li>When would you choose asyncio over multithreading?</li>
+<li>When would you choose multiprocessing over asyncio?</li>
+<li>Explain concurrency versus parallelism.</li>
+</ol>
+<hr />
+<h1 id="sec-29">29. Final Summary — The Complete Execution Model</h1>
+<p>Keep this mental model:</p>
+<pre><code>async def
+    |
+    v
+Define coroutine function
+    |
+    v
+Call async function
+    |
+    v
+Create coroutine object
+    |
+    v
+Schedule coroutine using create_task()
+or coordinate it using gather()
+    |
+    v
+asyncio.run() starts and manages event loop
+    |
+    v
+Event loop executes scheduled Tasks
+    |
+    v
+Coroutine reaches await on pending operation
+    |
+    v
+Coroutine suspends
+    |
+    v
+Event loop executes another ready Task
+    |
+    v
+Original operation becomes ready
+    |
+    v
+Coroutine resumes
+    |
+    v
+Task completes and returns result
+</code></pre>
+<h2>The five most important things to remember</h2>
+<ol>
+<li><code>async def</code> defines a coroutine function.</li>
+<li>Calling an async function creates a coroutine object.</li>
+<li><code>create_task()</code> schedules a coroutine as a Task.</li>
+<li><code>await</code> waits for an awaitable and can suspend the current coroutine.</li>
+<li>The event loop manages the execution and resumption of scheduled Tasks.</li>
+</ol>
+<p><strong>Final interview-ready definition:</strong></p>
+<p>Asynchronous programming in Python enables cooperative concurrency through coroutines and an event loop. When a coroutine awaits a pending non-blocking operation, it suspends and gives the event loop an opportunity to execute other ready tasks. This makes it possible to handle many I/O-bound operations efficiently without requiring one OS thread for every operation.</p>
+<hr />
+<p><strong>Next learning topic:</strong> Python Multithreading — OS threads, thread scheduling, GIL, race conditions, locks, thread pools and practical examples.</p>
+<h2>How I recommend revising these notes</h2>
+<p>Don't try to memorize every asyncio method. Focus on understanding the execution model first, then practise the methods.</p>
+<p>Your next topic is Python Multithreading, where we'll connect what you've learned about asyncio with OS threads, CPU scheduling, the GIL and thread synchronization.</p>
+</main>
+
+<script>
+/* Pad each code block so the text after it lands back on the ruled lines. */
+(function () {
+  function snap() {
+    document.querySelectorAll(".sheet pre").forEach(function (el) {
+      el.style.marginBottom = "";
+      var h = Math.round(el.getBoundingClientRect().height);
+      el.style.marginBottom = 32 + ((32 - (h % 32)) % 32) + "px";
+    });
+  }
+  snap();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snap); }
+  window.addEventListener("resize", snap);
+})();
+</script>
+
+</body></html>

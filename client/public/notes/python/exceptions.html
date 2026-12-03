@@ -1,0 +1,841 @@
+<title>Python Exceptions — All 33 Built-in Errors</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap">
+<style>
+/* Layout: one white ruled notebook sheet on a desk. A 32px baseline grid keeps text on the rules.
+   Deliberately single-theme: white paper in every viewer theme, code blocks in VS Code Dark+ colors. */
+:root {
+  --desk: #dfe4ec;
+  --paper: #ffffff;
+  --rule: #d6e3f5;
+  --margin: #e4868a;
+  --ink: #1d3a8c;
+  --red: #b3261e;
+  --green: #1b6b3a;
+  --hl: rgba(255, 214, 0, 0.45);
+  --edge: rgba(29, 58, 140, 0.35);
+  --shadow: rgba(20, 30, 60, 0.2);
+  --hand: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --display: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --mono: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+  --vs-bg: #1e1e1e;
+  --vs-fg: #d4d4d4;
+  color-scheme: light;
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 32px;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sheet {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px 64px 76px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),
+    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  background-size: 44px 128px, 100% 32px;
+  background-repeat: repeat-y, repeat;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);
+  overflow-wrap: break-word;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 4px;
+  border-left: 1px solid var(--margin);
+  border-right: 1px solid var(--margin);
+}
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  .sheet { padding: 64px 12px 64px 50px; }
+  .sheet::before { left: 34px; }
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 64px;
+  color: var(--red);
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  scroll-margin-top: 16px;
+}
+.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }
+h2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }
+h3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }
+
+p { margin: 0 0 32px; }
+hr {
+  height: 32px;
+  margin: 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;
+}
+
+ul, ol { margin: 0 0 32px; }
+ul { list-style: none; padding-left: 34px; }
+ul li { position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -22px; color: var(--red); }
+ol { padding-left: 46px; }
+ol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }
+li > p { margin: 0; }
+
+strong {
+  font-weight: 600;
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* inline code and code blocks: Fira Code in VS Code Dark+ colors */
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  line-height: 0;
+  color: #9cdcfe;
+  background: var(--vs-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+pre {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: var(--vs-bg);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+  line-height: 32px;
+  color: var(--vs-fg);
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+}
+pre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }
+pre .k  { color: #569cd6; }
+pre .kc { color: #c586c0; }
+pre .f  { color: #dcdcaa; }
+pre .t  { color: #4ec9b0; }
+pre .v  { color: #9cdcfe; }
+pre .ct { color: #4fc1ff; }
+pre .s  { color: #ce9178; }
+pre .n  { color: #b5cea8; }
+pre .c  { color: #6a9955; }
+
+.tw { margin: 0 0 32px; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.tw.wide table { min-width: 640px; }
+th, td {
+  padding: 0 14px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 32px;
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+th {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--hl);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);
+}
+th:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+td:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+
+.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }
+.toc li { break-inside: avoid; }
+.toc li::before { content: none; }
+.toc a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;
+}
+.toc a:hover { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+
+.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }
+.note p { margin: 0; }
+h1 code, h2 code, h3 code { background: var(--vs-bg); }
+th code, td code { font-size: 0.85em; }
+</style>
+
+<main class="sheet">
+<h1>PYTHON EXCEPTIONS</h1>
+<h2>All 33 built-in errors - easy notes to memorise</h2>
+<div class="note"><p>Source list: W3Schools <strong>Python Built-in Exceptions</strong>.</p><p>For every error you get: <strong>easy words</strong>, <strong>code that raises it</strong>, <strong>code</strong> <strong>that does NOT raise it</strong>, and a <strong>memory trick</strong>. Every example was run in real Python to check it.</p></div>
+<h1 id="sec-1">1. What is an exception?</h1>
+<p>An <strong>exception</strong> is an <strong>error that happens while the program is running</strong>.</p>
+<p>Python <strong>stops</strong> the program and prints a message (a <strong>traceback</strong>) - unless you <strong>catch</strong> the error.</p>
+<p>Think of it like this: you ask a friend to bring water. The tap is broken (exception), so he stops and tells you what broke. With <code>try</code> <code>/ except</code> you tell him in advance: 'if the tap is broken, bring juice'.</p>
+<h3>How to read an error message</h3>
+<pre><code><span class="t">Traceback</span> (<span class="v">most recent call last</span>):
+  <span class="t">File</span><span class="s"> "app.py"</span>,<span class="v"> line</span> 2,<span class="kc"> in</span> &lt;<span class="v">module</span>&gt;
+    <span class="f">print</span>(10 / 0)
+<span class="t">ZeroDivisionError</span>:<span class="v"> division by zero</span></code></pre>
+<p><strong>LAST line = most important:</strong> error name + reason.</p>
+<p>The lines above show <strong>where</strong> it happened (file, line number, code).</p>
+<h3>try / except - catching errors</h3>
+<pre><code><span class="kc">try</span>:
+    <span class="v">x</span> =<span class="t"> int</span>(<span class="f">input</span>(<span class="s">"Number: "</span>))        <span class="c"># risky code</span>
+    <span class="f">print</span>(10 /<span class="v"> x</span>)
+<span class="kc">except</span><span class="t"> ZeroDivisionError</span>:             <span class="c"># catch ONE error</span>
+    <span class="f">print</span>(<span class="s">"Cannot divide by 0"</span>)
+<span class="kc">except</span> (<span class="t">ValueError</span>,<span class="t"> TypeError</span>)<span class="kc"> as</span><span class="v"> e</span>:  <span class="c"># catch MANY errors</span>
+    <span class="f">print</span>(<span class="s">"Bad input:"</span>,<span class="v"> e</span>)
+<span class="kc">else</span>:
+    <span class="f">print</span>(<span class="s">"No error happened"</span>)        <span class="c"># runs only if NO error</span>
+<span class="kc">finally</span>:
+    <span class="f">print</span>(<span class="s">"Always runs"</span>)              <span class="c"># runs every time</span></code></pre>
+<h3>raise - make your own error</h3>
+<pre><code><span class="v">age</span> = -5
+<span class="kc">if</span><span class="v"> age</span> &lt; 0:
+    <span class="kc">raise</span><span class="t"> ValueError</span>(<span class="s">"Age cannot be negative"</span>)
+<span class="c"># ValueError: Age cannot be negative</span></code></pre>
+<h1 id="sec-2">2. Family tree of exceptions</h1>
+<p>Errors are in <strong>families</strong>. If you catch the <strong>parent</strong>, you catch all its <strong>children</strong> too.</p>
+<pre><code><span class="t">BaseException</span>
+ +--<span class="t"> SystemExit</span>
+ +--<span class="t"> KeyboardInterrupt</span>
+ +--<span class="t"> GeneratorExit</span>
+ +--<span class="t"> Exception</span>
+      +--<span class="t"> ArithmeticError</span>
+      |    +--<span class="t"> ZeroDivisionError</span>
+      |    +--<span class="t"> OverflowError</span>
+      |    +--<span class="t"> FloatingPointError</span>
+      +--<span class="t"> AssertionError</span>
+      +--<span class="t"> AttributeError</span>
+      +--<span class="t"> EOFError</span>
+      +--<span class="t"> ImportError</span>
+      |    +--<span class="t"> ModuleNotFoundError</span>
+      +--<span class="t"> LookupError</span>
+      |    +--<span class="t"> IndexError</span>
+      |    +--<span class="t"> KeyError</span>
+      +--<span class="t"> MemoryError</span>
+      +--<span class="t"> NameError</span>
+      |    +--<span class="t"> UnboundLocalError</span>
+      +--<span class="t"> OSError</span>
+      |    +--<span class="t"> FileNotFoundError</span>,<span class="t"> PermissionError</span> ...
+      +--<span class="t"> ReferenceError</span>
+      +--<span class="t"> RuntimeError</span>
+      |    +--<span class="t"> NotImplementedError</span>
+      |    +--<span class="t"> RecursionError</span>
+      +--<span class="t"> StopIteration</span>
+      +--<span class="t"> SyntaxError</span>
+      |    +--<span class="t"> IndentationError</span>
+      |         +--<span class="t"> TabError</span>
+      +--<span class="t"> SystemError</span>
+      +--<span class="t"> TypeError</span>
+      +--<span class="t"> ValueError</span>
+           +--<span class="t"> UnicodeError</span>
+                +--<span class="t"> UnicodeEncodeError</span>
+                +--<span class="t"> UnicodeDecodeError</span>
+                +--<span class="t"> UnicodeTranslateError</span></code></pre>
+<p><code>SystemExit</code>, <code>KeyboardInterrupt</code>, <code>GeneratorExit</code> sit <strong>outside</strong> <code>Exception</code>. So <code>except Exception</code> does <strong>not</strong> catch them.</p>
+<h1 id="sec-3">3. How to memorise all 33</h1>
+<p><strong>Read the name:</strong> <code>IndexError</code> = problem with an Index. <code>KeyError</code> = problem with a Key. <code>NameError</code> = problem with a Name.</p>
+<p><strong>Learn 9 small families</strong> (the next pages), not 33 loose words.</p>
+<p>For each error say the <strong>one-line memory trick</strong>, then look at the 2-line code.</p>
+<p>Test yourself: cover the right side of the <strong>cheat sheet</strong> at the end.</p>
+<h1 id="sec-4">Family 1: The Mother of all errors</h1>
+<div class="note"><p><strong>Exception is the mum. Almost every error below is her child.</strong></p></div>
+<h2>Exception &lt;- child of BaseException</h2>
+<p>W3Schools: Base class for all exceptions</p>
+<p><strong>In easy words:</strong> The <strong>mother of almost all errors</strong>. ZeroDivisionError, ValueError, KeyError... all are children of <code>Exception</code>. You can <code>raise</code> it yourself for your own problem, or <code>except Exception</code> to catch almost anything.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">raise</span><span class="t"> Exception</span>(<span class="s">"Something went wrong"</span>)
+<span class="c"># Exception: Something went wrong</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="f">print</span>(<span class="s">"normal code"</span>)      <span class="c"># nothing wrong -&gt; no exception</span>
+<span class="kc">except</span><span class="t"> Exception</span>:
+    <span class="f">print</span>(<span class="s">"not printed"</span>)</code></pre>
+<p><strong>Catch it with try/except:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="f">print</span>(10 / 0)             <span class="c"># ZeroDivisionError (a child)</span>
+<span class="kc">except</span><span class="t"> Exception</span><span class="kc"> as</span><span class="v"> e</span>:        <span class="c"># mum catches the kid</span>
+    <span class="f">print</span>(<span class="s">"Caught:"</span>,<span class="v"> e</span>)       <span class="c"># Caught: division by zero</span></code></pre>
+<p><strong>Note:</strong> <code>except Exception</code> does <strong>NOT</strong> catch <code>SystemExit</code>, <code>KeyboardInterrupt</code> and <code>GeneratorExit</code> (they are children of <code>BaseException</code>).</p>
+<div class="note"><p><strong>Remember:</strong> Exception = mum of the family. Catch the mum -&gt; catch (nearly) all kids.</p></div>
+<h1 id="sec-5">Family 2: Math family</h1>
+<div class="note"><p><strong>All about NUMBER calculations. Parent: ArithmeticError.</strong></p></div>
+<h2>ArithmeticError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when an error occurs in numeric calculations</p>
+<p><strong>In easy words: Parent of all calculation errors.</strong> Its 3 kids:</p>
+<p><code>ZeroDivisionError</code>, <code>OverflowError</code>, <code>FloatingPointError</code>. You almost never see it by its own name - you see a kid. But <code>except</code> <code>ArithmeticError</code> catches all 3.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="f">print</span>(10 / 0)     <span class="c"># ZeroDivisionError (is an ArithmeticError)</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(10 / 2)     <span class="c"># 5.0 -&gt; fine, no error</span></code></pre>
+<p><strong>Catch it with try/except:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="v">result</span> = 10 / 0
+<span class="kc">except</span><span class="t"> ArithmeticError</span>:          <span class="c"># catches all 3 math kids</span>
+    <span class="f">print</span>(<span class="s">"some math error"</span>)</code></pre>
+<div class="note"><p><strong>Remember:</strong> Arithmetic = Maths. Mum of 3 kids: Zero, Overflow, FloatingPoint.</p></div>
+<h2>ZeroDivisionError &lt;- child of ArithmeticError</h2>
+<p>W3Schools: Raised when the second operator in a division is zero</p>
+<p><strong>In easy words:</strong> You <strong>divided by zero</strong>. This happens with <code>/</code>, <code>//</code> and <code>%</code> too.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">a</span> = 10
+<span class="v">b</span> = 0
+<span class="f">print</span>(<span class="v">a</span> /<span class="v"> b</span>)       <span class="c"># ZeroDivisionError: division by zero</span>
+<span class="f">print</span>(<span class="v">a</span> //<span class="v"> b</span>)      <span class="c"># same error</span>
+<span class="f">print</span>(<span class="v">a</span> %<span class="v"> b</span>)       <span class="c"># same error</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">b</span> = 5
+<span class="f">print</span>(10 /<span class="v"> b</span>)      <span class="c"># 2.0</span>
+<span class="kc">if</span><span class="v"> b</span> != 0:         <span class="c"># check first = safe</span>
+    <span class="f">print</span>(10 /<span class="v"> b</span>)</code></pre>
+<p><strong>Note:</strong> Even <code>10 / 0.0</code> raises this error in Python.</p>
+<div class="note"><p><strong>Remember:</strong> Zero kills division. Check <code>if b != 0</code> before dividing.</p></div>
+<h2>OverflowError &lt;- child of ArithmeticError</h2>
+<p>W3Schools: Raised when the result of a numeric calculation is too large</p>
+<p><strong>In easy words:</strong> The result of a <strong>float / math calculation is too big</strong> to store. (Plain Python <code>int</code> numbers never overflow - they just grow.)</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="f">print</span>(2.0 ** 10000)
+<span class="c"># OverflowError: (34, 'Numerical result out of range')</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(2 ** 10000)      <span class="c"># int -&gt; works! huge number, no error</span>
+<span class="f">print</span>(2.0 ** 100)      <span class="c"># 1.2676506002282294e+30</span></code></pre>
+<p><strong>Another way to get it:</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> math</span>
+<span class="f">print</span>(<span class="v">math</span>.<span class="f">exp</span>(1000))    <span class="c"># OverflowError: math range error</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Over-flow = bucket overflows because the number is too BIG.</p></div>
+<h2>FloatingPointError &lt;- child of ArithmeticError</h2>
+<p>W3Schools: Raised when a floating point calculation fails</p>
+<p><strong>In easy words:</strong> A <strong>decimal (float) calculation failed</strong>. In normal Python you almost <strong>never see it</strong> (you get ZeroDivisionError instead).</p>
+<p>It shows up only when a library like <strong>NumPy</strong> is told to be strict.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> numpy</span><span class="kc"> as</span><span class="t"> np</span>
+<span class="t">np</span>.<span class="f">seterr</span>(<span class="v">all</span>=<span class="s">"raise"</span>)           <span class="c"># be strict</span>
+<span class="f">print</span>(<span class="t">np</span>.<span class="f">float64</span>(1) / 0)         <span class="c"># FloatingPointError</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> numpy</span><span class="kc"> as</span><span class="t"> np</span>
+<span class="f">print</span>(<span class="t">np</span>.<span class="f">float64</span>(1) / 0)         <span class="c"># default NumPy -&gt; inf (warning)</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Float + Point + Error = decimal math failed. Super rare, don't worry.</p></div>
+<h1 id="sec-6">Family 3: Look-up family</h1>
+<div class="note"><p><strong>You LOOK UP something that is not there. Parent: LookupError.</strong></p></div>
+<h2>LookupError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when errors raised cant be found</p>
+<p><strong>In easy words: Parent of IndexError and KeyError.</strong> Both mean: 'I looked for an item (by position or by key) and it is not there.'</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">nums</span> = [1, 2, 3]
+<span class="v">data</span> = {<span class="s">"a"</span>: 1}
+<span class="f">print</span>(<span class="v">nums</span>[10])      <span class="c"># IndexError (is a LookupError)</span>
+<span class="f">print</span>(<span class="v">data</span>[<span class="s">"z"</span>])     <span class="c"># KeyError</span>   <span class="c">(is a LookupError)</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="v">nums</span>[0])       <span class="c"># 1</span>
+<span class="f">print</span>(<span class="v">data</span>[<span class="s">"a"</span>])     <span class="c"># 1</span></code></pre>
+<p><strong>Catch it with try/except:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="f">print</span>(<span class="v">nums</span>[10])
+<span class="kc">except</span><span class="t"> LookupError</span>:      <span class="c"># catches IndexError AND KeyError</span>
+    <span class="f">print</span>(<span class="s">"not found"</span>)</code></pre>
+<div class="note"><p><strong>Remember:</strong> Look-up = search. Search by number (Index) or by name (Key).</p></div>
+<h2>IndexError &lt;- child of LookupError</h2>
+<p>W3Schools: Raised when an index of a sequence does not exist</p>
+<p><strong>In easy words:</strong> You asked for a <strong>position number that does not exist</strong> in a list / tuple / string. A list of 3 items has positions 0, 1, 2 only.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">nums</span> = [10, 20, 30]
+<span class="f">print</span>(<span class="v">nums</span>[3])      <span class="c"># IndexError: list index out of range</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">nums</span> = [10, 20, 30]
+<span class="f">print</span>(<span class="v">nums</span>[2])      <span class="c"># 30</span>  <span class="c">(last item)</span>
+<span class="f">print</span>(<span class="v">nums</span>[-1])     <span class="c"># 30</span>  <span class="c">(also last item)</span>
+<span class="f">print</span>(<span class="f">len</span>(<span class="v">nums</span>))    <span class="c"># 3 -&gt; valid positions are 0, 1, 2</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Counting starts at 0, so the last position is len - 1.</p><p>Seat number not in hall.</p></div>
+<h2>KeyError &lt;- child of LookupError</h2>
+<p>W3Schools: Raised when a key does not exist in a dictionary</p>
+<p><strong>In easy words:</strong> You asked a <strong>dictionary for a key it does not have</strong>.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">user</span> = {<span class="s">"name"</span>:<span class="s"> "Ravi"</span>,<span class="s"> "age"</span>: 20}
+<span class="f">print</span>(<span class="v">user</span>[<span class="s">"city"</span>])      <span class="c"># KeyError: 'city'</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="v">user</span>.<span class="f">get</span>(<span class="s">"city"</span>))              <span class="c"># None (no error)</span>
+<span class="f">print</span>(<span class="v">user</span>.<span class="f">get</span>(<span class="s">"city"</span>,<span class="s"> "unknown"</span>))   <span class="c"># unknown (your own default)</span>
+<span class="kc">if</span><span class="s"> "city"</span><span class="kc"> in</span><span class="v"> user</span>:                   <span class="c"># or check first</span>
+    <span class="f">print</span>(<span class="v">user</span>[<span class="s">"city"</span>])</code></pre>
+<div class="note"><p><strong>Remember:</strong> Key = door key. This dictionary has no door for that key. Use .get()!</p></div>
+<h1 id="sec-7">Family 4: Name family</h1>
+<div class="note"><p><strong>Python can't find a NAME (variable) or a feature of an object.</strong></p></div>
+<h2>NameError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a variable does not exist</p>
+<p><strong>In easy words:</strong> You used a <strong>variable name that Python has never heard</strong> <strong>of</strong> - never created, typed wrong, or used before it was created.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="f">print</span>(<span class="v">score</span>)          <span class="c"># NameError: name 'score' is not defined</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">score</span> = 90
+<span class="f">print</span>(<span class="v">score</span>)          <span class="c"># 90 -&gt; created first, then used</span></code></pre>
+<p><strong>Scope example:</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> f</span>():
+    <span class="v">x</span> = 5
+<span class="f">f</span>()
+<span class="f">print</span>(<span class="v">x</span>)      <span class="c"># NameError: x lives only inside f()</span></code></pre>
+<p><strong>Note:</strong> Main reasons: <strong>typo</strong> (<code>scroe</code>), <strong>forgot to create it</strong>, used it <strong>before</strong> creating it, or it lives <strong>inside another function</strong> (scope).</p>
+<div class="note"><p><strong>Remember:</strong> Name unknown = 'Who is this? I never met that name!'</p></div>
+<h2>UnboundLocalError &lt;- child of NameError</h2>
+<p>W3Schools: Raised when a local variable is referenced before assignment</p>
+<p><strong>In easy words:</strong> Inside a function you <strong>use a variable before giving</strong> <strong>it a value there</strong>. If you assign a name anywhere in a function, Python treats it as <strong>local</strong> for the whole function - even the line above the assignment.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">count</span> = 0
+<span class="kc">def</span><span class="f"> add</span>():
+    <span class="v">count</span> =<span class="v"> count</span> + 1     <span class="c"># 'count' is LOCAL here -&gt; no value yet</span>
+<span class="f">add</span>()
+<span class="c"># UnboundLocalError: cannot access local variable 'count'</span>
+<span class="c"># where it is not associated with a value</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">count</span> = 0
+<span class="kc">def</span><span class="f"> add</span>():
+    <span class="kc">global</span><span class="v"> count</span>          <span class="c"># say: use the OUTSIDE count</span>
+    <span class="v">count</span> =<span class="v"> count</span> + 1
+<span class="f">add</span>()
+<span class="f">print</span>(<span class="v">count</span>)              <span class="c"># 1</span></code></pre>
+<p><strong>Note:</strong> Better fix than <code>global</code>: pass it in and <strong>return</strong> the new value.</p>
+<div class="note"><p><strong>Remember:</strong> Unbound = not tied to any value yet. Local variable used before it is born.</p></div>
+<h2>AttributeError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when attribute reference or assignment fails</p>
+<p><strong>In easy words:</strong> The object is there, but it <strong>does not have that</strong> <strong>property or method</strong>. (Dot <code>.</code> something that does not exist.)</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">name</span> =<span class="s"> "Ravi"</span>
+<span class="v">name</span>.<span class="f">push</span>(<span class="s">"x"</span>)
+<span class="c"># AttributeError: 'str' object has no attribute 'push'</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">name</span> =<span class="s"> "Ravi"</span>
+<span class="f">print</span>(<span class="v">name</span>.<span class="f">upper</span>())             <span class="c"># RAVI -&gt; str really has upper()</span>
+<span class="f">print</span>(<span class="f">hasattr</span>(<span class="v">name</span>,<span class="s"> "push"</span>))    <span class="c"># False -&gt; check before using</span></code></pre>
+<p><strong>Note:</strong> Very common: <code>x = None</code> then <code>x.upper()</code> -&gt; 'NoneType' object has no attribute 'upper'.</p>
+<div class="note"><p><strong>Remember:</strong> Attribute = a feature of the object. Object doesn't own that feature.</p></div>
+<h1 id="sec-8">Family 5: Type and Value</h1>
+<div class="note"><p><strong>Wrong KIND of data (Type) vs right kind but bad CONTENT (Value).</strong></p></div>
+<h2>TypeError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when two different types are combined</p>
+<p><strong>In easy words:</strong> You <strong>mixed data kinds that do not go together</strong> (text + number), used a wrong type with a function, or gave the wrong number of arguments.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">age</span> = 25
+<span class="f">print</span>(<span class="s">"Age: "</span> +<span class="v"> age</span>)       <span class="c"># str + int</span>
+<span class="c"># TypeError: can only concatenate str (not "int") to str</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">age</span> = 25
+<span class="f">print</span>(<span class="s">"Age: "</span> +<span class="t"> str</span>(<span class="v">age</span>))   <span class="c"># convert first -&gt; Age: 25</span>
+<span class="f">print</span>(<span class="s">"Age:"</span>,<span class="v"> age</span>)          <span class="c"># or use a comma</span></code></pre>
+<p><strong>More ways to get it:</strong></p>
+<pre><code><span class="f">len</span>(5)                <span class="c"># TypeError: object of type 'int' has no len()</span>
+
+<span class="kc">def</span><span class="f"> add</span>(<span class="v">a</span>,<span class="v"> b</span>):
+    <span class="kc">return</span><span class="v"> a</span> +<span class="v"> b</span>
+<span class="f">add</span>(1)                <span class="c"># TypeError: missing 1 required argument: 'b'</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Type = kind. Apple + Orange kinds cannot be added.</p></div>
+<h2>ValueError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when there is a wrong value in a specified data type</p>
+<p><strong>In easy words:</strong> The <strong>kind of data is right, but the value inside is</strong> <strong>wrong.</strong> The box is correct, the thing in the box is not.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">age</span> =<span class="t"> int</span>(<span class="s">"abc"</span>)
+<span class="c"># ValueError: invalid literal for int() with base 10: 'abc'</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">age</span> =<span class="t"> int</span>(<span class="s">"25"</span>)        <span class="c"># 25 -&gt; text holds a real number</span>
+<span class="f">print</span>(<span class="v">age</span> + 1)         <span class="c"># 26</span></code></pre>
+<p><strong>More ways to get it:</strong></p>
+<pre><code><span class="v">a</span>,<span class="v"> b</span> = [1, 2, 3]       <span class="c"># ValueError: too many values to unpack</span>
+
+<span class="kc">import</span><span class="v"> math</span>
+<span class="v">math</span>.<span class="f">sqrt</span>(-1)          <span class="c"># ValueError: math domain error</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Value = the content. <code>int('abc')</code> ValueError (bad content) but <code>int([1])</code> TypeError (bad kind).</p></div>
+<h2>AssertionError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when an assert statement fails</p>
+<p><strong>In easy words:</strong> An <strong>assert check was False.</strong> <code>assert condition,</code> <code>message</code> means: 'I promise this is True'. If it is False -&gt; AssertionError. Used to catch your own mistakes while developing.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">age</span> = 15
+<span class="kc">assert</span><span class="v"> age</span> &gt;= 18,<span class="s"> "Must be an adult"</span>
+<span class="c"># AssertionError: Must be an adult</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">age</span> = 20
+<span class="kc">assert</span><span class="v"> age</span> &gt;= 18,<span class="s"> "Must be an adult"</span>    <span class="c"># True -&gt; nothing happens</span>
+<span class="f">print</span>(<span class="s">"ok"</span>)</code></pre>
+<p><strong>Note:</strong> <code>python -O</code> switches asserts OFF, so never use assert to check real user input.</p>
+<div class="note"><p><strong>Remember:</strong> Assert = 'I swear it is True!' If it was a lie -&gt; caught.</p></div>
+<h1 id="sec-9">Family 6: Code-writing family</h1>
+<div class="note"><p><strong>Python can't READ your code, or can't find what you import.</strong></p></div>
+<h2>SyntaxError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a syntax error occurs</p>
+<p><strong>In easy words:</strong> You <strong>broke Python's grammar rules</strong>: missing bracket, quote or colon, <code>=</code> instead of <code>==</code>, wrong keyword.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">if</span><span class="v"> age</span> = 18:          <span class="c"># '=' assigns, '==' compares</span>
+    <span class="f">print</span>(<span class="s">"adult"</span>)
+<span class="c"># SyntaxError: invalid syntax</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">age</span> = 18
+<span class="kc">if</span><span class="v"> age</span> == 18:
+    <span class="f">print</span>(<span class="s">"adult"</span>)</code></pre>
+<p><strong>Note:</strong> Python checks syntax <strong>before running</strong>. So the whole file stops, and a normal try/except in that file cannot catch it.</p>
+<div class="note"><p><strong>Remember:</strong> Syntax = grammar of Python. Wrong grammar -&gt; program won't even start.</p></div>
+<h2>IndentationError &lt;- child of SyntaxError</h2>
+<p>W3Schools: Raised when indentation is not correct</p>
+<p><strong>In easy words:</strong> The <strong>spaces at the start of a line are wrong.</strong> Python uses indentation to know what is inside <code>def</code>, <code>if</code>, <code>for</code>. Forgot to indent (or indented for no reason)? -&gt; error before the program starts.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> hello</span>():
+<span class="f">print</span>(<span class="s">"hi"</span>)       <span class="c"># not indented!</span>
+<span class="c"># IndentationError: expected an indented block</span>
+<span class="c"># after function definition on line 1</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> hello</span>():
+    <span class="f">print</span>(<span class="s">"hi"</span>)    <span class="c"># 4 spaces -&gt; correct</span></code></pre>
+<p><strong>Note:</strong> Rule: use <strong>4 spaces</strong> per level and never mix with Tab.</p>
+<div class="note"><p><strong>Remember:</strong> Indent = push right. Wrong push -&gt; IndentationError.</p></div>
+<h2>TabError &lt;- child of IndentationError</h2>
+<p>W3Schools: Raised when indentation consists of tabs or spaces</p>
+<p><strong>In easy words:</strong> In one block you <strong>mixed Tabs and spaces</strong> for indentation. They look the same on screen but Python sees them as different.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> f</span>():
+        <span class="f">print</span>(<span class="s">"a"</span>)     <span class="c"># 8 spaces</span>
+&lt;<span class="t">TAB</span>&gt;<span class="f">print</span>(<span class="s">"b"</span>)        <span class="c"># one Tab key</span>
+<span class="c"># TabError: inconsistent use of tabs and spaces</span>
+<span class="c"># in indentation</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> f</span>():
+    <span class="f">print</span>(<span class="s">"a"</span>)         <span class="c"># 4 spaces</span>
+    <span class="f">print</span>(<span class="s">"b"</span>)         <span class="c"># 4 spaces (same style)</span></code></pre>
+<p><strong>Note:</strong> Tip: in VS Code use 'Convert Indentation to Spaces'.</p>
+<div class="note"><p><strong>Remember:</strong> Tab + Space = mix-up. Choose ONE style (use 4 spaces).</p></div>
+<h2>ImportError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when an imported module does not exist</p>
+<p><strong>In easy words:</strong> Python <strong>could not import</strong> what you asked for - the name is not inside that module. If the <strong>whole module</strong> is missing you get <code>ModuleNotFoundError</code> (a child of ImportError).</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">from</span><span class="v"> math</span><span class="kc"> import</span><span class="v"> banana</span>        <span class="c"># math has no 'banana'</span>
+<span class="c"># ImportError: cannot import name 'banana' from 'math'</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">from</span><span class="v"> math</span><span class="kc"> import</span><span class="v"> sqrt</span>         <span class="c"># sqrt really exists in math</span>
+<span class="f">print</span>(<span class="f">sqrt</span>(16))               <span class="c"># 4.0</span></code></pre>
+<p><strong>Whole module missing:</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> not_a_module</span>            <span class="c"># ModuleNotFoundError (child)</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Import fails = parcel not delivered. Check spelling, or <code>pip install</code>.</p></div>
+<h1 id="sec-10">Family 7: Running problems</h1>
+<div class="note"><p><strong>Things that go wrong while the program is RUNNING.</strong></p></div>
+<h2>RuntimeError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when an error occurs that do not belong to any specific exceptions</p>
+<p><strong>In easy words:</strong> A <strong>'catch-all' running problem</strong> that has no better name. Famous case: changing a dictionary while looping over it.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">d</span> = {<span class="s">"a"</span>: 1,<span class="s"> "b"</span>: 2}
+<span class="kc">for</span><span class="v"> key</span><span class="kc"> in</span><span class="v"> d</span>:
+    <span class="v">d</span>[<span class="s">"new"</span>] = 0       <span class="c"># changing dict while looping over it</span>
+<span class="c"># RuntimeError: dictionary changed size during iteration</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">d</span> = {<span class="s">"a"</span>: 1,<span class="s"> "b"</span>: 2}
+<span class="kc">for</span><span class="v"> key</span><span class="kc"> in</span><span class="t"> list</span>(<span class="v">d</span>):    <span class="c"># loop over a COPY, change the original</span>
+    <span class="v">d</span>[<span class="s">"new"</span>] = 0
+<span class="f">print</span>(<span class="v">d</span>)</code></pre>
+<p><strong>Note:</strong> Kids: <code>RecursionError</code> (function calls itself forever) and <code>NotImplementedError</code>.</p>
+<div class="note"><p><strong>Remember:</strong> Runtime = 'while running'. The 'other problems' bucket.</p></div>
+<h2>NotImplementedError &lt;- child of RuntimeError</h2>
+<p>W3Schools: Raised when an abstract method requires an inherited class to override the method</p>
+<p><strong>In easy words:</strong> A <strong>parent class method says: 'child, YOU must write</strong> <strong>this'.</strong> If the child forgets, calling it raises this error. Python never raises it alone - the programmer writes <code>raise</code> <code>NotImplementedError</code>.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">class</span><span class="t"> Shape</span>:
+    <span class="kc">def</span><span class="f"> area</span>(self):
+        <span class="kc">raise</span><span class="t"> NotImplementedError</span>(<span class="s">"child must write area()"</span>)
+
+<span class="kc">class</span><span class="t"> Square</span>(<span class="t">Shape</span>):
+    <span class="kc">pass</span>                  <span class="c"># forgot to write area()</span>
+
+<span class="t">Square</span>().<span class="f">area</span>()           <span class="c"># NotImplementedError</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">class</span><span class="t"> Circle</span>(<span class="t">Shape</span>):
+    <span class="kc">def</span><span class="f"> area</span>(self):       <span class="c"># child writes its own area() -&gt; OK</span>
+        <span class="kc">return</span> 3.14 * 2 * 2
+
+<span class="f">print</span>(<span class="t">Circle</span>().<span class="f">area</span>())    <span class="c"># 12.56</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Not-Implemented = 'Child, do this homework yourself!'</p></div>
+<h2>SystemError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a system error occurs</p>
+<p><strong>In easy words:</strong> A <strong>bug inside Python itself</strong> (or in a C extension). It is <strong>not your fault</strong> and you basically never see it.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">raise</span><span class="t"> SystemError</span>(<span class="s">"interpreter problem"</span>)     <span class="c"># demo only</span>
+<span class="c"># SystemError: interpreter problem</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="s">"normal Python code"</span>)    <span class="c"># normal code never gives this error</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> System broke, not you. If real: update Python / library and report it.</p></div>
+<h2>MemoryError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a program runs out of memory</p>
+<p><strong>In easy words:</strong> The computer <strong>ran out of RAM</strong>. You asked for more memory than it has.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">big</span> = [0] * (10 ** 13)     <span class="c"># ~80 terabytes of RAM!</span>
+<span class="c"># MemoryError</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">small</span> = [0] * 1000                         <span class="c"># tiny -&gt; fine</span>
+<span class="v">total</span> =<span class="f"> sum</span>(<span class="v">i</span><span class="kc"> for</span><span class="v"> i</span><span class="kc"> in</span><span class="f"> range</span>(10 ** 6))     <span class="c"># generator: no giant list</span>
+<span class="f">print</span>(<span class="v">total</span>)</code></pre>
+<div class="note"><p><strong>Remember:</strong> Memory full = brain full. Process big data in small pieces.</p></div>
+<h2>OSError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a system related operation causes an error</p>
+<p><strong>In easy words:</strong> Something with the <strong>operating system</strong> failed: files, folders, disk, permissions, network.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">f</span> =<span class="f"> open</span>(<span class="s">"no_such_file.txt"</span>)
+<span class="c"># FileNotFoundError (a child of OSError)</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> os</span>
+<span class="kc">if</span><span class="v"> os</span>.path.<span class="f">exists</span>(<span class="s">"data.txt"</span>):     <span class="c"># check first</span>
+    <span class="v">f</span> =<span class="f"> open</span>(<span class="s">"data.txt"</span>)</code></pre>
+<p><strong>Note:</strong> Kids: <code>FileNotFoundError</code>, <code>PermissionError</code>, <code>FileExistsError</code>, <code>IsADirectoryError</code>, <code>TimeoutError</code>.</p>
+<div class="note"><p><strong>Remember:</strong> OS = Operating System. File / disk / permission trouble.</p></div>
+<h2>ReferenceError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when a weak reference object does not exist</p>
+<p><strong>In easy words:</strong> You used a <strong>weak reference</strong> to an object that was already <strong>deleted</strong>. Very rare - only when you use the <code>weakref</code> module.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> weakref</span>
+
+<span class="kc">class</span><span class="t"> Box</span>:
+    <span class="kc">pass</span>
+
+<span class="v">b</span> =<span class="t"> Box</span>()
+<span class="v">r</span> =<span class="v"> weakref</span>.<span class="f">proxy</span>(<span class="v">b</span>)    <span class="c"># weak pointer to b</span>
+<span class="kc">del</span><span class="v"> b</span>                   <span class="c"># b is thrown away</span>
+<span class="f">print</span>(<span class="v">r</span>)                <span class="c"># ReferenceError: weakly-referenced</span>
+                        <span class="c"># object no longer exists</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">b</span> =<span class="t"> Box</span>()
+<span class="v">r</span> =<span class="v"> weakref</span>.<span class="f">proxy</span>(<span class="v">b</span>)
+<span class="f">print</span>(<span class="v">r</span>)                <span class="c"># b is still alive -&gt; works</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Reference = pointer. The pointer points to something already thrown away.</p></div>
+<h1 id="sec-11">Family 8: Loop, input and exit</h1>
+<div class="note"><p><strong>Iterators, generators, keyboard and quitting.</strong></p></div>
+<h2>StopIteration &lt;- child of Exception</h2>
+<p>W3Schools: Raised when the next() method of an iterator has no further values</p>
+<p><strong>In easy words:</strong> You called <code>next()</code> but the <strong>iterator has nothing left.</strong></p>
+<p>(A <code>for</code> loop catches this for you, so you don't see it.)</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">it</span> =<span class="f"> iter</span>([1, 2])
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>))      <span class="c"># 1</span>
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>))      <span class="c"># 2</span>
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>))      <span class="c"># StopIteration (box is empty)</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">it</span> =<span class="f"> iter</span>([1, 2])
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>,<span class="s"> "done"</span>))    <span class="c"># 1</span>
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>,<span class="s"> "done"</span>))    <span class="c"># 2</span>
+<span class="f">print</span>(<span class="f">next</span>(<span class="v">it</span>,<span class="s"> "done"</span>))    <span class="c"># done (default, no error)</span>
+<span class="kc">for</span><span class="v"> x</span><span class="kc"> in</span> [1, 2]:           <span class="c"># for loop handles StopIteration itself</span>
+    <span class="f">print</span>(<span class="v">x</span>)</code></pre>
+<div class="note"><p><strong>Remember:</strong> Stop = chocolate box is empty. Give next() a default value.</p></div>
+<h2>GeneratorExit &lt;- child of BaseException</h2>
+<p>W3Schools: Raised when a generator is closed (with the close()</p>
+<p>method)</p>
+<p><strong>In easy words:</strong> Python throws it <strong>inside a generator</strong> when someone calls <code>.close()</code> on it - 'time to stop!'. Use it to clean up.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">def</span><span class="f"> counter</span>():
+    <span class="kc">try</span>:
+        <span class="kc">yield</span> 1
+        <span class="kc">yield</span> 2
+    <span class="kc">except</span><span class="t"> GeneratorExit</span>:
+        <span class="f">print</span>(<span class="s">"generator closed"</span>)
+
+<span class="v">g</span> =<span class="f"> counter</span>()
+<span class="f">next</span>(<span class="v">g</span>)        <span class="c"># gives 1</span>
+<span class="v">g</span>.<span class="f">close</span>()      <span class="c"># GeneratorExit inside -&gt; prints message</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">g</span> =<span class="f"> counter</span>()
+<span class="kc">for</span><span class="v"> x</span><span class="kc"> in</span><span class="v"> g</span>:        <span class="c"># runs to the end by itself</span>
+    <span class="f">print</span>(<span class="v">x</span>)       <span class="c"># 1, 2 -&gt; nobody calls close() -&gt; no error</span></code></pre>
+<p><strong>Note:</strong> It is a child of <code>BaseException</code>, so <code>except Exception</code> does not catch it. Never <code>yield</code> again inside that except block.</p>
+<div class="note"><p><strong>Remember:</strong> Exit the generator = someone pulled its plug with close().</p></div>
+<h2>EOFError &lt;- child of Exception</h2>
+<p>W3Schools: Raised when the input() method hits an "end of file" condition (EOF)</p>
+<p><strong>In easy words:</strong> <code>input()</code> wanted a line but the <strong>input has ended</strong> (End Of File) - nothing left to read.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">name</span> =<span class="f"> input</span>(<span class="s">"Name: "</span>)
+<span class="c"># user presses Ctrl+D (Ctrl+Z then Enter on Windows)</span>
+<span class="c"># EOFError: EOF when reading a line</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="v">name</span> =<span class="f"> input</span>(<span class="s">"Name: "</span>)     <span class="c"># user types Ravi and presses Enter</span>
+<span class="f">print</span>(<span class="v">name</span>)                <span class="c"># Ravi</span></code></pre>
+<p><strong>Note:</strong> Often seen when a program expects typing but runs where there is no keyboard (online judge, script with no input).</p>
+<div class="note"><p><strong>Remember:</strong> EOF = End Of File = 'nothing more to read'.</p></div>
+<h2>KeyboardInterrupt &lt;- child of BaseException</h2>
+<p>W3Schools: Raised when the user presses Ctrl+c, Ctrl+z or Delete</p>
+<p><strong>In easy words:</strong> You <strong>stopped the program by hand</strong> with <strong>Ctrl + C</strong>.</p>
+<p>Python raises it so your code can clean up before exiting.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">while True</span>:        <span class="c"># endless loop</span>
+    <span class="kc">pass</span>           <span class="c"># you press Ctrl+C</span>
+<span class="c"># KeyboardInterrupt</span></code></pre>
+<p><strong>Handle it nicely:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="kc">while True</span>:
+        <span class="kc">pass</span>
+<span class="kc">except</span><span class="t"> KeyboardInterrupt</span>:       <span class="c"># catch it politely</span>
+    <span class="f">print</span>(<span class="s">"Stopped by user"</span>)</code></pre>
+<p><strong>Note:</strong> W3Schools also lists Ctrl+Z / Delete, but the real key is <strong>Ctrl+C</strong>. Child of <code>BaseException</code>.</p>
+<div class="note"><p><strong>Remember:</strong> Keyboard + Interrupt = you interrupted with the keyboard (Ctrl+C).</p></div>
+<h2>SystemExit &lt;- child of BaseException</h2>
+<p>W3Schools: Raised when the sys.exit() function is called</p>
+<p><strong>In easy words:</strong> Raised when you call <strong>sys.exit()</strong> (or <code>exit()</code>, <code>quit()</code>). It is how a program quits.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">import</span><span class="v"> sys</span>
+<span class="f">print</span>(<span class="s">"start"</span>)
+<span class="v">sys</span>.<span class="f">exit</span>()              <span class="c"># raises SystemExit -&gt; program ends</span>
+<span class="f">print</span>(<span class="s">"never printed"</span>)</code></pre>
+<p><strong>Catch it:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="v">sys</span>.<span class="f">exit</span>(<span class="s">"bye"</span>)
+<span class="kc">except</span><span class="t"> SystemExit</span><span class="kc"> as</span><span class="v"> e</span>:             <span class="c"># you CAN catch it</span>
+    <span class="f">print</span>(<span class="s">"exit blocked:"</span>,<span class="v"> e</span>)       <span class="c"># exit blocked: bye</span></code></pre>
+<p><strong>Note:</strong> Child of <code>BaseException</code>, so <code>except Exception</code> does not catch it.</p>
+<div class="note"><p><strong>Remember:</strong> sys.exit() = polite way to quit the program.</p></div>
+<h1 id="sec-12">Family 9: Unicode family</h1>
+<div class="note"><p><strong>Problems turning TEXT into BYTES and back. Parent: UnicodeError.</strong></p></div>
+<h2>UnicodeError &lt;- child of ValueError</h2>
+<p>W3Schools: Raised when a unicode problem occurs</p>
+<p><strong>In easy words: Parent of the 3 Unicode errors below.</strong> Means:</p>
+<p>converting between text (str) and bytes went wrong.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="s">"caf\u00e9"</span>.<span class="f">encode</span>(<span class="s">"ascii"</span>)     <span class="c"># UnicodeEncodeError (a kid)</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="s">"caf\u00e9"</span>.<span class="f">encode</span>(<span class="s">"utf-8"</span>))     <span class="c"># works with utf-8</span></code></pre>
+<p><strong>Catch it with try/except:</strong></p>
+<pre><code><span class="kc">try</span>:
+    <span class="s">"caf\u00e9"</span>.<span class="f">encode</span>(<span class="s">"ascii"</span>)
+<span class="kc">except</span><span class="t"> UnicodeError</span>:       <span class="c"># catches Encode / Decode / Translate</span>
+    <span class="f">print</span>(<span class="s">"text conversion failed"</span>)</code></pre>
+<p><strong>Note:</strong> <code>\u00e9</code> is the letter e with an accent. ASCII knows only 128 characters.</p>
+<div class="note"><p><strong>Remember:</strong> Unicode = letters of every language. UTF-8 is the safest choice.</p></div>
+<h2>UnicodeEncodeError &lt;- child of UnicodeError</h2>
+<p>W3Schools: Raised when a unicode encoding problem occurs</p>
+<p><strong>In easy words: Text -&gt; bytes failed.</strong> The encoding you chose has no code for one of the characters.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">text</span> =<span class="s"> "caf\u00e9"</span>          <span class="c"># cafe with accent</span>
+<span class="v">text</span>.<span class="f">encode</span>(<span class="s">"ascii"</span>)
+<span class="c"># 'ascii' codec can't encode character '\xe9' in position 3</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="v">text</span>.<span class="f">encode</span>(<span class="s">"utf-8"</span>))                    <span class="c"># b'caf\xc3\xa9'</span>
+<span class="f">print</span>(<span class="v">text</span>.<span class="f">encode</span>(<span class="s">"ascii"</span>,<span class="v"> errors</span>=<span class="s">"ignore"</span>))   <span class="c"># b'caf' (drops it)</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> En-code = write in secret code. Letter missing from the code book.</p></div>
+<h2>UnicodeDecodeError &lt;- child of UnicodeError</h2>
+<p>W3Schools: Raised when a unicode decoding problem occurs</p>
+<p><strong>In easy words: Bytes -&gt; text failed.</strong> The bytes are not valid for the encoding you chose.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="v">data</span> =<span class="v"> b</span><span class="s">"\xff\xfe"</span>
+<span class="v">data</span>.<span class="f">decode</span>(<span class="s">"utf-8"</span>)
+<span class="c"># 'utf-8' codec can't decode byte 0xff in position 0:</span>
+<span class="c"># invalid start byte</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="v">b</span><span class="s">"hello"</span>.<span class="f">decode</span>(<span class="s">"utf-8"</span>))                <span class="c"># hello</span>
+<span class="f">print</span>(<span class="v">data</span>.<span class="f">decode</span>(<span class="s">"utf-8"</span>,<span class="v"> errors</span>=<span class="s">"ignore"</span>))   <span class="c"># (skips bad bytes)</span></code></pre>
+<p><strong>Note:</strong> Common when reading a file with the wrong encoding. Fix:</p>
+<p><code>open(path, encoding="utf-8")</code>.</p>
+<div class="note"><p><strong>Remember:</strong> De-code = read the secret code. These bytes make no sense in that code.</p></div>
+<h2>UnicodeTranslateError &lt;- child of UnicodeError</h2>
+<p>W3Schools: Raised when a unicode translation problem occurs</p>
+<p><strong>In easy words:</strong> Same family, but for <strong>translating text through a</strong> <strong>mapping table</strong>. Extremely rare - you will almost never meet it.</p>
+<p><strong>Raises (error happens):</strong></p>
+<pre><code><span class="kc">raise</span><span class="t"> UnicodeTranslateError</span>(<span class="s">"abc"</span>, 0, 1,<span class="s"> "bad char"</span>)   <span class="c"># demo only</span>
+<span class="c"># can't translate character 'a' in position 0: bad char</span></code></pre>
+<p><strong>Does NOT raise (safe):</strong></p>
+<pre><code><span class="f">print</span>(<span class="s">"abc"</span>.<span class="f">translate</span>({<span class="f">ord</span>(<span class="s">"a"</span>):<span class="s"> "z"</span>}))     <span class="c"># zbc -&gt; works fine</span></code></pre>
+<div class="note"><p><strong>Remember:</strong> Translate = convert text with a table. Super rare.</p></div>
+<h1 id="sec-13">Look-alike errors - don't mix up</h1>
+<div class="tw"><table>
+<thead><tr><th><strong>Pair</strong></th><th><strong>The difference</strong></th></tr></thead>
+<tbody>
+<tr><td>IndexError vs KeyError</td><td>Index = <strong>position number</strong> in a list (0,1,2). Key = <strong>name</strong> in a dictionary.</td></tr>
+<tr><td>NameError vs AttributeError</td><td>NameError: the <strong>variable</strong> is not found. AttributeError: the object is found but its <strong>.property / .method</strong> is not.</td></tr>
+<tr><td>TypeError vs ValueError</td><td>TypeError: wrong <strong>kind</strong> of data. ValueError: right kind, wrong <strong>content</strong>.</td></tr>
+<tr><td>NameError vs UnboundLocalError</td><td>Never created at all vs created later in the <strong>same function</strong> but used too early.</td></tr>
+<tr><td>Syntax / Indentation / Tab</td><td>Grammar wrong / spaces wrong / tabs and spaces <strong>mixed</strong>.</td></tr>
+<tr><td>ImportError vs ModuleNotFoundError</td><td>Name missing <strong>inside</strong> a module vs the <strong>whole</strong> <strong>module</strong> is missing.</td></tr>
+<tr><td>Exception vs BaseException kids</td><td>SystemExit, KeyboardInterrupt, GeneratorExit are <strong>not</strong> caught by <code>except</code> <code>Exception</code>.</td></tr>
+</tbody>
+</table></div>
+<h1 id="sec-14">Which error is it? Ask yourself</h1>
+<ol>
+<li>Python can't even <strong>read</strong> my code? -&gt; <code>SyntaxError</code> family.</li>
+<li>Name not found? -&gt; <code>NameError</code>. Object lacks a feature? -&gt; <code>AttributeError</code>.</li>
+<li>Item not found? List position -&gt; <code>IndexError</code>, dict key -&gt; <code>KeyError</code>.</li>
+<li>Wrong kind of data -&gt; <code>TypeError</code>. Right kind, bad value -&gt; <code>ValueError</code>.</li>
+<li>Maths problem -&gt; <code>ZeroDivisionError</code> / <code>OverflowError</code>.</li>
+<li>File / disk problem -&gt; <code>OSError</code>. Text &lt;-&gt; bytes -&gt; <code>Unicode...Error</code>.</li>
+</ol>
+<h1 id="sec-15">Bonus: 3 common errors NOT in the W3Schools list</h1>
+<pre><code><span class="kc">import</span><span class="v"> not_a_module</span>        <span class="c"># ModuleNotFoundError: No module named</span>
+                           <span class="c"># 'not_a_module'</span>   <span class="c">(child of ImportError)</span>
+
+<span class="f">open</span>(<span class="s">"missing.txt"</span>)        <span class="c"># FileNotFoundError: No such file or</span>
+                           <span class="c"># directory</span>        <span class="c">(child of OSError)</span>
+
+<span class="kc">def</span><span class="f"> f</span>():
+    <span class="f">f</span>()                    <span class="c"># function calls itself forever</span>
+<span class="f">f</span>()                        <span class="c"># RecursionError: maximum recursion</span>
+                           <span class="c"># depth exceeded</span>   <span class="c">(child of RuntimeError)</span></code></pre>
+<h1 id="sec-16">Cheat sheet - all 33 (A to Z)</h1>
+<p>Cover the right two columns and try to recall them!</p>
+<div class="tw"><table>
+<thead><tr><th><strong>Exception</strong></th><th><strong>In simple words</strong></th><th><strong>Classic trigger</strong></th></tr></thead>
+<tbody>
+<tr><td>ArithmeticError</td><td>any math error (parent)</td><td><code>10 / 0</code></td></tr>
+<tr><td>AssertionError</td><td>assert was False</td><td><code>assert age &gt;= 18</code></td></tr>
+<tr><td>AttributeError</td><td>object lacks that property</td><td><code>'abc'.push()</code></td></tr>
+<tr><td>EOFError</td><td>input() found nothing</td><td><code>Ctrl+D at input()</code></td></tr>
+<tr><td>Exception</td><td>mother of all errors</td><td><code>raise Exception('x')</code></td></tr>
+<tr><td>FloatingPointError</td><td>float math failed (rare)</td><td><code>NumPy strict mode</code></td></tr>
+<tr><td>GeneratorExit</td><td>generator was closed</td><td><code>gen.close()</code></td></tr>
+<tr><td>ImportError</td><td>cannot import that name</td><td><code>from math import banana</code></td></tr>
+<tr><td>IndentationError</td><td>wrong spaces at line start</td><td><code>no indent after def</code></td></tr>
+<tr><td>IndexError</td><td>list position not there</td><td><code>[1, 2, 3][3]</code></td></tr>
+<tr><td>KeyError</td><td>dict key not there</td><td><code>{'a': 1}['z']</code></td></tr>
+<tr><td>KeyboardInterrupt</td><td>user pressed Ctrl+C</td><td><code>stop an endless loop</code></td></tr>
+<tr><td>LookupError</td><td>parent of Index + Key</td><td><code>[][0] or {}['a']</code></td></tr>
+<tr><td>MemoryError</td><td>RAM is full</td><td><code>[0] * 10**13</code></td></tr>
+<tr><td>NameError</td><td>variable not defined</td><td><code>print(score)</code></td></tr>
+<tr><td>NotImplementedError</td><td>child must write it</td><td><code>raise in parent method</code></td></tr>
+<tr><td>OSError</td><td>file / disk / OS problem</td><td><code>open('nofile.txt')</code></td></tr>
+<tr><td>OverflowError</td><td>number too big</td><td><code>2.0 ** 10000</code></td></tr>
+<tr><td>ReferenceError</td><td>weakref target is gone</td><td><code>weakref after del</code></td></tr>
+<tr><td>RuntimeError</td><td>other running problem</td><td><code>change dict in for loop</code></td></tr>
+<tr><td>StopIteration</td><td>iterator is empty</td><td><code>next() too many times</code></td></tr>
+<tr><td>SyntaxError</td><td>bad Python grammar</td><td><code>print('hi'</code></td></tr>
+<tr><td>SystemError</td><td>bug inside Python</td><td><code>(you never see it)</code></td></tr>
+<tr><td>SystemExit</td><td>program quit by code</td><td><code>sys.exit()</code></td></tr>
+<tr><td>TabError</td><td>tabs + spaces mixed</td><td><code>Tab and spaces together</code></td></tr>
+<tr><td>TypeError</td><td>wrong kind of data</td><td><code>'age' + 25</code></td></tr>
+<tr><td>UnboundLocalError</td><td>local var used too early</td><td><code>x = x + 1 in function</code></td></tr>
+<tr><td>UnicodeDecodeError</td><td>bytes -&gt; text failed</td><td><code>b'\xff'.decode()</code></td></tr>
+<tr><td>UnicodeEncodeError</td><td>text -&gt; bytes failed</td><td><code>'\u00e9'.encode('ascii')</code></td></tr>
+<tr><td>UnicodeError</td><td>text &lt;-&gt; bytes problem</td><td><code>parent of the 3 Unicode</code></td></tr>
+<tr><td>UnicodeTranslateError</td><td>translate failed (rare)</td><td><code>almost never</code></td></tr>
+<tr><td>ValueError</td><td>right kind, wrong value</td><td><code>int('abc')</code></td></tr>
+<tr><td>ZeroDivisionError</td><td>divide by zero</td><td><code>10 / 0</code></td></tr>
+</tbody>
+</table></div>
+</main>
+
+<script>
+/* Pad each code block so the text after it lands back on the ruled lines. */
+(function () {
+  function snap() {
+    document.querySelectorAll(".sheet pre").forEach(function (el) {
+      el.style.marginBottom = "";
+      var h = Math.round(el.getBoundingClientRect().height);
+      el.style.marginBottom = 32 + ((32 - (h % 32)) % 32) + "px";
+    });
+  }
+  snap();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snap); }
+  window.addEventListener("resize", snap);
+})();
+</script>

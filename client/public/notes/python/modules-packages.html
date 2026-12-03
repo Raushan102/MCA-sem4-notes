@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Modules &amp; Packages — Complete Practical Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap">
+<style>
+:root {
+  --desk: #dfe4ec;
+  --paper: #ffffff;
+  --rule: #d6e3f5;
+  --margin: #e4868a;
+  --ink: #1d3a8c;
+  --red: #b3261e;
+  --green: #1b6b3a;
+  --hl: rgba(255, 214, 0, 0.45);
+  --edge: rgba(29, 58, 140, 0.35);
+  --shadow: rgba(20, 30, 60, 0.2);
+  --hand: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --display: "Source Code Pro", "Fira Code", Consolas, "Courier New", monospace;
+  --mono: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+  --vs-bg: #1e1e1e;
+  --vs-fg: #d4d4d4;
+  color-scheme: light;
+}
+html { background: var(--desk); }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 32px;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px 64px 76px;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),
+    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  background-size: 44px 128px, 100% 32px;
+  background-repeat: repeat-y, repeat;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);
+  overflow-wrap: break-word;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 4px;
+  border-left: 1px solid var(--margin);
+  border-right: 1px solid var(--margin);
+}
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  .sheet { padding: 64px 12px 64px 50px; }
+  .sheet::before { left: 34px; }
+}
+h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+h1 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 64px;
+  color: var(--red);
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  scroll-margin-top: 16px;
+}
+.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }
+h2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }
+h3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }
+p { margin: 0 0 32px; }
+hr {
+  height: 32px;
+  margin: 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;
+}
+ul, ol { margin: 0 0 32px; }
+ul { list-style: none; padding-left: 34px; }
+ul li { position: relative; }
+ul li::before { content: "\2022"; position: absolute; left: -22px; color: var(--red); }
+ol { padding-left: 46px; }
+ol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }
+li > p { margin: 0; }
+strong {
+  font-weight: 600;
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  line-height: 0;
+  color: #9cdcfe;
+  background: var(--vs-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+pre {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: var(--vs-bg);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+  line-height: 32px;
+  color: var(--vs-fg);
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+}
+pre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }
+pre .k  { color: #569cd6; }
+pre .kc { color: #c586c0; }
+pre .f  { color: #dcdcaa; }
+pre .t  { color: #4ec9b0; }
+pre .v  { color: #9cdcfe; }
+pre .ct { color: #4fc1ff; }
+pre .s  { color: #ce9178; }
+pre .n  { color: #b5cea8; }
+pre .c  { color: #6a9955; }
+.tw { margin: 0 0 32px; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.tw.wide table { min-width: 640px; }
+th, td {
+  padding: 0 14px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 32px;
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);
+}
+th {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--hl);
+  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);
+}
+th:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+td:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }
+.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }
+.toc li { break-inside: avoid; }
+.toc li::before { content: none; }
+.toc a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat; }
+.toc a:hover { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }
+.note p { margin: 0; }
+h1 code, h2 code, h3 code { background: var(--vs-bg); }
+th code, td code { font-size: 0.85em; }
+</style>
+</head>
+<body>
+<main class="sheet">
+<h1>PYTHON MODULES &amp; PACKAGES</h1>
+<h2>Complete Practical Notes: Interview and Production</h2>
+<div class="note"><p><strong>WHAT THESE NOTES COVER</strong></p><p>Modules, scripts, <strong>imports</strong>, <code>__name__</code>, packages, <code>__init__.py</code>, absolute and relative imports, <strong>python -m</strong>, <code>sys.path</code>, namespace packages, circular imports, packaging and production project structure.</p></div>
+<h3>Learning approach</h3>
+<ul>
+<li>Understand what Python does during an import, not just the syntax.</li>
+<li>Create the files yourself and predict the output before running.</li>
+<li>Connect each concept to real backend project structure.</li>
+<li>Use the revision tables and interview questions to check yourself.</li>
+</ul>
+<h2>Contents</h2>
+<div class="tw wide"><table>
+<thead><tr><th><strong>No.</strong></th><th><strong>Section</strong></th><th><strong>Coverage</strong></th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a href="#s1">Why modules and packages</a></td><td>Problems with one big file</td></tr>
+<tr><td>02</td><td><a href="#s2">Module and script</a></td><td>Module attributes, import steps, dual use</td></tr>
+<tr><td>03</td><td><a href="#s3">Import styles</a></td><td>import, from, alias, wildcard, sys.modules, reload</td></tr>
+<tr><td>04</td><td><a href="#s4">__name__ and __main__</a></td><td>Main guard</td></tr>
+<tr><td>05</td><td><a href="#s5">Packages and __init__.py</a></td><td>Initialisation, public API, __all__</td></tr>
+<tr><td>06</td><td><a href="#s6">Absolute and relative imports</a></td><td>Dots, python file.py vs python -m</td></tr>
+<tr><td>07</td><td><a href="#s7">Import search path</a></td><td>sys.path, PYTHONPATH</td></tr>
+<tr><td>08</td><td><a href="#s8">Namespace and circular imports</a></td><td>Portions, partial initialisation, fixes</td></tr>
+<tr><td>09</td><td><a href="#s9">Naming and packaging</a></td><td>pip, site-packages, pyproject.toml, editable install</td></tr>
+<tr><td>10</td><td><a href="#s10">Production structure and mistakes</a></td><td>FastAPI layout, common mistakes</td></tr>
+<tr><td>11</td><td><a href="#s11">Interview and revision</a></td><td>Q and A, exercises, revision sheet</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="s1">01. Why Modules and Packages</h1>
+<div class="note"><p>A small app can live in one file. As it grows, unrelated code mixes together and the file becomes painful to work with.</p></div>
+<pre><code><span class="c"># app.py</span>
+<span class="k">def</span> <span class="f">create_user</span>(): <span class="k">pass</span>
+<span class="k">def</span> <span class="f">add_product</span>(): <span class="k">pass</span>
+<span class="k">def</span> <span class="f">process_payment</span>(): <span class="k">pass</span>
+<span class="k">def</span> <span class="f">create_order</span>(): <span class="k">pass</span></code></pre>
+<h3>Problems</h3>
+<ul>
+<li>Difficult to maintain and debug.</li>
+<li>Difficult to reuse functionality.</li>
+<li>Difficult for multiple developers to work together.</li>
+<li>Unrelated functionality gets mixed together.</li>
+<li>Testing individual components becomes harder.</li>
+</ul>
+<div class="note"><p><strong>SOLUTION</strong></p><p>Divide the application into smaller files (modules) and organise related files into packages.</p></div>
+
+<h1 id="s2">02. Module and Script</h1>
+<h2>2.1 What is a module?</h2>
+<p>A <strong>module</strong> is a Python file (<code>.py</code>) containing reusable code: functions, classes and variables.</p>
+<pre><code><span class="c"># user.py</span>
+<span class="k">def</span> <span class="f">create_user</span>():
+    <span class="f">print</span>(<span class="s">"User created"</span>)
+
+<span class="c"># app.py</span>
+<span class="kc">import</span> user
+user.<span class="f">create_user</span>()      <span class="c"># User created</span></code></pre>
+<h3>What happens on import user?</h3>
+<ol>
+<li>Python searches for the requested module.</li>
+<li>It loads the module.</li>
+<li>It creates a module object.</li>
+<li>It executes the module's top-level code.</li>
+<li>It makes the module available to the importing code.</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Attribute</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>__name__</code></td><td>Module's name in the current execution context</td></tr>
+<tr><td><code>__file__</code></td><td>Location of the module file, when available</td></tr>
+<tr><td><code>__package__</code></td><td>Package context used for relative imports</td></tr>
+<tr><td><code>__spec__</code></td><td>Module's import specification</td></tr>
+<tr><td><code>__path__</code></td><td>Search locations for a package</td></tr>
+</tbody>
+</table></div>
+<h2>2.2 What is a script?</h2>
+<p>A <strong>script</strong> is a Python program executed to perform a task, such as renaming files, processing Excel sheets, sending emails, analysing data or taking backups. Run it with <code>python hello.py</code>.</p>
+<h2>2.3 Can one file be both?</h2>
+<p>Yes. <strong>Module and script are not file types.</strong> They are two ways of using a Python file.</p>
+<pre><code><span class="c"># calculator.py</span>
+<span class="k">def</span> <span class="f">add</span>(a, b):
+    <span class="kc">return</span> a + b
+
+<span class="kc">if</span> __name__ == <span class="s">"__main__"</span>:
+    <span class="f">print</span>(<span class="f">add</span>(<span class="n">10</span>, <span class="n">20</span>))     <span class="c"># python calculator.py -> 30</span></code></pre>
+<div class="tw"><table>
+<thead><tr><th>Module</th><th>Script</th></tr></thead>
+<tbody>
+<tr><td>A unit of Python code</td><td>A program being executed</td></tr>
+<tr><td>Often imported</td><td>Usually executed to perform a task</td></tr>
+<tr><td>Has a module identity</td><td>Runs as the main program when run directly</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="s3">03. Import Styles</h1>
+<pre><code><span class="kc">import</span> calculator                         <span class="c"># calculator.add(10, 20)</span>
+<span class="kc">from</span> calculator <span class="kc">import</span> add                <span class="c"># add(10, 20)</span>
+<span class="kc">from</span> calculator <span class="kc">import</span> add, subtract, multiply
+<span class="kc">import</span> calculator <span class="kc">as</span> calc              <span class="c"># import numpy as np</span>
+<span class="kc">from</span> calculator <span class="kc">import</span> multiply <span class="kc">as</span> mul
+<span class="kc">from</span> calculator <span class="kc">import</span> *                  <span class="c"># avoid in production</span></code></pre>
+<div class="note"><p><strong>WHY AVOID WILDCARD IMPORTS</strong></p><p>If <code>user</code> and <code>product</code> both define <code>create()</code>, the second import overwrites the first name. <strong>Prefer explicit imports.</strong></p></div>
+<h2>3.1 The module cache: sys.modules</h2>
+<p>Python does not re-run a module on every import. It reuses the module object stored in <code>sys.modules</code>.</p>
+<ol>
+<li>Check <code>sys.modules</code>.</li>
+<li>If the module exists, reuse it.</li>
+<li>Otherwise locate it, create and register the module object.</li>
+<li>Execute its code.</li>
+<li>Return the module to the importing code.</li>
+</ol>
+<pre><code><span class="kc">import</span> sys, importlib, calculator
+<span class="f">print</span>(<span class="s">"calculator"</span> <span class="k">in</span> sys.modules)    <span class="c"># True</span>
+importlib.<span class="f">reload</span>(calculator)             <span class="c"># re-executes the module code</span></code></pre>
+<p>Reloading is useful for experiments and interactive work, not as a normal production deployment technique.</p>
+
+<h1 id="s4">04. __name__ and __main__</h1>
+<p><code>__name__</code> is created automatically for each module. Run directly, it is <code>"__main__"</code>. Imported, it is the module name (for example <code>"calculator"</code>).</p>
+<h3>Why use the main guard?</h3>
+<ul>
+<li>Prevents execution code from running during imports.</li>
+<li>Separates reusable code from application startup.</li>
+<li>Makes testing easier.</li>
+<li>Lets one file be both imported and executed.</li>
+</ul>
+<pre><code><span class="k">def</span> <span class="f">main</span>():
+    <span class="f">print</span>(<span class="s">"Application started"</span>)
+
+<span class="kc">if</span> __name__ == <span class="s">"__main__"</span>:
+    <span class="f">main</span>()</code></pre>
+
+<h1 id="s5">05. Packages and __init__.py</h1>
+<h2>5.1 What is a package?</h2>
+<p>A <strong>package</strong> organises related modules into a hierarchy. It can contain subpackages.</p>
+<pre><code>ecommerce/
+├── users/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── services.py
+│   └── authentication/
+│       ├── __init__.py
+│       ├── login.py
+│       └── registration.py
+├── products/
+└── payments/</code></pre>
+<h2>5.2 What is __init__.py?</h2>
+<p>A special file traditionally used to identify and initialise a <strong>regular package</strong>. It has three responsibilities.</p>
+<h3>(a) Package initialisation</h3>
+<p>Code in <code>__init__.py</code> runs when the package is imported. Even <code>from users.models import User</code> initialises <code>users</code> first.</p>
+<div class="note"><p><strong>PRODUCTION ADVICE</strong></p><p>Keep it light. Avoid database connections, network requests or loading large machine-learning models in <code>__init__.py</code>.</p></div>
+<h3>(b) Namespace management and public API</h3>
+<pre><code><span class="c"># users/__init__.py</span>
+<span class="kc">from</span> .models <span class="kc">import</span> User
+<span class="kc">from</span> .services <span class="kc">import</span> create_user
+
+<span class="c"># anywhere else</span>
+<span class="kc">from</span> users <span class="kc">import</span> User, create_user</code></pre>
+<p>Think of <code>__init__.py</code> as the <strong>public entrance</strong> to your package.</p>
+<h3>(c) Controlling wildcard imports with __all__</h3>
+<pre><code>__all__ = [<span class="s">"User"</span>, <span class="s">"create_user"</span>]
+<span class="kc">from</span> users <span class="kc">import</span> *        <span class="c"># gets User and create_user only</span></code></pre>
+<p><strong>__all__ does not make other names private.</strong> <code>from users import validate_email</code> still works if the name exists in the package namespace.</p>
+<div class="tw"><table>
+<thead><tr><th>Responsibility</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Package initialisation</td><td>Executes package setup code</td></tr>
+<tr><td>Namespace management</td><td>Exposes selected classes and functions</td></tr>
+<tr><td>Wildcard import control</td><td>Defines names exported by <code>import *</code></td></tr>
+</tbody>
+</table></div>
+<p><code>__init__.py</code> can be empty, and it is not required for namespace packages.</p>
+
+<h1 id="s6">06. Absolute and Relative Imports</h1>
+<pre><code><span class="c"># inside users/services.py</span>
+<span class="kc">from</span> users.models <span class="kc">import</span> User     <span class="c"># absolute: from top-level package</span>
+<span class="kc">from</span> .models <span class="kc">import</span> User          <span class="c"># relative: . = current package</span></code></pre>
+<div class="tw"><table>
+<thead><tr><th>Syntax</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>.</code></td><td>Current package</td></tr>
+<tr><td><code>..</code></td><td>Parent package</td></tr>
+<tr><td><code>...</code></td><td>Two package levels above</td></tr>
+</tbody>
+</table></div>
+<pre><code><span class="c"># users/authentication/login.py</span>
+<span class="kc">from</span> ..models <span class="kc">import</span> User                    <span class="c"># users/models.py</span>
+<span class="kc">from</span> ...database.connection <span class="kc">import</span> connect   <span class="c"># ecommerce/database/</span></code></pre>
+<p>Relative imports require package context.</p>
+<h2>6.1 python file.py vs python -m package.module</h2>
+<div class="note"><p><strong>INTERVIEW FAVOURITE</strong></p><p>Direct execution runs the file by path without establishing its parent package. Using <code>-m</code> runs the module by its import name and sets the package context.</p></div>
+<div class="tw wide"><table>
+<thead><tr><th>Feature</th><th>python users/services.py</th><th>python -m users.services</th></tr></thead>
+<tbody>
+<tr><td>Executes using</td><td>File path</td><td>Module import name</td></tr>
+<tr><td><code>__name__</code></td><td><code>__main__</code></td><td><code>__main__</code></td></tr>
+<tr><td><code>__package__</code></td><td>Usually <code>None</code></td><td><code>users</code></td></tr>
+<tr><td>Relative imports</td><td>Generally fail</td><td>Work if package is importable</td></tr>
+<tr><td>Common use</td><td>Standalone scripts</td><td>Package modules</td></tr>
+</tbody>
+</table></div>
+<p>With direct execution, <code>from .models import User</code> raises <code>ImportError: attempted relative import with no known parent package</code>. The file was found, but the package context was never established. Run <code>python -m users.services</code> from the project root instead.</p>
+
+<h1 id="s7">07. Import Search Path</h1>
+<p><code>sys.path</code> is the list of locations where Python looks for modules and packages. Exact entries depend on the environment and how Python was started.</p>
+<pre><code><span class="kc">import</span> sys
+sys.path.<span class="f">append</span>(<span class="s">"team_a"</span>)
+sys.path.<span class="f">append</span>(<span class="s">"team_b"</span>)
+<span class="kc">import</span> calculator, greetings   <span class="c"># found in team_a / team_b</span></code></pre>
+<ul>
+<li><code>sys.path.append()</code> adds a directory to the end of the search path.</li>
+<li>It affects the <strong>current Python process</strong> only.</li>
+<li>Relative paths depend on the current working directory, so avoid that assumption in reusable code.</li>
+</ul>
+<h2>7.1 PYTHONPATH</h2>
+<p>An environment variable that adds directories to the import search path.</p>
+<pre><code>set PYTHONPATH=C:\project\team_a;C:\project\team_b     <span class="c"># Windows CMD</span>
+export PYTHONPATH=/project/team_a:/project/team_b      <span class="c"># Linux / macOS</span></code></pre>
+<div class="tw"><table>
+<thead><tr><th>sys.path</th><th>PYTHONPATH</th></tr></thead>
+<tbody>
+<tr><td>Python list</td><td>Environment variable</td></tr>
+<tr><td>Contains search locations</td><td>Configures extra search locations</td></tr>
+<tr><td>Modified at runtime</td><td>Configured outside Python</td></tr>
+</tbody>
+</table></div>
+<p><strong>Production recommendation:</strong> prefer proper package installation over modifying <code>sys.path</code> throughout your application.</p>
+
+<h1 id="s8">08. Namespace and Circular Imports</h1>
+<h2>8.1 Namespace package</h2>
+<p>A package whose portions can live in <strong>multiple directories</strong>. It does not require <code>__init__.py</code>.</p>
+<pre><code>namespace_demo/
+├── part1/company/users.py
+└── part2/company/payments.py      <span class="c"># no __init__.py anywhere</span>
+
+sys.path.<span class="f">extend</span>([<span class="s">"part1"</span>, <span class="s">"part2"</span>])
+<span class="kc">from</span> company.users <span class="kc">import</span> create_user
+<span class="kc">from</span> company.payments <span class="kc">import</span> process_payment</code></pre>
+<p>For a namespace package, <code>__path__</code> lists the contributing locations and <code>__spec__.origin</code> is generally <code>None</code>. A regular package with <code>__init__.py</code> found during discovery generally takes precedence.</p>
+<div class="tw wide"><table>
+<thead><tr><th>Feature</th><th>Regular package</th><th>Namespace package</th></tr></thead>
+<tbody>
+<tr><td><code>__init__.py</code></td><td>Normally present</td><td>Not required</td></tr>
+<tr><td>Directories</td><td>Normally one</td><td>Can combine several</td></tr>
+<tr><td>Common usage</td><td>Regular application development</td><td>Independently distributed components</td></tr>
+</tbody>
+</table></div>
+<h2>8.2 Circular imports</h2>
+<p>Two or more modules depend on each other. Example: <code>user.py</code> does <code>from order import create_order</code> and <code>order.py</code> does <code>from user import create_user</code>.</p>
+<pre><code>ImportError: cannot import name ... from partially initialized module</code></pre>
+<h3>Why it happens</h3>
+<ol>
+<li>Python starts loading <code>user.py</code>.</li>
+<li><code>user.py</code> imports <code>order.py</code>.</li>
+<li><code>order.py</code> imports <code>user.py</code>.</li>
+<li><code>user.py</code> has not finished initialising.</li>
+<li>The requested name may not exist yet.</li>
+</ol>
+<h3>How to fix</h3>
+<ul>
+<li><strong>Redesign dependencies</strong>: a third module (<code>services.py</code>) imports both.</li>
+<li>Move shared functionality into another module.</li>
+<li>Reverse the dependency direction.</li>
+<li>Pass dependencies as function arguments.</li>
+<li>Use local imports only when genuinely necessary.</li>
+</ul>
+
+<h1 id="s9">09. Naming and Packaging</h1>
+<h2>9.1 Naming conventions</h2>
+<ul>
+<li>Use lowercase with underscores: <code>user_service.py</code>, <code>payment_gateway.py</code>.</li>
+<li>Never name your files <code>json.py</code>, <code>random.py</code> or <code>typing.py</code>. They shadow standard library modules.</li>
+<li>A leading underscore (<code>_validate_email</code>) means internal use. It is a convention, not access control.</li>
+</ul>
+<h2>9.2 Packaging tools</h2>
+<ul>
+<li><strong>pip</strong>: package installer (<code>install</code>, <code>uninstall</code>, <code>list</code>, <code>show</code>, <code>freeze</code>).</li>
+<li><strong>site-packages</strong>: where installed third-party packages normally live. Check with <code>requests.__file__</code>.</li>
+<li><strong>requirements.txt</strong>: dependencies and versions, installed with <code>pip install -r requirements.txt</code>.</li>
+<li><strong>pyproject.toml</strong>: metadata, dependencies, build configuration and tool settings.</li>
+<li><strong>Editable install</strong>: <code>pip install -e .</code> reflects source changes without reinstalling.</li>
+</ul>
+<pre><code>[build-system]
+requires = [<span class="s">"setuptools&gt;=68"</span>]
+build-backend = <span class="s">"setuptools.build_meta"</span>
+
+[project]
+name = <span class="s">"my-email-utils"</span>
+version = <span class="s">"0.1.0"</span>
+requires-python = <span class="s">"&gt;=3.10"</span>
+dependencies = [<span class="s">"pydantic&gt;=2.0"</span>]</code></pre>
+
+<h1 id="s10">10. Production Structure and Mistakes</h1>
+<pre><code>ecommerce_backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── users/      (models, schemas, routes, services)
+│   ├── products/
+│   ├── database/   (connection.py)
+│   └── core/       (config.py, security.py)
+├── tests/
+├── pyproject.toml
+├── requirements.txt
+├── .env
+└── .gitignore</code></pre>
+<div class="tw"><table>
+<thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+<tbody>
+<tr><td><code>main.py</code></td><td>Application entry point</td></tr>
+<tr><td><code>models.py</code></td><td>Database models</td></tr>
+<tr><td><code>schemas.py</code></td><td>Request and response validation</td></tr>
+<tr><td><code>routes.py</code></td><td>API endpoints</td></tr>
+<tr><td><code>services.py</code></td><td>Business logic</td></tr>
+<tr><td><code>connection.py</code></td><td>Database connectivity</td></tr>
+<tr><td><code>config.py</code></td><td>Application configuration</td></tr>
+<tr><td><code>security.py</code></td><td>Security utilities</td></tr>
+</tbody>
+</table></div>
+<pre><code><span class="c"># app/main.py</span>
+<span class="kc">from</span> fastapi <span class="kc">import</span> FastAPI
+<span class="kc">from</span> app.users.routes <span class="kc">import</span> router <span class="kc">as</span> user_router
+
+app = <span class="t">FastAPI</span>()
+app.<span class="f">include_router</span>(user_router)</code></pre>
+<p>Key principle: give each module a <strong>clear responsibility</strong> and establish well-defined dependencies.</p>
+<h2>10.1 Common production mistakes</h2>
+<div class="tw wide"><table>
+<thead><tr><th>Mistake</th><th>Better practice</th></tr></thead>
+<tbody>
+<tr><td>Everything inside one file</td><td>Divide functionality into modules</td></tr>
+<tr><td>Wildcard imports</td><td>Explicit imports</td></tr>
+<tr><td>Circular imports</td><td>Redesign dependencies</td></tr>
+<tr><td>Naming files json.py or random.py</td><td>Use unique module names</td></tr>
+<tr><td>Modifying sys.path everywhere</td><td>Use proper package installation</td></tr>
+<tr><td>Expensive work in __init__.py</td><td>Keep initialisation lightweight</td></tr>
+<tr><td>Running package files directly</td><td>Use <code>python -m package.module</code></td></tr>
+<tr><td>Database connections during import</td><td>Initialise at application startup</td></tr>
+</tbody>
+</table></div>
+<h2>10.2 Extra concepts</h2>
+<ul>
+<li><code>importlib.import_module("json")</code>: dynamic imports, plugins, configurable loading.</li>
+<li><code>__file__</code>: debug which module Python actually imported.</li>
+<li><code>__path__</code>: package search locations, important for namespace packages.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>sys.path</th><th>sys.modules</th></tr></thead>
+<tbody>
+<tr><td>List of search locations</td><td>Dictionary of loaded modules</td></tr>
+<tr><td>Helps find modules</td><td>Caches module objects</td></tr>
+<tr><td>Modified with append / insert</td><td>Managed by import machinery</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="s11">11. Interview and Revision</h1>
+<h2>11.1 Interview questions</h2>
+<ol>
+<li><strong>Module?</strong> A file containing reusable code: functions, classes, variables.</li>
+<li><strong>Package?</strong> Modules organised in a hierarchical structure.</li>
+<li><strong>Purpose of __init__.py?</strong> Initialises regular packages and can expose selected functionality.</li>
+<li><strong>Mandatory?</strong> No. Not for namespace packages (Python 3.3+).</li>
+<li><strong>__all__?</strong> Controls names imported by wildcard imports.</li>
+<li><strong>Does __all__ make names private?</strong> No. Explicit imports still work.</li>
+<li><strong>__name__?</strong> The module's current execution or import name.</li>
+<li><strong>Why the main guard?</strong> Run code only when executed as the main program.</li>
+<li><strong>sys.modules?</strong> Cache of imported module objects.</li>
+<li><strong>sys.path?</strong> Locations Python searches for modules.</li>
+<li><strong>PYTHONPATH?</strong> Environment variable adding import locations.</li>
+<li><strong>Absolute import?</strong> Full path from the top-level package.</li>
+<li><strong>Relative import?</strong> Dots refer to the current or parent packages.</li>
+<li><strong>Why do relative imports fail on direct run?</strong> No parent package context is established.</li>
+<li><strong>file.py vs -m?</strong> Run by path versus run by import name.</li>
+<li><strong>Namespace package?</strong> Package spread over multiple directories without <code>__init__.py</code>.</li>
+<li><strong>Circular import?</strong> Modules depending on each other, causing partially initialised module errors.</li>
+<li><strong>site-packages?</strong> Where installed third-party packages are stored.</li>
+<li><strong>pip?</strong> Python's package installer.</li>
+<li><strong>pyproject.toml?</strong> Project metadata, dependencies and build configuration.</li>
+<li><strong>Editable installation?</strong> Links the environment to your source: <code>pip install -e .</code></li>
+<li><strong>importlib?</strong> Programmatic access to the import system.</li>
+</ol>
+<h2>11.2 Practical exercises</h2>
+<ol>
+<li>Create <code>calculator.py</code> and import it into <code>main.py</code>.</li>
+<li>Practise import, from-import, aliases and wildcard imports.</li>
+<li>Build a module that can be both imported and executed.</li>
+<li>Create a <code>users</code> package with models, services and routes.</li>
+<li>Expose classes and functions through <code>__init__.py</code>.</li>
+<li>Define <code>__all__</code>.</li>
+<li>Practise <code>.</code>, <code>..</code> and <code>...</code> in nested packages.</li>
+<li>Run a package module with both <code>python file.py</code> and <code>python -m</code>; compare <code>__name__</code> and <code>__package__</code>.</li>
+<li>Inspect <code>sys.path</code> and extend it with <code>append()</code>.</li>
+<li>Build a namespace package from two directories.</li>
+<li>Create a circular import, then redesign it.</li>
+<li>Write <code>pyproject.toml</code> and run <code>pip install -e .</code>.</li>
+</ol>
+<h2>11.3 Final revision sheet</h2>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Remember</th></tr></thead>
+<tbody>
+<tr><td>Module</td><td>Python <code>.py</code> file</td></tr>
+<tr><td>Script</td><td>Executed Python program</td></tr>
+<tr><td>Package</td><td>Organises modules</td></tr>
+<tr><td><code>__init__.py</code></td><td>Regular package initialisation</td></tr>
+<tr><td><code>__all__</code></td><td>Controls wildcard imports</td></tr>
+<tr><td><code>sys.modules</code></td><td>Imported module cache</td></tr>
+<tr><td><code>sys.path</code></td><td>Import search path</td></tr>
+<tr><td><code>PYTHONPATH</code></td><td>Environment variable for import locations</td></tr>
+<tr><td>Absolute / relative</td><td>Full package path / package-relative path</td></tr>
+<tr><td>Namespace package</td><td>Package spanning multiple directories</td></tr>
+<tr><td>Circular import</td><td>Cyclic import dependency</td></tr>
+<tr><td><code>pip install -e .</code></td><td>Editable installation</td></tr>
+</tbody>
+</table></div>
+<h3>Final production principles</h3>
+<ol>
+<li>Organise code according to responsibility.</li>
+<li>Prefer explicit imports.</li>
+<li>Keep <code>__init__.py</code> lightweight.</li>
+<li>Avoid circular dependencies.</li>
+<li>Use clear package structures.</li>
+<li>Know the difference between running scripts and package modules.</li>
+<li>Prefer package installation over manual <code>sys.path</code> changes.</li>
+<li>Test imports in the same environment and execution context as production.</li>
+</ol>
+<div class="note"><p><strong>THE ULTIMATE GOAL</strong></p><p>Build a Python application with multiple packages and modules, understand how they communicate, and troubleshoot import errors with confidence.</p></div>
+</main>
+</body>
+</html>
