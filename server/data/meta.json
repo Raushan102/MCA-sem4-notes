@@ -11,7 +11,6 @@
     "title": "Introduction",
     "file": "unit-1.json",
     "missing": false,
-    "format": "json",
     "topics": [
      {
       "id": "topic1-start",
@@ -54,7 +53,7 @@
     "key": "unit-2",
     "n": 2,
     "title": "Graphics Hardware and Input Devices",
-    "file": "unit-2.html",
+    "file": "unit-2.json",
     "missing": false,
     "topics": [
      {
@@ -93,7 +92,7 @@
     "key": "unit-3",
     "n": 3,
     "title": "Interaction",
-    "file": "unit-3.html",
+    "file": "unit-3.json",
     "missing": false,
     "topics": [
      {
@@ -127,7 +126,7 @@
     "key": "unit-4",
     "n": 4,
     "title": "Geometrical Transformation",
-    "file": "unit-4.html",
+    "file": "unit-4.json",
     "missing": false,
     "topics": [
      {
@@ -161,7 +160,7 @@
     "key": "unit-5",
     "n": 5,
     "title": "3D Transformation",
-    "file": "unit-5.html",
+    "file": "unit-5.json",
     "missing": false,
     "topics": [
      {
@@ -185,7 +184,7 @@
     "key": "unit-6",
     "n": 6,
     "title": "Viewing in 3D",
-    "file": "unit-6.html",
+    "file": "unit-6.json",
     "missing": false,
     "topics": [
      {
@@ -224,7 +223,7 @@
     "key": "unit-7",
     "n": 7,
     "title": "Achromatic and Coloured Light",
-    "file": "unit-7.html",
+    "file": "unit-7.json",
     "missing": false,
     "topics": [
      {
@@ -258,7 +257,7 @@
     "key": "unit-8",
     "n": 8,
     "title": "Visible-Surface Determination",
-    "file": "unit-8.html",
+    "file": "unit-8.json",
     "missing": false,
     "topics": [
      {
@@ -311,7 +310,7 @@
     "key": "unit-1",
     "n": 1,
     "title": "Introduction",
-    "file": "unit-1.html",
+    "file": "unit-1.json",
     "missing": false,
     "topics": [
      {
@@ -350,7 +349,7 @@
     "key": "unit-2",
     "n": 2,
     "title": "Cloud Models and Cloud as a Service",
-    "file": "unit-2.html",
+    "file": "unit-2.json",
     "missing": false,
     "topics": [
      {
@@ -409,7 +408,7 @@
     "key": "unit-3",
     "n": 3,
     "title": "Cloud Solutions",
-    "file": "unit-3.html",
+    "file": "unit-3.json",
     "missing": false,
     "topics": [
      {
@@ -448,7 +447,7 @@
     "key": "unit-4",
     "n": 4,
     "title": "Cloud Offerings and Management",
-    "file": "unit-4.html",
+    "file": "unit-4.json",
     "missing": false,
     "topics": [
      {
@@ -527,7 +526,7 @@
     "key": "unit-5",
     "n": 5,
     "title": "Cloud Virtualization Technology",
-    "file": "unit-5.html",
+    "file": "unit-5.json",
     "missing": false,
     "topics": [
      {
@@ -606,7 +605,7 @@
     "key": "unit-6",
     "n": 6,
     "title": "Cloud and SOA",
-    "file": "unit-6.html",
+    "file": "unit-6.json",
     "missing": false,
     "topics": [
      {
@@ -645,7 +644,7 @@
     "key": "unit-7",
     "n": 7,
     "title": "Cloud Infrastructure Benchmarking",
-    "file": "unit-7.html",
+    "file": "unit-7.json",
     "missing": false,
     "topics": [
      {
@@ -690,12 +689,12 @@
    {
     "key": "question-bank",
     "title": "Previous-Year Question Bank",
-    "file": "question-bank.html"
+    "file": "question-bank.json"
    },
    {
     "key": "important-questions",
     "title": "Important Questions and Priority",
-    "file": "important-questions.html"
+    "file": "important-questions.json"
    }
   ]
  },
@@ -709,7 +708,7 @@
     "key": "unit-1",
     "n": 1,
     "title": "Introduction to ERP",
-    "file": "unit-1.html",
+    "file": "unit-1.json",
     "missing": false,
     "topics": [
      {
@@ -743,7 +742,7 @@
     "key": "unit-2",
     "n": 2,
     "title": "Enterprise: An Overview",
-    "file": "unit-2.html",
+    "file": "unit-2.json",
     "missing": false,
     "topics": [
      {
@@ -767,7 +766,7 @@
     "key": "unit-3",
     "n": 3,
     "title": "ERP and Related Technologies",
-    "file": "unit-3.html",
+    "file": "unit-3.json",
     "missing": false,
     "topics": [
      {
@@ -806,7 +805,7 @@
     "key": "unit-4",
     "n": 4,
     "title": "A Manufacturing Perspective",
-    "file": "unit-4.html",
+    "file": "unit-4.json",
     "missing": false,
     "topics": [
      {
@@ -835,7 +834,7 @@
     "key": "unit-5",
     "n": 5,
     "title": "Product Data Management",
-    "file": "unit-5.html",
+    "file": "unit-5.json",
     "missing": false,
     "topics": [
      {
@@ -879,7 +878,7 @@
     "key": "unit-6",
     "n": 6,
     "title": "Benefits of ERP and ERP Market",
-    "file": "unit-6.html",
+    "file": "unit-6.json",
     "missing": false,
     "topics": [
      {
@@ -908,7 +907,7 @@
     "key": "unit-7",
     "n": 7,
     "title": "Implementation and Case Studies",
-    "file": "unit-7.html",
+    "file": "unit-7.json",
     "missing": false,
     "topics": [
      {
@@ -948,7 +947,7 @@
    {
     "key": "syllabus-priority",
     "title": "Syllabus, Priority and Predicted Questions",
-    "file": "syllabus-priority.html"
+    "file": "syllabus-priority.json"
    }
   ]
  },
@@ -962,7 +961,7 @@
     "key": "core-concepts",
     "n": 1,
     "title": "Core Concepts",
-    "file": "core-concepts.html",
+    "file": "core-concepts.json",
     "missing": false,
     "topics": [
      {
@@ -1011,7 +1010,7 @@
     "key": "exceptions",
     "n": 2,
     "title": "Exceptions — All 33 Built-in Errors",
-    "file": "exceptions.html",
+    "file": "exceptions.json",
     "missing": false,
     "topics": [
      {
@@ -1100,7 +1099,7 @@
     "key": "modules-packages",
     "n": 3,
     "title": "Modules & Packages",
-    "file": "modules-packages.html",
+    "file": "modules-packages.json",
     "missing": false,
     "topics": [
      {
@@ -1164,7 +1163,7 @@
     "key": "files-paths-env-serialization",
     "n": 4,
     "title": "Files, Paths, Environment Variables & Serialization",
-    "file": "files-paths-env-serialization.html",
+    "file": "files-paths-env-serialization.json",
     "missing": false,
     "topics": [
      {
@@ -1208,7 +1207,7 @@
     "key": "asyncio",
     "n": 5,
     "title": "Asynchronous Programming with asyncio",
-    "file": "asyncio.html",
+    "file": "asyncio.json",
     "missing": false,
     "topics": [
      {
@@ -1362,7 +1361,7 @@
     "key": "uv",
     "n": 6,
     "title": "Environments & Dependencies with uv",
-    "file": "uv.html",
+    "file": "uv.json",
     "missing": false,
     "topics": [
      {
@@ -1407,7 +1406,7 @@
    {
     "key": "handwritten-notes",
     "title": "Exceptions — Handwritten Notes (PDF)",
-    "file": "handwritten-notes.html"
+    "file": "handwritten-notes.json"
    }
   ]
  }

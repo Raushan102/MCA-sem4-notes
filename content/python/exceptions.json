@@ -1,0 +1,4403 @@
+{
+  "version": 2,
+  "title": "Python Exceptions — All 33 Built-in Errors",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n/* Layout: one white ruled notebook sheet on a desk. A 32px baseline grid keeps text on the rules.\n   Deliberately single-theme: white paper in every viewer theme, code blocks in VS Code Dark+ colors. */\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\n\nbody {\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\n\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\n\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\n\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\n\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\n\n/* inline code and code blocks: Fira Code in VS Code Dark+ colors */\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a {\n  color: var(--ink);\n  text-decoration: none;\n  background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat;\n}\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\n",
+  "topics": [
+    {"id":"sec-1","title":"1. What is an exception?","priority":"black"},
+    {"id":"sec-2","title":"2. Family tree of exceptions","priority":"black"},
+    {"id":"sec-3","title":"3. How to memorise all 33","priority":"black"},
+    {"id":"sec-4","title":"Family 1: The Mother of all errors","priority":"black"},
+    {"id":"sec-5","title":"Family 2: Math family","priority":"black"},
+    {"id":"sec-6","title":"Family 3: Look-up family","priority":"black"},
+    {"id":"sec-7","title":"Family 4: Name family","priority":"black"},
+    {"id":"sec-8","title":"Family 5: Type and Value","priority":"black"},
+    {"id":"sec-9","title":"Family 6: Code-writing family","priority":"black"},
+    {"id":"sec-10","title":"Family 7: Running problems","priority":"black"},
+    {"id":"sec-11","title":"Family 8: Loop, input and exit","priority":"black"},
+    {"id":"sec-12","title":"Family 9: Unicode family","priority":"black"},
+    {"id":"sec-13","title":"Look-alike errors - don't mix up","priority":"black"},
+    {"id":"sec-14","title":"Which error is it? Ask yourself","priority":"black"},
+    {"id":"sec-15","title":"Bonus: 3 common errors NOT in the W3Schools list","priority":"black"},
+    {"id":"sec-16","title":"Cheat sheet - all 33 (A to Z)","priority":"black"}
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","text":"PYTHON EXCEPTIONS"},
+      "\n",
+      {"tag":"h2","text":"All 33 built-in errors - easy notes to memorise"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":["Source list: W3Schools ",{"tag":"strong","text":"Python Built-in Exceptions"},"."]},
+        {
+          "tag": "p",
+          "children": [
+          "For every error you get: ",
+          {"tag":"strong","text":"easy words"},
+          ", ",
+          {"tag":"strong","text":"code that raises it"},
+          ", ",
+          {"tag":"strong","text":"code"},
+          " ",
+          {"tag":"strong","text":"that does NOT raise it"},
+          ", and a ",
+          {"tag":"strong","text":"memory trick"},
+          ". Every example was run in real Python to check it."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-1"},"text":"1. What is an exception?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "An ",
+        {"tag":"strong","text":"exception"},
+        " is an ",
+        {"tag":"strong","text":"error that happens while the program is running"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Python ",
+        {"tag":"strong","text":"stops"},
+        " the program and prints a message (a ",
+        {"tag":"strong","text":"traceback"},
+        ") - unless you ",
+        {"tag":"strong","text":"catch"},
+        " the error."
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Think of it like this: you ask a friend to bring water. The tap is broken (exception), so he stops and tells you what broke. With ",
+        {"tag":"code","text":"try"},
+        " ",
+        {"tag":"code","text":"/ except"},
+        " you tell him in advance: 'if the tap is broken, bring juice'."
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"How to read an error message"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"t"},"text":"Traceback"},
+          " (",
+          {"tag":"span","attrs":{"class":"v"},"text":"most recent call last"},
+          "):\n  ",
+          {"tag":"span","attrs":{"class":"t"},"text":"File"},
+          {"tag":"span","attrs":{"class":"s"},"text":" \"app.py\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" line"},
+          " 2,",
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          " <",
+          {"tag":"span","attrs":{"class":"v"},"text":"module"},
+          ">\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 / 0)\n",
+          {"tag":"span","attrs":{"class":"t"},"text":"ZeroDivisionError"},
+          ":",
+          {"tag":"span","attrs":{"class":"v"},"text":" division by zero"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"LAST line = most important:"}," error name + reason."]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "The lines above show ",
+        {"tag":"strong","text":"where"},
+        " it happened (file, line number, code)."
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"try / except - catching errors"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"x"},
+          " =",
+          {"tag":"span","attrs":{"class":"t"},"text":" int"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"input"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Number: \""},
+          "))        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# risky code"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 /",
+          {"tag":"span","attrs":{"class":"v"},"text":" x"},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" ZeroDivisionError"},
+          ":             ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catch ONE error"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Cannot divide by 0\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          " (",
+          {"tag":"span","attrs":{"class":"t"},"text":"ValueError"},
+          ",",
+          {"tag":"span","attrs":{"class":"t"},"text":" TypeError"},
+          ")",
+          {"tag":"span","attrs":{"class":"kc"},"text":" as"},
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ":  ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catch MANY errors"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Bad input:\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"else"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"No error happened\""},
+          ")        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# runs only if NO error"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"finally"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Always runs\""},
+          ")              ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# runs every time"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"raise - make your own error"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = -5\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          " < 0:\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"raise"},
+          {"tag":"span","attrs":{"class":"t"},"text":" ValueError"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Age cannot be negative\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ValueError: Age cannot be negative"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-2"},"text":"2. Family tree of exceptions"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Errors are in ",
+        {"tag":"strong","text":"families"},
+        ". If you catch the ",
+        {"tag":"strong","text":"parent"},
+        ", you catch all its ",
+        {"tag":"strong","text":"children"},
+        " too."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"t"},"text":"BaseException"},
+          "\n +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" SystemExit"},
+          "\n +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" KeyboardInterrupt"},
+          "\n +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" GeneratorExit"},
+          "\n +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" Exception"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ArithmeticError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ZeroDivisionError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" OverflowError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" FloatingPointError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" AssertionError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" AttributeError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" EOFError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ImportError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ModuleNotFoundError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" LookupError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" IndexError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" KeyError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" MemoryError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" NameError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" UnboundLocalError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" OSError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" FileNotFoundError"},
+          ",",
+          {"tag":"span","attrs":{"class":"t"},"text":" PermissionError"},
+          " ...\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ReferenceError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" RuntimeError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" NotImplementedError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" RecursionError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" StopIteration"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" SyntaxError"},
+          "\n      |    +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" IndentationError"},
+          "\n      |         +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" TabError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" SystemError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" TypeError"},
+          "\n      +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" ValueError"},
+          "\n           +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeError"},
+          "\n                +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeEncodeError"},
+          "\n                +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeDecodeError"},
+          "\n                +--",
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeTranslateError"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"code","text":"SystemExit"},
+        ", ",
+        {"tag":"code","text":"KeyboardInterrupt"},
+        ", ",
+        {"tag":"code","text":"GeneratorExit"},
+        " sit ",
+        {"tag":"strong","text":"outside"},
+        " ",
+        {"tag":"code","text":"Exception"},
+        ". So ",
+        {"tag":"code","text":"except Exception"},
+        " does ",
+        {"tag":"strong","text":"not"},
+        " catch them."
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-3"},"text":"3. How to memorise all 33"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Read the name:"},
+        " ",
+        {"tag":"code","text":"IndexError"},
+        " = problem with an Index. ",
+        {"tag":"code","text":"KeyError"},
+        " = problem with a Key. ",
+        {"tag":"code","text":"NameError"},
+        " = problem with a Name."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Learn 9 small families"}," (the next pages), not 33 loose words."]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "For each error say the ",
+        {"tag":"strong","text":"one-line memory trick"},
+        ", then look at the 2-line code."
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Test yourself: cover the right side of the ",
+        {"tag":"strong","text":"cheat sheet"},
+        " at the end."
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-4"},"text":"Family 1: The Mother of all errors"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Exception is the mum. Almost every error below is her child."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Exception <- child of BaseException"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Base class for all exceptions"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The ",
+        {"tag":"strong","text":"mother of almost all errors"},
+        ". ZeroDivisionError, ValueError, KeyError... all are children of ",
+        {"tag":"code","text":"Exception"},
+        ". You can ",
+        {"tag":"code","text":"raise"},
+        " it yourself for your own problem, or ",
+        {"tag":"code","text":"except Exception"},
+        " to catch almost anything."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"raise"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Exception"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Something went wrong\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# Exception: Something went wrong"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"normal code\""},
+          ")      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# nothing wrong -> no exception"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Exception"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"not printed\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Catch it with try/except:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 / 0)             ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ZeroDivisionError (a child)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Exception"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" as"},
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ":        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# mum catches the kid"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Caught:\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# Caught: division by zero"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " ",
+        {"tag":"code","text":"except Exception"},
+        " does ",
+        {"tag":"strong","text":"NOT"},
+        " catch ",
+        {"tag":"code","text":"SystemExit"},
+        ", ",
+        {"tag":"code","text":"KeyboardInterrupt"},
+        " and ",
+        {"tag":"code","text":"GeneratorExit"},
+        " (they are children of ",
+        {"tag":"code","text":"BaseException"},
+        ")."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Exception = mum of the family. Catch the mum -> catch (nearly) all kids."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-5"},"text":"Family 2: Math family"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"All about NUMBER calculations. Parent: ArithmeticError."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"ArithmeticError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an error occurs in numeric calculations"},
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"In easy words: Parent of all calculation errors."}," Its 3 kids:"]},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"code","text":"ZeroDivisionError"},
+        ", ",
+        {"tag":"code","text":"OverflowError"},
+        ", ",
+        {"tag":"code","text":"FloatingPointError"},
+        ". You almost never see it by its own name - you see a kid. But ",
+        {"tag":"code","text":"except"},
+        " ",
+        {"tag":"code","text":"ArithmeticError"},
+        " catches all 3."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 / 0)     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ZeroDivisionError (is an ArithmeticError)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 / 2)     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 5.0 -> fine, no error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Catch it with try/except:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"result"},
+          " = 10 / 0\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" ArithmeticError"},
+          ":          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catches all 3 math kids"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"some math error\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Arithmetic = Maths. Mum of 3 kids: Zero, Overflow, FloatingPoint."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"ZeroDivisionError <- child of ArithmeticError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the second operator in a division is zero"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You ",
+        {"tag":"strong","text":"divided by zero"},
+        ". This happens with ",
+        {"tag":"code","text":"/"},
+        ", ",
+        {"tag":"code","text":"//"},
+        " and ",
+        {"tag":"code","text":"%"},
+        " too."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          " = 10\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          " = 0\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          " /",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ZeroDivisionError: division by zero"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          " //",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          ")      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# same error"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          " %",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# same error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          " = 5\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 /",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          ")      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 2.0"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          " != 0:         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# check first = safe"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(10 /",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Even ",
+        {"tag":"code","text":"10 / 0.0"},
+        " raises this error in Python."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Zero kills division. Check ",
+          {"tag":"code","text":"if b != 0"},
+          " before dividing."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"OverflowError <- child of ArithmeticError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the result of a numeric calculation is too large"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The result of a ",
+        {"tag":"strong","text":"float / math calculation is too big"},
+        " to store. (Plain Python ",
+        {"tag":"code","text":"int"},
+        " numbers never overflow - they just grow.)"
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(2.0 ** 10000)\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# OverflowError: (34, 'Numerical result out of range')"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(2 ** 10000)      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# int -> works! huge number, no error"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(2.0 ** 100)      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1.2676506002282294e+30"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Another way to get it:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" math"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"math"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"exp"},
+          "(1000))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# OverflowError: math range error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Over-flow = bucket overflows because the number is too BIG."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"FloatingPointError <- child of ArithmeticError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a floating point calculation fails"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " A ",
+        {"tag":"strong","text":"decimal (float) calculation failed"},
+        ". In normal Python you almost ",
+        {"tag":"strong","text":"never see it"},
+        " (you get ZeroDivisionError instead)."
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "It shows up only when a library like ",
+        {"tag":"strong","text":"NumPy"},
+        " is told to be strict."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" numpy"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" as"},
+          {"tag":"span","attrs":{"class":"t"},"text":" np"},
+          "\n",
+          {"tag":"span","attrs":{"class":"t"},"text":"np"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"seterr"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"all"},
+          "=",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"raise\""},
+          ")           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# be strict"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"t"},"text":"np"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"float64"},
+          "(1) / 0)         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# FloatingPointError"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" numpy"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" as"},
+          {"tag":"span","attrs":{"class":"t"},"text":" np"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"t"},"text":"np"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"float64"},
+          "(1) / 0)         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# default NumPy -> inf (warning)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Float + Point + Error = decimal math failed. Super rare, don't worry."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-6"},"text":"Family 3: Look-up family"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"You LOOK UP something that is not there. Parent: LookupError."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"LookupError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when errors raised cant be found"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words: Parent of IndexError and KeyError."},
+        " Both mean: 'I looked for an item (by position or by key) and it is not there.'"
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          " = [1, 2, 3]\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          " = {",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          ": 1}\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[10])      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# IndexError (is a LookupError)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"z\""},
+          "])     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# KeyError"},
+          "   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(is a LookupError)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[0])       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          "])     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Catch it with try/except:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[10])\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" LookupError"},
+          ":      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catches IndexError AND KeyError"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"not found\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Look-up = search. Search by number (Index) or by name (Key)."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"IndexError <- child of LookupError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an index of a sequence does not exist"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You asked for a ",
+        {"tag":"strong","text":"position number that does not exist"},
+        " in a list / tuple / string. A list of 3 items has positions 0, 1, 2 only."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          " = [10, 20, 30]\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[3])      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# IndexError: list index out of range"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          " = [10, 20, 30]\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[2])      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 30"},
+          "  ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(last item)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "[-1])     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 30"},
+          "  ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(also last item)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"len"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"nums"},
+          "))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 3 -> valid positions are 0, 1, 2"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Counting starts at 0, so the last position is len - 1."
+        ]
+        },
+        {"tag":"p","text":"Seat number not in hall."}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"KeyError <- child of LookupError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a key does not exist in a dictionary"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You asked a ",
+        {"tag":"strong","text":"dictionary for a key it does not have"},
+        "."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"user"},
+          " = {",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"name\""},
+          ":",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"Ravi\""},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"age\""},
+          ": 20}\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"user"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"city\""},
+          "])      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# KeyError: 'city'"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"user"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"get"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"city\""},
+          "))              ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# None (no error)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"user"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"get"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"city\""},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"unknown\""},
+          "))   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# unknown (your own default)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"s"},"text":" \"city\""},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          {"tag":"span","attrs":{"class":"v"},"text":" user"},
+          ":                   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# or check first"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"user"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"city\""},
+          "])"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Key = door key. This dictionary has no door for that key. Use .get()!"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-7"},"text":"Family 4: Name family"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Python can't find a NAME (variable) or a feature of an object."}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"NameError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a variable does not exist"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You used a ",
+        {"tag":"strong","text":"variable name that Python has never heard"},
+        " ",
+        {"tag":"strong","text":"of"},
+        " - never created, typed wrong, or used before it was created."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"score"},
+          ")          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# NameError: name 'score' is not defined"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"score"},
+          " = 90\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"score"},
+          ")          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 90 -> created first, then used"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Scope example:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" f"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"x"},
+          " = 5\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"f"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"x"},
+          ")      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# NameError: x lives only inside f()"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Main reasons: ",
+        {"tag":"strong","text":"typo"},
+        " (",
+        {"tag":"code","text":"scroe"},
+        "), ",
+        {"tag":"strong","text":"forgot to create it"},
+        ", used it ",
+        {"tag":"strong","text":"before"},
+        " creating it, or it lives ",
+        {"tag":"strong","text":"inside another function"},
+        " (scope)."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Name unknown = 'Who is this? I never met that name!'"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"UnboundLocalError <- child of NameError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a local variable is referenced before assignment"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Inside a function you ",
+        {"tag":"strong","text":"use a variable before giving"},
+        " ",
+        {"tag":"strong","text":"it a value there"},
+        ". If you assign a name anywhere in a function, Python treats it as ",
+        {"tag":"strong","text":"local"},
+        " for the whole function - even the line above the assignment."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"count"},
+          " = 0\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" add"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"count"},
+          " =",
+          {"tag":"span","attrs":{"class":"v"},"text":" count"},
+          " + 1     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 'count' is LOCAL here -> no value yet"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"add"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# UnboundLocalError: cannot access local variable 'count'"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# where it is not associated with a value"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"count"},
+          " = 0\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" add"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"global"},
+          {"tag":"span","attrs":{"class":"v"},"text":" count"},
+          "          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# say: use the OUTSIDE count"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"count"},
+          " =",
+          {"tag":"span","attrs":{"class":"v"},"text":" count"},
+          " + 1\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"add"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"count"},
+          ")              ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Better fix than ",
+        {"tag":"code","text":"global"},
+        ": pass it in and ",
+        {"tag":"strong","text":"return"},
+        " the new value."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Unbound = not tied to any value yet. Local variable used before it is born."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"AttributeError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when attribute reference or assignment fails"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The object is there, but it ",
+        {"tag":"strong","text":"does not have that"},
+        " ",
+        {"tag":"strong","text":"property or method"},
+        ". (Dot ",
+        {"tag":"code","text":"."},
+        " something that does not exist.)"
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          " =",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"Ravi\""},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"push"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"x\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# AttributeError: 'str' object has no attribute 'push'"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          " =",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"Ravi\""},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"upper"},
+          "())             ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# RAVI -> str really has upper()"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"hasattr"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"push\""},
+          "))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# False -> check before using"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Very common: ",
+        {"tag":"code","text":"x = None"},
+        " then ",
+        {"tag":"code","text":"x.upper()"},
+        " -> 'NoneType' object has no attribute 'upper'."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Attribute = a feature of the object. Object doesn't own that feature."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-8"},"text":"Family 5: Type and Value"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Wrong KIND of data (Type) vs right kind but bad CONTENT (Value)."}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"TypeError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when two different types are combined"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You ",
+        {"tag":"strong","text":"mixed data kinds that do not go together"},
+        " (text + number), used a wrong type with a function, or gave the wrong number of arguments."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = 25\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Age: \""},
+          " +",
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# str + int"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# TypeError: can only concatenate str (not \"int\") to str"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = 25\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Age: \""},
+          " +",
+          {"tag":"span","attrs":{"class":"t"},"text":" str"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          "))   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# convert first -> Age: 25"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Age:\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          ")          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# or use a comma"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"More ways to get it:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"len"},
+          "(5)                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# TypeError: object of type 'int' has no len()"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" add"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          "):\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"return"},
+          {"tag":"span","attrs":{"class":"v"},"text":" a"},
+          " +",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"add"},
+          "(1)                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# TypeError: missing 1 required argument: 'b'"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Type = kind. Apple + Orange kinds cannot be added."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"ValueError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when there is a wrong value in a specified data type"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The ",
+        {"tag":"strong","text":"kind of data is right, but the value inside is"},
+        " ",
+        {"tag":"strong","text":"wrong."},
+        " The box is correct, the thing in the box is not."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " =",
+          {"tag":"span","attrs":{"class":"t"},"text":" int"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"abc\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ValueError: invalid literal for int() with base 10: 'abc'"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " =",
+          {"tag":"span","attrs":{"class":"t"},"text":" int"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"25\""},
+          ")        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 25 -> text holds a real number"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " + 1)         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 26"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"More ways to get it:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"a"},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          " = [1, 2, 3]       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ValueError: too many values to unpack"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" math"},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"math"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"sqrt"},
+          "(-1)          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ValueError: math domain error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Value = the content. ",
+          {"tag":"code","text":"int('abc')"},
+          " ValueError (bad content) but ",
+          {"tag":"code","text":"int([1])"},
+          " TypeError (bad kind)."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"AssertionError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an assert statement fails"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " An ",
+        {"tag":"strong","text":"assert check was False."},
+        " ",
+        {"tag":"code","text":"assert condition,"},
+        " ",
+        {"tag":"code","text":"message"},
+        " means: 'I promise this is True'. If it is False -> AssertionError. Used to catch your own mistakes while developing."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = 15\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"assert"},
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          " >= 18,",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"Must be an adult\""},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# AssertionError: Must be an adult"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = 20\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"assert"},
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          " >= 18,",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"Must be an adult\""},
+          "    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# True -> nothing happens"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ok\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " ",
+        {"tag":"code","text":"python -O"},
+        " switches asserts OFF, so never use assert to check real user input."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Assert = 'I swear it is True!' If it was a lie -> caught."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-9"},"text":"Family 6: Code-writing family"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Python can't READ your code, or can't find what you import."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"SyntaxError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a syntax error occurs"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You ",
+        {"tag":"strong","text":"broke Python's grammar rules"},
+        ": missing bracket, quote or colon, ",
+        {"tag":"code","text":"="},
+        " instead of ",
+        {"tag":"code","text":"=="},
+        ", wrong keyword."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          " = 18:          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# '=' assigns, '==' compares"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"adult\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# SyntaxError: invalid syntax"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"age"},
+          " = 18\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"v"},"text":" age"},
+          " == 18:\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"adult\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Python checks syntax ",
+        {"tag":"strong","text":"before running"},
+        ". So the whole file stops, and a normal try/except in that file cannot catch it."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Syntax = grammar of Python. Wrong grammar -> program won't even start."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"IndentationError <- child of SyntaxError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when indentation is not correct"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The ",
+        {"tag":"strong","text":"spaces at the start of a line are wrong."},
+        " Python uses indentation to know what is inside ",
+        {"tag":"code","text":"def"},
+        ", ",
+        {"tag":"code","text":"if"},
+        ", ",
+        {"tag":"code","text":"for"},
+        ". Forgot to indent (or indented for no reason)? -> error before the program starts."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" hello"},
+          "():\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"hi\""},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# not indented!"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# IndentationError: expected an indented block"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# after function definition on line 1"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" hello"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"hi\""},
+          ")    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 4 spaces -> correct"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Rule: use ",
+        {"tag":"strong","text":"4 spaces"},
+        " per level and never mix with Tab."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Indent = push right. Wrong push -> IndentationError."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"TabError <- child of IndentationError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when indentation consists of tabs or spaces"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " In one block you ",
+        {"tag":"strong","text":"mixed Tabs and spaces"},
+        " for indentation. They look the same on screen but Python sees them as different."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" f"},
+          "():\n        ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          ")     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 8 spaces"},
+          "\n<",
+          {"tag":"span","attrs":{"class":"t"},"text":"TAB"},
+          ">",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"b\""},
+          ")        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# one Tab key"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# TabError: inconsistent use of tabs and spaces"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# in indentation"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" f"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          ")         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 4 spaces"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"b\""},
+          ")         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 4 spaces (same style)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Note:"}," Tip: in VS Code use 'Convert Indentation to Spaces'."]},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Tab + Space = mix-up. Choose ONE style (use 4 spaces)."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"ImportError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an imported module does not exist"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Python ",
+        {"tag":"strong","text":"could not import"},
+        " what you asked for - the name is not inside that module. If the ",
+        {"tag":"strong","text":"whole module"},
+        " is missing you get ",
+        {"tag":"code","text":"ModuleNotFoundError"},
+        " (a child of ImportError)."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          {"tag":"span","attrs":{"class":"v"},"text":" math"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" banana"},
+          "        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# math has no 'banana'"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ImportError: cannot import name 'banana' from 'math'"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          {"tag":"span","attrs":{"class":"v"},"text":" math"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" sqrt"},
+          "         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# sqrt really exists in math"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"sqrt"},
+          "(16))               ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 4.0"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Whole module missing:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" not_a_module"},
+          "            ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ModuleNotFoundError (child)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Import fails = parcel not delivered. Check spelling, or ",
+          {"tag":"code","text":"pip install"},
+          "."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-10"},"text":"Family 7: Running problems"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Things that go wrong while the program is RUNNING."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"RuntimeError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an error occurs that do not belong to any specific exceptions"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " A ",
+        {"tag":"strong","text":"'catch-all' running problem"},
+        " that has no better name. Famous case: changing a dictionary while looping over it."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          " = {",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          ": 1,",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"b\""},
+          ": 2}\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"for"},
+          {"tag":"span","attrs":{"class":"v"},"text":" key"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          {"tag":"span","attrs":{"class":"v"},"text":" d"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"new\""},
+          "] = 0       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# changing dict while looping over it"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# RuntimeError: dictionary changed size during iteration"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          " = {",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          ": 1,",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"b\""},
+          ": 2}\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"for"},
+          {"tag":"span","attrs":{"class":"v"},"text":" key"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          {"tag":"span","attrs":{"class":"t"},"text":" list"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          "):    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# loop over a COPY, change the original"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          "[",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"new\""},
+          "] = 0\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"d"},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Kids: ",
+        {"tag":"code","text":"RecursionError"},
+        " (function calls itself forever) and ",
+        {"tag":"code","text":"NotImplementedError"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Runtime = 'while running'. The 'other problems' bucket."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"NotImplementedError <- child of RuntimeError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when an abstract method requires an inherited class to override the method"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " A ",
+        {"tag":"strong","text":"parent class method says: 'child, YOU must write"},
+        " ",
+        {"tag":"strong","text":"this'."},
+        " If the child forgets, calling it raises this error. Python never raises it alone - the programmer writes ",
+        {"tag":"code","text":"raise"},
+        " ",
+        {"tag":"code","text":"NotImplementedError"},
+        "."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"class"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Shape"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" area"},
+          "(self):\n        ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"raise"},
+          {"tag":"span","attrs":{"class":"t"},"text":" NotImplementedError"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"child must write area()\""},
+          ")\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"class"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Square"},
+          "(",
+          {"tag":"span","attrs":{"class":"t"},"text":"Shape"},
+          "):\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"pass"},
+          "                  ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# forgot to write area()"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"t"},"text":"Square"},
+          "().",
+          {"tag":"span","attrs":{"class":"f"},"text":"area"},
+          "()           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# NotImplementedError"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"class"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Circle"},
+          "(",
+          {"tag":"span","attrs":{"class":"t"},"text":"Shape"},
+          "):\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" area"},
+          "(self):       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# child writes its own area() -> OK"},
+          "\n        ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"return"},
+          " 3.14 * 2 * 2\n\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"t"},"text":"Circle"},
+          "().",
+          {"tag":"span","attrs":{"class":"f"},"text":"area"},
+          "())    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 12.56"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Not-Implemented = 'Child, do this homework yourself!'"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"SystemError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a system error occurs"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " A ",
+        {"tag":"strong","text":"bug inside Python itself"},
+        " (or in a C extension). It is ",
+        {"tag":"strong","text":"not your fault"},
+        " and you basically never see it."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"raise"},
+          {"tag":"span","attrs":{"class":"t"},"text":" SystemError"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"interpreter problem\""},
+          ")     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# demo only"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# SystemError: interpreter problem"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"normal Python code\""},
+          ")    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# normal code never gives this error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " System broke, not you. If real: update Python / library and report it."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"MemoryError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a program runs out of memory"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " The computer ",
+        {"tag":"strong","text":"ran out of RAM"},
+        ". You asked for more memory than it has."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"big"},
+          " = [0] * (10 ** 13)     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ~80 terabytes of RAM!"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# MemoryError"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"small"},
+          " = [0] * 1000                         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# tiny -> fine"},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"total"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" sum"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"i"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" for"},
+          {"tag":"span","attrs":{"class":"v"},"text":" i"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          {"tag":"span","attrs":{"class":"f"},"text":" range"},
+          "(10 ** 6))     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# generator: no giant list"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"total"},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Memory full = brain full. Process big data in small pieces."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"OSError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a system related operation causes an error"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Something with the ",
+        {"tag":"strong","text":"operating system"},
+        " failed: files, folders, disk, permissions, network."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"f"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" open"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"no_such_file.txt\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# FileNotFoundError (a child of OSError)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" os"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          {"tag":"span","attrs":{"class":"v"},"text":" os"},
+          ".path.",
+          {"tag":"span","attrs":{"class":"f"},"text":"exists"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"data.txt\""},
+          "):     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# check first"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"f"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" open"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"data.txt\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Kids: ",
+        {"tag":"code","text":"FileNotFoundError"},
+        ", ",
+        {"tag":"code","text":"PermissionError"},
+        ", ",
+        {"tag":"code","text":"FileExistsError"},
+        ", ",
+        {"tag":"code","text":"IsADirectoryError"},
+        ", ",
+        {"tag":"code","text":"TimeoutError"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " OS = Operating System. File / disk / permission trouble."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"ReferenceError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a weak reference object does not exist"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You used a ",
+        {"tag":"strong","text":"weak reference"},
+        " to an object that was already ",
+        {"tag":"strong","text":"deleted"},
+        ". Very rare - only when you use the ",
+        {"tag":"code","text":"weakref"},
+        " module."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" weakref"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"class"},
+          {"tag":"span","attrs":{"class":"t"},"text":" Box"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"pass"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          " =",
+          {"tag":"span","attrs":{"class":"t"},"text":" Box"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"r"},
+          " =",
+          {"tag":"span","attrs":{"class":"v"},"text":" weakref"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"proxy"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          ")    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# weak pointer to b"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"del"},
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          "                   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# b is thrown away"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"r"},
+          ")                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ReferenceError: weakly-referenced"},
+          "\n                        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# object no longer exists"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          " =",
+          {"tag":"span","attrs":{"class":"t"},"text":" Box"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"r"},
+          " =",
+          {"tag":"span","attrs":{"class":"v"},"text":" weakref"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"proxy"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          ")\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"r"},
+          ")                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# b is still alive -> works"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Reference = pointer. The pointer points to something already thrown away."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-11"},"text":"Family 8: Loop, input and exit"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Iterators, generators, keyboard and quitting."}]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"StopIteration <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the next() method of an iterator has no further values"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You called ",
+        {"tag":"code","text":"next()"},
+        " but the ",
+        {"tag":"strong","text":"iterator has nothing left."}
+      ]
+      },
+      "\n",
+      {"tag":"p","children":["(A ",{"tag":"code","text":"for"}," loop catches this for you, so you don't see it.)"]},
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" iter"},
+          "([1, 2])\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          "))      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          "))      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 2"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          "))      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# StopIteration (box is empty)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" iter"},
+          "([1, 2])\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"done\""},
+          "))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"done\""},
+          "))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 2"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"it"},
+          ",",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"done\""},
+          "))    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# done (default, no error)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"for"},
+          {"tag":"span","attrs":{"class":"v"},"text":" x"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          " [1, 2]:           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# for loop handles StopIteration itself"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"x"},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Stop = chocolate box is empty. Give next() a default value."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"GeneratorExit <- child of BaseException"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a generator is closed (with the close()"},
+      "\n",
+      {"tag":"p","text":"method)"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Python throws it ",
+        {"tag":"strong","text":"inside a generator"},
+        " when someone calls ",
+        {"tag":"code","text":".close()"},
+        " on it - 'time to stop!'. Use it to clean up."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" counter"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n        ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"yield"},
+          " 1\n        ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"yield"},
+          " 2\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" GeneratorExit"},
+          ":\n        ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"generator closed\""},
+          ")\n\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"g"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" counter"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"next"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"g"},
+          ")        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# gives 1"},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"g"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"close"},
+          "()      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# GeneratorExit inside -> prints message"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"g"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" counter"},
+          "()\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"for"},
+          {"tag":"span","attrs":{"class":"v"},"text":" x"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" in"},
+          {"tag":"span","attrs":{"class":"v"},"text":" g"},
+          ":        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# runs to the end by itself"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"x"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 1, 2 -> nobody calls close() -> no error"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " It is a child of ",
+        {"tag":"code","text":"BaseException"},
+        ", so ",
+        {"tag":"code","text":"except Exception"},
+        " does not catch it. Never ",
+        {"tag":"code","text":"yield"},
+        " again inside that except block."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Exit the generator = someone pulled its plug with close()."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"EOFError <- child of Exception"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the input() method hits an \"end of file\" condition (EOF)"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " ",
+        {"tag":"code","text":"input()"},
+        " wanted a line but the ",
+        {"tag":"strong","text":"input has ended"},
+        " (End Of File) - nothing left to read."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" input"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Name: \""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# user presses Ctrl+D (Ctrl+Z then Enter on Windows)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# EOFError: EOF when reading a line"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          " =",
+          {"tag":"span","attrs":{"class":"f"},"text":" input"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Name: \""},
+          ")     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# user types Ravi and presses Enter"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"name"},
+          ")                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# Ravi"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Often seen when a program expects typing but runs where there is no keyboard (online judge, script with no input)."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Remember:"}," EOF = End Of File = 'nothing more to read'."]}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"KeyboardInterrupt <- child of BaseException"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the user presses Ctrl+c, Ctrl+z or Delete"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " You ",
+        {"tag":"strong","text":"stopped the program by hand"},
+        " with ",
+        {"tag":"strong","text":"Ctrl + C"},
+        "."
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Python raises it so your code can clean up before exiting."},
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"while True"},
+          ":        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# endless loop"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"pass"},
+          "           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# you press Ctrl+C"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# KeyboardInterrupt"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Handle it nicely:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"while True"},
+          ":\n        ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"pass"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" KeyboardInterrupt"},
+          ":       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catch it politely"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Stopped by user\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " W3Schools also lists Ctrl+Z / Delete, but the real key is ",
+        {"tag":"strong","text":"Ctrl+C"},
+        ". Child of ",
+        {"tag":"code","text":"BaseException"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Keyboard + Interrupt = you interrupted with the keyboard (Ctrl+C)."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"SystemExit <- child of BaseException"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when the sys.exit() function is called"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Raised when you call ",
+        {"tag":"strong","text":"sys.exit()"},
+        " (or ",
+        {"tag":"code","text":"exit()"},
+        ", ",
+        {"tag":"code","text":"quit()"},
+        "). It is how a program quits."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" sys"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"start\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"sys"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"exit"},
+          "()              ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# raises SystemExit -> program ends"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"never printed\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Catch it:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"v"},"text":"sys"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"exit"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"bye\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" SystemExit"},
+          {"tag":"span","attrs":{"class":"kc"},"text":" as"},
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ":             ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# you CAN catch it"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"exit blocked:\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" e"},
+          ")       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# exit blocked: bye"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Child of ",
+        {"tag":"code","text":"BaseException"},
+        ", so ",
+        {"tag":"code","text":"except Exception"},
+        " does not catch it."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"Remember:"}," sys.exit() = polite way to quit the program."]}
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-12"},"text":"Family 9: Unicode family"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Problems turning TEXT into BYTES and back. Parent: UnicodeError."}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"UnicodeError <- child of ValueError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a unicode problem occurs"},
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"In easy words: Parent of the 3 Unicode errors below."}," Means:"]},
+      "\n",
+      {"tag":"p","text":"converting between text (str) and bytes went wrong."},
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"s"},"text":"\"caf\\u00e9\""},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ascii\""},
+          ")     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# UnicodeEncodeError (a kid)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"caf\\u00e9\""},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"utf-8\""},
+          "))     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# works with utf-8"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Catch it with try/except:"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"try"},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"caf\\u00e9\""},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ascii\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"except"},
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeError"},
+          ":       ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# catches Encode / Decode / Translate"},
+          "\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"text conversion failed\""},
+          ")"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " ",
+        {"tag":"code","text":"\\u00e9"},
+        " is the letter e with an accent. ASCII knows only 128 characters."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Unicode = letters of every language. UTF-8 is the safest choice."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"UnicodeEncodeError <- child of UnicodeError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a unicode encoding problem occurs"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words: Text -> bytes failed."},
+        " The encoding you chose has no code for one of the characters."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"text"},
+          " =",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"caf\\u00e9\""},
+          "          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# cafe with accent"},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"text"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ascii\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 'ascii' codec can't encode character '\\xe9' in position 3"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"text"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"utf-8\""},
+          "))                    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# b'caf\\xc3\\xa9'"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"text"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"encode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ascii\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" errors"},
+          "=",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ignore\""},
+          "))   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# b'caf' (drops it)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " En-code = write in secret code. Letter missing from the code book."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"UnicodeDecodeError <- child of UnicodeError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a unicode decoding problem occurs"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words: Bytes -> text failed."},
+        " The bytes are not valid for the encoding you chose."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          " =",
+          {"tag":"span","attrs":{"class":"v"},"text":" b"},
+          {"tag":"span","attrs":{"class":"s"},"text":"\"\\xff\\xfe\""},
+          "\n",
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"decode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"utf-8\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 'utf-8' codec can't decode byte 0xff in position 0:"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# invalid start byte"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"b"},
+          {"tag":"span","attrs":{"class":"s"},"text":"\"hello\""},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"decode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"utf-8\""},
+          "))                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# hello"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"v"},"text":"data"},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"decode"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"utf-8\""},
+          ",",
+          {"tag":"span","attrs":{"class":"v"},"text":" errors"},
+          "=",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"ignore\""},
+          "))   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# (skips bad bytes)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Note:"},
+        " Common when reading a file with the wrong encoding. Fix:"
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"code","text":"open(path, encoding=\"utf-8\")"},"."]},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " De-code = read the secret code. These bytes make no sense in that code."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"UnicodeTranslateError <- child of UnicodeError"},
+      "\n",
+      {"tag":"p","text":"W3Schools: Raised when a unicode translation problem occurs"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"In easy words:"},
+        " Same family, but for ",
+        {"tag":"strong","text":"translating text through a"},
+        " ",
+        {"tag":"strong","text":"mapping table"},
+        ". Extremely rare - you will almost never meet it."
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Raises (error happens):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"raise"},
+          {"tag":"span","attrs":{"class":"t"},"text":" UnicodeTranslateError"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"abc\""},
+          ", 0, 1,",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"bad char\""},
+          ")   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# demo only"},
+          "\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# can't translate character 'a' in position 0: bad char"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","children":[{"tag":"strong","text":"Does NOT raise (safe):"}]},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"abc\""},
+          ".",
+          {"tag":"span","attrs":{"class":"f"},"text":"translate"},
+          "({",
+          {"tag":"span","attrs":{"class":"f"},"text":"ord"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"a\""},
+          "):",
+          {"tag":"span","attrs":{"class":"s"},"text":" \"z\""},
+          "}))     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# zbc -> works fine"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {
+          "tag": "p",
+          "children": [
+          {"tag":"strong","text":"Remember:"},
+          " Translate = convert text with a table. Super rare."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-13"},"text":"Look-alike errors - don't mix up"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","children":[{"tag":"strong","text":"Pair"}]},
+              {"tag":"th","children":[{"tag":"strong","text":"The difference"}]}
+            ]
+            }
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"IndexError vs KeyError"},
+              {
+                "tag": "td",
+                "children": [
+                "Index = ",
+                {"tag":"strong","text":"position number"},
+                " in a list (0,1,2). Key = ",
+                {"tag":"strong","text":"name"},
+                " in a dictionary."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"NameError vs AttributeError"},
+              {
+                "tag": "td",
+                "children": [
+                "NameError: the ",
+                {"tag":"strong","text":"variable"},
+                " is not found. AttributeError: the object is found but its ",
+                {"tag":"strong","text":".property / .method"},
+                " is not."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"TypeError vs ValueError"},
+              {
+                "tag": "td",
+                "children": [
+                "TypeError: wrong ",
+                {"tag":"strong","text":"kind"},
+                " of data. ValueError: right kind, wrong ",
+                {"tag":"strong","text":"content"},
+                "."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"NameError vs UnboundLocalError"},
+              {
+                "tag": "td",
+                "children": [
+                "Never created at all vs created later in the ",
+                {"tag":"strong","text":"same function"},
+                " but used too early."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Syntax / Indentation / Tab"},
+              {
+                "tag": "td",
+                "children": [
+                "Grammar wrong / spaces wrong / tabs and spaces ",
+                {"tag":"strong","text":"mixed"},
+                "."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ImportError vs ModuleNotFoundError"},
+              {
+                "tag": "td",
+                "children": [
+                "Name missing ",
+                {"tag":"strong","text":"inside"},
+                " a module vs the ",
+                {"tag":"strong","text":"whole"},
+                " ",
+                {"tag":"strong","text":"module"},
+                " is missing."
+              ]
+              }
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Exception vs BaseException kids"},
+              {
+                "tag": "td",
+                "children": [
+                "SystemExit, KeyboardInterrupt, GeneratorExit are ",
+                {"tag":"strong","text":"not"},
+                " caught by ",
+                {"tag":"code","text":"except"},
+                " ",
+                {"tag":"code","text":"Exception"},
+                "."
+              ]
+              }
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-14"},"text":"Which error is it? Ask yourself"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Python can't even ",
+          {"tag":"strong","text":"read"},
+          " my code? -> ",
+          {"tag":"code","text":"SyntaxError"},
+          " family."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Name not found? -> ",
+          {"tag":"code","text":"NameError"},
+          ". Object lacks a feature? -> ",
+          {"tag":"code","text":"AttributeError"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Item not found? List position -> ",
+          {"tag":"code","text":"IndexError"},
+          ", dict key -> ",
+          {"tag":"code","text":"KeyError"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Wrong kind of data -> ",
+          {"tag":"code","text":"TypeError"},
+          ". Right kind, bad value -> ",
+          {"tag":"code","text":"ValueError"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Maths problem -> ",
+          {"tag":"code","text":"ZeroDivisionError"},
+          " / ",
+          {"tag":"code","text":"OverflowError"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "File / disk problem -> ",
+          {"tag":"code","text":"OSError"},
+          ". Text <-> bytes -> ",
+          {"tag":"code","text":"Unicode...Error"},
+          "."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-15"},"text":"Bonus: 3 common errors NOT in the W3Schools list"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          {"tag":"span","attrs":{"class":"v"},"text":" not_a_module"},
+          "        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ModuleNotFoundError: No module named"},
+          "\n                           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# 'not_a_module'"},
+          "   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(child of ImportError)"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"open"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"missing.txt\""},
+          ")        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# FileNotFoundError: No such file or"},
+          "\n                           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# directory"},
+          "        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(child of OSError)"},
+          "\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"def"},
+          {"tag":"span","attrs":{"class":"f"},"text":" f"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"f"},
+          "()                    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# function calls itself forever"},
+          "\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"f"},
+          "()                        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# RecursionError: maximum recursion"},
+          "\n                           ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# depth exceeded"},
+          "   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"(child of RuntimeError)"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h1","attrs":{"id":"sec-16"},"text":"Cheat sheet - all 33 (A to Z)"},
+      "\n",
+      {"tag":"p","text":"Cover the right two columns and try to recall them!"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","children":[{"tag":"strong","text":"Exception"}]},
+              {"tag":"th","children":[{"tag":"strong","text":"In simple words"}]},
+              {"tag":"th","children":[{"tag":"strong","text":"Classic trigger"}]}
+            ]
+            }
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ArithmeticError"},
+              {"tag":"td","text":"any math error (parent)"},
+              {"tag":"td","children":[{"tag":"code","text":"10 / 0"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"AssertionError"},
+              {"tag":"td","text":"assert was False"},
+              {"tag":"td","children":[{"tag":"code","text":"assert age >= 18"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"AttributeError"},
+              {"tag":"td","text":"object lacks that property"},
+              {"tag":"td","children":[{"tag":"code","text":"'abc'.push()"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"EOFError"},
+              {"tag":"td","text":"input() found nothing"},
+              {"tag":"td","children":[{"tag":"code","text":"Ctrl+D at input()"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Exception"},
+              {"tag":"td","text":"mother of all errors"},
+              {"tag":"td","children":[{"tag":"code","text":"raise Exception('x')"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"FloatingPointError"},
+              {"tag":"td","text":"float math failed (rare)"},
+              {"tag":"td","children":[{"tag":"code","text":"NumPy strict mode"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"GeneratorExit"},
+              {"tag":"td","text":"generator was closed"},
+              {"tag":"td","children":[{"tag":"code","text":"gen.close()"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ImportError"},
+              {"tag":"td","text":"cannot import that name"},
+              {"tag":"td","children":[{"tag":"code","text":"from math import banana"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"IndentationError"},
+              {"tag":"td","text":"wrong spaces at line start"},
+              {"tag":"td","children":[{"tag":"code","text":"no indent after def"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"IndexError"},
+              {"tag":"td","text":"list position not there"},
+              {"tag":"td","children":[{"tag":"code","text":"[1, 2, 3][3]"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"KeyError"},
+              {"tag":"td","text":"dict key not there"},
+              {"tag":"td","children":[{"tag":"code","text":"{'a': 1}['z']"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"KeyboardInterrupt"},
+              {"tag":"td","text":"user pressed Ctrl+C"},
+              {"tag":"td","children":[{"tag":"code","text":"stop an endless loop"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"LookupError"},
+              {"tag":"td","text":"parent of Index + Key"},
+              {"tag":"td","children":[{"tag":"code","text":"[][0] or {}['a']"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"MemoryError"},
+              {"tag":"td","text":"RAM is full"},
+              {"tag":"td","children":[{"tag":"code","text":"[0] * 10**13"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"NameError"},
+              {"tag":"td","text":"variable not defined"},
+              {"tag":"td","children":[{"tag":"code","text":"print(score)"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"NotImplementedError"},
+              {"tag":"td","text":"child must write it"},
+              {"tag":"td","children":[{"tag":"code","text":"raise in parent method"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"OSError"},
+              {"tag":"td","text":"file / disk / OS problem"},
+              {"tag":"td","children":[{"tag":"code","text":"open('nofile.txt')"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"OverflowError"},
+              {"tag":"td","text":"number too big"},
+              {"tag":"td","children":[{"tag":"code","text":"2.0 ** 10000"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ReferenceError"},
+              {"tag":"td","text":"weakref target is gone"},
+              {"tag":"td","children":[{"tag":"code","text":"weakref after del"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"RuntimeError"},
+              {"tag":"td","text":"other running problem"},
+              {"tag":"td","children":[{"tag":"code","text":"change dict in for loop"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"StopIteration"},
+              {"tag":"td","text":"iterator is empty"},
+              {"tag":"td","children":[{"tag":"code","text":"next() too many times"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SyntaxError"},
+              {"tag":"td","text":"bad Python grammar"},
+              {"tag":"td","children":[{"tag":"code","text":"print('hi'"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SystemError"},
+              {"tag":"td","text":"bug inside Python"},
+              {"tag":"td","children":[{"tag":"code","text":"(you never see it)"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"SystemExit"},
+              {"tag":"td","text":"program quit by code"},
+              {"tag":"td","children":[{"tag":"code","text":"sys.exit()"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"TabError"},
+              {"tag":"td","text":"tabs + spaces mixed"},
+              {"tag":"td","children":[{"tag":"code","text":"Tab and spaces together"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"TypeError"},
+              {"tag":"td","text":"wrong kind of data"},
+              {"tag":"td","children":[{"tag":"code","text":"'age' + 25"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"UnboundLocalError"},
+              {"tag":"td","text":"local var used too early"},
+              {"tag":"td","children":[{"tag":"code","text":"x = x + 1 in function"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"UnicodeDecodeError"},
+              {"tag":"td","text":"bytes -> text failed"},
+              {"tag":"td","children":[{"tag":"code","text":"b'\\xff'.decode()"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"UnicodeEncodeError"},
+              {"tag":"td","text":"text -> bytes failed"},
+              {"tag":"td","children":[{"tag":"code","text":"'\\u00e9'.encode('ascii')"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"UnicodeError"},
+              {"tag":"td","text":"text <-> bytes problem"},
+              {"tag":"td","children":[{"tag":"code","text":"parent of the 3 Unicode"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"UnicodeTranslateError"},
+              {"tag":"td","text":"translate failed (rare)"},
+              {"tag":"td","children":[{"tag":"code","text":"almost never"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ValueError"},
+              {"tag":"td","text":"right kind, wrong value"},
+              {"tag":"td","children":[{"tag":"code","text":"int('abc')"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"ZeroDivisionError"},
+              {"tag":"td","text":"divide by zero"},
+              {"tag":"td","children":[{"tag":"code","text":"10 / 0"}]}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n"
+    ]
+    },
+    "\n\n",
+    {"tag":"script","text":"\n/* Pad each code block so the text after it lands back on the ruled lines. */\n(function () {\n  function snap() {\n    document.querySelectorAll(\".sheet pre\").forEach(function (el) {\n      el.style.marginBottom = \"\";\n      var h = Math.round(el.getBoundingClientRect().height);\n      el.style.marginBottom = 32 + ((32 - (h % 32)) % 32) + \"px\";\n    });\n  }\n  snap();\n  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snap); }\n  window.addEventListener(\"resize\", snap);\n})();\n"},
+    "\n"
+  ]
+}
+

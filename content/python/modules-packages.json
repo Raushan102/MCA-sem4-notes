@@ -1,0 +1,2209 @@
+{
+  "version": 2,
+  "title": "Python Modules & Packages — Complete Practical Notes",
+  "links": ["https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;600;700&display=swap"],
+  "css": "\n:root {\n  --desk: #dfe4ec;\n  --paper: #ffffff;\n  --rule: #d6e3f5;\n  --margin: #e4868a;\n  --ink: #1d3a8c;\n  --red: #b3261e;\n  --green: #1b6b3a;\n  --hl: rgba(255, 214, 0, 0.45);\n  --edge: rgba(29, 58, 140, 0.35);\n  --shadow: rgba(20, 30, 60, 0.2);\n  --hand: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --display: \"Source Code Pro\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --mono: \"Fira Code\", \"Cascadia Code\", Consolas, \"Courier New\", monospace;\n  --vs-bg: #1e1e1e;\n  --vs-fg: #d4d4d4;\n  color-scheme: light;\n}\nhtml { background: var(--desk); }\nbody {\n  margin: 0;\n  background: var(--desk);\n  color: var(--ink);\n  font-family: var(--hand);\n  font-size: 16px;\n  line-height: 32px;\n  padding-block: 24px;\n  padding-left: max(16px, env(safe-area-inset-left, 0px));\n  padding-right: max(16px, env(safe-area-inset-right, 0px));\n}\n.sheet {\n  position: relative;\n  max-width: 880px;\n  margin: 0 auto;\n  padding: 64px 28px 64px 76px;\n  background-color: var(--paper);\n  background-image:\n    radial-gradient(circle at 22px 48px, var(--desk) 8px, transparent 9px),\n    linear-gradient(to bottom, transparent 31px, var(--rule) 31px, var(--rule) 32px);\n  background-size: 44px 128px, 100% 32px;\n  background-repeat: repeat-y, repeat;\n  border-radius: 4px;\n  box-shadow: 0 1px 2px var(--shadow), 0 14px 34px -14px var(--shadow);\n  overflow-wrap: break-word;\n}\n.sheet::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 56px;\n  width: 4px;\n  border-left: 1px solid var(--margin);\n  border-right: 1px solid var(--margin);\n}\n@media (max-width: 520px) {\n  body { font-size: 15px; }\n  .sheet { padding: 64px 12px 64px 50px; }\n  .sheet::before { left: 34px; }\n}\nh1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }\nh1 {\n  font-family: var(--display);\n  font-size: 1.6rem;\n  line-height: 64px;\n  color: var(--red);\n  text-decoration: underline wavy var(--red);\n  text-decoration-thickness: 2px;\n  text-underline-offset: 7px;\n  scroll-margin-top: 16px;\n}\n.sheet > h1:first-child { font-size: clamp(1.7rem, 5.2vw, 2.4rem); }\nh2 { font-family: var(--display); font-size: 1.3rem; line-height: 32px; color: var(--red); }\nh3 { font-family: var(--display); font-size: 1.15rem; line-height: 32px; color: var(--green); }\np { margin: 0 0 32px; }\nhr {\n  height: 32px;\n  margin: 0;\n  border: 0;\n  background: repeating-linear-gradient(90deg, var(--edge) 0 10px, transparent 10px 18px) center / 100% 2px no-repeat;\n}\nul, ol { margin: 0 0 32px; }\nul { list-style: none; padding-left: 34px; }\nul li { position: relative; }\nul li::before { content: \"\\2022\"; position: absolute; left: -22px; color: var(--red); }\nol { padding-left: 46px; }\nol li::marker { color: var(--red); font-family: var(--display); font-weight: 700; }\nli > p { margin: 0; }\nstrong {\n  font-weight: 600;\n  padding: 0 2px;\n  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}\ncode {\n  font-family: var(--mono);\n  font-size: 0.9em;\n  line-height: 0;\n  color: #9cdcfe;\n  background: var(--vs-bg);\n  padding: 3px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 0 0 32px;\n  padding: 16px 20px;\n  background: var(--vs-bg);\n  border-radius: 6px;\n  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 14px -8px rgba(0, 0, 0, 0.5);\n  font-family: var(--mono);\n  font-size: 15px;\n  font-weight: 400;\n  font-variant-ligatures: contextual;\n  line-height: 32px;\n  color: var(--vs-fg);\n  overflow-x: auto;\n  tab-size: 4;\n  white-space: pre;\n}\npre code { font: inherit; line-height: inherit; color: inherit; background: none; padding: 0; border-radius: 0; }\npre .k  { color: #569cd6; }\npre .kc { color: #c586c0; }\npre .f  { color: #dcdcaa; }\npre .t  { color: #4ec9b0; }\npre .v  { color: #9cdcfe; }\npre .ct { color: #4fc1ff; }\npre .s  { color: #ce9178; }\npre .n  { color: #b5cea8; }\npre .c  { color: #6a9955; }\n.tw { margin: 0 0 32px; overflow-x: auto; }\ntable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }\n.tw.wide table { min-width: 640px; }\nth, td {\n  padding: 0 14px;\n  text-align: left;\n  vertical-align: top;\n  line-height: 32px;\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge);\n}\nth {\n  font-family: var(--display);\n  font-size: 1rem;\n  font-weight: 700;\n  color: var(--red);\n  background: var(--hl);\n  box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge);\n}\nth:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 1px 0 0 var(--edge); }\ntd:first-child { box-shadow: inset -1px 0 0 var(--edge), inset 0 -1px 0 var(--edge), inset 1px 0 0 var(--edge); }\n.toc ul { columns: 2 280px; column-gap: 32px; padding-left: 0; }\n.toc li { break-inside: avoid; }\n.toc li::before { content: none; }\n.toc a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--edge), var(--edge)) 0 100% / 100% 1px no-repeat; }\n.toc a:hover { color: var(--red); }\na:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }\n.note { margin: 0 0 32px; padding: 0 0 0 16px; border-left: 3px solid var(--red); }\n.note p { margin: 0; }\nh1 code, h2 code, h3 code { background: var(--vs-bg); }\nth code, td code { font-size: 0.85em; }\n",
+  "topics": [
+    {"id":"s1","title":"01. Why Modules and Packages","priority":"black"},
+    {"id":"s2","title":"02. Module and Script","priority":"black"},
+    {"id":"s3","title":"03. Import Styles","priority":"black"},
+    {"id":"s4","title":"04. __name__ and __main__","priority":"black"},
+    {"id":"s5","title":"05. Packages and __init__.py","priority":"black"},
+    {"id":"s6","title":"06. Absolute and Relative Imports","priority":"black"},
+    {"id":"s7","title":"07. Import Search Path","priority":"black"},
+    {"id":"s8","title":"08. Namespace and Circular Imports","priority":"black"},
+    {"id":"s9","title":"09. Naming and Packaging","priority":"black"},
+    {"id":"s10","title":"10. Production Structure and Mistakes","priority":"black"},
+    {"id":"s11","title":"11. Interview and Revision","priority":"black"}
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {"class":"sheet"},
+      "children": [
+      "\n",
+      {"tag":"h1","text":"PYTHON MODULES & PACKAGES"},
+      "\n",
+      {"tag":"h2","text":"Complete Practical Notes: Interview and Production"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"WHAT THESE NOTES COVER"}]},
+        {
+          "tag": "p",
+          "children": [
+          "Modules, scripts, ",
+          {"tag":"strong","text":"imports"},
+          ", ",
+          {"tag":"code","text":"__name__"},
+          ", packages, ",
+          {"tag":"code","text":"__init__.py"},
+          ", absolute and relative imports, ",
+          {"tag":"strong","text":"python -m"},
+          ", ",
+          {"tag":"code","text":"sys.path"},
+          ", namespace packages, circular imports, packaging and production project structure."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"Learning approach"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Understand what Python does during an import, not just the syntax."},
+        "\n",
+        {"tag":"li","text":"Create the files yourself and predict the output before running."},
+        "\n",
+        {"tag":"li","text":"Connect each concept to real backend project structure."},
+        "\n",
+        {"tag":"li","text":"Use the revision tables and interview questions to check yourself."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"Contents"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","children":[{"tag":"strong","text":"No."}]},
+              {"tag":"th","children":[{"tag":"strong","text":"Section"}]},
+              {"tag":"th","children":[{"tag":"strong","text":"Coverage"}]}
+            ]
+            }
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"01"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s1"},"text":"Why modules and packages"}]},
+              {"tag":"td","text":"Problems with one big file"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"02"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s2"},"text":"Module and script"}]},
+              {"tag":"td","text":"Module attributes, import steps, dual use"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"03"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s3"},"text":"Import styles"}]},
+              {"tag":"td","text":"import, from, alias, wildcard, sys.modules, reload"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"04"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s4"},"text":"__name__ and __main__"}]},
+              {"tag":"td","text":"Main guard"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"05"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s5"},"text":"Packages and __init__.py"}]},
+              {"tag":"td","text":"Initialisation, public API, __all__"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"06"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s6"},"text":"Absolute and relative imports"}]},
+              {"tag":"td","text":"Dots, python file.py vs python -m"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"07"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s7"},"text":"Import search path"}]},
+              {"tag":"td","text":"sys.path, PYTHONPATH"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"08"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s8"},"text":"Namespace and circular imports"}]},
+              {"tag":"td","text":"Portions, partial initialisation, fixes"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"09"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s9"},"text":"Naming and packaging"}]},
+              {"tag":"td","text":"pip, site-packages, pyproject.toml, editable install"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"10"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s10"},"text":"Production structure and mistakes"}]},
+              {"tag":"td","text":"FastAPI layout, common mistakes"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"11"},
+              {"tag":"td","children":[{"tag":"a","attrs":{"href":"#s11"},"text":"Interview and revision"}]},
+              {"tag":"td","text":"Q and A, exercises, revision sheet"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s1"},"text":"01. Why Modules and Packages"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","text":"A small app can live in one file. As it grows, unrelated code mixes together and the file becomes painful to work with."}
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# app.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"create_user"},
+          "(): ",
+          {"tag":"span","attrs":{"class":"k"},"text":"pass"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"add_product"},
+          "(): ",
+          {"tag":"span","attrs":{"class":"k"},"text":"pass"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"process_payment"},
+          "(): ",
+          {"tag":"span","attrs":{"class":"k"},"text":"pass"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"create_order"},
+          "(): ",
+          {"tag":"span","attrs":{"class":"k"},"text":"pass"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"Problems"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Difficult to maintain and debug."},
+        "\n",
+        {"tag":"li","text":"Difficult to reuse functionality."},
+        "\n",
+        {"tag":"li","text":"Difficult for multiple developers to work together."},
+        "\n",
+        {"tag":"li","text":"Unrelated functionality gets mixed together."},
+        "\n",
+        {"tag":"li","text":"Testing individual components becomes harder."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"SOLUTION"}]},
+        {"tag":"p","text":"Divide the application into smaller files (modules) and organise related files into packages."}
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s2"},"text":"02. Module and Script"},
+      "\n",
+      {"tag":"h2","text":"2.1 What is a module?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "A ",
+        {"tag":"strong","text":"module"},
+        " is a Python file (",
+        {"tag":"code","text":".py"},
+        ") containing reusable code: functions, classes and variables."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# user.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"create_user"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"User created\""},
+          ")\n\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# app.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " user\nuser.",
+          {"tag":"span","attrs":{"class":"f"},"text":"create_user"},
+          "()      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# User created"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"What happens on import user?"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Python searches for the requested module."},
+        "\n",
+        {"tag":"li","text":"It loads the module."},
+        "\n",
+        {"tag":"li","text":"It creates a module object."},
+        "\n",
+        {"tag":"li","text":"It executes the module's top-level code."},
+        "\n",
+        {"tag":"li","text":"It makes the module available to the importing code."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Attribute"},{"tag":"th","text":"Purpose"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__name__"}]},
+              {"tag":"td","text":"Module's name in the current execution context"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__file__"}]},
+              {"tag":"td","text":"Location of the module file, when available"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__package__"}]},
+              {"tag":"td","text":"Package context used for relative imports"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__spec__"}]},
+              {"tag":"td","text":"Module's import specification"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__path__"}]},
+              {"tag":"td","text":"Search locations for a package"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"2.2 What is a script?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "A ",
+        {"tag":"strong","text":"script"},
+        " is a Python program executed to perform a task, such as renaming files, processing Excel sheets, sending emails, analysing data or taking backups. Run it with ",
+        {"tag":"code","text":"python hello.py"},
+        "."
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"2.3 Can one file be both?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Yes. ",
+        {"tag":"strong","text":"Module and script are not file types."},
+        " They are two ways of using a Python file."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# calculator.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"add"},
+          "(a, b):\n    ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"return"},
+          " a + b\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          " __name__ == ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"__main__\""},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"f"},"text":"add"},
+          "(",
+          {"tag":"span","attrs":{"class":"n"},"text":"10"},
+          ", ",
+          {"tag":"span","attrs":{"class":"n"},"text":"20"},
+          "))     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# python calculator.py -> 30"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Module"},{"tag":"th","text":"Script"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"A unit of Python code"},
+              {"tag":"td","text":"A program being executed"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Often imported"},
+              {"tag":"td","text":"Usually executed to perform a task"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Has a module identity"},
+              {"tag":"td","text":"Runs as the main program when run directly"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s3"},"text":"03. Import Styles"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " calculator                         ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# calculator.add(10, 20)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " calculator ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " add                ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# add(10, 20)"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " calculator ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " add, subtract, multiply\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " calculator ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"as"},
+          " calc              ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# import numpy as np"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " calculator ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " multiply ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"as"},
+          " mul\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " calculator ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " *                  ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# avoid in production"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"WHY AVOID WILDCARD IMPORTS"}]},
+        {
+          "tag": "p",
+          "children": [
+          "If ",
+          {"tag":"code","text":"user"},
+          " and ",
+          {"tag":"code","text":"product"},
+          " both define ",
+          {"tag":"code","text":"create()"},
+          ", the second import overwrites the first name. ",
+          {"tag":"strong","text":"Prefer explicit imports."}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"3.1 The module cache: sys.modules"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Python does not re-run a module on every import. It reuses the module object stored in ",
+        {"tag":"code","text":"sys.modules"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","children":["Check ",{"tag":"code","text":"sys.modules"},"."]},
+        "\n",
+        {"tag":"li","text":"If the module exists, reuse it."},
+        "\n",
+        {"tag":"li","text":"Otherwise locate it, create and register the module object."},
+        "\n",
+        {"tag":"li","text":"Execute its code."},
+        "\n",
+        {"tag":"li","text":"Return the module to the importing code."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " sys, importlib, calculator\n",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"calculator\""},
+          " ",
+          {"tag":"span","attrs":{"class":"k"},"text":"in"},
+          " sys.modules)    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# True"},
+          "\nimportlib.",
+          {"tag":"span","attrs":{"class":"f"},"text":"reload"},
+          "(calculator)             ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# re-executes the module code"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Reloading is useful for experiments and interactive work, not as a normal production deployment technique."},
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s4"},"text":"04. __name__ and __main__"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"code","text":"__name__"},
+        " is created automatically for each module. Run directly, it is ",
+        {"tag":"code","text":"\"__main__\""},
+        ". Imported, it is the module name (for example ",
+        {"tag":"code","text":"\"calculator\""},
+        ")."
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"Why use the main guard?"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Prevents execution code from running during imports."},
+        "\n",
+        {"tag":"li","text":"Separates reusable code from application startup."},
+        "\n",
+        {"tag":"li","text":"Makes testing easier."},
+        "\n",
+        {"tag":"li","text":"Lets one file be both imported and executed."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"k"},"text":"def"},
+          " ",
+          {"tag":"span","attrs":{"class":"f"},"text":"main"},
+          "():\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"print"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"Application started\""},
+          ")\n\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"if"},
+          " __name__ == ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"__main__\""},
+          ":\n    ",
+          {"tag":"span","attrs":{"class":"f"},"text":"main"},
+          "()"
+        ]
+        }
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s5"},"text":"05. Packages and __init__.py"},
+      "\n",
+      {"tag":"h2","text":"5.1 What is a package?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "A ",
+        {"tag":"strong","text":"package"},
+        " organises related modules into a hierarchy. It can contain subpackages."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"ecommerce/\n├── users/\n│   ├── __init__.py\n│   ├── models.py\n│   ├── services.py\n│   └── authentication/\n│       ├── __init__.py\n│       ├── login.py\n│       └── registration.py\n├── products/\n└── payments/"}
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"5.2 What is __init__.py?"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "A special file traditionally used to identify and initialise a ",
+        {"tag":"strong","text":"regular package"},
+        ". It has three responsibilities."
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"(a) Package initialisation"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Code in ",
+        {"tag":"code","text":"__init__.py"},
+        " runs when the package is imported. Even ",
+        {"tag":"code","text":"from users.models import User"},
+        " initialises ",
+        {"tag":"code","text":"users"},
+        " first."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"PRODUCTION ADVICE"}]},
+        {
+          "tag": "p",
+          "children": [
+          "Keep it light. Avoid database connections, network requests or loading large machine-learning models in ",
+          {"tag":"code","text":"__init__.py"},
+          "."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"(b) Namespace management and public API"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# users/__init__.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " .models ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " User\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " .services ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " create_user\n\n",
+          {"tag":"span","attrs":{"class":"c"},"text":"# anywhere else"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " users ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " User, create_user"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Think of ",
+        {"tag":"code","text":"__init__.py"},
+        " as the ",
+        {"tag":"strong","text":"public entrance"},
+        " to your package."
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"(c) Controlling wildcard imports with __all__"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          "__all__ = [",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"User\""},
+          ", ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"create_user\""},
+          "]\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " users ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " *        ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# gets User and create_user only"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"__all__ does not make other names private."},
+        " ",
+        {"tag":"code","text":"from users import validate_email"},
+        " still works if the name exists in the package namespace."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Responsibility"},{"tag":"th","text":"Purpose"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Package initialisation"},
+              {"tag":"td","text":"Executes package setup code"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Namespace management"},
+              {"tag":"td","text":"Exposes selected classes and functions"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Wildcard import control"},
+              {"tag":"td","children":["Defines names exported by ",{"tag":"code","text":"import *"}]}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"code","text":"__init__.py"},
+        " can be empty, and it is not required for namespace packages."
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s6"},"text":"06. Absolute and Relative Imports"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# inside users/services.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " users.models ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " User     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# absolute: from top-level package"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " .models ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " User          ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# relative: . = current package"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Syntax"},{"tag":"th","text":"Meaning"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"."}]},
+              {"tag":"td","text":"Current package"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":".."}]},
+              {"tag":"td","text":"Parent package"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"..."}]},
+              {"tag":"td","text":"Two package levels above"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# users/authentication/login.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " ..models ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " User                    ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# users/models.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " ...database.connection ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " connect   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# ecommerce/database/"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"p","text":"Relative imports require package context."},
+      "\n",
+      {"tag":"h2","text":"6.1 python file.py vs python -m package.module"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"INTERVIEW FAVOURITE"}]},
+        {
+          "tag": "p",
+          "children": [
+          "Direct execution runs the file by path without establishing its parent package. Using ",
+          {"tag":"code","text":"-m"},
+          " runs the module by its import name and sets the package context."
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","text":"Feature"},
+              {"tag":"th","text":"python users/services.py"},
+              {"tag":"th","text":"python -m users.services"}
+            ]
+            }
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Executes using"},
+              {"tag":"td","text":"File path"},
+              {"tag":"td","text":"Module import name"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__name__"}]},
+              {"tag":"td","children":[{"tag":"code","text":"__main__"}]},
+              {"tag":"td","children":[{"tag":"code","text":"__main__"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__package__"}]},
+              {"tag":"td","children":["Usually ",{"tag":"code","text":"None"}]},
+              {"tag":"td","children":[{"tag":"code","text":"users"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Relative imports"},
+              {"tag":"td","text":"Generally fail"},
+              {"tag":"td","text":"Work if package is importable"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Common use"},
+              {"tag":"td","text":"Standalone scripts"},
+              {"tag":"td","text":"Package modules"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "With direct execution, ",
+        {"tag":"code","text":"from .models import User"},
+        " raises ",
+        {"tag":"code","text":"ImportError: attempted relative import with no known parent package"},
+        ". The file was found, but the package context was never established. Run ",
+        {"tag":"code","text":"python -m users.services"},
+        " from the project root instead."
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s7"},"text":"07. Import Search Path"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"code","text":"sys.path"},
+        " is the list of locations where Python looks for modules and packages. Exact entries depend on the environment and how Python was started."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " sys\nsys.path.",
+          {"tag":"span","attrs":{"class":"f"},"text":"append"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"team_a\""},
+          ")\nsys.path.",
+          {"tag":"span","attrs":{"class":"f"},"text":"append"},
+          "(",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"team_b\""},
+          ")\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " calculator, greetings   ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# found in team_a / team_b"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"code","text":"sys.path.append()"},
+          " adds a directory to the end of the search path."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":["It affects the ",{"tag":"strong","text":"current Python process"}," only."]},
+        "\n",
+        {"tag":"li","text":"Relative paths depend on the current working directory, so avoid that assumption in reusable code."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"7.1 PYTHONPATH"},
+      "\n",
+      {"tag":"p","text":"An environment variable that adds directories to the import search path."},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          "set PYTHONPATH=C:\\project\\team_a;C:\\project\\team_b     ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# Windows CMD"},
+          "\nexport PYTHONPATH=/project/team_a:/project/team_b      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# Linux / macOS"}
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"sys.path"},{"tag":"th","text":"PYTHONPATH"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {"tag":"tr","children":[{"tag":"td","text":"Python list"},{"tag":"td","text":"Environment variable"}]},
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Contains search locations"},
+              {"tag":"td","text":"Configures extra search locations"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Modified at runtime"},
+              {"tag":"td","text":"Configured outside Python"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        {"tag":"strong","text":"Production recommendation:"},
+        " prefer proper package installation over modifying ",
+        {"tag":"code","text":"sys.path"},
+        " throughout your application."
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s8"},"text":"08. Namespace and Circular Imports"},
+      "\n",
+      {"tag":"h2","text":"8.1 Namespace package"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "A package whose portions can live in ",
+        {"tag":"strong","text":"multiple directories"},
+        ". It does not require ",
+        {"tag":"code","text":"__init__.py"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          "namespace_demo/\n├── part1/company/users.py\n└── part2/company/payments.py      ",
+          {"tag":"span","attrs":{"class":"c"},"text":"# no __init__.py anywhere"},
+          "\n\nsys.path.",
+          {"tag":"span","attrs":{"class":"f"},"text":"extend"},
+          "([",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"part1\""},
+          ", ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"part2\""},
+          "])\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " company.users ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " create_user\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " company.payments ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " process_payment"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "For a namespace package, ",
+        {"tag":"code","text":"__path__"},
+        " lists the contributing locations and ",
+        {"tag":"code","text":"__spec__.origin"},
+        " is generally ",
+        {"tag":"code","text":"None"},
+        ". A regular package with ",
+        {"tag":"code","text":"__init__.py"},
+        " found during discovery generally takes precedence."
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"th","text":"Feature"},
+              {"tag":"th","text":"Regular package"},
+              {"tag":"th","text":"Namespace package"}
+            ]
+            }
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__init__.py"}]},
+              {"tag":"td","text":"Normally present"},
+              {"tag":"td","text":"Not required"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Directories"},
+              {"tag":"td","text":"Normally one"},
+              {"tag":"td","text":"Can combine several"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Common usage"},
+              {"tag":"td","text":"Regular application development"},
+              {"tag":"td","text":"Independently distributed components"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"8.2 Circular imports"},
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Two or more modules depend on each other. Example: ",
+        {"tag":"code","text":"user.py"},
+        " does ",
+        {"tag":"code","text":"from order import create_order"},
+        " and ",
+        {"tag":"code","text":"order.py"},
+        " does ",
+        {"tag":"code","text":"from user import create_user"},
+        "."
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"ImportError: cannot import name ... from partially initialized module"}
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"Why it happens"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","children":["Python starts loading ",{"tag":"code","text":"user.py"},"."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"code","text":"user.py"}," imports ",{"tag":"code","text":"order.py"},"."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"code","text":"order.py"}," imports ",{"tag":"code","text":"user.py"},"."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"code","text":"user.py"}," has not finished initialising."]},
+        "\n",
+        {"tag":"li","text":"The requested name may not exist yet."},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"How to fix"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Redesign dependencies"},
+          ": a third module (",
+          {"tag":"code","text":"services.py"},
+          ") imports both."
+        ]
+        },
+        "\n",
+        {"tag":"li","text":"Move shared functionality into another module."},
+        "\n",
+        {"tag":"li","text":"Reverse the dependency direction."},
+        "\n",
+        {"tag":"li","text":"Pass dependencies as function arguments."},
+        "\n",
+        {"tag":"li","text":"Use local imports only when genuinely necessary."},
+        "\n"
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s9"},"text":"09. Naming and Packaging"},
+      "\n",
+      {"tag":"h2","text":"9.1 Naming conventions"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Use lowercase with underscores: ",
+          {"tag":"code","text":"user_service.py"},
+          ", ",
+          {"tag":"code","text":"payment_gateway.py"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Never name your files ",
+          {"tag":"code","text":"json.py"},
+          ", ",
+          {"tag":"code","text":"random.py"},
+          " or ",
+          {"tag":"code","text":"typing.py"},
+          ". They shadow standard library modules."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "A leading underscore (",
+          {"tag":"code","text":"_validate_email"},
+          ") means internal use. It is a convention, not access control."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"9.2 Packaging tools"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"pip"},
+          ": package installer (",
+          {"tag":"code","text":"install"},
+          ", ",
+          {"tag":"code","text":"uninstall"},
+          ", ",
+          {"tag":"code","text":"list"},
+          ", ",
+          {"tag":"code","text":"show"},
+          ", ",
+          {"tag":"code","text":"freeze"},
+          ")."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"site-packages"},
+          ": where installed third-party packages normally live. Check with ",
+          {"tag":"code","text":"requests.__file__"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"requirements.txt"},
+          ": dependencies and versions, installed with ",
+          {"tag":"code","text":"pip install -r requirements.txt"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"pyproject.toml"},
+          ": metadata, dependencies, build configuration and tool settings."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Editable install"},
+          ": ",
+          {"tag":"code","text":"pip install -e ."},
+          " reflects source changes without reinstalling."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          "[build-system]\nrequires = [",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"setuptools>=68\""},
+          "]\nbuild-backend = ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"setuptools.build_meta\""},
+          "\n\n[project]\nname = ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"my-email-utils\""},
+          "\nversion = ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"0.1.0\""},
+          "\nrequires-python = ",
+          {"tag":"span","attrs":{"class":"s"},"text":"\">=3.10\""},
+          "\ndependencies = [",
+          {"tag":"span","attrs":{"class":"s"},"text":"\"pydantic>=2.0\""},
+          "]"
+        ]
+        }
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s10"},"text":"10. Production Structure and Mistakes"},
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {"tag":"code","text":"ecommerce_backend/\n├── app/\n│   ├── __init__.py\n│   ├── main.py\n│   ├── users/      (models, schemas, routes, services)\n│   ├── products/\n│   ├── database/   (connection.py)\n│   └── core/       (config.py, security.py)\n├── tests/\n├── pyproject.toml\n├── requirements.txt\n├── .env\n└── .gitignore"}
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"File"},{"tag":"th","text":"Responsibility"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"main.py"}]},
+              {"tag":"td","text":"Application entry point"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"models.py"}]},
+              {"tag":"td","text":"Database models"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"schemas.py"}]},
+              {"tag":"td","text":"Request and response validation"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"routes.py"}]},
+              {"tag":"td","text":"API endpoints"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"services.py"}]},
+              {"tag":"td","text":"Business logic"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"connection.py"}]},
+              {"tag":"td","text":"Database connectivity"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"config.py"}]},
+              {"tag":"td","text":"Application configuration"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"security.py"}]},
+              {"tag":"td","text":"Security utilities"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "pre",
+        "children": [
+        {
+          "tag": "code",
+          "children": [
+          {"tag":"span","attrs":{"class":"c"},"text":"# app/main.py"},
+          "\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " fastapi ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " FastAPI\n",
+          {"tag":"span","attrs":{"class":"kc"},"text":"from"},
+          " app.users.routes ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"import"},
+          " router ",
+          {"tag":"span","attrs":{"class":"kc"},"text":"as"},
+          " user_router\n\napp = ",
+          {"tag":"span","attrs":{"class":"t"},"text":"FastAPI"},
+          "()\napp.",
+          {"tag":"span","attrs":{"class":"f"},"text":"include_router"},
+          "(user_router)"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {
+        "tag": "p",
+        "children": [
+        "Key principle: give each module a ",
+        {"tag":"strong","text":"clear responsibility"},
+        " and establish well-defined dependencies."
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"10.1 Common production mistakes"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw wide"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Mistake"},{"tag":"th","text":"Better practice"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Everything inside one file"},
+              {"tag":"td","text":"Divide functionality into modules"}
+            ]
+            },
+            "\n",
+            {"tag":"tr","children":[{"tag":"td","text":"Wildcard imports"},{"tag":"td","text":"Explicit imports"}]},
+            "\n",
+            {"tag":"tr","children":[{"tag":"td","text":"Circular imports"},{"tag":"td","text":"Redesign dependencies"}]},
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Naming files json.py or random.py"},
+              {"tag":"td","text":"Use unique module names"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Modifying sys.path everywhere"},
+              {"tag":"td","text":"Use proper package installation"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Expensive work in __init__.py"},
+              {"tag":"td","text":"Keep initialisation lightweight"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Running package files directly"},
+              {"tag":"td","children":["Use ",{"tag":"code","text":"python -m package.module"}]}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Database connections during import"},
+              {"tag":"td","text":"Initialise at application startup"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"10.2 Extra concepts"},
+      "\n",
+      {
+        "tag": "ul",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"code","text":"importlib.import_module(\"json\")"},
+          ": dynamic imports, plugins, configurable loading."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"code","text":"__file__"},": debug which module Python actually imported."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"code","text":"__path__"},
+          ": package search locations, important for namespace packages."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"sys.path"},{"tag":"th","text":"sys.modules"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"List of search locations"},
+              {"tag":"td","text":"Dictionary of loaded modules"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Helps find modules"},
+              {"tag":"td","text":"Caches module objects"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Modified with append / insert"},
+              {"tag":"td","text":"Managed by import machinery"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n\n",
+      {"tag":"h1","attrs":{"id":"s11"},"text":"11. Interview and Revision"},
+      "\n",
+      {"tag":"h2","text":"11.1 Interview questions"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Module?"},
+          " A file containing reusable code: functions, classes, variables."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Package?"}," Modules organised in a hierarchical structure."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Purpose of __init__.py?"},
+          " Initialises regular packages and can expose selected functionality."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Mandatory?"}," No. Not for namespace packages (Python 3.3+)."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"__all__?"}," Controls names imported by wildcard imports."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Does __all__ make names private?"},
+          " No. Explicit imports still work."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"__name__?"}," The module's current execution or import name."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Why the main guard?"},
+          " Run code only when executed as the main program."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"sys.modules?"}," Cache of imported module objects."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"sys.path?"}," Locations Python searches for modules."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"PYTHONPATH?"}," Environment variable adding import locations."]},
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"Absolute import?"}," Full path from the top-level package."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Relative import?"},
+          " Dots refer to the current or parent packages."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Why do relative imports fail on direct run?"},
+          " No parent package context is established."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"file.py vs -m?"}," Run by path versus run by import name."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Namespace package?"},
+          " Package spread over multiple directories without ",
+          {"tag":"code","text":"__init__.py"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Circular import?"},
+          " Modules depending on each other, causing partially initialised module errors."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"site-packages?"},
+          " Where installed third-party packages are stored."
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"pip?"}," Python's package installer."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"pyproject.toml?"},
+          " Project metadata, dependencies and build configuration."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          {"tag":"strong","text":"Editable installation?"},
+          " Links the environment to your source: ",
+          {"tag":"code","text":"pip install -e ."}
+        ]
+        },
+        "\n",
+        {"tag":"li","children":[{"tag":"strong","text":"importlib?"}," Programmatic access to the import system."]},
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"11.2 Practical exercises"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Create ",
+          {"tag":"code","text":"calculator.py"},
+          " and import it into ",
+          {"tag":"code","text":"main.py"},
+          "."
+        ]
+        },
+        "\n",
+        {"tag":"li","text":"Practise import, from-import, aliases and wildcard imports."},
+        "\n",
+        {"tag":"li","text":"Build a module that can be both imported and executed."},
+        "\n",
+        {"tag":"li","children":["Create a ",{"tag":"code","text":"users"}," package with models, services and routes."]},
+        "\n",
+        {"tag":"li","children":["Expose classes and functions through ",{"tag":"code","text":"__init__.py"},"."]},
+        "\n",
+        {"tag":"li","children":["Define ",{"tag":"code","text":"__all__"},"."]},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Practise ",
+          {"tag":"code","text":"."},
+          ", ",
+          {"tag":"code","text":".."},
+          " and ",
+          {"tag":"code","text":"..."},
+          " in nested packages."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Run a package module with both ",
+          {"tag":"code","text":"python file.py"},
+          " and ",
+          {"tag":"code","text":"python -m"},
+          "; compare ",
+          {"tag":"code","text":"__name__"},
+          " and ",
+          {"tag":"code","text":"__package__"},
+          "."
+        ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Inspect ",
+          {"tag":"code","text":"sys.path"},
+          " and extend it with ",
+          {"tag":"code","text":"append()"},
+          "."
+        ]
+        },
+        "\n",
+        {"tag":"li","text":"Build a namespace package from two directories."},
+        "\n",
+        {"tag":"li","text":"Create a circular import, then redesign it."},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Write ",
+          {"tag":"code","text":"pyproject.toml"},
+          " and run ",
+          {"tag":"code","text":"pip install -e ."},
+          "."
+        ]
+        },
+        "\n"
+      ]
+      },
+      "\n",
+      {"tag":"h2","text":"11.3 Final revision sheet"},
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"tw"},
+        "children": [
+        {
+          "tag": "table",
+          "children": [
+          "\n",
+          {
+            "tag": "thead",
+            "children": [
+            {"tag":"tr","children":[{"tag":"th","text":"Concept"},{"tag":"th","text":"Remember"}]}
+          ]
+          },
+          "\n",
+          {
+            "tag": "tbody",
+            "children": [
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Module"},
+              {"tag":"td","children":["Python ",{"tag":"code","text":".py"}," file"]}
+            ]
+            },
+            "\n",
+            {"tag":"tr","children":[{"tag":"td","text":"Script"},{"tag":"td","text":"Executed Python program"}]},
+            "\n",
+            {"tag":"tr","children":[{"tag":"td","text":"Package"},{"tag":"td","text":"Organises modules"}]},
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__init__.py"}]},
+              {"tag":"td","text":"Regular package initialisation"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"__all__"}]},
+              {"tag":"td","text":"Controls wildcard imports"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"sys.modules"}]},
+              {"tag":"td","text":"Imported module cache"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"sys.path"}]},
+              {"tag":"td","text":"Import search path"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"PYTHONPATH"}]},
+              {"tag":"td","text":"Environment variable for import locations"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Absolute / relative"},
+              {"tag":"td","text":"Full package path / package-relative path"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Namespace package"},
+              {"tag":"td","text":"Package spanning multiple directories"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","text":"Circular import"},
+              {"tag":"td","text":"Cyclic import dependency"}
+            ]
+            },
+            "\n",
+            {
+              "tag": "tr",
+              "children": [
+              {"tag":"td","children":[{"tag":"code","text":"pip install -e ."}]},
+              {"tag":"td","text":"Editable installation"}
+            ]
+            },
+            "\n"
+          ]
+          },
+          "\n"
+        ]
+        }
+      ]
+      },
+      "\n",
+      {"tag":"h3","text":"Final production principles"},
+      "\n",
+      {
+        "tag": "ol",
+        "children": [
+        "\n",
+        {"tag":"li","text":"Organise code according to responsibility."},
+        "\n",
+        {"tag":"li","text":"Prefer explicit imports."},
+        "\n",
+        {"tag":"li","children":["Keep ",{"tag":"code","text":"__init__.py"}," lightweight."]},
+        "\n",
+        {"tag":"li","text":"Avoid circular dependencies."},
+        "\n",
+        {"tag":"li","text":"Use clear package structures."},
+        "\n",
+        {"tag":"li","text":"Know the difference between running scripts and package modules."},
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+          "Prefer package installation over manual ",
+          {"tag":"code","text":"sys.path"},
+          " changes."
+        ]
+        },
+        "\n",
+        {"tag":"li","text":"Test imports in the same environment and execution context as production."},
+        "\n"
+      ]
+      },
+      "\n",
+      {
+        "tag": "div",
+        "attrs": {"class":"note"},
+        "children": [
+        {"tag":"p","children":[{"tag":"strong","text":"THE ULTIMATE GOAL"}]},
+        {"tag":"p","text":"Build a Python application with multiple packages and modules, understand how they communicate, and troubleshoot import errors with confidence."}
+      ]
+      },
+      "\n"
+    ]
+    },
+    "\n\n\n"
+  ]
+}
+
