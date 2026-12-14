@@ -102,15 +102,15 @@ async function main() {
     // for browser-level layout/animation checks without deploying the draft site.
     const scopedCss = (note.css || '')
       .replace(/:root/g, ':host')
-      .replace(/(^|[\\s,{}])html(?=[\\s,{:.\\\\[])/g, '$1:host')
-      .replace(/(^|[\\s,{}])body(?=[\\s,{:.\\\\[])/g, '$1.nb-body')
+      .replace(/(^|[\s,{}])html(?=[\s,{:.])/g, '$1:host')
+      .replace(/(^|[\s,{}])body(?=[\s,{:.])/g, '$1.nb-body')
       .replace(/:host/g, '#note-host');
     const links = (note.links || []).map(href => '<link rel="stylesheet" href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">').join('');
     const standalone = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
       String(note.title || filename).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
       '</title>' + links + '<style>html,body{margin:0;min-height:100%;}body{background:#f5f5f4;}#note-host{display:block;width:100%;min-height:100vh;}</style><style>' +
       scopedCss + '</style></head><body><div id="note-host" class="block">' + render(note) + '<style>' + readerCss + '</style></div></body></html>';
-    fs.writeFileSync(path.join(qaDir, filename.replace(/\\.json$/, '.html')), standalone, 'utf8');
+    fs.writeFileSync(path.join(qaDir, filename.replace(/\.json$/, '.html')), standalone, 'utf8');
 
     totalTopics += note.topics.length;
     totalChecks += checks;
