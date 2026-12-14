@@ -1008,7 +1008,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "a = [10, 20]\\nb = a          # no new list is created\\nb.append(30)   # mutate the shared object\\nprint(a)       # [10, 20, 30]\\n\\na = [99]       # rebind only a\\nprint(b)       # [10, 20, 30]"
+                  "text": "a = [10, 20]\nb = a          # no new list is created\nb.append(30)   # mutate the shared object\nprint(a)       # [10, 20, 30]\n\na = [99]       # rebind only a\nprint(b)       # [10, 20, 30]"
                 }
               ]
             },
@@ -2003,7 +2003,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import copy\\noriginal = [[1, 2], [3, 4]]\\nshallow = copy.copy(original)\\ndeep = copy.deepcopy(original)\\n\\nshallow is original       # False\\nshallow[0] is original[0] # True\\ndeep[0] is original[0]    # False"
+                  "text": "import copy\noriginal = [[1, 2], [3, 4]]\nshallow = copy.copy(original)\ndeep = copy.deepcopy(original)\n\nshallow is original       # False\nshallow[0] is original[0] # True\ndeep[0] is original[0]    # False"
                 }
               ]
             },
@@ -2813,7 +2813,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "count = 10\\ndef update():\\n    print(count)  # UnboundLocalError\\n    count = 20\\nupdate()"
+                  "text": "count = 10\ndef update():\n    print(count)  # UnboundLocalError\n    count = 20\nupdate()"
                 }
               ]
             },
@@ -2833,7 +2833,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "def make_counter():\\n    count = 0\\n    def next_value():\\n        nonlocal count\\n        count += 1\\n        return count\\n    return next_value\\n\\ncounter = make_counter()\\nprint(counter(), counter())  # 1 2"
+                  "text": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\ncounter = make_counter()\nprint(counter(), counter())  # 1 2"
                 }
               ]
             },
@@ -3577,7 +3577,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "try:\\n    user = repository.get(user_id)\\nexcept UserNotFound:\\n    return None\\n\\ntry:\\n    user = load_user(user_id)\\nexcept DatabaseUnavailable as exc:\\n    logger.exception('database unavailable')\\n    raise ServiceUnavailable() from exc"
+                  "text": "try:\n    user = repository.get(user_id)\nexcept UserNotFound:\n    return None\n\ntry:\n    user = load_user(user_id)\nexcept DatabaseUnavailable as exc:\n    logger.exception('database unavailable')\n    raise ServiceUnavailable() from exc"
                 }
               ]
             },
@@ -4228,7 +4228,100 @@
                 "\n    "
               ]
             },
-            "\n  "
+            "\n  ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "TEACHER WALKTHROUGH"
+            },
+            {
+              "tag": "h3",
+              "text": "Teacher walkthrough: with guarantees an exit path"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Acquire → use → release, even when the body fails"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Context manager entry, body and exit phases\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">__enter__()</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">acquire resource</text><path class=\"teach-flow\" d=\"M172 72 L202 72\"/><rect class=\"teach-node\" x=\"202\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"282\" y=\"65\" text-anchor=\"middle\">with body</text><text class=\"teach-sub\" x=\"282\" y=\"86\" text-anchor=\"middle\">use resource</text><path class=\"teach-flow\" d=\"M362 72 L392 72\"/><rect class=\"teach-node\" x=\"392\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"472\" y=\"65\" text-anchor=\"middle\">__exit__()</text><text class=\"teach-sub\" x=\"472\" y=\"86\" text-anchor=\"middle\">release resource</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The `with` statement calls `__enter__()` before the body and `__exit__()` when leaving it, including when the body raises. For a file, this closes the operating-system resource on both normal and exceptional paths."
+            },
+            {
+              "tag": "h3",
+              "text": "A simplified equivalent cleanup shape"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "file = open('report.txt', encoding='utf-8')\ntry:\n    data = file.read()\nfinally:\n    file.close()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The real protocol passes exception information to `__exit__(exc_type, exc, traceback)`. If `__exit__` returns a truthy value, it suppresses the exception; otherwise the exception continues propagating."
+            },
+            {
+              "tag": "h3",
+              "text": "A generator-based context manager"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from contextlib import contextmanager\n\n@contextmanager\ndef managed_resource():\n    print('acquire')\n    try:\n        yield 'resource'\n    finally:\n        print('release')"
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "If the with-body raises ValueError, does finally still run?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Yes. The exception is thrown back at the `yield`; the `finally` block runs during cleanup. Unless the manager deliberately suppresses it, the exception then propagates."
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         },
         "\n\n  ",
@@ -5162,7 +5255,84 @@
                 "\n    "
               ]
             },
-            "\n  "
+            "\n  ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "TEACHER WALKTHROUGH"
+            },
+            {
+              "tag": "h3",
+              "text": "Teacher walkthrough: debug production failures by tracing layers"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "A request crosses input, objects, service logic and I/O"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Four layers where runtime bugs can appear\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Request</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">untrusted input</text><path class=\"teach-flow\" d=\"M172 72 L202 72\"/><rect class=\"teach-node\" x=\"202\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"282\" y=\"65\" text-anchor=\"middle\">Objects</text><text class=\"teach-sub\" x=\"282\" y=\"86\" text-anchor=\"middle\">references/state</text><path class=\"teach-flow\" d=\"M362 72 L392 72\"/><rect class=\"teach-node\" x=\"392\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"472\" y=\"65\" text-anchor=\"middle\">Service</text><text class=\"teach-sub\" x=\"472\" y=\"86\" text-anchor=\"middle\">scope/errors</text><path class=\"teach-flow\" d=\"M552 72 L582 72\"/><rect class=\"teach-node\" x=\"582\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"662\" y=\"65\" text-anchor=\"middle\">I/O</text><text class=\"teach-sub\" x=\"662\" y=\"86\" text-anchor=\"middle\">files/database</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Ask four questions in order: which object was mutated, which names refer to it, which function owns the binding, and which cleanup/error boundary was crossed? These questions turn an apparently random symptom into a specific Python rule."
+            },
+            {
+              "tag": "h3",
+              "text": "A safer service-boundary sketch"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def create_profile(payload):\n    data = dict(payload)  # shallow copy\n    email = data.pop('email').strip().lower()\n    try:\n        with database.transaction():\n            return repository.insert(email=email, data=data)\n    except UniqueConstraintViolation as exc:\n        raise EmailAlreadyRegistered(email) from exc"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The shallow copy protects the top-level mapping from `pop`, but nested values remain shared. The transaction manager owns commit/rollback. The translated domain exception preserves the database failure as its cause while giving the API layer a stable error to map."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Does dict(payload) isolate nested lists?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "No. It creates a new outer dictionary but retains references to nested values. Copy nested structures only when they must be independent."
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         },
         "\n\n  ",
@@ -5794,7 +5964,84 @@
                 }
               ]
             },
-            "\n  "
+            "\n  ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "TEACHER WALKTHROUGH"
+            },
+            {
+              "tag": "h3",
+              "text": "Teacher walkthrough: one request uses all six concepts"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Validate → normalize → service → transaction → response"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"A request lifecycle\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Validate</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">shape + types</text><path class=\"teach-flow\" d=\"M172 72 L202 72\"/><rect class=\"teach-node\" x=\"202\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"282\" y=\"65\" text-anchor=\"middle\">Normalize</text><text class=\"teach-sub\" x=\"282\" y=\"86\" text-anchor=\"middle\">copy/rebind</text><path class=\"teach-flow\" d=\"M362 72 L392 72\"/><rect class=\"teach-node\" x=\"392\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"472\" y=\"65\" text-anchor=\"middle\">Service</text><text class=\"teach-sub\" x=\"472\" y=\"86\" text-anchor=\"middle\">scope + logic</text><path class=\"teach-flow\" d=\"M552 72 L582 72\"/><rect class=\"teach-node\" x=\"582\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"662\" y=\"65\" text-anchor=\"middle\">Transaction</text><text class=\"teach-sub\" x=\"662\" y=\"86\" text-anchor=\"middle\">with protocol</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "A robust handler validates incoming data, avoids surprising mutation of caller-owned objects, calls service logic with predictable name resolution, and gives cleanup to a context manager. Expected domain failures are translated at the HTTP boundary; unexpected failures are logged with their traceback and surfaced as a generic server error."
+            },
+            {
+              "tag": "h3",
+              "text": "Check observable invariants"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "payload = {'email': '  A@EXAMPLE.COM ', 'tags': ['student']}\nresult = create_profile(payload)\n\nassert payload['email'] == '  A@EXAMPLE.COM '\nassert payload['tags'] == ['student']"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The assertions state what callers are allowed to rely on: the input email was not removed or normalized in place, and the nested tags were not changed. If the implementation mutates the nested list, the second assertion exposes the shallow-copy limitation."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Where should an HTTP 409 response be created?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "At the HTTP/API boundary. The repository reports a domain conflict; it should not need to know that HTTP 409 exists."
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         },
         "\n\n  ",
@@ -6905,7 +7152,100 @@
                 "\n    "
               ]
             },
-            "\n  "
+            "\n  ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "TEACHER WALKTHROUGH"
+            },
+            {
+              "tag": "h3",
+              "text": "Teacher walkthrough: a compact runtime checklist"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Names → objects → control flow → resource lifetime"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Four stages for reading unfamiliar Python code\" xmlns=\"http://www.w3.org/2000/svg\"><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Names</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">which binding?</text><path class=\"teach-flow\" d=\"M172 72 L202 72\"/><rect class=\"teach-node\" x=\"202\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"282\" y=\"65\" text-anchor=\"middle\">Objects</text><text class=\"teach-sub\" x=\"282\" y=\"86\" text-anchor=\"middle\">same or copied?</text><path class=\"teach-flow\" d=\"M362 72 L392 72\"/><rect class=\"teach-node\" x=\"392\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"472\" y=\"65\" text-anchor=\"middle\">Control</text><text class=\"teach-sub\" x=\"472\" y=\"86\" text-anchor=\"middle\">normal or exception?</text><path class=\"teach-flow\" d=\"M552 72 L582 72\"/><rect class=\"teach-node\" x=\"582\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"662\" y=\"65\" text-anchor=\"middle\">Resources</text><text class=\"teach-sub\" x=\"662\" y=\"86\" text-anchor=\"middle\">who cleans up?</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "teach-checklist"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "A name is a binding to an object, not a box containing the object."
+                },
+                {
+                  "tag": "li",
+                  "text": "Mutation changes an object; rebinding changes what a name refers to."
+                },
+                {
+                  "tag": "li",
+                  "text": "`==` compares values; `is` compares identity."
+                },
+                {
+                  "tag": "li",
+                  "text": "A shallow copy duplicates only the outer container."
+                },
+                {
+                  "tag": "li",
+                  "text": "LEGB determines name lookup; assignment affects local classification."
+                },
+                {
+                  "tag": "li",
+                  "text": "Exceptions unwind the call stack until a matching handler is found."
+                },
+                {
+                  "tag": "li",
+                  "text": "Context managers provide a structured cleanup boundary."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "When reading unfamiliar code, draw the names and object references first. Mark every mutation and rebinding. Then trace scope and exception flow. Finally identify which `with` block or `finally` clause owns cleanup."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Why can a mutable default argument leak state between calls?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Default expressions are evaluated once when the def statement executes. The same default list is reused by later calls, so mutation in one call is visible to the next. Use None as a sentinel and create a fresh list inside the function."
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         },
         "\n\n"
