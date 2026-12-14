@@ -25,15 +25,15 @@
      and syntax highlighting stay unchanged. */
   .nb-body,
   .nb-body * {
-    --ink: #fff !important;
-    --text: #fff !important;
-    --red: #ff8b80 !important;
-    --green: #9dddb7 !important;
-    --blue: #b3d3ff !important;
-    --blue2: #b3d3ff !important;
-    --muted: #e0e7f2 !important;
-    --edge: rgba(255, 255, 255, .3) !important;
-    --border: rgba(255, 255, 255, .3) !important;
+    --ink: #1c1917 !important;
+    --text: #1c1917 !important;
+    --red: #b91c1c !important;
+    --green: #15803d !important;
+    --blue: #1d4ed8 !important;
+    --blue2: #1e40af !important;
+    --muted: #57534e !important;
+    --edge: #e7e5e4 !important;
+    --border: #e7e5e4 !important;
   }
 
   /* Diagram labels still need their original palette on the filled shapes. */
@@ -48,24 +48,20 @@
     --muted: #5b6780 !important;
   }
 
-  /* Yellow badges used dark ink on yellow fills; use yellow ink instead. */
   .nb-body :is(.y, .tag.yellow, .priority.yellow, .index-priority.yellow, .topic-priority.yellow, .chip.hot),
   .nb-body :is(.ty, .yellow-card, .ly) :is(.tnum, .tprio, .num, b),
   .nb-body .tp.ty h1::after {
-    color: #ffe27a !important;
+    color: #b45309 !important;
   }
 
-  /* A glyph-sized halo separates the words from bright flowers without
-     adding a sheet, a panel, a backdrop blur or an outline to the page. */
   .nb-body,
   .nb-body :not(svg, svg *) {
-    text-shadow: var(--text-halo, 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, .85)) !important;
+    text-shadow: none !important;
   }
 
-  /* Give headings a little extra shine without animating the reading text. */
   .nb-body :is(h1, h2, h3, h4),
   .nb-body :is(h1, h2, h3, h4) :not(svg, svg *) {
-    text-shadow: var(--text-shine, var(--text-halo, 0 1px 2px #000)) !important;
+    text-shadow: none !important;
   }
 
   .nb-body svg,
@@ -73,24 +69,22 @@
     text-shadow: none !important;
   }
 
-  /* Older notes hard-code dark paper-era labels instead of using variables. */
   .nb-body :is(h1, h4, .black, .b, .tnum, .unit-foot, .unit-foot a) {
-    color: #fff !important;
+    color: #0c0a09 !important;
   }
 
   .nb-body h2,
   .nb-body :is(.red, .redtag, .index-priority.red, .topic-priority.red, .flow b),
-  /* Legacy ERP priority labels set this red inline; keep its meaning, not its dark ink. */
   .nb-body .note span[style*="color: rgb(179, 38, 30)"] {
-    color: #ffb4aa !important;
+    color: #b91c1c !important;
   }
 
   .nb-body h3 {
-    color: #b8ebc9 !important;
+    color: #15803d !important;
   }
 
   .nb-body :is(a, th, .formula, .formula-box, .math-inline, .arrow, .down) {
-    color: #bfdcff !important;
+    color: #1d4ed8 !important;
   }
 
   .nb-body :is(.formula, .formula-box, .math-inline) :is(strong, sub, sup) {
@@ -98,16 +92,16 @@
   }
 
   .nb-body :is(.caption, figcaption, caption, .small, small, .eyebrow, .subtitle, .tlabel, .source-note, .resource-kind, .resource-card small, .img-fallback, .floral-divider) {
-    color: #e0e7f2 !important;
+    color: #57534e !important;
   }
 
   .nb-body :is(.yellow, .yellowtag, .index-priority.yellow, .topic-priority.yellow) {
-    color: #ffe59b !important;
+    color: #b45309 !important;
   }
 
   .nb-body a:hover,
   .nb-body a:focus-visible {
-    color: #fff !important;
+    color: #0c0a09 !important;
     text-decoration: underline !important;
     text-underline-offset: .2em;
   }
@@ -117,7 +111,7 @@
   }
 
   .nb-body.nb-body {
-    color: #fff !important;
+    color: #1c1917 !important;
     padding: 88px 16px 24px !important;
   }
 

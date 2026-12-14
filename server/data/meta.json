@@ -966,42 +966,42 @@
     "topics": [
      {
       "id": "sec-1",
-      "title": "01. Mutability and Immutability",
-      "priority": "black"
+      "title": "Mutability and Immutability — Labels, Not Boxes",
+      "priority": "red"
      },
      {
       "id": "sec-2",
-      "title": "02. References, Identity and Copying",
-      "priority": "black"
+      "title": "References, Identity and Copying",
+      "priority": "red"
      },
      {
       "id": "sec-3",
-      "title": "03. Scope and Namespaces",
-      "priority": "black"
+      "title": "Scope, Namespaces and Closures — The LEGB Rule",
+      "priority": "red"
      },
      {
       "id": "sec-4",
-      "title": "04. Exceptions and Error Handling",
-      "priority": "black"
+      "title": "Exceptions and Defensive Error Handling",
+      "priority": "yellow"
      },
      {
       "id": "sec-5",
-      "title": "05. Context Managers",
-      "priority": "black"
+      "title": "Context Managers and the with Protocol",
+      "priority": "yellow"
      },
      {
       "id": "sec-6",
-      "title": "06. Common Python Failure Modes",
-      "priority": "black"
+      "title": "Common Python Failure Modes in Production",
+      "priority": "red"
      },
      {
       "id": "sec-7",
-      "title": "07. How the Six Topics Connect",
-      "priority": "black"
+      "title": "How All Six Concepts Connect in One Request",
+      "priority": "yellow"
      },
      {
       "id": "sec-8",
-      "title": "08. Final Revision Sheet",
+      "title": "Final Revision Cheat Sheet and Self-Test",
       "priority": "black"
      }
     ]
@@ -1015,82 +1015,82 @@
     "topics": [
      {
       "id": "sec-1",
-      "title": "1. What is an exception?",
-      "priority": "black"
+      "title": "What Is an Exception and How Tracebacks Unwind",
+      "priority": "red"
      },
      {
       "id": "sec-2",
-      "title": "2. Family tree of exceptions",
-      "priority": "black"
+      "title": "The Complete Family Tree of Exceptions",
+      "priority": "red"
      },
      {
       "id": "sec-3",
-      "title": "3. How to memorise all 33",
-      "priority": "black"
+      "title": "How to Memorise All 33 Errors in 9 Families",
+      "priority": "yellow"
      },
      {
       "id": "sec-4",
-      "title": "Family 1: The Mother of all errors",
-      "priority": "black"
+      "title": "Family 1 — The Root Parents (BaseException and Exception)",
+      "priority": "red"
      },
      {
       "id": "sec-5",
-      "title": "Family 2: Math family",
-      "priority": "black"
+      "title": "Family 2 — Math Family (ArithmeticError, ZeroDivisionError, OverflowError, FloatingPointError)",
+      "priority": "yellow"
      },
      {
       "id": "sec-6",
-      "title": "Family 3: Look-up family",
-      "priority": "black"
+      "title": "Family 3 — Lookup Family (LookupError, IndexError, KeyError)",
+      "priority": "red"
      },
      {
       "id": "sec-7",
-      "title": "Family 4: Name family",
-      "priority": "black"
+      "title": "Family 4 — Name and Attribute Family (NameError, UnboundLocalError, AttributeError)",
+      "priority": "red"
      },
      {
       "id": "sec-8",
-      "title": "Family 5: Type and Value",
-      "priority": "black"
+      "title": "Family 5 — Type, Value and Assertion (TypeError, ValueError, AssertionError)",
+      "priority": "red"
      },
      {
       "id": "sec-9",
-      "title": "Family 6: Code-writing family",
-      "priority": "black"
+      "title": "Family 6 — Code Parsing and Imports (SyntaxError, IndentationError, TabError, ImportError)",
+      "priority": "yellow"
      },
      {
       "id": "sec-10",
-      "title": "Family 7: Running problems",
-      "priority": "black"
+      "title": "Family 7 — Runtime and OS Failures (RuntimeError, NotImplementedError, SystemError, MemoryError, OSError, ReferenceError)",
+      "priority": "yellow"
      },
      {
       "id": "sec-11",
-      "title": "Family 8: Loop, input and exit",
-      "priority": "black"
+      "title": "Family 8 — Loops, Streams and Process Exit (StopIteration, GeneratorExit, EOFError, KeyboardInterrupt, SystemExit)",
+      "priority": "yellow"
      },
      {
       "id": "sec-12",
-      "title": "Family 9: Unicode family",
-      "priority": "black"
+      "title": "Family 9 — Unicode Encoding and Decoding (UnicodeError, UnicodeEncodeError, UnicodeDecodeError, UnicodeTranslateError)",
+      "priority": "yellow"
      },
      {
       "id": "sec-13",
-      "title": "Look-alike errors - don't mix up",
-      "priority": "black"
+      "title": "Look-Alike Errors You Must Never Mix Up",
+      "priority": "red"
      },
      {
       "id": "sec-14",
-      "title": "Which error is it? Ask yourself",
-      "priority": "black"
+      "title": "Diagnostic Flowchart — Which Error Is It",
+      "priority": "yellow"
      },
      {
       "id": "sec-15",
-      "title": "Bonus: 3 common errors NOT in the W3Schools list",
-      "priority": "black"
+      "title": "Bonus — Three Everyday Subclasses (FileNotFoundError, PermissionError, ModuleNotFoundError)",
+      "priority": "yellow"
      },
      {
       "id": "sec-16",
-      "title": "Cheat sheet - all 33 (A to Z)",
+      "title": "Master A to Z Cheat Sheet — All 33 Built-in Errors",
       "priority": "black"
      }
     ]
@@ -1104,57 +1104,57 @@
     "topics": [
      {
       "id": "s1",
-      "title": "01. Why Modules and Packages",
-      "priority": "black"
+      "title": "Why Single-File Scripts Break and Modules Exist",
+      "priority": "yellow"
      },
      {
       "id": "s2",
-      "title": "02. Module and Script",
-      "priority": "black"
+      "title": "Module vs Script — What Actually Happens on import",
+      "priority": "red"
      },
      {
       "id": "s3",
-      "title": "03. Import Styles",
-      "priority": "black"
+      "title": "Import Styles and the sys.modules Singleton Cache",
+      "priority": "yellow"
      },
      {
       "id": "s4",
-      "title": "04. __name__ and __main__",
-      "priority": "black"
+      "title": "How __name__ and __main__ Guard Entry Points",
+      "priority": "red"
      },
      {
       "id": "s5",
-      "title": "05. Packages and __init__.py",
-      "priority": "black"
+      "title": "Packages, __init__.py and Public APIs with __all__",
+      "priority": "red"
      },
      {
       "id": "s6",
-      "title": "06. Absolute and Relative Imports",
-      "priority": "black"
+      "title": "Absolute vs Relative Imports and python -m",
+      "priority": "red"
      },
      {
       "id": "s7",
-      "title": "07. Import Search Path",
-      "priority": "black"
+      "title": "The Import Search Path — sys.path and PYTHONPATH",
+      "priority": "red"
      },
      {
       "id": "s8",
-      "title": "08. Namespace and Circular Imports",
-      "priority": "black"
+      "title": "Namespace Packages and Circular Imports",
+      "priority": "red"
      },
      {
       "id": "s9",
-      "title": "09. Naming and Packaging",
-      "priority": "black"
+      "title": "Naming Rules and Modern Packaging with pyproject.toml",
+      "priority": "yellow"
      },
      {
       "id": "s10",
-      "title": "10. Production Structure and Mistakes",
-      "priority": "black"
+      "title": "Production Project Structure and Common Mistakes",
+      "priority": "yellow"
      },
      {
       "id": "s11",
-      "title": "11. Interview and Revision",
+      "title": "Interview Challenges and Final Revision Sheet",
       "priority": "black"
      }
     ]
@@ -1168,37 +1168,37 @@
     "topics": [
      {
       "id": "sec-1",
-      "title": "Part 1: File Handling in Python",
-      "priority": "black"
+      "title": "File Handling, Modes and the File Cursor",
+      "priority": "red"
      },
      {
       "id": "sec-2",
-      "title": "Part 2: File Paths ( os and pathlib )",
-      "priority": "black"
+      "title": "Cross-Platform File Paths with os and pathlib",
+      "priority": "red"
      },
      {
       "id": "sec-3",
-      "title": "Part 3: Environment Variables & .env Files",
-      "priority": "black"
+      "title": "Environment Variables, .env Files and Pydantic Settings",
+      "priority": "red"
      },
      {
       "id": "sec-4",
-      "title": "Part 4: JSON in Python",
-      "priority": "black"
+      "title": "JSON in Python — The Four-Method Matrix",
+      "priority": "red"
      },
      {
       "id": "sec-5",
-      "title": "Part 5: CSV in Python",
-      "priority": "black"
+      "title": "CSV Streams with reader, writer and DictReader",
+      "priority": "yellow"
      },
      {
       "id": "sec-6",
-      "title": "Part 6: Serialization and Deserialization in Python",
-      "priority": "black"
+      "title": "Serialization, Pickle Security Risks and FastAPI Pydantic",
+      "priority": "red"
      },
      {
       "id": "sec-7",
-      "title": "Good sources to read further",
+      "title": "Six-Part Master Revision and Interview Self-Test",
       "priority": "black"
      }
     ]
@@ -1212,147 +1212,147 @@
     "topics": [
      {
       "id": "sec-1",
-      "title": "1. Introduction to Asynchronous Programming",
-      "priority": "black"
+      "title": "Why Asynchronous Programming Exists",
+      "priority": "red"
      },
      {
       "id": "sec-2",
-      "title": "2. Synchronous vs Asynchronous Execution",
-      "priority": "black"
+      "title": "Synchronous vs Asynchronous Execution Timelines",
+      "priority": "red"
      },
      {
       "id": "sec-3",
-      "title": "3. How Python Executes an Async Function",
-      "priority": "black"
+      "title": "Normal def vs async def — Calling Does Not Run It",
+      "priority": "red"
      },
      {
       "id": "sec-4",
-      "title": "4. What Is a Coroutine?",
-      "priority": "black"
+      "title": "What a Coroutine Actually Is",
+      "priority": "yellow"
      },
      {
       "id": "sec-5",
-      "title": "5. What Is the Event Loop?",
-      "priority": "black"
+      "title": "The Event Loop — One Thread Scheduling Many Waiters",
+      "priority": "red"
      },
      {
       "id": "sec-6",
-      "title": "6. Understanding asyncio.run()",
-      "priority": "black"
+      "title": "Starting and Tearing Down with asyncio.run()",
+      "priority": "yellow"
      },
      {
       "id": "sec-7",
-      "title": "7. Understanding await",
-      "priority": "black"
+      "title": "What Happens at an await Checkpoint",
+      "priority": "red"
      },
      {
       "id": "sec-8",
-      "title": "8. Understanding asyncio.create_task()",
-      "priority": "black"
+      "title": "Scheduling Concurrent Work with asyncio.create_task()",
+      "priority": "red"
      },
      {
       "id": "sec-9",
-      "title": "9. Understanding asyncio.gather()",
-      "priority": "black"
+      "title": "Running Batches with asyncio.gather()",
+      "priority": "red"
      },
      {
       "id": "sec-10",
-      "title": "10. Sequential and Concurrent Workflows",
-      "priority": "black"
+      "title": "Designing Mixed Sequential and Concurrent Workflows",
+      "priority": "yellow"
      },
      {
       "id": "sec-11",
-      "title": "11. Blocking vs Non-blocking Operations",
-      "priority": "black"
+      "title": "Blocking vs Non-Blocking I/O — Why time.sleep Freezes the Loop",
+      "priority": "red"
      },
      {
       "id": "sec-12",
-      "title": "12. Why an Async Function Without await Can Still Be Scheduled",
+      "title": "Why an async def Without await Still Runs as a Coroutine",
       "priority": "black"
      },
      {
       "id": "sec-13",
-      "title": "13. Understanding asyncio.as_completed()",
-      "priority": "black"
+      "title": "Streaming First-Finished Results with asyncio.as_completed()",
+      "priority": "yellow"
      },
      {
       "id": "sec-14",
-      "title": "14. Understanding asyncio.TaskGroup()",
-      "priority": "black"
+      "title": "Structured Concurrency with asyncio.TaskGroup()",
+      "priority": "red"
      },
      {
       "id": "sec-15",
-      "title": "15. Understanding asyncio.wait()",
+      "title": "Fine-Grained Control with asyncio.wait()",
       "priority": "black"
      },
      {
       "id": "sec-16",
-      "title": "16. Understanding asyncio.wait_for()",
-      "priority": "black"
+      "title": "Enforcing Deadlines with asyncio.wait_for()",
+      "priority": "yellow"
      },
      {
       "id": "sec-17",
-      "title": "17. Understanding Task Cancellation",
-      "priority": "black"
+      "title": "How Task Cancellation Works Under the Hood",
+      "priority": "yellow"
      },
      {
       "id": "sec-18",
-      "title": "18. Understanding asyncio.Semaphore()",
-      "priority": "black"
+      "title": "Rate-Limiting Concurrency with asyncio.Semaphore()",
+      "priority": "red"
      },
      {
       "id": "sec-19",
-      "title": "19. Understanding asyncio.Lock()",
-      "priority": "black"
+      "title": "Protecting Shared State Across await with asyncio.Lock()",
+      "priority": "yellow"
      },
      {
       "id": "sec-20",
-      "title": "20. Understanding asyncio.to_thread()",
-      "priority": "black"
+      "title": "Offloading Legacy Blocking Code with asyncio.to_thread()",
+      "priority": "yellow"
      },
      {
       "id": "sec-21",
-      "title": "21. Understanding asyncio.Queue()",
-      "priority": "black"
+      "title": "Producer-Consumer Pipelines with asyncio.Queue()",
+      "priority": "yellow"
      },
      {
       "id": "sec-22",
-      "title": "22. Async Generators and async for",
-      "priority": "black"
+      "title": "Async Generators and async for",
+      "priority": "yellow"
      },
      {
       "id": "sec-23",
-      "title": "23. Asyncio Exception Handling",
-      "priority": "black"
+      "title": "Exception Handling in Tasks, gather and TaskGroup",
+      "priority": "yellow"
      },
      {
       "id": "sec-24",
-      "title": "24. Asyncio vs Multithreading vs Multiprocessing",
-      "priority": "black"
+      "title": "Asyncio vs Multithreading vs Multiprocessing",
+      "priority": "red"
      },
      {
       "id": "sec-25",
-      "title": "25. Concurrency vs Parallelism",
-      "priority": "black"
+      "title": "Concurrency vs Parallelism",
+      "priority": "red"
      },
      {
       "id": "sec-26",
-      "title": "26. Important Asyncio Methods — Quick Reference",
+      "title": "Asyncio Primitives Quick Reference Table",
       "priority": "black"
      },
      {
       "id": "sec-27",
-      "title": "27. Common Mistakes in Asyncio",
-      "priority": "black"
+      "title": "The Six Classic Asyncio Bugs and How to Spot Them",
+      "priority": "red"
      },
      {
       "id": "sec-28",
-      "title": "28. Interview Questions",
-      "priority": "black"
+      "title": "Interactive Interview Challenges",
+      "priority": "yellow"
      },
      {
       "id": "sec-29",
-      "title": "29. Final Summary — The Complete Execution Model",
+      "title": "The Complete Mental Model in Five Rules",
       "priority": "black"
      }
     ]
@@ -1366,37 +1366,52 @@
     "topics": [
      {
       "id": "sec-1",
-      "title": "1. Why do we need environments?",
-      "priority": "black"
+      "title": "Why Global Python Breaks — The Dependency Clash",
+      "priority": "red"
      },
      {
       "id": "sec-2",
-      "title": "2. What is a virtual environment?",
-      "priority": "black"
+      "title": "How a Virtual Environment Works Under the Hood",
+      "priority": "red"
      },
      {
       "id": "sec-3",
-      "title": "3. What is uv?",
-      "priority": "black"
+      "title": "What uv Is and Why It Replaces Five Legacy Tools",
+      "priority": "red"
      },
      {
       "id": "sec-4",
-      "title": "4. Install uv on Windows",
-      "priority": "black"
+      "title": "Installing uv and Managing Python Versions",
+      "priority": "yellow"
      },
      {
       "id": "sec-5",
-      "title": "5. Create your first Python project",
-      "priority": "black"
+      "title": "Creating a Project with uv init and Anatomy of pyproject.toml",
+      "priority": "red"
      },
      {
       "id": "sec-6",
-      "title": "6. Create a virtual environment",
-      "priority": "black"
+      "title": "Virtual Environments and Running Code with uv run",
+      "priority": "red"
      },
      {
       "id": "sec-7",
-      "title": "Let's check your understanding",
+      "title": "Adding, Removing and Locking Dependencies — pyproject.toml vs uv.lock",
+      "priority": "red"
+     },
+     {
+      "id": "sec-8",
+      "title": "Reproducible Team Workflows, CI and Docker with uv sync",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-9",
+      "title": "One-Off CLI Tools with uvx and Drop-in uv pip",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-10",
+      "title": "Command Cheat Sheet and Check Your Understanding",
       "priority": "black"
      }
     ]
