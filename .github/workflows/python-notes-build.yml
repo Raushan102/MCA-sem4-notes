@@ -34,3 +34,10 @@ jobs:
         run: npm run build:static
       - name: Render and validate all Python notes
         run: node scripts/validate-python-notes.js
+      - name: Upload static site for browser QA
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-notes-site
+          path: client/dist/
+          if-no-files-found: error
+          retention-days: 3
