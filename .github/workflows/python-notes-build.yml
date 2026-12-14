@@ -1,9 +1,6 @@
 name: Validate Python notes and frontend build
 
 on:
-  push:
-    branches:
-      - feat/python-core-concepts-teacher-redesign
   pull_request:
     branches:
       - main
