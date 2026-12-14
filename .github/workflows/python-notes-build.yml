@@ -35,3 +35,5 @@ jobs:
         run: npm ci
       - name: Export notes and build frontend
         run: npm run build:static
+      - name: Render and validate all Python notes
+        run: node scripts/validate-python-notes.js
