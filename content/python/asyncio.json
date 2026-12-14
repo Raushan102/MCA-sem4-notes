@@ -2,7 +2,7 @@
   "version": 2,
   "title": "Asynchronous Programming with asyncio — Event Loop, Tasks & Concurrency",
   "links": ["https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"],
-  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n",
+  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n\n.teacher-expansion{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-strong)}.teach-figure{padding:14px 18px 12px}.teach-diagram{width:100%;height:auto;display:block}.teach-node{fill:#fff;stroke:#a8a29e;stroke-width:1.5}.teach-label{fill:#1c1917;font:700 14px system-ui,sans-serif}.teach-sub{fill:#57534e;font:12px system-ui,sans-serif}.teach-flow{fill:none;stroke:#b4500a;stroke-width:2.5;stroke-dasharray:7 6;animation:teach-flow 1.8s linear infinite}.teach-code{border-left:3px solid #b4500a}.teach-check{margin-top:18px}.teach-check summary{color:#8b3c08}.teach-check .predict-answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}@keyframes teach-flow{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.teach-flow{animation:none!important}}\n\n.nb-body h3.teacher-expansion{display:block;margin:26px 0 12px;padding-top:22px;border-top:1px dashed var(--line-strong);font:800 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)!important}\n@media (max-width: 640px) {\n  .teach-figure {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-x: auto;\n    padding-left: 10px;\n    padding-right: 10px;\n  }\n  .teach-diagram {\n    width: 640px;\n    min-width: 640px;\n    max-width: none;\n  }\n  .teach-figure::after {\n    content: \"Swipe horizontally to explore diagram\";\n    display: block;\n    padding-top: 6px;\n    color: var(--muted);\n    font: 600 .67rem/1.4 var(--font-mono);\n    text-align: right;\n  }\n  .callout {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-wrap: anywhere;\n  }\n  .callout > *, .callout :is(code, span, strong) {\n    overflow-wrap: anywhere;\n    word-break: break-word;\n  }\n}\n\n@media (max-width: 640px) {\n  .topic-section p { overflow-wrap: anywhere; }\n}\n",
   "topics": [
     {"id":"sec-1","title":"Why Asynchronous Programming Exists","priority":"red"},
     {"id":"sec-2","title":"Synchronous vs Asynchronous Execution Timelines","priority":"red"},
@@ -274,7 +274,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Asyncio is useful when a program spends much of its time waiting for I/O. Instead of blocking the thread during a network wait, a coroutine suspends and lets the event loop run another ready coroutine. It does not make CPU-heavy Python code run faster."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def fetch_one(url):\n    return await client.get(url)\n\n# Several I/O waits can overlap\nresults = await asyncio.gather(*(fetch_one(u) for u in urls))"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does async make a CPU-bound loop faster?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. A CPU-bound loop that never yields blocks the event loop. Use algorithmic improvements, native/vectorized code, a process pool, or another appropriate CPU execution strategy."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -421,7 +469,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Synchronous calls occupy the current flow until they return. Async tasks can overlap their waiting periods: while task A waits for a socket, the loop can advance task B. The total time approaches the longest overlapping wait rather than the sum, when the operations are independent."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "# sequential: await A(); await B()\n# concurrent: await asyncio.gather(A(), B())"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "If A takes 2 seconds and B takes 3 seconds of independent I/O, what is the rough concurrent duration?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Roughly 3 seconds plus scheduling/overhead, rather than 5 seconds. Real durations depend on the services and whether the waits can truly overlap."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -637,7 +733,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Calling an `async def` function does not execute its body immediately. It creates a coroutine object. The coroutine begins running when awaited or scheduled as a task."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def greet():\n    print('body starts')\n\ncoro = greet()  # body has not run\nawait coro      # now it runs"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why does Python warn that a coroutine was never awaited?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "A coroutine object was created but never awaited or scheduled, so its body never ran and its work was abandoned."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -863,7 +1007,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A coroutine object represents suspended computation: its code, local variables, and current execution position. It is not the same as a Task. A Task is an event-loop-managed wrapper that drives a coroutine forward."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def work():\n    return 42\n\ncoro = work()\ntask = asyncio.create_task(work())\nresult = await task"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Can the same coroutine object be awaited twice?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. A coroutine object is a one-shot execution. Create a new coroutine by calling the async function again, or retain and await the Task's result."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -973,7 +1165,73 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "The event loop repeatedly selects ready callbacks/tasks and advances them until they finish or suspend at an await point. When a coroutine awaits an incomplete Future, it yields control; when the Future becomes ready, the task is scheduled again."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def job(name):\n    print(name, 'start')\n    await asyncio.sleep(1)\n    print(name, 'finish')\n\nawait asyncio.gather(job('A'), job('B'))"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does the event loop create one operating-system thread per task?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. Many asyncio tasks are cooperatively scheduled on an event loop, commonly in one thread. Tasks take turns at suspension points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "A task suspends while I/O is pending; the loop advances another ready task"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Event loop schedules ready coroutines and resumes waiting tasks\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"asyncio-teach-arrow-1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Task A</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">waiting for I/O</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#asyncio-teach-arrow-1)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">Event loop</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">runs Task B</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#asyncio-teach-arrow-1)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">Task B</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">suspends too</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#asyncio-teach-arrow-1)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">Task A</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">resumes ready</text></svg>"
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1126,7 +1384,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`asyncio.run()` creates and manages an event loop for a top-level async program, runs the main coroutine, finalizes asynchronous generators, and closes the loop. It is intended as the program entry point, not something to call inside an already-running loop."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def main():\n    await application_startup()\n\nif __name__ == '__main__':\n    asyncio.run(main())"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Can a FastAPI async route call asyncio.run()?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Not normally. The server already runs an event loop. Await the coroutine directly; calling asyncio.run inside a running loop raises RuntimeError."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1237,7 +1543,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`await` is a possible handoff point, not a guarantee that another task runs. If the awaited object is already complete, execution may continue immediately. If it is pending, the current task suspends until it becomes ready."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def task():\n    print('before')\n    await asyncio.sleep(0)  # yield opportunity\n    print('after')"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does every await always switch to another task?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. The awaited operation may already be complete. Await marks where suspension is permitted; whether suspension is needed depends on the awaitable's state."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1441,7 +1795,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`create_task` schedules a coroutine to run soon and returns a Task handle. Keep that handle so you can await completion, observe exceptions, or cancel the task. Creating a task does not mean its work has completed."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "task = asyncio.create_task(fetch_profile(user_id))\n# do other work here\nprofile = await task"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "What happens if you create a task and never await or inspect it?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "It may continue in the background, but exceptions can go unobserved and its lifetime can outlast the code that logically owns it. Keep task ownership explicit."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1614,7 +2016,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`gather` schedules multiple awaitables and returns their results in input order, not completion order. By default, an exception is propagated to the caller; cancellation and sibling behavior should be understood for the Python version and API being used."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "users = await asyncio.gather(\n    fetch_user(1), fetch_user(2), fetch_user(3)\n)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Are gather results ordered by which task finishes first?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. Results correspond to the order of awaitables passed to gather, even if they finish in a different order."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1716,7 +2166,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A workflow often mixes dependencies and independent work. Await dependent steps sequentially, then start independent operations together. Concurrency should reflect the dependency graph, not be added indiscriminately."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "token = await authenticate()\nprofile, permissions = await asyncio.gather(\n    fetch_profile(token), fetch_permissions(token)\n)\nreturn build_response(profile, permissions)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Can profile and permissions start before authentication completes?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Not in this workflow: both need the token. The dependency must finish first; then the two independent requests can overlap."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1928,7 +2426,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A blocking call such as `time.sleep`, synchronous database access, or a slow file operation blocks the event-loop thread. Other tasks cannot advance during that period, even if their code is async."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def broken():\n    time.sleep(2)  # blocks the loop\n\nasync def correct():\n    await asyncio.sleep(2)  # yields"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why is time.sleep harmful inside async code?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "It blocks the OS thread that runs the event loop. Use an async library or move unavoidable blocking work to a worker thread."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2036,7 +2582,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "An async function can contain no await and still returns a coroutine when called. When awaited, its body executes synchronously until it returns because it has no suspension point. The async keyword alone does not create concurrency."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def compute():\n    return sum(range(1000))\n\nvalue = await compute()"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does adding async to a CPU-heavy function make it non-blocking?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. Without an await that suspends, the body runs to completion on the event-loop thread and can block other tasks."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2143,7 +2737,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`as_completed` lets a consumer process results in completion order. It is useful when the first available result matters more than preserving input order, such as displaying whichever search provider responds first."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "tasks = [asyncio.create_task(fetch(u)) for u in urls]\nfor finished in asyncio.as_completed(tasks):\n    result = await finished\n    display(result)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "How does this differ from gather?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Gather returns a list in input order after the group completes. as_completed yields awaitables as individual operations finish, allowing incremental handling."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2348,7 +2990,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "TaskGroup provides structured concurrency: child tasks are scoped to a block, and leaving the block waits for them. If a child fails, the group cancels siblings and reports failures using an ExceptionGroup where appropriate."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async with asyncio.TaskGroup() as group:\n    a = group.create_task(fetch_a())\n    b = group.create_task(fetch_b())\n# both tasks are complete here"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why is TaskGroup called structured concurrency?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The child tasks cannot silently outlive their lexical owner. Their lifetime and failure handling are tied to the surrounding async-with block."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2525,7 +3215,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`asyncio.wait` gives lower-level control: it returns sets of done and pending tasks according to FIRST_COMPLETED, FIRST_EXCEPTION, or ALL_COMPLETED. It does not automatically turn every pending task into a cancelled task."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "done, pending = await asyncio.wait(\n    tasks, timeout=1,\n    return_when=asyncio.FIRST_COMPLETED\n)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does asyncio.wait cancel pending tasks when timeout expires?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It returns them in the pending set. You must decide whether to keep, cancel, or await them."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2644,7 +3382,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A timeout is a deadline policy. `wait_for` waits for an awaitable up to the configured duration and cancels it on timeout, then raises TimeoutError. The underlying operation must cooperate with cancellation for cleanup to complete promptly."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "try:\n    result = await asyncio.wait_for(fetch(), timeout=2)\nexcept TimeoutError:\n    result = cached_value"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Is timeout the same as returning an empty result?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. Timeout is a failure/cancellation condition. Decide explicitly whether fallback data is valid and make that fallback visible in the result semantics."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2810,7 +3596,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Task cancellation is cooperative. Calling `task.cancel()` requests cancellation; CancelledError is injected at a cancellation point. Cleanup belongs in `finally`, and code should normally re-raise CancelledError after cleanup rather than swallowing it."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "try:\n    await long_operation()\nfinally:\n    await release_resource()"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does task.cancel() immediately kill the task?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It requests cancellation. The coroutine gets an opportunity to run cleanup when CancelledError is delivered at a suspension point."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2942,7 +3776,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A Semaphore limits how many coroutines may enter a protected region at once. It is useful for connection pools and rate-limited external APIs, but it does not itself impose a requests-per-second rate."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "limit = asyncio.Semaphore(5)\n\nasync def bounded_fetch(url):\n    async with limit:\n        return await fetch(url)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "If semaphore value is 5, does that mean five requests per second?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It means at most five operations hold the semaphore concurrently. A separate time-based rate limiter is needed for requests-per-second limits."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3113,7 +3995,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "An asyncio Lock protects shared state across await points. Without it, two tasks can both read the same old value, suspend, and then overwrite one another. Keep the critical section small and always release via `async with`."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "lock = asyncio.Lock()\n\nasync with lock:\n    current = state['count']\n    state['count'] = current + 1"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does asyncio.Lock make CPU code run in parallel?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It coordinates tasks sharing state in the event loop. It is not a thread/process parallelism primitive."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3235,7 +4165,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "`asyncio.to_thread` runs a synchronous blocking function in a worker thread so the event-loop thread can continue. It is primarily for blocking I/O or legacy libraries, not a general way to speed up pure-Python CPU work under the GIL."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "data = await asyncio.to_thread(\n    legacy_client.download, url\n)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why not use to_thread for every CPU-heavy Python loop?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Pure-Python CPU work usually remains constrained by the GIL in standard CPython. A process pool or native code that releases the GIL may be more suitable."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3390,7 +4368,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "A Queue decouples producers from consumers and provides backpressure. A bounded queue blocks producers when full, preventing unbounded task creation and memory growth when incoming work is faster than processing."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "queue = asyncio.Queue(maxsize=100)\nawait queue.put(job)\nitem = await queue.get()\ntry:\n    await process(item)\nfinally:\n    queue.task_done()"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "What happens when a bounded queue is full?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "`put` waits until a consumer removes an item, applying backpressure instead of allowing the queue to grow without limit."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3523,7 +4549,55 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "An async generator yields values over time and can itself await I/O between values. `async for` requests the next item asynchronously, which is useful for streaming database rows, events, or paginated API results."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def stream_rows():\n    for page in pages:\n        rows = await fetch_page(page)\n        for row in rows:\n            yield row\n\nasync for row in stream_rows():\n    process(row)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why use async for instead of a normal for loop?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The next item may require asynchronous work. `async for` awaits the iterator's asynchronous next operation."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3719,7 +4793,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Exceptions raised by awaited tasks surface at the await point or through the task/group API. Gather, TaskGroup, and direct task awaiting have different aggregation and sibling-cancellation behavior; choose deliberately and inspect every task you own."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "task = asyncio.create_task(fetch())\ntry:\n    result = await task\nexcept NetworkError:\n    result = fallback"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Where should you handle a task's expected network failure?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "At the layer that can make a meaningful recovery decision. If the task is detached, retain and inspect it; otherwise its exception may be reported as never retrieved."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3915,7 +5037,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Asyncio is cooperative concurrency in an event loop. Threads are useful for blocking I/O and shared-memory integration; processes provide separate interpreters and are often suitable for CPU-bound parallel work. Each model has coordination and data-transfer costs."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "# I/O-bound legacy call\nresult = await asyncio.to_thread(sync_call)\n\n# CPU-bound work can use a process pool\nresult = await loop.run_in_executor(pool, cpu_function, data)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Which model should you choose for CPU-heavy Python code?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Often a process pool, because separate processes can execute Python bytecode on separate cores. Measure overhead and serialization costs for the actual workload."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -3983,7 +5153,73 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Concurrency means multiple tasks make progress over overlapping periods; parallelism means multiple computations execute at the same instant on different execution units. Asyncio commonly provides concurrency without CPU parallelism."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "# Two tasks interleave while waiting\nawait asyncio.gather(fetch_a(), fetch_b())"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Can a single-threaded event loop be concurrent?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Yes. Tasks can interleave at await points while one waits for I/O. Parallel execution is a different property."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Concurrency overlaps progress; parallelism runs at the same instant"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Concurrency and parallelism are different execution properties\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"asyncio-teach-arrow-2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Concurrency</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">interleaved progress</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#asyncio-teach-arrow-2)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">One event loop</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">cooperative</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#asyncio-teach-arrow-2)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">Parallelism</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">simultaneous work</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#asyncio-teach-arrow-2)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">Multiple cores</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">hardware</text></svg>"
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -4308,7 +5544,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Use the primitive that expresses the coordination rule: Event for notification, Lock for exclusive access, Semaphore for a concurrency cap, Queue for producer-consumer flow, TaskGroup for task lifetime, and timeout APIs for deadlines."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async with asyncio.Semaphore(10):\n    await call_service()\n\nasync with asyncio.TaskGroup() as group:\n    group.create_task(worker())"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Can a Lock replace a Queue?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Not cleanly. A Lock protects a critical section; a Queue stores and transfers work items and can apply backpressure."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -4492,7 +5776,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "The most common bugs are forgotten awaits, blocking calls inside async code, unowned background tasks, unbounded task creation, swallowed cancellation, and shared-state races across await points. Each is a lifecycle or scheduling mistake."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "# suspicious patterns\nasyncio.create_task(work())  # who owns it?\ntime.sleep(1)                # blocks loop\nasyncio.Semaphore(1000000)   # weak practical cap"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "What is the first thing to inspect when an async endpoint freezes all other requests?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Look for blocking synchronous calls or CPU-heavy work on the event-loop thread. An async def signature does not make those operations non-blocking."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -4909,7 +6241,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Before running async code, predict when each coroutine starts, where it suspends, which task owns it, how errors propagate, and who cancels or awaits it. This is more reliable than memorising API names."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async def main():\n    task = asyncio.create_task(work())\n    print('scheduled')\n    result = await task\n    print(result)"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does create_task guarantee the coroutine has run before print('scheduled')?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It schedules the task; the exact first execution point is determined by event-loop scheduling. Do not rely on incidental scheduling order."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -5062,7 +6442,55 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: follow the scheduler"
+        },
+        {
+          "tag": "p",
+          "text": "Keep five rules in mind: calling async def creates a coroutine; awaiting may suspend; the event loop advances ready tasks; blocking code blocks the loop; and every task needs an owner responsible for completion, cancellation, and exceptions."
+        },
+        {
+          "tag": "h3",
+          "text": "Trace a minimal example"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "async with asyncio.TaskGroup() as group:\n    group.create_task(fetch_profile())\n    group.create_task(fetch_settings())\n# scope exit waits for both and propagates failures"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "What single question reveals a weak async design?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Ask: who owns this task, and what happens if it fails or the parent operation is cancelled? If the answer is unclear, task lifetime and error handling are probably incomplete."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n"

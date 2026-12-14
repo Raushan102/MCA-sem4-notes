@@ -1,0 +1,43 @@
+name: Validate Python notes and frontend build
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "content/python/**"
+      - "client/**"
+      - "scripts/**"
+      - "server/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/python-notes-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-build:
+    name: JSON export and Vite production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install root dependencies
+        run: npm ci
+      - name: Export notes and build frontend
+        run: npm run build:static
+      - name: Render and validate all Python notes
+        run: node scripts/validate-python-notes.js
+      - name: Upload static site for browser QA
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-notes-site
+          path: client/dist/
+          if-no-files-found: error
+          retention-days: 3

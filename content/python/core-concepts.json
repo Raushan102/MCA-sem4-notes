@@ -2,7 +2,7 @@
   "version": 2,
   "title": "Python Core Concepts — Objects, Scope, Context Managers & Failure Modes",
   "links": ["https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"],
-  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n",
+  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n\n.teacher-expansion{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-strong)}.teach-figure{padding:14px 18px 12px}.teach-diagram{width:100%;height:auto;display:block}.teach-node{fill:#fff;stroke:#a8a29e;stroke-width:1.5}.teach-label{fill:#1c1917;font:700 14px system-ui,sans-serif}.teach-sub{fill:#57534e;font:12px system-ui,sans-serif}.teach-flow{fill:none;stroke:#b4500a;stroke-width:2.5;stroke-dasharray:7 6;animation:teach-flow 1.8s linear infinite}.teach-code{border-left:3px solid #b4500a}.teach-check{margin-top:18px}.teach-check summary{color:#8b3c08}.teach-check .predict-answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}@keyframes teach-flow{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.teach-flow{animation:none!important}}\n\n.nb-body h3.teacher-expansion{display:block;margin:26px 0 12px;padding-top:22px;border-top:1px dashed var(--line-strong);font:800 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)!important}\n@media (max-width: 640px) {\n  .teach-figure {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-x: auto;\n    padding-left: 10px;\n    padding-right: 10px;\n  }\n  .teach-diagram {\n    width: 640px;\n    min-width: 640px;\n    max-width: none;\n  }\n  .teach-figure::after {\n    content: \"Swipe horizontally to explore diagram\";\n    display: block;\n    padding-top: 6px;\n    color: var(--muted);\n    font: 600 .67rem/1.4 var(--font-mono);\n    text-align: right;\n  }\n  .callout {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-wrap: anywhere;\n  }\n  .callout > *, .callout :is(code, span, strong) {\n    overflow-wrap: anywhere;\n    word-break: break-word;\n  }\n}\n\n@media (max-width: 640px) {\n  .topic-section p { overflow-wrap: anywhere; }\n}\n",
   "topics": [
     {"id":"sec-1","title":"Mutability and Immutability — Labels, Not Boxes","priority":"red"},
     {"id":"sec-2","title":"References, Identity and Copying","priority":"red"},
@@ -432,7 +432,80 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3",
+          "attrs": {
+            "class": "teacher-expansion"
+          },
+          "text": "Teacher walkthrough"
+        },
+        {
+          "tag": "p",
+          "text": "A Python variable is a name tag, not a box. The object owns its state; a name only refers to it. Reassignment changes what object a name refers to. Mutation changes the state of the existing object. This explains why two names can appear to change together."
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Two names can share one mutable object"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Two names point to one list object\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">name a</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">reference</text><path class=\"teach-flow\" d=\"M172 72 L306 72\" marker-end=\"url(#core-concepts-teach-arrow-1)\"/><rect class=\"teach-node\" x=\"306\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"386\" y=\"65\" text-anchor=\"middle\">name b</text><text class=\"teach-sub\" x=\"386\" y=\"86\" text-anchor=\"middle\">same reference</text><path class=\"teach-flow\" d=\"M466 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-1)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">list</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">[10, 20] → [10, 20, 30]</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Trace the operations"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "a = [10, 20]\nb = a          # no new list is created\nb.append(30)   # mutate the shared object\nprint(a)       # [10, 20, 30]\n\na = [99]       # rebind only a\nprint(b)       # [10, 20, 30]"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "After `b = a`, both names refer to one list. `append` changes that list, so either name observes the change. Later, `a = [99]` creates a different list and rebinds only `a`; it does not redirect `b`. Integers behave differently: `x += 1` binds x to a new integer value."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Predict: can a tuple contain something that changes?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Yes. `t = (1, [2])` prevents reassignment of `t[0]`, but `t[1].append(3)` succeeds because the list inside the tuple is mutable."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -850,7 +923,77 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: identity is not equality"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Three different questions about objects"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Equality, identity and shallow copying differ\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">a == b</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">same value?</text><path class=\"teach-flow\" d=\"M172 72 L306 72\" marker-end=\"url(#core-concepts-teach-arrow-2)\"/><rect class=\"teach-node\" x=\"306\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"386\" y=\"65\" text-anchor=\"middle\">a is b</text><text class=\"teach-sub\" x=\"386\" y=\"86\" text-anchor=\"middle\">same object?</text><path class=\"teach-flow\" d=\"M466 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-2)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">copy.copy(a)</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">new outer object?</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "`==` asks whether two objects compare equal. `is` asks whether both references point to the exact same object. A shallow copy creates a new outer container but reuses the objects stored inside it."
+        },
+        {
+          "tag": "h3",
+          "text": "Shallow copy versus deep copy"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "import copy\noriginal = [[1, 2], [3, 4]]\nshallow = copy.copy(original)\ndeep = copy.deepcopy(original)\n\nshallow is original       # False\nshallow[0] is original[0] # True\ndeep[0] is original[0]    # False"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Think of a filing cabinet: a shallow copy creates a second cabinet but reuses the same folders. A deep copy duplicates the folders too. Deep copying can be expensive and may duplicate objects that were intentionally shared."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Predict: what happens after shallow[0].append(99)?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The nested list is shared, so `original[0]` also contains 99. The outer lists are distinct, but their first elements are the same inner list."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1174,7 +1317,93 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: Python resolves names in LEGB order"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Local → Enclosing → Global → Built-in"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"LEGB lookup order\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-3\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">L · Local</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">current function</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#core-concepts-teach-arrow-3)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">E · Enclosing</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">outer function</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#core-concepts-teach-arrow-3)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">G · Global</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">module</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-3)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">B · Built-in</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">builtins</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Python searches the applicable namespaces in LEGB order and stops at the first matching binding. Assignment inside a function normally makes that name local throughout that function unless `global` or `nonlocal` changes the rule."
+        },
+        {
+          "tag": "h3",
+          "text": "Why UnboundLocalError happens"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "count = 10\ndef update():\n    print(count)  # UnboundLocalError\n    count = 20\nupdate()"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Because the function assigns to `count`, Python classifies it as local throughout the function body. The earlier `print` therefore tries to read the local variable before it has received a value; it does not fall back to the global."
+        },
+        {
+          "tag": "h3",
+          "text": "Closures retain access to enclosing bindings"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\ncounter = make_counter()\nprint(counter(), counter())  # 1 2"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does a closure capture a frozen value or retain access to a binding?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "It retains access to the enclosing binding (implemented with a closure cell), not a frozen snapshot. Later calls can observe updates to that binding."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1482,7 +1711,77 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: an exception transfers control"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "A raised exception travels back through active calls"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Exception propagation\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-4\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">main()</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">calls service</text><path class=\"teach-flow\" d=\"M172 72 L306 72\" marker-end=\"url(#core-concepts-teach-arrow-4)\"/><rect class=\"teach-node\" x=\"306\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"386\" y=\"65\" text-anchor=\"middle\">service()</text><text class=\"teach-sub\" x=\"386\" y=\"86\" text-anchor=\"middle\">calls repository</text><path class=\"teach-flow\" d=\"M466 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-4)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">repository()</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">raises error</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "When an exception is raised, Python stops the normal path and searches outward through active function calls for a compatible `except` handler. If no handler matches, the exception continues to the caller. The traceback records the path; it is not itself the root cause."
+        },
+        {
+          "tag": "h3",
+          "text": "Catch where recovery has meaning"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "try:\n    user = repository.get(user_id)\nexcept UserNotFound:\n    return None\n\ntry:\n    user = load_user(user_id)\nexcept DatabaseUnavailable as exc:\n    logger.exception('database unavailable')\n    raise ServiceUnavailable() from exc"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "A repository can translate database-specific failures into domain errors. An HTTP route can translate domain errors into HTTP responses. Catching every exception deep in the stack and returning `None` hides failures and discards diagnostic information."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "What does `raise NewError() from exc` preserve?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "It sets the explicit cause (`__cause__`) so the traceback shows that the higher-level error was caused by the original exception."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -1741,7 +2040,93 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: with guarantees an exit path"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Acquire → use → release, even when the body fails"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Context manager entry, body and exit phases\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-5\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">__enter__()</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">acquire resource</text><path class=\"teach-flow\" d=\"M172 72 L306 72\" marker-end=\"url(#core-concepts-teach-arrow-5)\"/><rect class=\"teach-node\" x=\"306\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"386\" y=\"65\" text-anchor=\"middle\">with body</text><text class=\"teach-sub\" x=\"386\" y=\"86\" text-anchor=\"middle\">use resource</text><path class=\"teach-flow\" d=\"M466 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-5)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">__exit__()</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">release resource</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The `with` statement calls `__enter__()` before the body and `__exit__()` when leaving it, including when the body raises. For a file, this closes the operating-system resource on both normal and exceptional paths."
+        },
+        {
+          "tag": "h3",
+          "text": "A simplified equivalent cleanup shape"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "file = open('report.txt', encoding='utf-8')\ntry:\n    data = file.read()\nfinally:\n    file.close()"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The real protocol passes exception information to `__exit__(exc_type, exc, traceback)`. If `__exit__` returns a truthy value, it suppresses the exception; otherwise the exception continues propagating."
+        },
+        {
+          "tag": "h3",
+          "text": "A generator-based context manager"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "from contextlib import contextmanager\n\n@contextmanager\ndef managed_resource():\n    print('acquire')\n    try:\n        yield 'resource'\n    finally:\n        print('release')"
+            }
+          ]
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "If the with-body raises ValueError, does finally still run?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Yes. The exception is thrown back at the `yield`; the `finally` block runs during cleanup. Unless the manager deliberately suppresses it, the exception then propagates."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2115,7 +2500,77 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: debug production failures by tracing layers"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "A request crosses input, objects, service logic and I/O"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Four layers where runtime bugs can appear\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-6\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Request</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">untrusted input</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#core-concepts-teach-arrow-6)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">Objects</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">references/state</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#core-concepts-teach-arrow-6)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">Service</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">scope/errors</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-6)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">I/O</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">files/database</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Ask four questions in order: which object was mutated, which names refer to it, which function owns the binding, and which cleanup/error boundary was crossed? These questions turn an apparently random symptom into a specific Python rule."
+        },
+        {
+          "tag": "h3",
+          "text": "A safer service-boundary sketch"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "def create_profile(payload):\n    data = dict(payload)  # shallow copy\n    email = data.pop('email').strip().lower()\n    try:\n        with database.transaction():\n            return repository.insert(email=email, data=data)\n    except UniqueConstraintViolation as exc:\n        raise EmailAlreadyRegistered(email) from exc"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The shallow copy protects the top-level mapping from `pop`, but nested values remain shared. The transaction manager owns commit/rollback. The translated domain exception preserves the database failure as its cause while giving the API layer a stable error to map."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Does dict(payload) isolate nested lists?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "No. It creates a new outer dictionary but retains references to nested values. Copy nested structures only when they must be independent."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2307,7 +2762,77 @@
           }
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: one request uses all six concepts"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Validate → normalize → service → transaction → response"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"A request lifecycle\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-7\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Validate</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">shape + types</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#core-concepts-teach-arrow-7)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">Normalize</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">copy/rebind</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#core-concepts-teach-arrow-7)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">Service</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">scope + logic</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-7)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">Transaction</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">with protocol</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "A robust handler validates incoming data, avoids surprising mutation of caller-owned objects, calls service logic with predictable name resolution, and gives cleanup to a context manager. Expected domain failures are translated at the HTTP boundary; unexpected failures are logged with their traceback and surfaced as a generic server error."
+        },
+        {
+          "tag": "h3",
+          "text": "Check observable invariants"
+        },
+        {
+          "tag": "pre",
+          "attrs": {
+            "class": "teach-code"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "text": "payload = {'email': '  A@EXAMPLE.COM ', 'tags': ['student']}\nresult = create_profile(payload)\n\nassert payload['email'] == '  A@EXAMPLE.COM '\nassert payload['tags'] == ['student']"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The assertions state what callers are allowed to rely on: the input email was not removed or normalized in place, and the nested tags were not changed. If the implementation mutates the nested list, the second assertion exposes the shallow-copy limitation."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Where should an HTTP 409 response be created?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "At the HTTP/API boundary. The repository reports a domain conflict; it should not need to know that HTTP 409 exists."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n  ",
@@ -2867,7 +3392,93 @@
           "\n    "
         ]
         },
-        "\n  "
+        "\n  ",
+        {
+          "tag": "h3","attrs":{"class":"teacher-expansion"},
+          "text": "Teacher walkthrough: a compact runtime checklist"
+        },
+        {
+          "tag": "figure",
+          "attrs": {
+            "class": "ill teach-figure"
+          },
+          "children": [
+            {
+              "tag": "figcaption",
+              "attrs": {
+                "class": "ill-cap"
+              },
+              "text": "Names → objects → control flow → resource lifetime"
+            },
+            {
+              "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Four stages for reading unfamiliar Python code\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"core-concepts-teach-arrow-8\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Names</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">which binding?</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#core-concepts-teach-arrow-8)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">Objects</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">same or copied?</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#core-concepts-teach-arrow-8)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">Control</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">normal or exception?</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#core-concepts-teach-arrow-8)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">Resources</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">who cleans up?</text></svg>"
+            }
+          ]
+        },
+        {
+          "tag": "ol",
+          "attrs": {
+            "class": "teach-checklist"
+          },
+          "children": [
+            {
+              "tag": "li",
+              "text": "A name is a binding to an object, not a box containing the object."
+            },
+            {
+              "tag": "li",
+              "text": "Mutation changes an object; rebinding changes what a name refers to."
+            },
+            {
+              "tag": "li",
+              "text": "`==` compares values; `is` compares identity."
+            },
+            {
+              "tag": "li",
+              "text": "A shallow copy duplicates only the outer container."
+            },
+            {
+              "tag": "li",
+              "text": "LEGB determines name lookup; assignment affects local classification."
+            },
+            {
+              "tag": "li",
+              "text": "Exceptions unwind the call stack until a matching handler is found."
+            },
+            {
+              "tag": "li",
+              "text": "Context managers provide a structured cleanup boundary."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "When reading unfamiliar code, draw the names and object references first. Mark every mutation and rebinding. Then trace scope and exception flow. Finally identify which `with` block or `finally` clause owns cleanup."
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "predict teach-check"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "text": "Why can a mutable default argument leak state between calls?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-answer"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Default expressions are evaluated once when the def statement executes. The same default list is reused by later calls, so mutation in one call is visible to the next. Use None as a sentinel and create a fresh list inside the function."
+                }
+              ]
+            }
+          ]
+        }
       ]
       },
       "\n\n"
