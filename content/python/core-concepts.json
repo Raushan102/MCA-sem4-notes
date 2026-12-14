@@ -961,6 +961,13 @@
             },
             "\n  ",
             {
+              "tag": "div",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "TEACHER WALKTHROUGH"
+            },
+            {
               "tag": "p",
               "text": "A Python variable is a name tag, not a box. The object owns its state; a name only refers to it. Reassignment changes what object a name refers to. Mutation changes the state of the existing object. This explains why two names can appear to change together."
             },
