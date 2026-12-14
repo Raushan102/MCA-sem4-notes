@@ -54,6 +54,9 @@ async function main() {
   let totalTopics = 0;
   let totalChecks = 0;
   let totalDiagrams = 0;
+  const qaDir = path.join(ROOT, 'client', 'dist', 'qa-notes');
+  fs.mkdirSync(qaDir, { recursive: true });
+  const readerCss = fs.readFileSync(path.join(CLIENT, 'src/notes/reader.css'), 'utf8').replace(/:host/g, '#note-host');
 
   for (const [filename, expectedTopics, expectedDiagrams] of FILES) {
     const file = path.join(ROOT, 'content', 'python', filename);
@@ -93,6 +96,21 @@ async function main() {
 
     const css = note.css || '';
     if (!css.includes('prefers-reduced-motion:reduce')) fail(filename + ': reduced-motion support missing');
+
+
+    // Save a standalone copy rendered by the real React template. This is used
+    // for browser-level layout/animation checks without deploying the draft site.
+    const scopedCss = (note.css || '')
+      .replace(/:root/g, ':host')
+      .replace(/(^|[\\s,{}])html(?=[\\s,{:.\\\\[])/g, '$1:host')
+      .replace(/(^|[\\s,{}])body(?=[\\s,{:.\\\\[])/g, '$1.nb-body')
+      .replace(/:host/g, '#note-host');
+    const links = (note.links || []).map(href => '<link rel="stylesheet" href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">').join('');
+    const standalone = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
+      String(note.title || filename).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+      '</title>' + links + '<style>html,body{margin:0;min-height:100%;}body{background:#f5f5f4;}#note-host{display:block;width:100%;min-height:100vh;}</style><style>' +
+      scopedCss + '</style></head><body><div id="note-host" class="block">' + render(note) + '<style>' + readerCss + '</style></div></body></html>';
+    fs.writeFileSync(path.join(qaDir, filename.replace(/\\.json$/, '.html')), standalone, 'utf8');
 
     totalTopics += note.topics.length;
     totalChecks += checks;
