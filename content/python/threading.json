@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topic 01: Why Threading Exists",
+  "title": "Python Threading — Topics 01–02: Foundations",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -9,6 +9,11 @@
     {
       "id": "sec-1",
       "title": "Why Threading Exists — Sequential Execution and Waiting",
+      "priority": "red"
+    },
+    {
+      "id": "sec-2",
+      "title": "What Is a Process?",
       "priority": "red"
     }
   ],
@@ -85,12 +90,12 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "What is a process? — next"
+              "text": "What is a process? — this topic"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "What is a thread? — upcoming"
+              "text": "What is a thread? — next"
             },
             {
               "tag": "li",
@@ -366,6 +371,675 @@
               "tag": "p",
               "attrs": {},
               "text": "Next topic: What is a process? Before we can understand where threads live, we need to understand what the operating system starts when you run a Python program."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-2",
+            "class": "topic-section tp"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {},
+              "text": "Topic 02 — What Is a Process?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Before learning threads, we need to understand the thing that contains them. When you run a Python file, the operating system starts a process for that running program. A process is not just the .py file sitting on your disk. It is the running instance of a program, together with the memory and operating-system resources needed to execute it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. First separate these three words: program, process, and execution"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A program is a set of instructions stored somewhere, usually in a file. For example, app.py is a program file. By itself, that file is passive: it is not currently performing work."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A process is what exists when the operating system has started a program. It has an identity, memory, execution state, and resources. If you start the same Python file twice, the operating system normally creates two separate processes. They run as two separate instances, even though both came from the same source file."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Execution means the actual running of instructions. The CPU executes instructions on behalf of a process, while the operating system manages which process gets CPU time and other resources."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "A simple mental picture"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Think of a recipe as the program, and a cooking session as the process. The same recipe can be used for two separate cooking sessions. Each session has its own ingredients, utensils, progress, and current state. Similarly, two processes can run the same program while keeping their own process state and memory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What happens when you run a Python file?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Suppose you open a terminal and type python app.py. The shell asks the operating system to start the Python interpreter and pass app.py to it. The operating system creates a new process for that interpreter. The interpreter reads and executes your Python program. The exact low-level startup steps differ between operating systems, but this is the useful high-level model."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "You type python app.py in a terminal. The command identifies the Python interpreter and the script you want it to run."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The operating system starts a process for the Python interpreter. It assigns the process an identifier, commonly called a PID (process ID)."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The interpreter loads the program and the data it needs. The process receives a virtual address space and other resources required to run."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The interpreter begins executing your Python code. As the program runs, its memory and state can change."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When the program finishes or exits, the process terminates. The operating system reclaims resources that belonged to that process."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. What does a process contain?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A process is a managed running environment. It is useful to think of it as having several categories of information and resources. The exact implementation is operating-system-dependent, but common examples include:"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A virtual address space: the memory view available to the process. It holds the program's code and the data it uses, such as objects, variables, and function-related runtime data."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Execution state: information needed to pause and later resume the process, such as the instruction position and CPU register state."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A process ID (PID): an identifier the operating system uses to refer to that process."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Open resources: for example, file descriptors or handles for files, pipes, sockets, and other operating-system objects."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Security and environment information: for example, the user identity and environment variables under which the process runs."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Visual model: the operating system manages processes"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ill-svg"
+              },
+              "children": [
+                {
+                  "svg": "<svg viewBox=\"0 0 760 350\" role=\"img\" aria-label=\"Operating system managing two separate Python processes, each with its own memory and resources\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"proc-arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"#9a5b2a\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"348\" rx=\"14\" fill=\"#fff\" stroke=\"#e5e2da\"/><rect x=\"250\" y=\"18\" width=\"260\" height=\"52\" rx=\"9\" fill=\"#f4f2ec\" stroke=\"#a8a29e\"/><text x=\"380\" y=\"40\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#29231d\">Operating system</text><text x=\"380\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#62594f\">creates and manages processes</text><path d=\"M320 70 L190 116 M440 70 L570 116\" fill=\"none\" stroke=\"#9a5b2a\" stroke-width=\"2\" marker-end=\"url(#proc-arrow)\"/><rect x=\"35\" y=\"122\" width=\"310\" height=\"190\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#4d83c5\" stroke-width=\"1.5\"/><rect x=\"415\" y=\"122\" width=\"310\" height=\"190\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#39956a\" stroke-width=\"1.5\"/><text x=\"190\" y=\"151\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#25364b\">Python process A</text><text x=\"570\" y=\"151\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#24543e\">Python process B</text><text x=\"190\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#62594f\">PID 4101 (example)</text><text x=\"570\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#62594f\">PID 4102 (example)</text><rect x=\"62\" y=\"188\" width=\"256\" height=\"42\" rx=\"6\" fill=\"#fff\" stroke=\"#9db9d9\"/><rect x=\"442\" y=\"188\" width=\"256\" height=\"42\" rx=\"6\" fill=\"#fff\" stroke=\"#a7cbb3\"/><text x=\"190\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" fill=\"#25364b\">Its own virtual memory</text><text x=\"570\" y=\"214\" text-anchor=\"middle\" font-size=\"12\" fill=\"#24543e\">Its own virtual memory</text><rect x=\"62\" y=\"244\" width=\"256\" height=\"42\" rx=\"6\" fill=\"#fff\" stroke=\"#9db9d9\"/><rect x=\"442\" y=\"244\" width=\"256\" height=\"42\" rx=\"6\" fill=\"#fff\" stroke=\"#a7cbb3\"/><text x=\"190\" y=\"270\" text-anchor=\"middle\" font-size=\"12\" fill=\"#25364b\">Own state and open resources</text><text x=\"570\" y=\"270\" text-anchor=\"middle\" font-size=\"12\" fill=\"#24543e\">Own state and open resources</text><text x=\"380\" y=\"333\" text-anchor=\"middle\" font-size=\"11\" fill=\"#74695d\">Separate processes are isolated by default; they do not share ordinary Python objects.</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Why do two processes have separate memory?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A major benefit of processes is isolation. Each process normally gets its own virtual address space. This means a variable created in one ordinary process is not automatically the same variable in another process. If Process A changes its own Python list, Process B's separate list does not magically change."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This separation helps prevent one program from accidentally overwriting another program's memory. It also means processes need an explicit communication method when they want to exchange information. Examples include pipes, sockets, files, queues, shared memory, or other inter-process communication (IPC) mechanisms."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Important qualification"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Separate virtual address spaces do not mean that processes can never share anything. Operating systems provide deliberate sharing mechanisms, and processes can access common external resources such as files or network services. The key idea is that ordinary in-memory objects are not automatically shared between independent processes."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Run a small experiment: check the process ID"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python's os module provides getpid(), which returns the process ID of the process currently running this code. Run this program twice in separate terminal commands. You will normally see a different PID for each run because each invocation starts a new process."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import os\\n\\nprint(\\\"Hello from Python\\\")\\nprint(\\\"My process ID is:\\\", os.getpid())"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Example output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Hello from Python\\nMy process ID is: 18420"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Your PID will almost certainly be different. The number above is only an example. A PID is assigned by the operating system; you should not hard-code it or expect the same number every time."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Start the same Python program twice"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Open two terminal windows. In each one, run the same command: python app.py. The operating system starts two process instances. They may execute identical instructions, but they have separate process identities and, by default, separate memory spaces."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "grid-2"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "mini-card"
+                  },
+                  "children": [
+                    {
+                      "tag": "h4",
+                      "attrs": {},
+                      "text": "First run"
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "The operating system starts one Python process. It receives its own PID, memory space, execution state, and resources."
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "mini-card"
+                  },
+                  "children": [
+                    {
+                      "tag": "h4",
+                      "attrs": {},
+                      "text": "Second run"
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "A second Python process is started. It has a different PID and its own process state, even though it runs the same app.py file."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. A process can contain one or more threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A process is the larger container for execution. A thread is an execution path inside that process. A newly started Python process normally begins with one thread, commonly called the main thread. A program can create additional threads inside the same process."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Threads in one process share many process resources, including the process's memory space. That is why threads can work with the same Python objects. This is convenient, but it also creates risks: two threads may try to change the same data at nearly the same time. Later, we will learn how locks and other synchronization tools protect shared data."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ill-svg"
+              },
+              "children": [
+                {
+                  "svg": "<svg viewBox=\"0 0 760 300\" role=\"img\" aria-label=\"One process containing three threads that share the process memory\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"758\" height=\"298\" rx=\"14\" fill=\"#fff\" stroke=\"#e5e2da\"/><rect x=\"70\" y=\"24\" width=\"620\" height=\"244\" rx=\"12\" fill=\"#f4f2ec\" stroke=\"#a8a29e\" stroke-width=\"1.5\"/><text x=\"380\" y=\"51\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#29231d\">One process</text><rect x=\"100\" y=\"73\" width=\"170\" height=\"54\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#4d83c5\"/><rect x=\"295\" y=\"73\" width=\"170\" height=\"54\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#39956a\"/><rect x=\"490\" y=\"73\" width=\"170\" height=\"54\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#c47b2c\"/><g font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#29231d\"><text x=\"185\" y=\"96\">Thread 1</text><text x=\"185\" y=\"114\" font-size=\"11\" font-weight=\"400\">main thread</text><text x=\"380\" y=\"105\">Thread 2</text><text x=\"575\" y=\"105\">Thread 3</text></g><path d=\"M185 127 V157 M380 127 V157 M575 127 V157\" stroke=\"#9a5b2a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"112\" y=\"158\" width=\"536\" height=\"78\" rx=\"8\" fill=\"#fff\" stroke=\"#a8a29e\"/><text x=\"380\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#29231d\">Shared process resources</text><text x=\"380\" y=\"209\" text-anchor=\"middle\" font-size=\"12\" fill=\"#62594f\">memory • Python objects • open resources</text><text x=\"380\" y=\"286\" text-anchor=\"middle\" font-size=\"11\" fill=\"#74695d\">Threads share the process environment, but each thread has its own execution state and stack.</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Process vs. thread — the first comparison"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "th",
+                              "attrs": {},
+                              "text": "Process"
+                            },
+                            {
+                              "tag": "th",
+                              "attrs": {},
+                              "text": "Thread"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "An independent running program instance managed by the operating system."
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "An execution path that exists inside a process."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Has its own virtual address space by default."
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Shares the process memory space with other threads in that process."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Communication often needs an IPC mechanism."
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Can communicate through shared objects, so coordination is important."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Usually has greater startup and communication overhead than a thread."
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Usually lighter to create than a separate process, though threads still have costs."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Common misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A Python file is not itself a process. The file is the program; the process is the running instance."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A process is not the same thing as a thread. A process can contain multiple threads."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Two processes running the same file are not automatically sharing their normal Python variables."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A process does not permanently own a CPU core. The operating system schedules processes and threads onto available CPU cores."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A process can be alive while one of its threads is waiting. The process and its threads have related but distinct execution states."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Interview-ready answer"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "How would you define a process?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A process is an instance of a program that is currently executing. It is managed by the operating system and has its own process identity, virtual address space, execution state, and resources such as open files. A process can contain one or more threads. Different processes are isolated by default, while threads within the same process share many resources."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Check your understanding"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 1: If you run python app.py in two separate terminal windows, do you normally get one process or two?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Two processes. Each command starts a separate running instance of the Python interpreter and script, with its own process identity and process state."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 2: If Thread 1 changes a normal shared Python list, can Thread 2 in the same process observe that change?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Yes, if both threads are accessing the same list object. Threads in one process share the process memory space. This is useful, but concurrent changes may need synchronization."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 3: Does a process always use one CPU core exclusively?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. The operating system schedules execution. A process may run on different cores at different times, and a process with multiple threads may have multiple threads eligible to run."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Key terms"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Program: instructions stored in a file or other executable form."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Process: a running instance of a program."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "PID: process ID, an identifier assigned by the operating system."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Virtual address space: the memory address space presented to a process."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Isolation: separation that prevents one process from directly using another process's ordinary memory by default."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "IPC: inter-process communication; mechanisms processes use to exchange data."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread: an execution path inside a process."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Next topic: What is a thread? Now that you know what a process is and what it contains, we can zoom inside one process and understand the execution paths that threading creates."
             }
           ]
         }
