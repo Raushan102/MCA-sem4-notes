@@ -3357,28 +3357,30 @@
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A thread does not simply appear, do all its work in one uninterrupted run, and disappear. During its lifetime, it may wait for the CPU, execute instructions, pause because it needs something, become ready again, and then execute more instructions. The operating system and Python runtime coordinate this activity. Understanding this lifecycle helps explain why output order changes, why sleeping does not use the CPU continuously, and why start() does not mean a thread runs immediately."
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A thread has a life: it is created, started, gets chances to use the CPU, may pause while waiting for something, and eventually finishes. In this topic, we will follow that journey and understand who decides when a thread gets CPU time."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "1. Start with a real-world example"
+              "text": "1. Start with an everyday example"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Imagine a customer-support desk with several workers and only a limited number of workstations. A worker may be ready to work but waiting for a free workstation. Once assigned one, the worker is actively working. If the worker needs a customer to provide missing information, the worker pauses. When the information arrives, the worker becomes ready to continue. A computer thread behaves in a comparable way: it may be ready for CPU time, executing on a CPU core, or waiting for an event."
+              "text": "Imagine you are at a service counter. You have arrived and are ready, but the worker is helping another customer. You wait in a queue. When the worker becomes available, your turn starts. If the worker needs to check something in another room, the work pauses. When the information arrives, the work continues. Finally, your request is completed."
+            },
+            {
+              "tag": "p",
+              "text": "A thread behaves in a similar way. It can be ready to run, actively running, waiting for something, and then running again. These are stages in its lifecycle."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "2. What is a thread lifecycle?"
+              "text": "2. What does thread lifecycle mean?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A lifecycle is the sequence of stages a thread can pass through from creation until its execution finishes. Textbooks commonly describe New, Ready, Running, Waiting or Blocked, and Terminated. These names are a useful conceptual model. Python's threading module does not expose one public state property that returns all these labels."
+              "text": "A lifecycle means the stages something passes through from beginning to end. A thread lifecycle describes what happens from the time a thread is created until its work has finished."
             },
             {
               "tag": "div",
@@ -3387,23 +3389,18 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Two layers are involved"
+                  "tag": "strong",
+                  "text": "Important distinction"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "Python's Thread object has an API-level lifecycle. Separately, the operating system schedules the underlying native thread. Do not assume Python exposes every internal operating-system state as a Python property."
+                  "text": "The state names New, Ready, Running, Waiting/Blocked, and Terminated are a useful general operating-system teaching model. Python's threading.Thread does not expose all these states as a public state property."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "3. The conceptual lifecycle at a glance"
+              "text": "3. The common lifecycle states"
             },
             {
               "tag": "div",
@@ -3418,18 +3415,15 @@
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "This is a simplified teaching diagram. A real operating system has more detailed states and transitions. A thread can move between ready, running, and waiting multiple times before it terminates."
+              "text": "Read the diagram as a journey, not as a one-way straight line. A thread can move from Running to Waiting, then become Ready again, run again, and repeat this several times."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "4. New — created but not started"
+              "text": "4. New — the thread object has been created"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A thread is conceptually New after you construct a threading.Thread object but before calling start(). Python has created the object and stored its configuration, such as the target function and arguments. The target has not begun executing in a separate thread."
+              "text": "When you create a Thread object, Python prepares an object that remembers which function should run and what arguments it needs. But the worker has not started executing yet."
             },
             {
               "tag": "pre",
@@ -3439,24 +3433,13 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\n\ndef work():\n    print(\"Work is running\")\n\nthread = threading.Thread(target=work)\nprint(thread.is_alive())  # False: not started"
+                  "text": "import threading\n\ndef work():\n    print(\"Worker is doing its job\")\n\nworker = threading.Thread(target=work)\nprint(worker.is_alive())"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "At this point, is_alive() returns False. This does not mean the thread failed. It simply has not been started. The Thread object exists, but its execution has not begun."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "5. Ready — eligible to run, waiting for CPU time"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "After start() is called, the new thread becomes eligible to execute. It may be placed in a ready queue managed by the operating system's scheduler. Ready means the thread is able to run but is not currently using a CPU core because the scheduler has not selected it yet."
+              "text": "Output:"
             },
             {
               "tag": "pre",
@@ -3466,14 +3449,37 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "thread.start()"
+                  "text": "False"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The call to start() requests that the thread begin. It does not promise that the worker's first Python statement executes before the next line in the main thread. The operating system decides when the new thread gets CPU time."
+              "text": "The object named worker exists, but we have not called start(). The target function work() has not run. That is why the thread is not alive yet."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Ready — the thread is waiting for a chance to use the CPU"
+            },
+            {
+              "tag": "p",
+              "text": "When you call worker.start(), Python starts the thread. The operating system makes the new native thread eligible to run. It may have to wait briefly until the scheduler gives it CPU time."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "worker.start()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Ready means: “I can run, but I am not using the CPU right now because I have not been selected yet.” The exact instant when the worker begins is decided by the operating system, not by the order in which you wrote your next print statement."
             },
             {
               "tag": "div",
@@ -3482,28 +3488,22 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Ready does not mean running"
+                  "tag": "strong",
+                  "text": "Do not assume a fixed order"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "A thread can be started and alive while still waiting for its turn on a CPU. The main thread may print another message before the worker prints its first message."
+                  "text": "Calling start() does not mean the worker's first line must run before the next line in the main thread. Both threads may now make progress, and their printed output can interleave."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "6. Running — currently executing instructions"
+              "text": "6. Running — the thread is executing instructions"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A thread is Running when the scheduler has assigned it a CPU core and it is currently executing instructions. For example, while a worker evaluates expressions, updates local variables, or calls print(), it is doing work while scheduled."
+              "text": "A thread is running when it has been given CPU time and is actively executing instructions. For example, it may calculate a value, update a variable local to the function, or call another function."
             },
             {
               "tag": "pre",
@@ -3513,34 +3513,25 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "def calculate():\n    total = 0\n    for number in range(1, 100_001):\n        total += number\n    print(\"Total:\", total)"
+                  "text": "def work():\n    total = 10 + 20\n    print(total)"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The loop performs CPU work. While the thread is actually executing those instructions on a CPU core, it is running. On a machine with multiple cores, different threads can run at the same instant on different cores, subject to the language runtime and workload."
+              "text": "When the worker executes total = 10 + 20 and print(total), it is doing its work. On a multi-core computer, different threads may run at the same instant on different CPU cores, depending on the operating system and Python build."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "7. Waiting or Blocked — cannot continue yet"
+              "text": "7. Waiting or Blocked — the thread cannot continue yet"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A running thread sometimes cannot make progress because it is waiting for something. It may be sleeping until a timer expires, waiting for a network response, waiting for a file operation, or waiting to acquire a lock held by another thread. The scheduler can use the CPU for another ready thread while this one waits."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Waiting is not the same as being finished. The thread still exists and may become ready again when the event it needs has happened."
+              "text": "Sometimes a thread reaches a point where it must wait. For example, it may be waiting for a timer, a file, a network response, or a lock that another thread currently owns. It is not finished; it simply cannot continue until the thing it needs becomes available."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "8. Example: time.sleep() makes a thread wait"
+              "text": "8. See waiting with time.sleep()"
             },
             {
               "tag": "pre",
@@ -3550,85 +3541,82 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\nimport time\n\ndef worker():\n    print(\"Worker: before sleep\")\n    time.sleep(3)\n    print(\"Worker: after sleep\")\n\nthread = threading.Thread(target=worker)\nthread.start()\nthread.join()"
+                  "text": "import threading\nimport time\n\ndef work():\n    print(\"Worker: starting\")\n    time.sleep(2)\n    print(\"Worker: finished waiting\")\n\nworker = threading.Thread(target=work)\nworker.start()\nworker.join()\nprint(\"Main: finished\")"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "When the worker calls time.sleep(3), it asks Python to suspend that thread for approximately three seconds. During this period, the thread is not continuously using the CPU to count those seconds. After the delay expires, it becomes eligible to run again; it still needs to be scheduled before it executes the next print."
+              "text": "Possible output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Worker: starting\nWorker: finished waiting\nMain: finished"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "When the worker calls time.sleep(2), that worker pauses for about two seconds. It does not keep using the CPU just to count those seconds. After the delay, it becomes eligible to run again. It may resume a little later if the CPU is busy."
             },
             {
               "tag": "div",
               "attrs": {
-                "class": "callout warn"
+                "class": "callout"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Sleep is not a precise appointment"
+                  "tag": "strong",
+                  "text": "Waiting is not the same as terminated"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "time.sleep(3) means the thread sleeps for at least approximately that duration. It may resume later because the operating system still has to schedule it. Do not use sleep() to guarantee exact ordering between threads."
+                  "text": "A sleeping thread has not finished its job. While it is sleeping, worker.is_alive() will normally still be True. It becomes not alive after its target function finishes."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "9. Different reasons a thread may wait"
+              "text": "9. What can make a thread wait?"
             },
             {
               "tag": "ul",
-              "attrs": {},
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Timer wait: time.sleep(seconds) suspends the calling thread until the requested delay has elapsed."
+                  "text": "time.sleep(seconds) — waits for a time delay to finish."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "I/O wait: a thread may wait for a file, socket, database, or other external operation to complete."
+                  "text": "I/O — waits for a file operation or a network response."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Lock wait: a thread trying to acquire a lock may wait until another thread releases it."
+                  "text": "Lock — waits until another thread releases a lock."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Join wait: a thread calling another_thread.join() waits for that thread to terminate, or until the timeout expires."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Condition or event wait: a thread may wait until another thread signals that a condition has become true."
+                  "text": "Event or Condition — waits until another thread signals that something is ready."
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "These situations all involve waiting, but the reason differs. Later topics will explain locks, events, conditions, and safe communication in detail."
+              "text": "We will study locks and communication in later topics. For now, remember that waiting means the thread is paused until a required event happens."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "10. Terminated — execution has ended"
+              "text": "10. Terminated — the thread's work has ended"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A thread terminates when its run() method finishes. Usually this happens because the target function returns. It can also happen because an unhandled exception escapes from the target function. Once a thread has terminated, that same Thread object cannot be started again."
+              "text": "A thread terminates when its target function returns, or when its run() method finishes. An unhandled exception in the worker can also end that thread. Once terminated, that Thread object cannot be started again."
             },
             {
               "tag": "pre",
@@ -3638,130 +3626,65 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\n\ndef worker():\n    print(\"Task completed\")\n\nthread = threading.Thread(target=worker)\nthread.start()\nthread.join()\nprint(\"Alive after join:\", thread.is_alive())  # False"
+                  "text": "import threading\n\ndef work():\n    print(\"Work completed\")\n\nworker = threading.Thread(target=work)\nworker.start()\nworker.join()\n\nprint(worker.is_alive())"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "After join() returns in this example, the worker has terminated. is_alive() returns False. The Thread object still exists as a Python object, so you can inspect some information, but it cannot be restarted."
+              "text": "Output:"
             },
             {
-              "tag": "h3",
-              "attrs": {},
-              "text": "11. A thread can move between states repeatedly"
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Work completed\nFalse"
+                }
+              ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A common misunderstanding is to imagine a one-way sequence: Ready, then Running, then Terminated. That is incomplete. A thread can run, block while waiting for I/O, become ready when I/O completes, run again, get pre-empted, return to ready, and later run again."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "For example, a worker downloading a web page may execute code to send a request, wait for the network, process the response, wait for a database, and then process the database result. It can alternate between running and waiting several times during one task."
+              "text": "join() makes the main thread wait until the worker finishes. After join() returns, the worker has terminated, so is_alive() is False."
             },
             {
               "tag": "h3",
-              "attrs": {},
+              "text": "11. A thread can move between states more than once"
+            },
+            {
+              "tag": "p",
+              "text": "Do not imagine that every thread simply goes Ready → Running → Terminated. A real worker may run, wait for a network response, become ready, run again, wait for a lock, and then continue. It can repeat this cycle until its task is complete."
+            },
+            {
+              "tag": "h3",
               "text": "12. What is thread scheduling?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Thread scheduling is the process of deciding which ready thread should receive CPU time. On common desktop operating systems, the operating system scheduler makes these decisions. Python creates threads and provides thread operations, but it does not normally choose the exact CPU execution order for application threads."
+              "text": "Thread scheduling is the decision about which ready thread should get CPU time next. On normal operating systems, the operating system's scheduler makes this decision. It considers system activity and CPU availability. The exact scheduling policy differs between operating systems."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The scheduler considers factors such as CPU availability, fairness, system activity, and priority where applicable. The exact policy differs by operating system and is not something a normal Python program should depend on for correctness."
+              "text": "Python lets you create and manage threads, but ordinary Python code should not depend on a particular thread running first or receiving a precise amount of CPU time."
             },
             {
               "tag": "h3",
-              "attrs": {},
               "text": "13. What is a context switch?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A context switch happens when the CPU stops executing one thread and switches to another. To resume the first thread later, the system preserves the execution information needed to continue it, such as register state and instruction position. The scheduler then restores the next thread's saved context."
+              "text": "A context switch happens when the CPU stops running one thread and switches to another. The computer saves enough information about the first thread's work so it can continue later from the correct place."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Think of two people sharing one desk. When person A pauses and person B takes the desk, A's place in the work must be remembered so A can continue later. A context switch is the computer's much more detailed version of changing which thread is executing."
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Context switching has a cost"
-                },
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Switching threads requires system work and can disturb CPU caches. Threads are useful, but creating huge numbers of threads does not automatically make a program faster. Too many threads can add scheduling and memory overhead."
-                }
-              ]
+              "text": "Imagine two people sharing one desk. Person A pauses and person B takes the desk. A's notes must stay where they are so A can continue later. A context switch is the computer's way of preserving the work position while changing which thread uses the CPU."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "14. What can cause a running thread to stop using the CPU?"
-            },
-            {
-              "tag": "ul",
-              "attrs": {},
-              "children": [
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It may finish its work and terminate."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It may request a wait, such as time.sleep()."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It may perform blocking I/O and wait for an external operation."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It may try to acquire a lock that another thread currently holds."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The scheduler may pre-empt it so another ready thread can use the CPU."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "In standard GIL-enabled CPython, interpreter-level GIL coordination also affects which thread can execute Python bytecode."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Pre-emption means the scheduler interrupts or pauses a thread's use of the CPU so another ready thread can run. The paused thread has not necessarily finished; it can be scheduled again later."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "15. Follow a complete example step by step"
+              "text": "14. Follow a simple timeline"
             },
             {
               "tag": "pre",
@@ -3771,62 +3694,13 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\nimport time\n\ndef worker():\n    print(\"1. Worker starts\")\n    time.sleep(2)\n    print(\"4. Worker resumes and finishes\")\n\nthread = threading.Thread(target=worker)\nprint(\"0. Main creates thread\")\nthread.start()\nprint(\"2. Main continues\")\nthread.join()\nprint(\"5. Main continues after join\")"
-                }
-              ]
-            },
-            {
-              "tag": "ol",
-              "attrs": {
-                "class": "step-list"
-              },
-              "children": [
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Python imports threading and time, then defines worker(). Defining the function does not execute it."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The main thread creates a Thread object. The worker is conceptually unstarted."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The main thread calls start(). The worker becomes eligible to run, but its exact first execution time is decided by scheduling."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "When the worker runs, it prints its first message and calls time.sleep(2). It enters a timed waiting period."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "While the worker sleeps, the main thread can continue and print its message. It then calls join() and waits."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "When the sleep period expires, the worker becomes eligible to run again. When scheduled, it prints its final message and returns."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The worker terminates. join() returns, allowing the main thread to print its final message."
+                  "text": "import threading\nimport time\n\ndef worker_task():\n    print(\"Worker: step 1\")\n    time.sleep(1)\n    print(\"Worker: step 2\")\n\nworker = threading.Thread(target=worker_task)\nworker.start()\n\nprint(\"Main: doing other work\")\nworker.join()\nprint(\"Main: worker has finished\")"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The labels 0 through 5 describe logical milestones, not a promise that every message will appear in a perfectly fixed order. The worker's first message and the main thread's 'Main continues' message can appear in either order after start(). The final main message is guaranteed to appear after the worker has finished because join() is used."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "16. A timeline of main and worker threads"
+              "text": "The exact order of the first worker message and the main-thread message may vary. What is guaranteed is that join() makes the main thread wait for the worker to finish before printing the final message."
             },
             {
               "tag": "div",
@@ -3841,28 +3715,15 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "17. Python Thread object lifecycle versus OS states"
+              "text": "15. Python Thread object status versus operating-system states"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "It is important to separate two descriptions that are often mixed together. At the Python API level, a Thread object is unstarted, started/alive, or finished. Python provides start(), is_alive(), and join() to work with these stages. At the operating-system level, the native thread can be ready, running, sleeping, or blocked. The OS-level state may change many times while Python's is_alive() remains True."
+              "text": "This difference is very important in Python. The operating system has detailed states such as Ready, Running, and Waiting. But the standard Python Thread API does not provide a public worker.state property that reports those exact states."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "For example, a worker can call time.sleep(5). During those five seconds, is_alive() will normally still be True: the thread has started and has not finished. It is waiting, not terminated. is_alive() is therefore not a detailed state inspector."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "18. Does Python provide a state property?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "The standard threading.Thread API does not provide a general public thread.state property that reports New, Ready, Running, Waiting, or Terminated. You should not write code that expects thread.state to exist. Use documented methods for the questions they answer: is_alive() asks whether the thread is alive, join() waits for termination, and name or ident helps identify the thread."
+              "text": "Python gives you useful methods such as start(), join(), and is_alive(). is_alive() answers one simple question: has this thread started and not yet finished? It does not tell you whether the thread is using the CPU at this exact moment."
             },
             {
               "tag": "pre",
@@ -3872,85 +3733,54 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\nimport time\n\ndef worker():\n    time.sleep(2)\n\nthread = threading.Thread(target=worker)\nprint(\"Before start:\", thread.is_alive())\nthread.start()\nprint(\"After start:\", thread.is_alive())\ntime.sleep(0.2)\nprint(\"While worker sleeps:\", thread.is_alive())\nthread.join()\nprint(\"After finish:\", thread.is_alive())"
+                  "text": "import threading\nimport time\n\ndef work():\n    time.sleep(2)\n\nworker = threading.Thread(target=work)\nprint(worker.is_alive())  # False: not started\nworker.start()\nprint(worker.is_alive())  # True: started, not finished\nworker.join()\nprint(worker.is_alive())  # False: finished"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The expected pattern is False before start, True while the worker is alive (including while it sleeps), and False after it terminates. The exact instant at which a very short thread finishes can make intermediate observations timing-dependent."
+              "text": "The middle result is normally True even while the worker is sleeping. That is because a sleeping thread is still alive; it has not terminated."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "19. Scheduling and the GIL are not the same thing"
+              "text": "16. Who schedules threads, and what about the GIL?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The operating system schedules native threads onto CPU cores. In a standard GIL-enabled CPython build, the Global Interpreter Lock adds another layer: only one thread at a time can execute Python bytecode in a given interpreter. This does not mean the operating system stops scheduling other threads. A thread may be scheduled but unable to execute Python bytecode until it obtains the GIL, or it may be waiting for I/O and release the GIL."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Free-threaded CPython builds change this behavior, so the GIL explanation depends on the Python build. We will study concurrency, parallelism, and the GIL carefully in the next topic. For now, remember that OS scheduling and interpreter-level execution permission are related but different concepts."
+              "text": "The operating system scheduler decides which native thread gets CPU time. In standard GIL-enabled CPython, the Global Interpreter Lock (GIL) also affects how threads execute Python bytecode: only one thread at a time can hold the GIL in a given interpreter. The GIL is a separate topic, and we will study it next. Do not confuse operating-system scheduling with the GIL."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "20. Common misunderstandings"
+              "text": "17. Common mistakes"
             },
             {
               "tag": "ul",
-              "attrs": {},
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking start() guarantees immediate execution. It only makes the thread eligible to run."
+                  "text": "Thinking start() runs the worker immediately before the next main-thread line. It only starts the thread; scheduling determines when it gets CPU time."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking a ready thread is already using the CPU. Ready means it is waiting for CPU time."
+                  "text": "Thinking a sleeping thread is terminated. It is waiting and can continue later."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking a sleeping thread is terminated. It is waiting and can resume."
+                  "text": "Thinking is_alive() means the thread is currently executing on a CPU. It only means the thread has started and has not finished."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking join() changes the worker's state to running. join() blocks the caller while the target thread continues according to its own state."
+                  "text": "Thinking Python provides worker.state with values such as Ready or Running. The standard Thread API does not provide that property."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking is_alive() tells you whether a thread is running on a CPU right now. It only tells you whether the thread has started and has not terminated."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking the main thread always runs first after start(). Scheduling order is not guaranteed."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking every thread runs continuously from start to finish. Threads can be paused, blocked, and resumed many times."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Thinking Python's Thread object exposes every OS scheduling state. It does not."
+                  "text": "Trying to call start() again on a thread that has already been started. A Thread object can be started only once."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "21. Interview-ready answer"
+              "text": "18. Interview-ready answer"
             },
             {
               "tag": "div",
@@ -3959,338 +3789,154 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Explain the lifecycle of a thread."
+                  "tag": "strong",
+                  "text": "How does a thread lifecycle work?"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "A thread is created as an object and remains unstarted until start() is called. After starting, it becomes eligible for CPU time. The operating system scheduler selects ready threads to run. While running, a thread may be pre-empted or may wait for I/O, a timer, a lock, or another event. When the event completes, it can become ready and run again. When its run() method finishes, the thread terminates. Python's Thread API provides methods such as is_alive() and join(), but it does not expose a single public property for all detailed operating-system states."
+                  "text": "A thread passes through stages from creation to completion. A common operating-system model describes New, Ready, Running, Waiting or Blocked, and Terminated states. The scheduler selects ready threads for CPU time. A running thread may wait for I/O, a timer, or a lock, then become ready and run again. In Python, Thread methods such as start(), join(), and is_alive() help manage and observe a thread, but the standard API does not expose every operating-system state."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "22. Interview questions and answers"
+              "text": "19. Interview questions"
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q1. What are the common conceptual states of a thread?"
+              "text": "Q1. What is the difference between Ready and Running?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A common teaching model uses New, Ready, Running, Waiting/Blocked, and Terminated. These are conceptual operating-system lifecycle states, not exact state labels exposed by Python's Thread API."
+              "text": "Ready means the thread can run but is waiting to be selected. Running means it is currently executing instructions on a CPU core."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q2. What is the difference between Ready and Running?"
+              "text": "Q2. What happens when a thread calls time.sleep(2)?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A Ready thread is able to execute but is waiting to be selected by the scheduler. A Running thread is currently executing on a CPU core."
+              "text": "That thread pauses for about two seconds. It does not continuously consume CPU time during the sleep. After the delay, it can run again when scheduled."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q3. What happens when a thread calls time.sleep(2)?"
+              "text": "Q3. What is a context switch?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The calling thread waits for approximately two seconds and does not continuously consume CPU time during the sleep. After the delay, it becomes eligible to run again, but scheduling may make it resume later."
+              "text": "It is when the CPU switches from one thread to another while preserving enough execution information for the first thread to continue later."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q4. What is a context switch?"
+              "text": "Q4. Does is_alive() tell us whether a thread is currently running?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A context switch is when the CPU stops executing one thread and switches to another, preserving enough execution information so the first thread can resume later."
+              "text": "No. A sleeping or blocked thread can still be alive. is_alive() tells us whether it has started and has not yet terminated."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q5. Does is_alive() tell us whether a thread is currently running?"
+              "text": "Q5. Can a thread move from Waiting back to Running?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "No. It tells us whether the thread has started and has not yet terminated. A sleeping or blocked thread can still return True."
+              "text": "Yes. When the event it was waiting for happens, it becomes eligible to run and the scheduler may give it CPU time."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q6. Does Python expose a thread.state property with Ready and Running values?"
+              "text": "20. Check your understanding"
             },
             {
-              "tag": "p",
-              "attrs": {},
-              "text": "No. The standard Thread API does not provide a general public state property for those operating-system states. Use is_alive(), join(), and other documented methods for their intended purposes."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "Q7. Can a thread move from Waiting back to Running?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Yes. When the event it is waiting for completes, the thread can become ready and later be scheduled to run again."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "Q8. Who decides which ready thread gets CPU time?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Normally, the operating system's scheduler decides which native thread runs on an available CPU core. The exact policy depends on the operating system."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "23. Check your understanding"
-            },
-            {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 1: You created a Thread object but did not call start(). Has its target function begun in a new thread?"
+                  "tag": "summary",
+                  "text": "Question 1: A worker has been created, but start() has not been called. Has its work begun?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. The object is unstarted. Calling start() is required to begin a separate thread."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "No. The Thread object exists, but the worker has not started. In the conceptual lifecycle, it is in the New stage."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 2: A worker has called time.sleep(5). Is it terminated?"
+                  "tag": "summary",
+                  "text": "Question 2: A worker calls time.sleep(3). Is it terminated?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. It is waiting for the timer. It remains alive until its execution finishes."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "No. It is waiting. It can continue after the delay, so it is normally still alive."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 3: A thread is ready. Is it currently executing instructions on a CPU core?"
+                  "tag": "summary",
+                  "text": "Question 3: If start() is called before print('Main'), must the worker print first?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. It is eligible to run but is waiting for the scheduler to give it CPU time."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "No. The operating system scheduler decides when the worker gets CPU time. The order can vary."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 4: is_alive() returns True. Does that prove the thread is currently using a CPU core?"
+                  "tag": "summary",
+                  "text": "Question 4: What does join() do?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. It may be running, ready, sleeping, or blocked. True means it has started and has not terminated."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 5: What does join() wait for?"
-                },
-                {
-                  "tag": "details",
-                  "attrs": {
-                    "class": "predict"
-                  },
-                  "children": [
-                    {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "It waits for the target thread to terminate, or for the specified timeout to expire."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 6: Can a worker move from Running to Waiting and then back to Running?"
-                },
-                {
-                  "tag": "details",
-                  "attrs": {
-                    "class": "predict"
-                  },
-                  "children": [
-                    {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "Yes. It may wait for I/O, a timer, or a lock and then become eligible to run again."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "It makes the thread that calls join() wait until the target thread finishes. For example, main can call worker.join() to wait for worker."
                     }
                   ]
                 }
@@ -4298,79 +3944,48 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "24. Key terms"
+              "text": "21. What to remember"
             },
             {
               "tag": "ul",
-              "attrs": {},
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Lifecycle: the stages a thread passes through from creation to termination."
+                  "text": "New: the Thread object exists, but start() has not been called."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "New / unstarted: the Thread object exists, but start() has not been called."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
                   "text": "Ready: the thread can run but is waiting for CPU time."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Running: the thread is currently executing instructions on a CPU core."
+                  "text": "Running: the thread is currently executing instructions."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Waiting / Blocked: the thread cannot proceed until an event or resource becomes available."
+                  "text": "Waiting/Blocked: the thread is waiting for something it needs."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Terminated: the thread's execution has finished."
+                  "text": "Terminated: the thread's work has finished."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Scheduler: the operating-system component that selects a thread to execute."
+                  "text": "The operating system scheduler decides which ready thread gets CPU time."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Scheduling: deciding which ready thread receives CPU time."
+                  "text": "A context switch changes which thread is using the CPU."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Pre-emption: pausing a running thread so another thread can be scheduled."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Context switch: saving one thread's execution context and switching the CPU to another."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Blocking: waiting for an operation or resource before continuing."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "is_alive(): checks whether a thread has started and has not yet terminated."
+                  "text": "Python's is_alive() does not reveal the exact OS state."
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Next topic: Concurrency, parallelism, and the Global Interpreter Lock (GIL). We will separate concurrency from parallel execution, examine what the GIL controls, and understand why Python threads are still useful."
+              "text": "Next topic: Concurrency, Parallelism, and the Global Interpreter Lock (GIL)."
             }
           ]
         },
