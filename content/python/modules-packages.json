@@ -32,6 +32,11 @@
       "priority": "red"
     },
     {
+      "id": "s5b",
+      "title": "Doubt Session: __main__, Packages, Namespaces, __path__ and sys.modules",
+      "priority": "red"
+    },
+    {
       "id": "s6",
       "title": "Absolute vs Relative Imports and python -m",
       "priority": "red"
@@ -112,7 +117,7 @@
                 "\n    ",
                 {
                   "tag": "span",
-                  "text": "11 Core Topics"
+                  "text": "12 Core Topics"
                 },
                 "\n    ",
                 {
@@ -225,6 +230,19 @@
                         "href": "#s5"
                       },
                       "text": "05 · Packages, __init__.py & __all__"
+                    }
+                  ]
+                },
+                "\n    ",
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#s5b"
+                      },
+                      "text": "05B · Doubts: __main__, Namespace, __path__"
                     }
                   ]
                 },
@@ -4525,6 +4543,4693 @@
                           ]
                         }
                       ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "s5b",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 05B — Doubt Session: __main__, Packages, Namespaces, __path__ and sys.modules"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "children": [
+                "This topic is a recorded ",
+                {
+                  "tag": "strong",
+                  "text": "doubt-clearing session"
+                },
+                ". The questions are the ones a real student asks while learning modules and packages: What is ",
+                {
+                  "tag": "code",
+                  "text": "__main__"
+                },
+                "? What is a package? What is a namespace? What is ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                ", and does it contain the path of ",
+                {
+                  "tag": "code",
+                  "text": "a.py"
+                },
+                "? Read it once like a story, then revise with the tables, the misconceptions list and the check-yourself boxes at the end."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART A — __main__ and the entry point"
+            },
+            {
+              "tag": "h3",
+              "text": "1. __main__ — the name Python gives to the file you start"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Every module has an attribute called ",
+                {
+                  "tag": "code",
+                  "text": "__name__"
+                },
+                ". Python sets it when it creates the module. If the file was ",
+                {
+                  "tag": "strong",
+                  "text": "imported"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "__name__"
+                },
+                " is its import path (like ",
+                {
+                  "tag": "code",
+                  "text": "\"utils\""
+                },
+                " or ",
+                {
+                  "tag": "code",
+                  "text": "\"mypkg.sub.mod\""
+                },
+                "). If the file is the ",
+                {
+                  "tag": "strong",
+                  "text": "entry point"
+                },
+                " (the file you started), Python names it ",
+                {
+                  "tag": "code",
+                  "text": "\"__main__\""
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# demo.py\nprint(\"my __name__ is:\", __name__)\n\n# $ python demo.py            ->  my __name__ is: __main__\n# $ python -c \"import demo\"   ->  my __name__ is: demo"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mental Model"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    " is ",
+                    {
+                      "tag": "strong",
+                      "text": "not magic syntax"
+                    },
+                    ". It is only a string that the interpreter gives to the first module it runs."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "2. What CPython does when you run python demo.py"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "The interpreter starts and sets up ",
+                    {
+                      "tag": "code",
+                      "text": "sys"
+                    },
+                    ", ",
+                    {
+                      "tag": "code",
+                      "text": "builtins"
+                    },
+                    " and the import system."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "It creates a fresh module object named ",
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    " and registers it in ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules[\"__main__\"]"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "It reads ",
+                    {
+                      "tag": "code",
+                      "text": "demo.py"
+                    },
+                    ", compiles it to bytecode and ",
+                    {
+                      "tag": "strong",
+                      "children": [
+                        "executes that bytecode inside ",
+                        {
+                          "tag": "code",
+                          "text": "__main__.__dict__"
+                        }
+                      ]
+                    },
+                    ". That dictionary is the module's global namespace."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Every top-level name (",
+                    {
+                      "tag": "code",
+                      "text": "x = 5"
+                    },
+                    ", ",
+                    {
+                      "tag": "code",
+                      "text": "def f()"
+                    },
+                    ") becomes an attribute of the ",
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    " module."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import sys\nprint(sys.modules[\"__main__\"])                           # <module '__main__' from 'demo.py'>\nprint(sys.modules[\"__main__\"] is sys.modules[__name__])  # True when run directly"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Other things that are also ",
+                {
+                  "tag": "code",
+                  "text": "__main__"
+                },
+                ": the interactive REPL, ",
+                {
+                  "tag": "code",
+                  "text": "python -c \"...\""
+                },
+                ", code piped through stdin, and a module started with ",
+                {
+                  "tag": "code",
+                  "text": "python -m package.module"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Small detail"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "For a script started by path, ",
+                    {
+                      "tag": "code",
+                      "text": "__main__.__spec__"
+                    },
+                    " is ",
+                    {
+                      "tag": "code",
+                      "text": "None"
+                    },
+                    " because the import machinery never \"found\" it. With ",
+                    {
+                      "tag": "code",
+                      "text": "-m"
+                    },
+                    ", ",
+                    {
+                      "tag": "code",
+                      "text": "__spec__"
+                    },
+                    " is filled in. This is why relative imports work with ",
+                    {
+                      "tag": "code",
+                      "text": "-m"
+                    },
+                    " and fail with a plain path."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Why the idiom if __name__ == \"__main__\": exists"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "One file often plays two roles: a ",
+                {
+                  "tag": "strong",
+                  "text": "library"
+                },
+                " that others import, and a ",
+                {
+                  "tag": "strong",
+                  "text": "program"
+                },
+                " that you run. Top-level code runs on import, so we need a way to say \"do this only when I am the entry point\"."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def add(a, b):\n    return a + b\n\ndef main():\n    print(add(2, 3))\n\nif __name__ == \"__main__\":\n    main()"
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "python calc.py"
+                    },
+                    " runs ",
+                    {
+                      "tag": "code",
+                      "text": "main()"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "import calc"
+                    },
+                    " only defines the functions, with no side effects."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "This protects ",
+                    {
+                      "tag": "strong",
+                      "text": "unit tests"
+                    },
+                    " (they import your code without launching it), ",
+                    {
+                      "tag": "strong",
+                      "text": "documentation tools"
+                    },
+                    " (Sphinx, pydoc import modules to read docstrings) and ",
+                    {
+                      "tag": "strong",
+                      "text": "multiprocessing"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "The idiom is a convention, not a language feature. It is an ordinary ",
+                    {
+                      "tag": "code",
+                      "text": "if"
+                    },
+                    " that compares two strings."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. The \"module loaded twice\" trap"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "If a script runs as ",
+                {
+                  "tag": "code",
+                  "text": "__main__"
+                },
+                " and some module later imports it by file name, Python does not know they are the same file. It looks for ",
+                {
+                  "tag": "code",
+                  "text": "\"a\""
+                },
+                " in ",
+                {
+                  "tag": "code",
+                  "text": "sys.modules"
+                },
+                ", finds nothing (the file is registered as ",
+                {
+                  "tag": "code",
+                  "text": "\"__main__\""
+                },
+                ") and ",
+                {
+                  "tag": "strong",
+                  "text": "executes the file again"
+                },
+                " as a second module."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# a.py\nimport b\nprint(\"a loaded as\", __name__)\nclass Thing: pass\n\n# b.py\nimport a      # a.py was started as __main__, so this runs a.py AGAIN as module \"a\""
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Pitfall"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "python a.py"
+                    },
+                    " gives you two separate copies of ",
+                    {
+                      "tag": "code",
+                      "text": "Thing"
+                    },
+                    ": ",
+                    {
+                      "tag": "code",
+                      "text": "__main__.Thing"
+                    },
+                    " and ",
+                    {
+                      "tag": "code",
+                      "text": "a.Thing"
+                    },
+                    ". They are different classes, so ",
+                    {
+                      "tag": "code",
+                      "text": "isinstance"
+                    },
+                    " checks fail in confusing ways. Fix: avoid circular imports and keep the entry-point script thin."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. __main__.py — making a package runnable"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "If a package (or a plain directory) contains ",
+                {
+                  "tag": "code",
+                  "text": "__main__.py"
+                },
+                ", Python can run it directly."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "mypkg/\n    __init__.py\n    cli.py\n    __main__.py\n\n# mypkg/__main__.py\nfrom .cli import main\nmain()\n\n# $ python -m mypkg     # runs mypkg/__main__.py as __main__\n# $ python mypkg/       # also works: a directory with __main__.py\n# $ python app.zip      # a zip with __main__.py at the root also works (zipapp)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "This is how ",
+                {
+                  "tag": "code",
+                  "text": "python -m venv"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "python -m pip"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "python -m http.server"
+                },
+                " and ",
+                {
+                  "tag": "code",
+                  "text": "python -m json.tool"
+                },
+                " work."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Attribute"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "python path/script.py"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "python -m pkg.mod"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "sys.path[0]"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the script's directory"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the current working directory"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__package__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "None"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "\"pkg\""
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Relative imports (",
+                                {
+                                  "tag": "code",
+                                  "text": "from . import x"
+                                },
+                                ")"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "fail"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "work"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__spec__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "None"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "set"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "-m"
+                },
+                " uses the standard-library module ",
+                {
+                  "tag": "code",
+                  "text": "runpy"
+                },
+                ", which runs the target while presenting it as ",
+                {
+                  "tag": "code",
+                  "text": "__main__"
+                },
+                ". That is why people say: ",
+                {
+                  "tag": "strong",
+                  "text": "run package code with -m"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. __main__ in pickle and multiprocessing"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "pickle"
+                    },
+                    " stores a class by reference: module name + class name. A class defined in a script is pickled as ",
+                    {
+                      "tag": "code",
+                      "text": "__main__.MyClass"
+                    },
+                    ". Unpickling in another program fails because that program's ",
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    " has no ",
+                    {
+                      "tag": "code",
+                      "text": "MyClass"
+                    },
+                    ". So objects you want to save and reload should be defined in an importable module, not in the launching script."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "multiprocessing"
+                    },
+                    " with the ",
+                    {
+                      "tag": "code",
+                      "text": "spawn"
+                    },
+                    " start method (default on Windows and macOS) starts a fresh interpreter for every child and ",
+                    {
+                      "tag": "strong",
+                      "text": "re-imports your main file"
+                    },
+                    ". That re-import uses the name ",
+                    {
+                      "tag": "code",
+                      "text": "__mp_main__"
+                    },
+                    ", not ",
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    ", so the launch code is skipped in the child. The guard is still mandatory, otherwise children would start more children without end."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from multiprocessing import Process\n\ndef work(): ...\n\nif __name__ == \"__main__\":      # without this guard, children would spawn children\n    p = Process(target=work)\n    p.start()"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Reaching the main module and a good entry-point template"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import __main__\nprint(__main__.__file__)     # file of the running script (missing in a notebook / REPL)\nprint(dir(__main__))         # all top-level names of the running script\n\n# recommended template\nimport sys\n\ndef main(argv=None) -> int:\n    ...\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main())"
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Put the logic in ",
+                    {
+                      "tag": "code",
+                      "text": "main()"
+                    },
+                    ", not at module top level, so it can be imported and tested."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Return an exit code and pass it to ",
+                    {
+                      "tag": "code",
+                      "text": "sys.exit"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "For installed command-line tools use ",
+                    {
+                      "tag": "code",
+                      "text": "console_scripts"
+                    },
+                    " entry points in ",
+                    {
+                      "tag": "code",
+                      "text": "pyproject.toml"
+                    },
+                    "; the generated launcher imports your package and calls the function, so no ",
+                    {
+                      "tag": "code",
+                      "text": "__name__"
+                    },
+                    " check is needed."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Use ",
+                    {
+                      "tag": "code",
+                      "text": "__main__.py"
+                    },
+                    " to support ",
+                    {
+                      "tag": "code",
+                      "text": "python -m yourpkg"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART B — Package (in easy words)"
+            },
+            {
+              "tag": "h3",
+              "text": "8. What is a package?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Think of your phone's ",
+                {
+                  "tag": "strong",
+                  "text": "gallery"
+                },
+                ". One photo is one small thing. One folder (\"Family\", \"College\") keeps many photos together. Python is the same:"
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "One ",
+                    {
+                      "tag": "strong",
+                      "text": "module"
+                    },
+                    " = one ",
+                    {
+                      "tag": "code",
+                      "text": ".py"
+                    },
+                    " file (like one photo)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "One ",
+                    {
+                      "tag": "strong",
+                      "text": "package"
+                    },
+                    " = a folder that holds many ",
+                    {
+                      "tag": "code",
+                      "text": ".py"
+                    },
+                    " files (like a photo folder)."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "shapes/            <- the package (a folder)\n    __init__.py    <- a special file (the \"front door\")\n    circle.py      <- module\n    square.py      <- module"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Why make packages?"
+                },
+                " If a project has 50 files lying in one place, it becomes a mess. We keep related files in folders, just like notes in folders called Python, Pandas and NumPy."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import shapes.circle        # go into folder shapes, take circle.py\nfrom shapes import square   # take square.py from folder shapes"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Read the dot ",
+                {
+                  "tag": "code",
+                  "text": "."
+                },
+                " as ",
+                {
+                  "tag": "strong",
+                  "text": "\"inside\""
+                },
+                ". ",
+                {
+                  "tag": "code",
+                  "text": "shapes.circle"
+                },
+                " means \"circle, which is inside shapes\". You already use packages: ",
+                {
+                  "tag": "code",
+                  "text": "numpy"
+                },
+                " and ",
+                {
+                  "tag": "code",
+                  "text": "pandas"
+                },
+                " are big packages, folders full of files."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "9. What does __init__.py do?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "It is the ",
+                {
+                  "tag": "strong",
+                  "text": "front door"
+                },
+                " of the folder. When a package is imported, Python ",
+                {
+                  "tag": "strong",
+                  "children": [
+                    "executes ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    }
+                  ]
+                },
+                " and uses its namespace as the package's own namespace. It can be empty, or it can be used to:"
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "run start-up code,"
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "re-export a clean public API (",
+                    {
+                      "tag": "code",
+                      "text": "from .circle import Circle"
+                    },
+                    "),"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "define ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    ","
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "store the version (",
+                    {
+                      "tag": "code",
+                      "text": "__version__"
+                    },
+                    ")."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Keep it light: it runs on every import of the package."
+            },
+            {
+              "tag": "h3",
+              "text": "10. Internals: a package is just a module that has __path__"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import json\nprint(json.__path__)                              # ['.../lib/python3.x/json']\nprint(json.__package__)                           # 'json'\nprint(json.__spec__.submodule_search_locations)   # same list as __path__\n\nimport os\nprint(hasattr(os, \"__path__\"))                    # False: os is a plain module"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "When you write ",
+                {
+                  "tag": "code",
+                  "text": "import shapes.circle"
+                },
+                ", Python does this:"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Imports ",
+                    {
+                      "tag": "code",
+                      "text": "shapes"
+                    },
+                    " first and registers it in ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules[\"shapes\"]"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Searches the folders listed in ",
+                    {
+                      "tag": "code",
+                      "text": "shapes.__path__"
+                    },
+                    " for ",
+                    {
+                      "tag": "code",
+                      "text": "circle"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Imports ",
+                    {
+                      "tag": "code",
+                      "text": "circle"
+                    },
+                    ", registers it as ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules[\"shapes.circle\"]"
+                    },
+                    " and binds it as an attribute of the package (",
+                    {
+                      "tag": "code",
+                      "text": "shapes.circle"
+                    },
+                    ")."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Type"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Marker"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Notes"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Regular package"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "folder ",
+                                {
+                                  "tag": "strong",
+                                  "text": "with"
+                                },
+                                " ",
+                                {
+                                  "tag": "code",
+                                  "text": "__init__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "The classic way. One folder, one location."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Namespace package"
+                                },
+                                " (PEP 420)"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "folder ",
+                                {
+                                  "tag": "strong",
+                                  "text": "without"
+                                },
+                                " ",
+                                {
+                                  "tag": "code",
+                                  "text": "__init__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " can span many folders on ",
+                                {
+                                  "tag": "code",
+                                  "text": "sys.path"
+                                },
+                                ". Used to split one logical package across several installs (for example ",
+                                {
+                                  "tag": "code",
+                                  "text": "google.cloud.*"
+                                },
+                                "). See Topic 8."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Do not confuse two meanings of \"package\""
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Import package"
+                    },
+                    " = the folder you ",
+                    {
+                      "tag": "code",
+                      "text": "import"
+                    },
+                    " (",
+                    {
+                      "tag": "code",
+                      "text": "import sklearn"
+                    },
+                    "). ",
+                    {
+                      "tag": "strong",
+                      "text": "Distribution package"
+                    },
+                    " = the installable thing on PyPI (",
+                    {
+                      "tag": "code",
+                      "text": "pip install scikit-learn"
+                    },
+                    "). The names do not always match."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Who finds the package?"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "import"
+                    },
+                    " walks ",
+                    {
+                      "tag": "code",
+                      "text": "sys.meta_path"
+                    },
+                    ", a list of finders: ",
+                    {
+                      "tag": "code",
+                      "text": "BuiltinImporter"
+                    },
+                    ", ",
+                    {
+                      "tag": "code",
+                      "text": "FrozenImporter"
+                    },
+                    ", then ",
+                    {
+                      "tag": "code",
+                      "text": "PathFinder"
+                    },
+                    ". ",
+                    {
+                      "tag": "code",
+                      "text": "PathFinder"
+                    },
+                    " scans ",
+                    {
+                      "tag": "code",
+                      "text": "sys.path"
+                    },
+                    " (or the parent's ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    " for submodules) and returns a ",
+                    {
+                      "tag": "code",
+                      "text": "ModuleSpec"
+                    },
+                    ". A loader then creates and executes the module."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART C — Namespace (in easy words)"
+            },
+            {
+              "tag": "h3",
+              "text": "11. What is a namespace?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "A namespace is a place where names live."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Classroom example."
+                },
+                " In your MCA class there may be a student named Amit. In another college there is also an Amit. Is that a problem? No, because each college is a separate place. Someone says \"Amit of Doranda College\" and we know exactly which Amit. The college name is the namespace."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import math\nimport numpy\n\nmath.sqrt(16)     # sqrt that lives in the math namespace\nnumpy.sqrt(16)    # sqrt that lives in the numpy namespace  (two sqrt, no fight)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Behind the scenes a namespace is just a ",
+                {
+                  "tag": "strong",
+                  "text": "dictionary"
+                },
+                ": the key is the name, the value is the object."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "x = 10\nname = \"Raushan\"\n\n# Python keeps this internally like:  {\"x\": 10, \"name\": \"Raushan\"}\nprint(globals())      # shows the names of the current file's namespace"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Python has different \"rooms\" for names:"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Room"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Meaning"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Example"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Local"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "names inside a function"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "variables inside ",
+                                {
+                                  "tag": "code",
+                                  "text": "def f():"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Global"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "names in your file (module)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "variables at the top of the file"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Built-in"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "names Python gives you"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "print"
+                                },
+                                ", ",
+                                {
+                                  "tag": "code",
+                                  "text": "len"
+                                },
+                                ", ",
+                                {
+                                  "tag": "code",
+                                  "text": "int"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "x = \"global\"\n\ndef f():\n    x = \"local\"\n    print(x)     # local\n\nf()              # local\nprint(x)         # global      (same name x, different rooms, no clash)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Rule for finding a name:"
+                },
+                " Python searches from the smallest room to the biggest, ",
+                {
+                  "tag": "strong",
+                  "text": "Local, then Global, then Built-in"
+                },
+                ", and uses the first match. (With nested functions there is one more room in the middle, called Enclosing. The full rule is called LEGB.)"
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Two meanings of the word \"namespace\""
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "1) The ",
+                    {
+                      "tag": "strong",
+                      "text": "dictionary of names"
+                    },
+                    " of a module, function or class (this part). 2) A ",
+                    {
+                      "tag": "strong",
+                      "text": "namespace package"
+                    },
+                    " (PEP 420), a package without ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    ". They are different ideas that share a word."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "How package and namespace connect:"
+                },
+                " every module has its own namespace, and a package has one too, with its files inside it. That is why we write ",
+                {
+                  "tag": "code",
+                  "text": "shapes.circle.area"
+                },
+                ": we walk through the namespaces shapes, then circle, then area."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART D — __path__ and sys.modules"
+            },
+            {
+              "tag": "h3",
+              "text": "12. What is __path__?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " is ",
+                {
+                  "tag": "strong",
+                  "text": "not a function"
+                },
+                ". It is a ",
+                {
+                  "tag": "strong",
+                  "text": "variable (attribute)"
+                },
+                " that Python creates automatically. Names with double underscores on both sides are called dunder names (",
+                {
+                  "tag": "strong",
+                  "text": "d"
+                },
+                "ouble ",
+                {
+                  "tag": "strong",
+                  "text": "under"
+                },
+                "score), sometimes \"magic\" names."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " is a ",
+                {
+                  "tag": "strong",
+                  "text": "list of folder addresses"
+                },
+                " where Python should look for the files inside a package. Think of the office giving you a note: \"Go to Library, Room 2.\" That note is ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import json\nprint(json.__path__)        # ['C:\\\\Python312\\\\Lib\\\\json']   <- the folder of the json package\n\nimport math\nprint(math.__path__)        # AttributeError: math is one module, not a folder"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Name"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "What it tells you"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Who creates it?"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__name__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "name of this module (",
+                                {
+                                  "tag": "code",
+                                  "text": "\"__main__\""
+                                },
+                                " if run directly)"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Python"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__file__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "file address of this module"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Python"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "folder list to search inside a package (packages only)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Python"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "names that ",
+                                {
+                                  "tag": "code",
+                                  "text": "import *"
+                                },
+                                " should give"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "You"
+                                },
+                                " write it (optional)"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__init__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "special file that runs when the package is imported"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "13. Doubt: does __path__ contain the path of a.py?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "No."
+                },
+                " ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " contains the path of the ",
+                {
+                  "tag": "strong",
+                  "text": "folder"
+                },
+                ", never the file inside it."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Address"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Points to"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "C:\\...\\mypack"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the folder"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "C:\\...\\mypack\\a.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the file"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Home example."
+                },
+                " Your bag is inside your house. Does your house address contain the bag? No. The address tells where the house is; to find the bag you go to the house and look inside. ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " is the house address, ",
+                {
+                  "tag": "code",
+                  "text": "a.py"
+                },
+                " is the bag."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import mypack\nprint(mypack.__path__)          # ['C:\\\\...\\\\mypack']   folder only\n\nimport mypack.a\nprint(mypack.a.__file__)        # C:\\...\\mypack\\a.py     path of the file\n\nimport os\nfor folder in mypack.__path__:\n    print(os.listdir(folder))   # ['__init__.py', 'a.py', '__pycache__']\n\nimport pkgutil\nfor m in pkgutil.iter_modules(mypack.__path__):\n    print(m.name)               # a"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "You want"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Use"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Folder of the package"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "package.__path__"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "File path of one module"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "module.__file__"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Names of all modules inside a package"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "pkgutil.iter_modules(package.__path__)"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "14. Doubt: why do only packages have __path__?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " is a note that says \"look inside here for more ",
+                {
+                  "tag": "strong",
+                  "text": "files"
+                },
+                "\". A single file has no files inside it, a folder does. A book needs no note; a cupboard full of books needs one, so that you know where to go."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import mypack.a      # works\nimport math.sqrt     # ModuleNotFoundError: No module named 'math.sqrt'; 'math' is not a package\n\nfrom math import sqrt   # works: sqrt is a NAME inside math, not a file"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Type"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "What is inside"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "How Python finds it"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Needs __path__?"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Module (",
+                                {
+                                  "tag": "code",
+                                  "text": "math.py"
+                                },
+                                ")"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "names"
+                                },
+                                " (functions, variables)"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the module's own dictionary (namespace)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Package (",
+                                {
+                                  "tag": "code",
+                                  "text": "mypack/"
+                                },
+                                ")"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "other files"
+                                },
+                                " (",
+                                {
+                                  "tag": "code",
+                                  "text": "a.py"
+                                },
+                                ", ",
+                                {
+                                  "tag": "code",
+                                  "text": "b.py"
+                                },
+                                ")"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "goes to the folder and searches"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Yes"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "So there are two kinds of \"inside\": names inside a file (found through the namespace) and files inside a folder (found through ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                "). When you write ",
+                {
+                  "tag": "code",
+                  "text": "import mypack.a"
+                },
+                ", Python asks ",
+                {
+                  "tag": "code",
+                  "text": "mypack"
+                },
+                ": \"Do you have a ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                "?\" If yes, it is a package and Python searches there. If no, Python says \"not a package\"."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Note"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "A folder ",
+                    {
+                      "tag": "strong",
+                      "text": "without"
+                    },
+                    " ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    " can also work as a package in modern Python (a namespace package) and it also gets a ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    ". For learning, keep the simple rule: folder + ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    " = package = has ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "15. Doubt: is __path__ a list of all modules, so Python can pick them directly?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The idea is good, but the tool is different. ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " does ",
+                {
+                  "tag": "strong",
+                  "text": "not"
+                },
+                " store modules, functions, classes or variables. It stores only folder addresses (usually one), so Python still has to ",
+                {
+                  "tag": "strong",
+                  "text": "search"
+                },
+                " inside that folder."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Why is it useful then?"
+                },
+                " It tells Python *where* to search. Suppose two folders both contain ",
+                {
+                  "tag": "code",
+                  "text": "a.py"
+                },
+                ":"
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "project1/mypack/a.py\nproject2/other/a.py"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "For ",
+                {
+                  "tag": "code",
+                  "text": "import mypack.a"
+                },
+                " Python must take the ",
+                {
+                  "tag": "code",
+                  "text": "a.py"
+                },
+                " of ",
+                {
+                  "tag": "code",
+                  "text": "mypack"
+                },
+                ", not of ",
+                {
+                  "tag": "code",
+                  "text": "other"
+                },
+                ". ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " says: \"for the package mypack, search only in project1/mypack\"."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "children": [
+                    "The direct pick you imagined is ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    "."
+                  ]
+                },
+                " It is a dictionary of every module already imported:"
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import sys\nimport mypack.a\nprint(sys.modules[\"mypack.a\"])     # <module 'mypack.a' from '...\\\\mypack\\\\a.py'>\n\n# sys.modules looks like:\n# { \"mypack\": <module mypack>, \"mypack.a\": <module mypack.a>, ... }"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Step"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Which tool"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "What it does"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "First import"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "helps Python ",
+                                {
+                                  "tag": "strong",
+                                  "text": "find"
+                                },
+                                " the file in the folder"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "Next imports"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "sys.modules"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Python picks the ready module directly, ",
+                                {
+                                  "tag": "strong",
+                                  "text": "no searching"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "The story of one import:"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "You write ",
+                    {
+                      "tag": "code",
+                      "text": "import mypack.a"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Python checks ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    ". Not found (first time)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Python uses ",
+                    {
+                      "tag": "code",
+                      "text": "mypack.__path__"
+                    },
+                    " to go to the folder and find ",
+                    {
+                      "tag": "code",
+                      "text": "a.py"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "It loads the file and ",
+                    {
+                      "tag": "strong",
+                      "children": [
+                        "saves it in ",
+                        {
+                          "tag": "code",
+                          "text": "sys.modules"
+                        }
+                      ]
+                    },
+                    " (it is saved before the code runs, which is what makes circular imports return a half-loaded module instead of looping forever)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Next time you import it, Python takes it from ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    " directly."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Try ",
+                {
+                  "tag": "code",
+                  "text": "print(len(sys.modules))"
+                },
+                " in a fresh interpreter: many modules are already there before you import anything."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART E — __all__"
+            },
+            {
+              "tag": "h3",
+              "text": "16. What is __all__?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "__all__"
+                },
+                " is a ",
+                {
+                  "tag": "strong",
+                  "text": "list of strings"
+                },
+                " written at module or package level. It declares the ",
+                {
+                  "tag": "strong",
+                  "text": "public API"
+                },
+                ", specifically what ",
+                {
+                  "tag": "code",
+                  "text": "from X import *"
+                },
+                " imports. Think of it as the list of things the front door lets out."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Situation"
+                            },
+                            {
+                              "tag": "th",
+                              "children": [
+                                "What ",
+                                {
+                                  "tag": "code",
+                                  "text": "*"
+                                },
+                                " imports"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                },
+                                " ",
+                                {
+                                  "tag": "strong",
+                                  "text": "not defined"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "all names in the module's namespace that ",
+                                {
+                                  "tag": "strong",
+                                  "text": "do not start with an underscore"
+                                },
+                                " (this includes imported modules such as ",
+                                {
+                                  "tag": "code",
+                                  "text": "os"
+                                },
+                                ")"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                },
+                                " ",
+                                {
+                                  "tag": "strong",
+                                  "text": "defined"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "strong",
+                                  "text": "exactly"
+                                },
+                                " the names listed (even underscore names) and nothing else"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# tools.py\nimport os\n\ndef public(): ...\ndef _private(): ...\n\n__all__ = [\"public\", \"_private\"]\n\n# main.py\nfrom tools import *\npublic()      # works\n_private()    # works, because it is listed in __all__\nos            # NameError: not listed (without __all__, os WOULD have been imported)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "So ",
+                {
+                  "tag": "code",
+                  "text": "__all__"
+                },
+                " also stops ",
+                {
+                  "tag": "strong",
+                  "text": "accidental leakage"
+                },
+                " of imported names like ",
+                {
+                  "tag": "code",
+                  "text": "os"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "sys"
+                },
+                " and helpers."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "17. The package-specific rule people get confused by"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Without ",
+                {
+                  "tag": "code",
+                  "text": "__all__"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "from pkg import *"
+                },
+                " does ",
+                {
+                  "tag": "strong",
+                  "text": "not"
+                },
+                " import all the submodules. It imports whatever names already exist in the package's namespace."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# shapes/__init__.py is empty (no __all__)\nfrom shapes import *\ncircle              # NameError: the submodule was not imported\n\n# shapes/__init__.py\n__all__ = [\"circle\", \"square\"]\n\nfrom shapes import *\ncircle.area(3)      # works: circle and square were imported"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Gotcha"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "If other code already ran ",
+                    {
+                      "tag": "code",
+                      "text": "import shapes.circle"
+                    },
+                    ", then ",
+                    {
+                      "tag": "code",
+                      "text": "circle"
+                    },
+                    " is bound as an attribute of ",
+                    {
+                      "tag": "code",
+                      "text": "shapes"
+                    },
+                    ", so a star import ",
+                    {
+                      "tag": "strong",
+                      "text": "does"
+                    },
+                    " pick it up. The result then depends on import order, which is one reason ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " is recommended for packages."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "18. Internals: how import * really runs"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from pkg import *"
+                },
+                " compiles to two bytecode steps:"
+              ]
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "IMPORT_NAME"
+                    },
+                    " with ",
+                    {
+                      "tag": "code",
+                      "text": "fromlist=('*',)"
+                    },
+                    ". It calls ",
+                    {
+                      "tag": "code",
+                      "text": "__import__"
+                    },
+                    ", which reaches ",
+                    {
+                      "tag": "code",
+                      "text": "importlib._bootstrap._handle_fromlist"
+                    },
+                    ". If the package has ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    ", the fromlist is expanded with its contents, and every name that is not yet an attribute is imported as a submodule (",
+                    {
+                      "tag": "code",
+                      "text": "pkg.name"
+                    },
+                    "). This is how listing a submodule in ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " triggers its import."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "IMPORT_STAR"
+                    },
+                    ", handled in C by ",
+                    {
+                      "tag": "code",
+                      "text": "import_all_from"
+                    },
+                    ". If ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " exists, it copies ",
+                    {
+                      "tag": "code",
+                      "text": "getattr(module, name)"
+                    },
+                    " for every listed name into the importer's namespace. If not, it walks the module's ",
+                    {
+                      "tag": "code",
+                      "text": "__dict__"
+                    },
+                    " and skips names that start with ",
+                    {
+                      "tag": "code",
+                      "text": "_"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "A name in ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " that does not exist raises ",
+                    {
+                      "tag": "strong",
+                      "text": "AttributeError"
+                    },
+                    " at ",
+                    {
+                      "tag": "code",
+                      "text": "import *"
+                    },
+                    " time."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Every item must be a ",
+                    {
+                      "tag": "code",
+                      "text": "str"
+                    },
+                    ", otherwise ",
+                    {
+                      "tag": "strong",
+                      "text": "TypeError"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Because lookup uses ",
+                    {
+                      "tag": "code",
+                      "text": "getattr"
+                    },
+                    ", a module-level ",
+                    {
+                      "tag": "code",
+                      "text": "__getattr__"
+                    },
+                    " (PEP 562, used for lazy loading) works for names in ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " can be a list or a tuple."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "19. What __all__ is NOT, where it is used, and patterns"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Not access control"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "Explicit imports ignore ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    ": ",
+                    {
+                      "tag": "code",
+                      "text": "from tools import _private"
+                    },
+                    " and ",
+                    {
+                      "tag": "code",
+                      "text": "import tools; tools.os"
+                    },
+                    " still work. It is a convention plus a wildcard filter, not security."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Public API:"
+                    },
+                    " documents which names users should use. Everything else is internal."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Controlling the star import:"
+                    },
+                    " mostly in interactive work, scripts and ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    " re-exports."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Tooling:"
+                    },
+                    " Sphinx ",
+                    {
+                      "tag": "code",
+                      "text": "automodule"
+                    },
+                    " respects ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    ". Pyright and mypy treat names in ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " as intentionally re-exported (important in typed libraries, where ",
+                    {
+                      "tag": "code",
+                      "text": "from .x import Y"
+                    },
+                    " without ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " or ",
+                    {
+                      "tag": "code",
+                      "text": "as Y"
+                    },
+                    " counts as private)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Avoiding namespace pollution:"
+                    },
+                    " ",
+                    {
+                      "tag": "code",
+                      "text": "import *"
+                    },
+                    " will not overwrite the caller's variables with your module's imports."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# 1) Re-export from submodules\n# shapes/__init__.py\nfrom .circle import Circle\nfrom .square import Square\n__all__ = [\"Circle\", \"Square\"]          # users write: from shapes import Circle\n\n# 2) Combine submodule __all__ lists\nfrom . import circle, square\n__all__ = circle.__all__ + square.__all__\n\n# 3) Build the list with a decorator\n__all__ = []\ndef export(obj):\n    __all__.append(obj.__name__)\n    return obj\n\n@export\ndef f(): ..."
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Define ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " in every public module and in ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    " files that re-export."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "Keep it a plain static list of string literals so analyzers can read it without running code."
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Avoid ",
+                    {
+                      "tag": "code",
+                      "text": "from x import *"
+                    },
+                    " in application code (PEP 8): it hides where names come from."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "Also use a leading underscore for private names. Both signals are useful."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "PART F — Putting it together"
+            },
+            {
+              "tag": "h3",
+              "text": "20. How all these ideas connect"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Concept"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Meaning in one line"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__name__ == \"__main__\""
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "this file is the entry point, not imported"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "sys.modules[\"__main__\"]"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "the module object that holds your script's globals"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__main__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "the file run by ",
+                                {
+                                  "tag": "code",
+                                  "text": "python -m pkg"
+                                },
+                                " or ",
+                                {
+                                  "tag": "code",
+                                  "text": "python dir/"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__mp_main__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "name used when multiprocessing re-imports the main file"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Module"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "one ",
+                                {
+                                  "tag": "code",
+                                  "text": ".py"
+                                },
+                                " file (like one photo)"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Package"
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "folder of modules, a module that has ",
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " (like a photo folder)"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__init__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "front door of the package, runs on import"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Namespace"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "place where names live, so they do not clash (college name before the student's name)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "folder address(es) used to search for submodules the first time"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__file__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "file address of one module"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "sys.modules"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "dictionary of already-loaded modules, used for fast reuse"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "list of names that ",
+                                {
+                                  "tag": "code",
+                                  "text": "from X import *"
+                                },
+                                " exports"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "21. Misconceptions cleared in this session"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Wrong idea"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Correct idea"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__main__"
+                                },
+                                " is a keyword or special syntax"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "It is just a string name given to the entry-point module."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " is a magic function"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "It is a variable (a list) that Python creates for packages."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " contains the path of ",
+                                {
+                                  "tag": "code",
+                                  "text": "a.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "It contains the ",
+                                {
+                                  "tag": "strong",
+                                  "text": "folder"
+                                },
+                                ". Use ",
+                                {
+                                  "tag": "code",
+                                  "text": "module.__file__"
+                                },
+                                " for a file."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " is a list of all modules, functions and classes"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "It holds only folder addresses. Python still searches inside the folder."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Python uses ",
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                },
+                                " on every import"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Only on the first import. After that ",
+                                {
+                                  "tag": "code",
+                                  "text": "sys.modules"
+                                },
+                                " gives the module directly."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Normal modules also have ",
+                                {
+                                  "tag": "code",
+                                  "text": "__path__"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Only packages have it. A single file has nothing to search inside."
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                },
+                                " makes names private"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "No. Explicit imports ignore it; it only filters ",
+                                {
+                                  "tag": "code",
+                                  "text": "import *"
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                {
+                                  "tag": "code",
+                                  "text": "from package import *"
+                                },
+                                " imports all submodules"
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "children": [
+                                "Not unless they are listed in ",
+                                {
+                                  "tag": "code",
+                                  "text": "__all__"
+                                },
+                                " (or already imported)."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "children": [
+                                "A package always needs ",
+                                {
+                                  "tag": "code",
+                                  "text": "__init__.py"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Regular packages do; namespace packages (PEP 420) do not."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "22. Teacher walkthrough: follow one import from start to finish",
+              "attrs": {
+                "class": "teacher-expansion"
+              }
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Read the comments top to bottom and notice which tool is used at each step: ",
+                {
+                  "tag": "code",
+                  "text": "sys.modules"
+                },
+                " first, ",
+                {
+                  "tag": "code",
+                  "text": "__path__"
+                },
+                " only when the module is not found there."
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import mypack.a      # FIRST time\n# 1. \"mypack\" in sys.modules?  no -> find it, run mypack/__init__.py,\n#    create mypack.__path__ = ['.../mypack'], save sys.modules[\"mypack\"]\n# 2. \"mypack.a\" in sys.modules? no -> search ONLY inside mypack.__path__ for a.py,\n#    run it, save sys.modules[\"mypack.a\"], set attribute mypack.a\n\nimport mypack.a      # SECOND time -> found in sys.modules, nothing is searched or run again"
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "On the second import of mypack.a, is __path__ used to search the folder again?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "No. Python finds ",
+                        {
+                          "tag": "code",
+                          "text": "\"mypack.a\""
+                        },
+                        " in ",
+                        {
+                          "tag": "code",
+                          "text": "sys.modules"
+                        },
+                        " and returns that module directly. ",
+                        {
+                          "tag": "code",
+                          "text": "__path__"
+                        },
+                        " is needed only the first time, to locate the file."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "23. Explain it in an interview"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Interview-ready answer"
+                },
+                {
+                  "tag": "p",
+                  "children": [
+                    "A module is one ",
+                    {
+                      "tag": "code",
+                      "text": ".py"
+                    },
+                    " file; a package is a module that has ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    ", usually a folder with ",
+                    {
+                      "tag": "code",
+                      "text": "__init__.py"
+                    },
+                    ", which lets Python search for submodules inside it. On the first import Python uses ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    " to find the file, runs it and caches it in ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    ", so later imports are direct. ",
+                    {
+                      "tag": "code",
+                      "text": "__name__"
+                    },
+                    " is ",
+                    {
+                      "tag": "code",
+                      "text": "\"__main__\""
+                    },
+                    " for the file you start, which is why ",
+                    {
+                      "tag": "code",
+                      "text": "if __name__ == \"__main__\":"
+                    },
+                    " separates running from importing. ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " only controls what ",
+                    {
+                      "tag": "code",
+                      "text": "from X import *"
+                    },
+                    " exports; it is not access control."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "24. Check whether you understood"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "Does ",
+                    {
+                      "tag": "code",
+                      "text": "mypack.__path__"
+                    },
+                    " contain the path of ",
+                    {
+                      "tag": "code",
+                      "text": "a.py"
+                    },
+                    "?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "No. It contains the folder path only. The file path comes from ",
+                        {
+                          "tag": "code",
+                          "text": "mypack.a.__file__"
+                        },
+                        " after importing ",
+                        {
+                          "tag": "code",
+                          "text": "mypack.a"
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "import math; print(math.__path__)"
+                    },
+                    " — what happens and why?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "AttributeError"
+                        },
+                        ". ",
+                        {
+                          "tag": "code",
+                          "text": "math"
+                        },
+                        " is a single module, not a package, so it has no folder to search and no ",
+                        {
+                          "tag": "code",
+                          "text": "__path__"
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "Two folders both contain ",
+                    {
+                      "tag": "code",
+                      "text": "a.py"
+                    },
+                    ". How does Python pick the right one for ",
+                    {
+                      "tag": "code",
+                      "text": "import mypack.a"
+                    },
+                    "?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "It searches only in the folders listed in ",
+                        {
+                          "tag": "code",
+                          "text": "mypack.__path__"
+                        },
+                        ", so it takes the ",
+                        {
+                          "tag": "code",
+                          "text": "a.py"
+                        },
+                        " inside ",
+                        {
+                          "tag": "code",
+                          "text": "mypack"
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "Which one does Python use on the second import of the same module: ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    " or ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    "?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "sys.modules"
+                        },
+                        ". It returns the already-loaded module with no searching."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "What is the difference between ",
+                    {
+                      "tag": "code",
+                      "text": "from tools import *"
+                    },
+                    " with and without ",
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    "?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "Without ",
+                        {
+                          "tag": "code",
+                          "text": "__all__"
+                        },
+                        " you get every name that does not start with ",
+                        {
+                          "tag": "code",
+                          "text": "_"
+                        },
+                        ", including imported modules like ",
+                        {
+                          "tag": "code",
+                          "text": "os"
+                        },
+                        ". With ",
+                        {
+                          "tag": "code",
+                          "text": "__all__"
+                        },
+                        " you get exactly the listed names, even underscore ones, and nothing else."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "You run ",
+                    {
+                      "tag": "code",
+                      "text": "python a.py"
+                    },
+                    " and ",
+                    {
+                      "tag": "code",
+                      "text": "b.py"
+                    },
+                    " does ",
+                    {
+                      "tag": "code",
+                      "text": "import a"
+                    },
+                    ". How many times does the code of ",
+                    {
+                      "tag": "code",
+                      "text": "a.py"
+                    },
+                    " run?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "Twice: once as ",
+                        {
+                          "tag": "code",
+                          "text": "__main__"
+                        },
+                        " (the script) and once as module ",
+                        {
+                          "tag": "code",
+                          "text": "a"
+                        },
+                        " (the import). They create two separate copies of every class."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "children": [
+                    "Why must multiprocessing code be inside ",
+                    {
+                      "tag": "code",
+                      "text": "if __name__ == \"__main__\":"
+                    },
+                    " on Windows?"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "children": [
+                        "The ",
+                        {
+                          "tag": "code",
+                          "text": "spawn"
+                        },
+                        " start method re-imports the main file in every child (under the name ",
+                        {
+                          "tag": "code",
+                          "text": "__mp_main__"
+                        },
+                        "). Without the guard each child would run the launch code and start more children."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "25. What to remember"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__main__"
+                    },
+                    " is only the name of the entry-point module. The guard ",
+                    {
+                      "tag": "code",
+                      "text": "if __name__ == \"__main__\":"
+                    },
+                    " separates running from importing."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "A package is a folder of modules. Technically it is a module that has ",
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "A namespace is a dictionary of names. Local, then Global, then Built-in decides which name wins."
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    " = folder address(es). ",
+                    {
+                      "tag": "code",
+                      "text": "__file__"
+                    },
+                    " = file address. ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    " = cache of loaded modules."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__path__"
+                    },
+                    " helps on the ",
+                    {
+                      "tag": "strong",
+                      "text": "first"
+                    },
+                    " import; ",
+                    {
+                      "tag": "code",
+                      "text": "sys.modules"
+                    },
+                    " serves ",
+                    {
+                      "tag": "strong",
+                      "text": "every later"
+                    },
+                    " import."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "__all__"
+                    },
+                    " filters ",
+                    {
+                      "tag": "code",
+                      "text": "import *"
+                    },
+                    " only. It is not privacy."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Run package code with ",
+                    {
+                      "tag": "code",
+                      "text": "python -m package"
+                    },
+                    ", not by file path."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "26. Good sources to read next"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/library/__main__.html",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: the __main__ module"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/using/cmdline.html",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: command line and the -m option"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/library/runpy.html",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: runpy"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/reference/import.html",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: the import system (packages, __path__, finders, loaders, module cache)"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/reference/simple_stmts.html#the-import-statement",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: the import statement (exact import * and __all__ rules)"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/tutorial/modules.html#packages",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python tutorial: modules and packages (importing * from a package)"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python tutorial: scopes and namespaces"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/library/sys.html#sys.modules",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: sys.modules"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/library/pkgutil.html#pkgutil.iter_modules",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: pkgutil.iter_modules"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://docs.python.org/3/library/multiprocessing.html#multiprocessing-programming",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Python docs: multiprocessing programming guidelines"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://peps.python.org/pep-0338/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "PEP 338: executing modules as scripts"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://peps.python.org/pep-0366/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "PEP 366: relative imports from the main module"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://peps.python.org/pep-0420/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "PEP 420: implicit namespace packages"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://peps.python.org/pep-0562/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "PEP 562: module __getattr__ and __dir__"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://peps.python.org/pep-0008/#public-and-internal-interfaces",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "PEP 8: public and internal interfaces"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://typing.readthedocs.io/en/latest/spec/distributing.html",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Typing spec: library interface and re-exports"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://realpython.com/if-name-main-python/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Real Python: what does if __name__ == \"__main__\" do?"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://realpython.com/python-modules-packages/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Real Python: Python modules and packages, an introduction"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://realpython.com/python-namespaces-scope/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Real Python: Python namespaces and scope"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://realpython.com/python-import/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "Real Python: Python import, advanced techniques and tips"
                     }
                   ]
                 }

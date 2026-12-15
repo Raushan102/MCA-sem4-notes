@@ -11,7 +11,7 @@ const CLIENT = path.join(ROOT, 'client');
 const FILES = [
   ['core-concepts.json', 8, 8],
   ['exceptions.json', 16, 2],
-  ['modules-packages.json', 11, 2],
+  ['modules-packages.json', 12, 2],
   ['files-paths-env-serialization.json', 7, 1],
   ['asyncio.json', 29, 2],
   ['uv.json', 10, 1]

@@ -1128,6 +1128,11 @@
       "priority": "red"
      },
      {
+      "id": "s5b",
+      "title": "Doubt Session: __main__, Packages, Namespaces, __path__ and sys.modules",
+      "priority": "red"
+     },
+     {
       "id": "s6",
       "title": "Absolute vs Relative Imports and python -m",
       "priority": "red"
