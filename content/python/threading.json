@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–07: Foundations, Management, Lifecycle, GIL and Shared Data",
+  "title": "Python Threading — Topics 01–08: Foundations, Management, GIL and Synchronization",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -39,6 +39,11 @@
     {
       "id": "sec-7",
       "title": "Race Conditions and Shared Data",
+      "priority": "red"
+    },
+    {
+      "id": "sec-8",
+      "title": "Deadlocks and Synchronization Patterns",
       "priority": "red"
     }
   ],
@@ -135,17 +140,22 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Concurrency, parallelism and the GIL — this topic"
+              "text": "Concurrency, parallelism and the GIL — completed"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "Race conditions and shared data — this topic"
+              "text": "Race conditions and shared data — completed"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "Deadlocks and synchronization patterns — next"
+              "text": "Deadlocks and synchronization patterns — this topic"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread pools and executor patterns — next"
             }
           ]
         },
@@ -5948,6 +5958,728 @@
               "tag": "p",
               "attrs": {},
               "text": "Shared data: information multiple threads can access. Race condition: a timing-dependent correctness problem. Lost update: one change overwrites another change. Critical section: code that accesses shared state under a coordination rule. Lock: a synchronization primitive that provides mutual exclusion. Mutual exclusion: allowing only one thread at a time into a protected section. Queue: a synchronized way to pass items between threads."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-8",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 08 — Deadlocks and Synchronization Patterns"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "In the previous topic, you learned that locks protect shared data. But a lock can also cause a program to get stuck if threads acquire multiple locks in an unsafe order. This lesson explains deadlocks, the conditions that make them possible, and practical synchronization tools in Python."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Understand deadlock with an everyday example"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine two people in a narrow hallway. Person A is holding the only key to Room 1 and wants the key to Room 2. Person B is holding the key to Room 2 and wants the key to Room 1. Each person refuses to give up the key they already hold until they receive the other key. Both wait forever. A deadlock is a situation where tasks are permanently or indefinitely waiting for one another, so none of them can make progress."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What is a deadlock in threading?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A deadlock occurs when two or more threads are blocked because each is waiting for a resource held by another thread in the group. A common example uses two locks: Thread A owns lock_one and waits for lock_two, while Thread B owns lock_two and waits for lock_one. Neither can reach the code that releases its first lock."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Simple definition"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A deadlock is a situation in which threads wait forever for resources held by one another, so the threads involved cannot continue."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. A Python example of how deadlock can happen"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\nlock_one = threading.Lock()\nlock_two = threading.Lock()\n\ndef worker_a():\n    with lock_one:\n        print(\"A acquired lock_one\")\n        time.sleep(0.1)\n        print(\"A waiting for lock_two\")\n        with lock_two:\n            print(\"A acquired lock_two\")\n\ndef worker_b():\n    with lock_two:\n        print(\"B acquired lock_two\")\n        time.sleep(0.1)\n        print(\"B waiting for lock_one\")\n        with lock_one:\n            print(\"B acquired lock_one\")\n\na = threading.Thread(target=worker_a)\nb = threading.Thread(target=worker_b)\n\na.start()\nb.start()\na.join()\nb.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This is an intentionally unsafe demonstration. The short sleep makes it easier for each worker to acquire its first lock before asking for the second, but scheduling is not guaranteed. If A owns lock_one and B owns lock_two at the same time, A waits for lock_two while B waits for lock_one. The two with blocks cannot finish, so their locks are never released. The main thread also waits forever in join(). Do not run this example in a program you need to shut down normally."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Walk through the deadlock step by step"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread A starts and acquires lock_one."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread B starts and acquires lock_two."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread A tries to acquire lock_two. B currently owns it, so A blocks."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread B tries to acquire lock_one. A currently owns it, so B blocks."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A cannot continue until B releases lock_two. B cannot continue until A releases lock_one."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Neither thread reaches the end of its with block. The locks remain held and both threads stay blocked."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. The four necessary conditions for deadlock"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A classic operating-systems model describes four conditions that must all be present for this kind of deadlock. If a system prevents at least one of these conditions, this particular deadlock cannot form."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Mutual exclusion: a resource can be held by one thread at a time. A Lock provides this kind of exclusive ownership."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Hold and wait: a thread holds one resource while waiting to acquire another resource."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "No pre-emption: a resource cannot simply be taken away from its owner; the owner must release it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Circular wait: a cycle exists. A waits for a resource held by B, while B waits for a resource held by A (or a longer chain forms a cycle)."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "In our two-lock example, each lock has exclusive ownership, each worker holds one lock while requesting another, the locks are not forcibly taken away, and the waiting forms a cycle."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. The safest basic prevention: always acquire locks in one global order"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "If every thread acquires multiple locks in the same agreed order, circular waiting can be prevented for those locks. For example, every worker must acquire lock_one first and lock_two second. A worker must never acquire lock_two first and then request lock_one."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nlock_one = threading.Lock()\nlock_two = threading.Lock()\n\ndef safe_worker():\n    # Every worker follows this same order.\n    with lock_one:\n        with lock_two:\n            print(\"Working with both protected resources\")\n\nthreads = [\n    threading.Thread(target=safe_worker)\n    for _ in range(3)\n]\n\nfor thread in threads:\n    thread.start()\n\nfor thread in threads:\n    thread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A worker may have to wait for lock_one, but it never holds lock_two while waiting for lock_one. Therefore, the reverse edge needed to create the two-lock cycle is not introduced. In a larger program, document a consistent order for every lock that may be acquired together."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Use timeouts when waiting for a lock"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A timeout allows a thread to stop waiting after a chosen period. Lock.acquire(timeout=...) returns True if the lock was acquired and False if the timeout expired. If a thread has already acquired one lock but cannot get the next, it should release the first lock before retrying or taking another safe path."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nfirst = threading.Lock()\nsecond = threading.Lock()\n\ndef try_work():\n    acquired_first = first.acquire(timeout=1)\n    if not acquired_first:\n        print(\"Could not get first lock\")\n        return\n\n    try:\n        acquired_second = second.acquire(timeout=1)\n        if not acquired_second:\n            print(\"Could not get second lock; backing off\")\n            return\n\n        try:\n            print(\"Both locks acquired; doing work\")\n        finally:\n            second.release()\n    finally:\n        first.release()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The nested try/finally blocks ensure that every successfully acquired lock is released even when the function returns early or an exception occurs. A timeout does not automatically solve every deadlock: the program still needs a sensible recovery strategy, and all lock users must follow compatible rules."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. What is RLock?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "RLock means reentrant lock. It allows the same thread to acquire the same lock more than once. The owning thread must release it the same number of times it acquired it before another thread can take ownership. A normal Lock does not allow the same thread to acquire it again while it already holds it; doing so can make that thread wait on itself."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nlock = threading.RLock()\n\ndef inner():\n    with lock:\n        print(\"Inside inner\")\n\ndef outer():\n    with lock:\n        print(\"Inside outer\")\n        inner()  # Same thread acquires the RLock again\n\nouter()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Execution: outer() acquires the RLock. It calls inner() while still holding the lock. inner() acquires that same RLock again from the same thread, prints its message, and releases one acquisition. Control returns to outer(), which later releases its own acquisition. The lock becomes available to other threads only after the matching acquisitions have all been released."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "When to use RLock"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Use RLock when the same thread may legitimately re-enter code that acquires the same lock, such as nested methods that share one locking policy. Do not choose it automatically: a regular Lock is simpler when re-entry is unnecessary."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What is a Semaphore?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Semaphore controls access to a resource that has a limited number of available slots. A Lock allows one owner at a time. A semaphore initialized with 3 can allow up to three threads to pass the acquire point concurrently; additional threads wait until a permit is released."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\n# At most 2 workers may use the limited resource at once.\nslots = threading.Semaphore(2)\n\ndef use_resource(number):\n    with slots:\n        print(f\"Worker {number} entered\")\n        time.sleep(1)\n        print(f\"Worker {number} leaving\")\n\nthreads = [\n    threading.Thread(target=use_resource, args=(i,))\n    for i in range(1, 6)\n]\n\nfor thread in threads:\n    thread.start()\n\nfor thread in threads:\n    thread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Five threads are created, but only two can be inside the with slots block at once. When one leaves, its permit is returned and another waiting worker can enter. This is useful for limiting simultaneous database connections, downloads, or access to a small pool of resources. A semaphore is not a replacement for a lock protecting a single shared variable."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. What is Event?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "An Event is a simple communication flag between threads. One thread can wait until another thread signals that something has happened. The event starts in the unset state. Calling set() marks it as set and wakes waiting threads. Calling clear() resets it. Calling wait() blocks until it is set, or until an optional timeout expires."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\nready = threading.Event()\n\ndef worker():\n    print(\"Worker: waiting for the signal\")\n    ready.wait()\n    print(\"Worker: signal received; starting work\")\n\nthread = threading.Thread(target=worker)\nthread.start()\n\ntime.sleep(1)\nprint(\"Main: setup is complete\")\nready.set()\n\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The worker reaches ready.wait() and pauses. The main thread completes its setup and calls ready.set(). That signal releases the waiting worker. Event is useful for one-way notifications such as 'initialization is complete' or 'please begin shutdown'."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. What is Condition?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Condition lets threads wait until a particular condition involving shared state becomes true. It is commonly used when one thread changes state and notifies another thread that it may now proceed. A Condition uses an underlying lock to coordinate access to the state."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ncondition = threading.Condition()\nitems = []\n\ndef consumer():\n    with condition:\n        condition.wait_for(lambda: len(items) > 0)\n        item = items.pop(0)\n        print(\"Consumed:\", item)\n\ndef producer():\n    with condition:\n        items.append(\"message\")\n        condition.notify()\n\nconsumer_thread = threading.Thread(target=consumer)\nconsumer_thread.start()\n\nproducer_thread = threading.Thread(target=producer)\nproducer_thread.start()\n\nproducer_thread.join()\nconsumer_thread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The consumer acquires the condition and calls wait_for(). If the list is empty, it waits. Waiting temporarily releases the condition's lock so the producer can acquire it. The producer adds an item and calls notify(). The consumer wakes, reacquires the lock, checks the condition again, and then removes the item. wait_for() is useful because it repeatedly checks the predicate rather than assuming that waking up automatically means the condition is true."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Compare the synchronization tools"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-section",
+                  "header": true,
+                  "children": [
+                    {
+                      "tag": "table-row",
+                      "children": [
+                        {
+                          "tag": "table-cell",
+                          "children": [
+                            {
+                              "tag": "strong",
+                              "attrs": {},
+                              "text": "Tool"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "table-cell",
+                          "children": [
+                            {
+                              "tag": "strong",
+                              "attrs": {},
+                              "text": "Main purpose"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Lock"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Allow only one thread at a time into a protected critical section."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "RLock"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Allow the owning thread to acquire the same lock repeatedly."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Semaphore"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Limit how many threads can use a resource at once."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Event"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Signal that an event has happened; other threads can wait for it."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Condition"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Wait until a shared-state predicate becomes true and notify waiters."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Queue"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Pass work or data safely between producer and consumer threads."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Common mistakes to avoid"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Acquiring locks in different orders in different parts of a program."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming a timeout alone fixes deadlock without deciding what to do when acquisition fails."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling release() on a lock that the current thread does not own or has not acquired."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using RLock everywhere even when a normal Lock is enough."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using Semaphore when the actual requirement is protecting one shared update as a single critical section."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling Condition.notify() without understanding which lock is held and what predicate the waiting thread must re-check."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using sleep() as a synchronization mechanism. Sleep changes timing; it does not establish a reliable coordination rule."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Interview questions and answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is deadlock?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Deadlock is a state where two or more threads are blocked forever because each waits for a resource held by another thread in the group."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. What are the four necessary conditions for deadlock?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Mutual exclusion, hold and wait, no pre-emption, and circular wait. All four must be present for the classic resource deadlock model."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. How can you prevent deadlock when using multiple locks?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A common approach is to define a global lock acquisition order and ensure every thread acquires locks in that order. Timeouts and careful resource-release strategies can also help."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. What is the difference between Lock and RLock?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Lock is a basic mutual-exclusion lock. RLock is reentrant: the same owning thread can acquire it multiple times and must release the matching number of times."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. What is a Semaphore used for?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A semaphore limits the number of threads that may access a resource or enter a section at the same time. For example, Semaphore(3) can limit access to three concurrent users."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. What is the difference between Event and Condition?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Event is a flag used to signal that something has happened. Condition is used when threads must wait for a predicate about shared state and be notified when that state may have changed."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. Why is sleep() not a safe way to coordinate threads?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "sleep() only pauses the calling thread for a period. It does not guarantee that another thread has reached a particular state, acquired a lock, or completed an operation."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "In the two-lock example, which lock does Thread A hold while waiting, and which lock does it need?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Name the four necessary conditions for a classic deadlock."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why does one global lock order prevent the two-lock circular wait?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When would RLock be useful instead of Lock?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If a resource can serve only two workers at once, which synchronization primitive is a natural fit?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "How does Event differ from Condition?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should a thread check its condition again after waking from Condition.wait()?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Deadlock: threads wait indefinitely for resources held by one another. Mutual exclusion: one owner at a time. Hold and wait: keep one resource while requesting another. No pre-emption: resources are not forcibly taken away. Circular wait: a cycle of resource dependencies. Lock ordering: a consistent order for acquiring multiple locks. RLock: reentrant lock. Semaphore: limits concurrent access. Event: notification flag. Condition: wait and notify around a shared-state predicate."
             }
           ]
         }
