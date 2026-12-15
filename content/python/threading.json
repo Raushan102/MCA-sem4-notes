@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–06: Foundations, Management, Lifecycle and GIL",
+  "title": "Python Threading — Topics 01–07: Foundations, Management, Lifecycle, GIL and Shared Data",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -34,6 +34,11 @@
     {
       "id": "sec-6",
       "title": "Concurrency, Parallelism and the Global Interpreter Lock (GIL)",
+      "priority": "red"
+    },
+    {
+      "id": "sec-7",
+      "title": "Race Conditions and Shared Data",
       "priority": "red"
     }
   ],
@@ -135,7 +140,12 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Race conditions and shared data — next"
+              "text": "Race conditions and shared data — this topic"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Deadlocks and synchronization patterns — next"
             }
           ]
         },
@@ -5458,6 +5468,486 @@
               "tag": "p",
               "attrs": {},
               "text": "Next topic: Race Conditions and Shared Data — learn how threads can interfere with one another, why lost updates happen, and how to protect shared state."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-7",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 07 — Race Conditions and Shared Data"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "When two or more threads use the same data, they can interfere with one another. Sometimes the final result depends on the exact order in which the threads happen to run. This is the central problem behind a race condition. In this lesson, we build the idea from a simple example, inspect how an update works, and learn how locks and other coordination tools protect shared data."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Start with a simple everyday example"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine two people sharing one bank account. The balance is ₹1,000. Person A wants to withdraw ₹700, and Person B wants to withdraw ₹500. Both people look at the balance before either withdrawal is recorded. Each sees ₹1,000 and believes there is enough money. If both withdrawals are allowed based on that old value, the account may end in an incorrect state. The problem is not that either person cannot do subtraction. The problem is that the check and update were not coordinated as one safe operation."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What is shared data?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Shared data is information that more than one thread can access. Threads created inside the same process normally share the process's memory, so they can refer to the same Python objects. For example, two worker threads may both read and update one list, dictionary, counter, or object."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nvisitors = 0\n\ndef record_visit():\n    global visitors\n    visitors += 1"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Here, visitors is a global name referring to an integer object. Each thread that calls record_visit() uses that same global name in the module. The global keyword allows the function to rebind the module-level name; it does not create a separate counter for each thread."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. What is a race condition?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A race condition happens when a program's result depends on the unpredictable timing or ordering of operations that run concurrently. It commonly appears when multiple threads access shared mutable state and at least one thread changes it without suitable coordination."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Remember"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A race condition is about timing and ordering affecting correctness. It is not simply the fact that two threads run at the same time."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Why can visitors += 1 be unsafe?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It is tempting to think that visitors += 1 is one indivisible action. Conceptually, however, an increment involves reading the current value, calculating a new value, and storing that new value. If two threads interleave those steps, both can read the same old value and then both store the same new value. One increment is effectively lost."
+            },
+            {
+              "svg": "<svg class=\"ill-svg\" viewBox=\"0 0 720 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"18\" y=\"16\" width=\"684\" height=\"268\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><text x=\"360\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">Two threads read the same old value</text><g font-size=\"14\" fill=\"#0f172a\"><text x=\"65\" y=\"88\" font-weight=\"700\">Thread A</text><text x=\"65\" y=\"126\">Read count = 0</text><text x=\"65\" y=\"166\">Calculate 0 + 1 = 1</text><text x=\"65\" y=\"206\">Store count = 1</text><text x=\"410\" y=\"88\" font-weight=\"700\">Thread B</text><text x=\"410\" y=\"126\">Read count = 0</text><text x=\"410\" y=\"166\">Calculate 0 + 1 = 1</text><text x=\"410\" y=\"206\">Store count = 1</text></g><path d=\"M250 126 H390 M250 166 H390 M250 206 H390\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"225\" y=\"238\" width=\"270\" height=\"30\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"360\" y=\"258\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#991b1b\">Final count can be 1, not 2</text></svg>"
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. A step-by-step execution walkthrough"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Initially, count is 0."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread A reads count and gets 0."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Before A stores its update, Thread B also reads count and gets 0."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A calculates 0 + 1 and prepares to store 1."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "B calculates 0 + 1 and also prepares to store 1."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A stores 1. Then B stores 1."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The final value is 1, although the intended total after two increments was 2."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This is an illustrative interleaving that explains the risk. Do not rely on a short Python example to reproduce a race on every run: interpreter version, build, scheduling, and workload can change whether a particular interleaving occurs."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. What is a critical section?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A critical section is the part of a program that accesses shared state and must follow a coordination rule. In the counter example, the read-calculate-write update is the critical section. If several threads can enter that section at the same time, their operations may interfere."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. What is a lock?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A lock is a synchronization object that lets threads coordinate access to a critical section. A thread must acquire the lock before entering the protected section. While it holds the lock, another thread trying to acquire that same lock must wait. The first thread releases the lock when it leaves the section."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nvisitors = 0\nvisitors_lock = threading.Lock()\n\ndef record_visit():\n    global visitors\n    with visitors_lock:\n        visitors += 1\n\nworkers = [threading.Thread(target=record_visit)\n           for _ in range(1000)]\n\nfor worker in workers:\n    worker.start()\n\nfor worker in workers:\n    worker.join()\n\nprint(visitors)  # 1000"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The with statement acquires visitors_lock before running the indented block and releases it when the block exits, including when an exception leaves the block. Every worker uses the same lock object, so only one worker at a time can perform the protected increment. After all workers have been joined, the counter should be 1000."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Walk through the lock-protected version"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python creates one shared integer name, visitors, and one Lock object, visitors_lock."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Each worker starts and calls record_visit()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker reaches with visitors_lock and attempts to acquire the lock."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If another worker already owns the lock, this worker waits until the lock becomes available."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker that acquires the lock performs the increment while holding it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When the indented block ends, the with statement releases the lock."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Another waiting worker can now acquire the lock and perform its increment."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread calls join() for every worker, so it does not print until all workers have finished."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Why does the lock fix the problem?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The lock makes the complete increment operation mutually exclusive: only one thread at a time can execute that protected block. A second thread cannot read and update the counter inside the same critical section until the first thread releases the lock. The updates therefore happen one after another under the shared rule."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Important"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "The lock works only when all code that accesses the shared state follows the same locking rule. If one thread updates visitors without acquiring visitors_lock, that code is outside the protection."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Does the GIL remove the need for locks?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. The GIL and threading.Lock solve different problems. In a traditional GIL-enabled CPython build, the GIL coordinates interpreter execution. It does not express your application's rule that a multi-step operation must happen as one protected unit. Your code should use an application-level lock when shared mutable state needs mutual exclusion. This remains important across Python implementations and free-threaded builds."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Common shared-data mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming the GIL makes every sequence of Python statements atomic."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Creating a different lock inside each worker instead of sharing one lock among the workers protecting the same data."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Locking only the write while leaving a related read-check-update sequence unprotected."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling join() and assuming it protects shared data. join() waits for a thread to finish; it is not a mutual-exclusion lock."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Holding a lock while doing slow network or file I/O, which can make other threads wait unnecessarily."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Acquiring multiple locks in inconsistent orders, which can contribute to deadlocks."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Other ways to coordinate threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A lock is not the only synchronization tool. Python's threading module also provides RLock, Semaphore, Event, Condition, and Barrier. The queue module provides thread-safe queues that are often a clean way to pass work or results between producer and consumer threads. Choose the simplest tool that expresses the coordination rule your program needs."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. When should you use a thread-safe queue?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Use queue.Queue when one group of threads produces work and another group consumes it. Instead of letting many workers directly modify one shared list and coordinate manually, producers can put items into the queue and consumers can get them. Queue handles the necessary synchronization for its own operations."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import queue\nimport threading\n\nwork_queue = queue.Queue()\n\ndef worker():\n    while True:\n        item = work_queue.get()\n        try:\n            if item is None:\n                return\n            print(f\"Processing {item}\")\n        finally:\n            work_queue.task_done()\n\nthread = threading.Thread(target=worker)\nthread.start()\n\nwork_queue.put(\"report.pdf\")\nwork_queue.put(\"photo.png\")\nwork_queue.join()\nwork_queue.put(None)\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The worker blocks in get() when the queue is empty. The main thread puts two work items into the queue. task_done() tells the queue that an item has been processed, and join() waits until all queued tasks have been marked done. The None value is a sentinel: it tells the worker to stop. The finally block ensures task_done() is called even when the worker returns after receiving the sentinel."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Interview questions and answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is a race condition?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A race condition occurs when a program's correctness depends on the timing or ordering of concurrent operations. It often happens when multiple threads access shared mutable data and at least one modifies it without proper synchronization."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. What is a critical section?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A critical section is a part of code that accesses shared state and must be protected so concurrent threads cannot perform conflicting operations at the same time."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. What is a lock in Python?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A lock, created with threading.Lock(), is a synchronization primitive. A thread acquires it before entering a protected section and releases it afterward. The with statement is a convenient way to manage acquisition and release safely."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. Does the GIL make shared data thread-safe?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. The GIL is an interpreter-level mechanism in GIL-enabled CPython. It does not guarantee that application-level sequences of operations are atomic or that shared mutable data follows the program's intended rules. Use locks, queues, or other synchronization tools as needed."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. What is the difference between Lock and join()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A lock coordinates access to a critical section so that threads do not enter it simultaneously. join() makes the calling thread wait for another thread to terminate. They solve different problems."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. Why might a queue be better than sharing a list?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "queue.Queue provides synchronized put() and get() operations and a clear producer-consumer pattern. It can reduce the need to design custom locking around a shared collection."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Two threads both read a shared counter as 10 and then each stores 11. What update was lost, and why?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the critical section in a counter increment?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why must every thread use the same lock object to protect the same shared counter?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why does join() not prevent a race condition while worker threads are running?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "How are the GIL and threading.Lock different?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When could queue.Queue be simpler than a shared list protected by a lock?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Shared data: information multiple threads can access. Race condition: a timing-dependent correctness problem. Lost update: one change overwrites another change. Critical section: code that accesses shared state under a coordination rule. Lock: a synchronization primitive that provides mutual exclusion. Mutual exclusion: allowing only one thread at a time into a protected section. Queue: a synchronized way to pass items between threads."
             }
           ]
         }
