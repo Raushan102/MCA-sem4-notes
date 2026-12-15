@@ -325,62 +325,22 @@
               "attrs": {
                 "class": "topic-title"
               },
-              "text": "Topic 01 — Why Single-File Scripts Break and Modules Exist"
+              "text": "Topic 01 — Why Do We Need Modules?"
             },
             {
               "tag": "p",
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A module is a Python file that groups related code so another file can reuse it. The reason modules exist is simple: when a program grows, keeping every function, class, database operation, and API route in one file becomes confusing. In this lesson, start with that problem and see how splitting code into files makes a program easier to understand, test, and maintain."
+              "text": "First understand the problem that modules solve. We will use a small application and follow what each line does."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "1. First understand the problem"
+              "text": "1. Imagine everything in one file"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Imagine your NOTES-MAKER backend in one enormous Python file. Authentication, note generation, database queries, and API routes would all be mixed together. Finding one function would take longer, and changing one feature could accidentally affect another. Modules let us put related responsibilities in separate files while keeping them part of one application."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "2. Build a simple mental picture"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Think of a college divided into departments. The computer-science department handles its own subjects, the mathematics department handles its own subjects, and the administration office handles administration. They belong to one college, but each has a clear responsibility. A Python module is like one department: a separate place for related code."
-            },
-            {
-              "tag": "figure",
-              "attrs": {
-                "class": "ill"
-              },
-              "children": [
-                "\n    ",
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "ill-svg"
-                  },
-                  "children": [
-                    "\n      ",
-                    {
-                      "svg": "<svg class=\"art\" viewBox=\"0 0 680 218\">\n        <rect class=\"sh\" x=\"19\" y=\"23\" width=\"276\" height=\"176\" rx=\"8\"></rect>\n        <rect class=\"o\" x=\"16\" y=\"20\" width=\"276\" height=\"176\" rx=\"8\"></rect>\n        <text class=\"lb-r\" x=\"30\" y=\"42\">MONOLITH: app.py (1 shared dict)</text>\n        <line class=\"il-rule\" x1=\"28\" y1=\"50\" x2=\"280\" y2=\"50\"></line>\n\n        <rect class=\"oi\" x=\"30\" y=\"62\" width=\"248\" height=\"32\" rx=\"5\"></rect>\n        <text class=\"lb\" x=\"42\" y=\"82\">def validate(order): ...</text>\n        <text class=\"lb-m\" x=\"218\" y=\"82\">line 210</text>\n\n        <rect class=\"il-red-box pulse\" x=\"30\" y=\"106\" width=\"248\" height=\"36\" rx=\"5\"></rect>\n        <text class=\"lb-r\" x=\"42\" y=\"124\">def validate(user): ...</text>\n        <text class=\"lb-r\" x=\"206\" y=\"124\">OVERWRITES!</text>\n\n        <text class=\"lb-m\" x=\"30\" y=\"164\">• Silent name collisions in globals()</text>\n        <text class=\"lb-m\" x=\"30\" y=\"180\">• Git merge conflicts &amp; untestable units</text>\n\n        <path class=\"ac flow\" d=\"M 304 108 L 358 108\"></path>\n        <path class=\"pkt\" d=\"M 304 108 L 358 108\"></path>\n        <polygon class=\"acf\" points=\"356,103 366,108 356,113\"></polygon>\n        <text class=\"lb-a\" x=\"333\" y=\"96\" text-anchor=\"middle\">split</text>\n\n        <rect class=\"sh\" x=\"377\" y=\"23\" width=\"287\" height=\"176\" rx=\"8\"></rect>\n        <rect class=\"o\" x=\"374\" y=\"20\" width=\"287\" height=\"176\" rx=\"8\"></rect>\n        <text class=\"lb-g\" x=\"388\" y=\"42\">MODULAR: isolated __dict__ per file</text>\n        <line class=\"il-rule\" x1=\"386\" y1=\"50\" x2=\"648\" y2=\"50\"></line>\n\n        <rect class=\"il-blue-box\" x=\"388\" y=\"62\" width=\"118\" height=\"46\" rx=\"6\"></rect>\n        <text class=\"lb\" x=\"447\" y=\"80\" text-anchor=\"middle\">users.py</text>\n        <text class=\"lb-m\" x=\"447\" y=\"96\" text-anchor=\"middle\">users.validate()</text>\n\n        <rect class=\"il-green-box\" x=\"388\" y=\"122\" width=\"118\" height=\"46\" rx=\"6\"></rect>\n        <text class=\"lb\" x=\"447\" y=\"140\" text-anchor=\"middle\">orders.py</text>\n        <text class=\"lb-m\" x=\"447\" y=\"156\" text-anchor=\"middle\">orders.validate()</text>\n\n        <rect class=\"il-gold-box\" x=\"548\" y=\"88\" width=\"98\" height=\"54\" rx=\"6\"></rect>\n        <text class=\"lb\" x=\"597\" y=\"111\" text-anchor=\"middle\">main.py</text>\n        <text class=\"lb-m\" x=\"597\" y=\"127\" text-anchor=\"middle\">orchestrates</text>\n\n        <path class=\"ac flow\" d=\"M 506 85 L 548 106\"></path>\n        <path class=\"ac flow\" d=\"M 506 145 L 548 124\"></path>\n        <path class=\"pkt-green\" d=\"M 506 85 L 548 106\"></path>\n      </svg>"
-                    },
-                    "\n    "
-                  ]
-                },
-                "\n  "
-              ]
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "3. See the concept in a real example"
+              "text": "Suppose your application has login, note creation, AI generation, and database code. At first, putting everything in main.py is fine. But as the application grows, the file becomes crowded. Finding a function takes longer, and unrelated code gets mixed together."
             },
             {
               "tag": "pre",
@@ -390,100 +350,102 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# File 1: maths_tools.py\\ndef add(a, b):\\n    return a + b\\n\\ndef multiply(a, b):\\n    return a * b\\n\\n# File 2: app.py\\nfrom maths_tools import add\\n\\nanswer = add(10, 5)\\nprint(answer)"
+                  "text": "# main.py\n\ndef login():\n    print(\"User logged in\")\n\ndef create_note():\n    print(\"Note created\")\n\ndef generate_notes():\n    print(\"AI is generating notes\")\n\ndef connect_database():\n    print(\"Database connected\")"
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "4. Expected output and what it tells us"
+              "text": "2. Separate code by responsibility"
             },
             {
-              "tag": "pre",
-              "attrs": {
-                "class": "teach-code"
-              },
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "15"
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "5. Walk through the execution step by step"
-            },
-            {
-              "tag": "ol",
-              "attrs": {
-                "class": "step-list"
-              },
-              "children": [
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Create a file named maths_tools.py. The .py extension tells you it is a Python source file; its import name is maths_tools, without .py."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Define add() and multiply() inside maths_tools.py. These functions are now grouped in one reusable module."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Create app.py in the same directory. This is the file that uses the module."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Write from maths_tools import add. Python loads or reuses the maths_tools module and makes the name add available in app.py."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Call add(10, 5). The function runs and returns 15, which print() displays."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "6. Common mistakes and misunderstandings"
+              "tag": "p",
+              "text": "We can move related functions into separate files. For example, put login() in auth.py, note functions in notes.py, and database functions in database.py. Each file now has a clear job."
             },
             {
               "tag": "ul",
-              "attrs": {},
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Do not include the .py extension in a normal import: write import maths_tools, not import maths_tools.py."
+                  "text": "auth.py — authentication code"
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Do not copy and paste the same function into many files. Put shared logic in one module and import it where needed."
+                  "text": "notes.py — note-related code"
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Avoid one giant utils.py containing unrelated functions. Prefer names that explain responsibility, such as users.py, payments.py, or report_generation.py."
+                  "text": "database.py — database code"
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "A module is not automatically a separate process. Modules are code organisation units; importing a module does not create a new operating-system process."
+                  "text": "main.py — brings the parts together"
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "7. Explain it in an interview"
+              "text": "3. Use a function from another file"
+            },
+            {
+              "tag": "p",
+              "text": "Suppose auth.py contains this function:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# auth.py\n\ndef login():\n    print(\"User logged in\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Inside main.py, import the function and call it:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# main.py\n\nfrom auth import login\n\nlogin()"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. What does the import line mean?"
+            },
+            {
+              "tag": "p",
+              "text": "In from auth import login: auth is the other Python file (auth.py), and login is the function we want to use from that file. Python makes that function available in main.py. We do not need to copy the function again."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "User logged in"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Understand the word module"
+            },
+            {
+              "tag": "p",
+              "text": "A module is a Python file that contains code—such as functions, classes, and variables—that can be used by other Python files. For example, auth.py and notes.py are modules. The word 'module' does not mean a special file format; it is an ordinary .py file that Python can import."
             },
             {
               "tag": "div",
@@ -493,122 +455,76 @@
               "children": [
                 {
                   "tag": "strong",
-                  "attrs": {},
-                  "text": "Interview-ready answer"
+                  "text": "Remember"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "A Python module is a .py file that groups related functions, classes, and variables. Other Python files can import and reuse those definitions. Modules help organise large programs, reduce duplication, and make code easier to test and maintain."
+                  "text": "A module helps us keep related code together and reuse it from other files."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "8. Check whether you understood"
-            },
-            {
-              "tag": "details",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "summary",
-                  "attrs": {},
-                  "text": "If both app.py and report.py need the same format_date() function, should you duplicate it in both files or place it in a shared module? Explain why."
-                },
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "predict-body"
-                  },
-                  "children": [
-                    {
-                      "tag": "p",
-                      "attrs": {},
-                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "details",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "summary",
-                  "attrs": {},
-                  "text": "Is a module the same thing as a process?"
-                },
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "predict-body"
-                  },
-                  "children": [
-                    {
-                      "tag": "p",
-                      "attrs": {},
-                      "text": "No. A module is a Python code file loaded into an interpreter. A process is an operating-system running program. One process can load many modules."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "details",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "summary",
-                  "attrs": {},
-                  "text": "Why is splitting code into modules useful?"
-                },
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "predict-body"
-                  },
-                  "children": [
-                    {
-                      "tag": "p",
-                      "attrs": {},
-                      "text": "It gives code clear responsibilities, supports reuse, and makes testing and maintenance easier."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "9. What to remember"
+              "text": "6. Why is this useful?"
             },
             {
               "tag": "ul",
-              "attrs": {},
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "A module is a Python file that groups related code so another file can reuse it. The reason modules exist is simple: when a program grows, keeping every function, class, database operation, and API route in one file becomes confusing. In this lesson, start with that problem and see how splitting code into files makes a program easier to understand, test, and maintain."
+                  "text": "Easier to find code because each file has a clear responsibility."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Understand the reason behind the feature before memorising its syntax."
+                  "text": "Reuse functions instead of copying the same code into multiple files."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Trace the example in execution order and predict the output before running it."
+                  "text": "Easier to test and maintain one part without searching through one huge file."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Check your understanding"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "If main.py and report.py both need format_date(), what is better: copy the function into both files or put it in a shared module and import it?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Put format_date() in one shared module and import it where needed. That way, there is one function to maintain, and both files reuse it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview answer"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "A Python module is a .py file that contains reusable code such as functions, classes, and variables. Other Python files can import that code. Modules help organise a program, avoid duplication, and make code easier to maintain."
                 }
               ]
             },
