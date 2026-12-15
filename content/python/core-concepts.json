@@ -5183,6 +5183,450 @@
               ]
             },
             {
+              "tag": "h3",
+              "text": "Teacher deep dive — Floating-point precision (why 0.1 + 0.2 is not exactly 0.3)"
+            },
+            {
+              "tag": "p",
+              "text": "A decimal number is written using base 10, but a standard Python float is stored using the IEEE-754 binary floating-point format. Binary has only the digits 0 and 1. Just as 1/3 repeats forever in decimal (0.3333...), some fractions that look simple in decimal repeat forever in binary. A computer has a finite number of bits, so it stores the nearest representable value."
+            },
+            {
+              "tag": "h3",
+              "text": "Start with the number systems"
+            },
+            {
+              "tag": "p",
+              "text": "Decimal fractions use place values 1/10, 1/100, 1/1000, and so on. Binary fractions use 1/2, 1/4, 1/8, 1/16, and so on. A fraction such as 0.5 is exactly 1/2, so it has a finite binary representation. But 0.1 has a repeating binary expansion: 0.0001100110011...₂. It cannot fit exactly into a finite floating-point value."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "print(0.1)\nprint(0.2)\nprint(0.1 + 0.2)\nprint((0.1 + 0.2) == 0.3)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The final comparison is False because the stored approximation for the sum is not exactly the same floating-point value as the stored approximation for 0.3. Python is not randomly adding an error; it is following finite-precision binary arithmetic."
+            },
+            {
+              "tag": "h3",
+              "text": "What happens during the addition"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Python reads the literal 0.1 and stores its nearest representable binary float."
+                },
+                {
+                  "tag": "li",
+                  "text": "It does the same for 0.2."
+                },
+                {
+                  "tag": "li",
+                  "text": "The floating-point addition adds those stored approximations."
+                },
+                {
+                  "tag": "li",
+                  "text": "The result is rounded to a representable floating-point value."
+                },
+                {
+                  "tag": "li",
+                  "text": "print() displays a short decimal string that identifies that stored value; this is why the tiny difference becomes visible."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Compare approximate floats with math.isclose()"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import math\n\na = 0.1 + 0.2\nb = 0.3\n\nprint(a == b)                 # False\nprint(math.isclose(a, b))     # True"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "math.isclose(a, b) asks whether the values are close enough under a tolerance. By default, it considers both relative and absolute tolerance. Relative tolerance scales with the magnitude of the values; absolute tolerance is especially important when comparing values near zero."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import math\n\nprint(math.isclose(10.0000001, 10.0))\nprint(math.isclose(0.0000001, 0.0, abs_tol=0.000001))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Choose tolerances based on the accuracy required by the application. Do not assume the default tolerance is correct for every scientific, financial, or engineering problem."
+            },
+            {
+              "tag": "h3",
+              "text": "Use Decimal for decimal-oriented calculations such as money"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from decimal import Decimal, ROUND_HALF_UP\n\nprice = Decimal(\"0.10\")\ntax = Decimal(\"0.20\")\nprint(price + tax)             # 0.30\n\namount = Decimal(\"10.125\")\nrounded = amount.quantize(\n    Decimal(\"0.01\"),\n    rounding=ROUND_HALF_UP\n)\nprint(rounded)                 # 10.13"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Construct Decimal from strings, such as Decimal(\"0.10\"). Decimal(0.1) first receives the already approximate float, so it preserves that approximation rather than the exact decimal value you intended. For money, also define the currency scale and rounding rule explicitly; Decimal does not choose your business policy for you."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Important distinction"
+                },
+                {
+                  "tag": "p",
+                  "text": "float is not broken and is still the right tool for many scientific, measurement, graphics, and general numeric tasks. Decimal is useful when decimal-place behavior is part of the requirement, such as prices and tax. For exact whole-number counts, use int."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and interview answer"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Do not compare calculated floats with == unless exact binary equality is specifically what you need."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not use Decimal(float_value) when you intended the original decimal text; use Decimal(\"...\")."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not round every intermediate float operation blindly. Decide where rounding belongs in the calculation."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not assume Decimal automatically solves currency policy: choose scale, rounding mode, and when to round."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview-ready answer"
+                },
+                {
+                  "tag": "p",
+                  "text": "Python float uses finite-precision binary representation. Many decimal fractions, including 0.1, have repeating binary expansions and are stored approximately. This can create tiny differences such as 0.1 + 0.2. Use math.isclose() for approximate comparisons and Decimal created from strings when decimal arithmetic and explicit rounding are required."
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: what does 0.1 + 0.2 == 0.3 return?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "False. The two sides are represented by slightly different binary floating-point values. math.isclose(0.1 + 0.2, 0.3) returns True under its default tolerance."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Teacher deep dive — Iterator exhaustion (why the second pass is empty)"
+            },
+            {
+              "tag": "p",
+              "text": "An iterable is an object from which Python can obtain an iterator. A list is an iterable: it stores its values and can create a fresh iterator whenever you call iter(list). An iterator is a stateful object that supplies values one at a time and remembers where it has reached."
+            },
+            {
+              "tag": "h3",
+              "text": "Iterable, iterator, and next()"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "source = [10, 20, 30]       # iterable\niterator = iter(source)    # iterator\n\nprint(next(iterator))      # 10\nprint(next(iterator))      # 20\nprint(next(iterator))      # 30"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Each next(iterator) request advances the iterator. It does not go back to the beginning after returning a value. When there are no values left, the iterator signals completion by raising StopIteration."
+            },
+            {
+              "tag": "h3",
+              "text": "What list(iterator) does"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "numbers = iter([10, 20, 30])\n\nprint(list(numbers))       # [10, 20, 30]\nprint(list(numbers))       # []"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "list(numbers) repeatedly requests the next item from numbers."
+                },
+                {
+                  "tag": "li",
+                  "text": "It receives 10, then 20, then 30."
+                },
+                {
+                  "tag": "li",
+                  "text": "The next request raises StopIteration, which tells list() that iteration is finished."
+                },
+                {
+                  "tag": "li",
+                  "text": "The iterator remains exhausted. A second list(numbers) has no values to collect, so it produces []."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The for loop handles StopIteration automatically. Conceptually, it keeps requesting the next value and ends normally when the iterator reports that there are no more values."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "numbers = iter([10, 20])\n\nfor value in numbers:\n    print(value)\n\n# The loop stops when the iterator raises StopIteration."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Why the original list can be traversed again"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "source = [10, 20, 30]\n\nfirst = iter(source)\nprint(list(first))         # [10, 20, 30]\n\nsecond = iter(source)     # a NEW iterator\nprint(list(second))        # [10, 20, 30]"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The list was not consumed; its iterator was consumed. Calling iter(source) again creates a new iterator with a fresh position. But calling iter() on an iterator does not reset it: iter(existing_iterator) normally returns that same iterator object."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "source = [10, 20, 30]\niterator = iter(source)\n\nprint(next(iterator))          # 10\nsame_iterator = iter(iterator)\nprint(same_iterator is iterator) # True\nprint(list(iterator))          # [20, 30]"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Generators are iterators too"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def get_numbers():\n    yield 10\n    yield 20\n    yield 30\n\nnumbers = get_numbers()\nprint(list(numbers))       # [10, 20, 30]\nprint(list(numbers))       # []\n\nfresh_numbers = get_numbers()\nprint(list(fresh_numbers)) # [10, 20, 30]"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Calling a generator function creates a generator object. That generator remembers its execution position and produces values when requested. Once it finishes, that particular generator object is exhausted. Calling the generator function again creates a different generator object."
+            },
+            {
+              "tag": "h3",
+              "text": "Why generators are useful"
+            },
+            {
+              "tag": "p",
+              "text": "Generators can stream values instead of building and storing a complete list first. This is useful for large files, database result processing, data pipelines, and other workloads where holding every value in memory would be expensive. The trade-off is that a generator is normally one-pass; if you need another pass, recreate it or deliberately materialize the values."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def read_records():\n    for record_id in range(1, 1_000_001):\n        yield record_id\n\nfor record_id in read_records():\n    process(record_id)"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Memory rule"
+                },
+                {
+                  "tag": "p",
+                  "text": "Keep the original reusable iterable when you need multiple passes. Convert an iterator or generator to a list only when you need to reuse all values and the memory cost is acceptable."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and interview answer"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Expecting a consumed iterator or generator to restart automatically."
+                },
+                {
+                  "tag": "li",
+                  "text": "Thinking iter(existing_iterator) resets it; it normally returns the same iterator."
+                },
+                {
+                  "tag": "li",
+                  "text": "Confusing a list (reusable iterable) with iter(list) (stateful iterator)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Materializing a huge generator into a list without considering memory use."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview-ready answer"
+                },
+                {
+                  "tag": "p",
+                  "text": "An iterator is a stateful, one-pass object. Each next() call advances it. When it has no more values, it raises StopIteration and is exhausted. A list can create a new iterator, but an exhausted iterator does not automatically reset. Generators are iterators and have the same one-pass behavior."
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: what does the second list(numbers) print after the first one consumed the iterator?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It prints []. The first conversion consumed all values. To traverse again, call iter() on the original list or recreate the generator."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "tag": "details",
               "attrs": {
                 "class": "original-reference"
