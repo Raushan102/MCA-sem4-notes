@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–10: Foundations, Synchronization, Pools and Communication",
+  "title": "Python Threading — Topics 01–11: Foundations, Synchronization, Pools, Communication and Shutdown",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -54,6 +54,11 @@
     {
       "id": "sec-10",
       "title": "Thread Communication and Producer-Consumer Patterns",
+      "priority": "red"
+    },
+    {
+      "id": "sec-11",
+      "title": "Daemon Threads, Thread Safety and Graceful Shutdown",
       "priority": "red"
     }
   ],
@@ -175,7 +180,12 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Daemon threads, thread safety and graceful shutdown — next"
+              "text": "Daemon threads, thread safety and graceful shutdown — completed"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread cancellation, timeouts and worker supervision — next"
             }
           ]
         },
@@ -8171,6 +8181,1124 @@
               "tag": "p",
               "attrs": {},
               "text": "Producer: code that creates and enqueues work. Consumer: code that retrieves and processes work. queue.Queue: a synchronized FIFO queue for communication between threads. put(): add an item. get(): remove and return an item. Blocking: waiting until an operation can proceed. queue.Full: cannot add immediately because the queue is full. queue.Empty: cannot retrieve immediately because the queue is empty. maxsize: maximum number of waiting entries; zero means unbounded. Backpressure: slowing producers when consumers cannot keep up. task_done(): mark one retrieved task as accounted for. queue.join(): wait for all queued tasks to be marked done. Sentinel: special item used to request worker shutdown."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-11",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 11 — Daemon Threads, Thread Safety and Graceful Shutdown"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Creating worker threads is not enough for a reliable program. You must also decide whether workers should keep the process alive, how they will know when to stop, and how shared data will remain correct while they run. This lesson explains daemon threads, cooperative cancellation, threading.Event, safe cleanup, and practical shutdown patterns."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Why does a program need a shutdown plan?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine an application that starts three background workers to download files. Later, the user clicks Exit. What should happen to those workers? Should the program wait for downloads to finish? Should it ask workers to stop after their current file? What if a worker is waiting for new work? A shutdown plan answers these questions before they cause stuck programs, lost work, or damaged files."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread does not automatically know that the user wants the application to close. Your program must communicate that decision and give the thread a safe opportunity to finish."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What is a daemon thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A daemon thread is a background thread that does not keep the Python process alive by itself. When only daemon threads remain (and no non-daemon threads are keeping the interpreter running), Python can shut down the process. Daemon threads are therefore suitable only for work that may safely be abandoned when the process exits."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A non-daemon thread is the normal default. The Python process waits for non-daemon threads to finish before it exits. This is important for work that must complete, such as saving data, finishing a transaction, or closing a resource correctly."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\ndef background_task():\n    while True:\n        print(\"Background task is running\")\n        time.sleep(1)\n\nworker = threading.Thread(\n    target=background_task,\n    daemon=True\n)\nworker.start()\n\nprint(\"Main function is finishing\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Here daemon=True marks the worker as a daemon before it starts. The main thread prints its message and finishes. Because the only remaining worker is a daemon, the interpreter is allowed to exit without waiting for that infinite loop to finish. You may see one or more background messages; the exact number depends on scheduling."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Important"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Daemon does not mean faster, lower priority, or a thread that automatically stops when the main function returns. It means the thread will not prevent interpreter shutdown. Do not rely on daemon threads to perform essential cleanup."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. What is a non-daemon thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A non-daemon thread keeps the process alive until it terminates. This is the default when you create a Thread without specifying daemon=True, and it is usually the safer choice for important work."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\ndef save_report():\n    print(\"Saving report...\")\n    time.sleep(2)\n    print(\"Report saved\")\n\nworker = threading.Thread(target=save_report)\nworker.start()\n\nprint(\"Main thread reached the end\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The main thread may print its final message before the worker prints Report saved. However, the Python process waits for the non-daemon worker to finish before exiting. The ordering of the two messages is not guaranteed."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Compare daemon and non-daemon threads"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Property"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Daemon"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Non-daemon"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Keeps process alive?"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No, not by itself"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Yes, until it finishes"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Default?"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Yes, normally"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Good for"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Disposable background activity"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Important work that must finish"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Shutdown behavior"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "May be abandoned at interpreter shutdown"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Interpreter waits for termination"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Set daemon before starting the thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The daemon setting belongs to the Thread object. You can pass daemon=True to the constructor or assign worker.daemon before calling start(). Once a thread has started, attempting to change its daemon property raises RuntimeError."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\ndef work():\n    print(\"Working\")\n\nworker = threading.Thread(target=work)\nworker.daemon = True   # set before start()\nworker.start()\n\nprint(worker.daemon)  # True"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread's daemon property describes its shutdown behavior. It is not a command to stop the thread, and it does not interrupt a blocking operation."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Why should we not forcibly stop a thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python's threading.Thread API does not provide a safe general-purpose method to kill another running thread. Imagine forcibly stopping a thread while it holds a lock, halfway through writing a file, or while it is updating shared data. Other threads may then wait forever, read incomplete data, or observe an inconsistent state."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The recommended design is cooperative cancellation: the controlling thread requests that a worker stop, and the worker checks that request at safe points and exits by itself."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. What is threading.Event?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "threading.Event is a synchronization object that stores a flag. Initially the flag is false. One thread can call set() to turn it on. Other threads can check it with is_set(), or wait() until it becomes true. This makes Event useful for sending a simple signal between threads."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nstop_event = threading.Event()\n\n# Controller thread asks workers to stop:\nstop_event.set()\n\n# Worker checks the request:\nif stop_event.is_set():\n    print(\"Stop requested\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The Event object is shared. The controller and worker must refer to the same Event instance. Creating a separate Event inside each worker would not communicate the controller's signal to those workers."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. A worker that stops cooperatively"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\nstop_event = threading.Event()\n\ndef worker():\n    while not stop_event.is_set():\n        print(\"Worker is doing one unit of work\")\n        time.sleep(0.5)\n\n    print(\"Worker noticed the stop request\")\n\nthread = threading.Thread(target=worker)\nthread.start()\n\ntime.sleep(2)\nprint(\"Controller requests shutdown\")\nstop_event.set()\nthread.join()\nprint(\"Worker has exited\")"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python creates one Event object whose flag is initially false."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker starts and checks stop_event.is_set(). The result is false, so it enters the loop."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker performs one unit of work and sleeps briefly. The sleep represents time spent between units of work."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The controller waits for about two seconds, then calls set(). The Event flag becomes true."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When the worker checks the flag again, it sees true and leaves the loop."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker function returns, so the thread terminates."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "thread.join() makes the controller wait until that termination has happened."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The worker may finish its current sleep before noticing the request. The shutdown is cooperative, not instantaneous. The exact number of work messages can vary."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Use Event.wait() instead of sleep() when appropriate"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A worker that calls time.sleep(5) cannot respond to the Event until the sleep finishes. Event.wait(timeout) is often better for periodic background work: it waits for the timeout, but returns early if another thread sets the Event."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\ndef worker(stop_event):\n    while not stop_event.is_set():\n        print(\"Checking for updates\")\n        # Wait up to five seconds, but wake early on shutdown.\n        if stop_event.wait(timeout=5):\n            break\n\n    print(\"Worker stopped\")\n\nstop_event = threading.Event()\nthread = threading.Thread(target=worker, args=(stop_event,))\nthread.start()\n\n# Later, when the application is closing:\nstop_event.set()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "If no shutdown request arrives, wait(timeout=5) returns false after the timeout and the loop can perform another check. If the controller calls set(), wait() wakes and returns true, allowing the worker to exit sooner."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. A timeout does not kill a thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "thread.join(timeout=2) waits for at most about two seconds. If the worker is still running after that period, join() returns anyway; the worker is not terminated. Check is_alive() to find out whether it is still running."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "thread.join(timeout=2)\n\nif thread.is_alive():\n    print(\"Worker has not stopped yet\")\nelse:\n    print(\"Worker has finished\")"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Remember"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A timeout limits how long the calling thread waits. It is not a force-stop mechanism. If a worker ignores the stop request or is stuck in an operation that never returns, join(timeout=...) cannot safely kill it."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. A practical graceful-shutdown pattern"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A graceful shutdown usually follows a deliberate order: stop accepting new work, tell workers to finish or stop at a safe point, wait for them, and then release application resources. The exact order depends on whether your program must finish every queued task or may cancel pending tasks."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport queue\nimport time\n\njobs = queue.Queue()\nSTOP = object()\n\ndef worker():\n    while True:\n        job = jobs.get()\n        try:\n            if job is STOP:\n                print(\"Worker received shutdown signal\")\n                return\n\n            print(\"Processing\", job)\n            time.sleep(0.5)\n        finally:\n            jobs.task_done()\n\nworkers = [threading.Thread(target=worker) for _ in range(2)]\nfor thread in workers:\n    thread.start()\n\n# Application accepts and queues work.\nfor job in (\"A\", \"B\", \"C\", \"D\"):\n    jobs.put(job)\n\n# Shutdown begins: no more ordinary jobs will be submitted.\n# Put one sentinel per worker, after all real jobs.\nfor _ in workers:\n    jobs.put(STOP)\n\n# Wait for all jobs and sentinels to be accounted for.\njobs.join()\n\n# Wait for worker functions to return.\nfor thread in workers:\n    thread.join()\n\nprint(\"Shutdown complete\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This example uses queue sentinels rather than Event because each worker is waiting for an item from the queue. The sentinel wakes a waiting consumer and tells it to exit. There are two workers, so two sentinels are inserted. The finally block pairs every successful get() with exactly one task_done(), including when the item is a sentinel."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Start the consumer threads so they can wait for jobs."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Submit all ordinary work items to the queue."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Stop submitting ordinary work. In a real application, this means the producer side has been stopped or joined."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Insert one sentinel for each consumer. Each sentinel is an instruction to one worker to exit."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Call jobs.join() to wait until every real job and sentinel has been marked done."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Call thread.join() for each worker to wait for the worker functions to terminate."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After workers have exited, close other application resources and finish shutdown."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Event versus sentinel: which should you use?"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Question"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "threading.Event"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Queue sentinel"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Signal means"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "A shared stop flag has been set"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "This queue item tells a consumer to exit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Wakes a worker blocked in queue.get()?"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No, not by itself"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Yes, when the sentinel is retrieved"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Useful for"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Periodic tasks and loops that check a stop request"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Producer-consumer worker queues"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Multiple workers"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "One Event can be shared by many workers"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Usually send one sentinel per consumer in this simple pattern"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "You can combine both tools, but do so only with a clear protocol. For example, Event can tell producers to stop creating work, while sentinels can tell consumers waiting on a queue that no more work is coming."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. What does thread-safe mean?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "An operation or object is thread-safe when it can be used concurrently according to its documented guarantees without corrupting its own internal state. For application code, thread safety also means your program preserves its correctness when multiple threads access shared data."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A queue's put() and get() operations are synchronized. That does not make every object placed inside the queue safe for simultaneous modification. A list, dictionary, or custom object shared by several threads may still need a lock or a clear ownership rule."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Practical ways to make shared data safer"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Prefer passing messages through queue.Queue instead of letting many threads edit the same collection."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use one shared threading.Lock around a critical section when several threads must update the same state."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Keep the locked section short. Avoid holding a lock during slow network or disk operations unless the design requires it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Give one worker ownership of a mutable object when possible, and send it messages instead of letting every thread modify it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use immutable values or copies when workers only need to read data."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Document which lock protects which data and acquire multiple locks in a consistent order."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Handle exceptions and cleanup in finally blocks so locks and task accounting are not accidentally left incomplete."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. A thread-safe counter example"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nclass SafeCounter:\n    def __init__(self):\n        self._value = 0\n        self._lock = threading.Lock()\n\n    def increment(self):\n        with self._lock:\n            self._value += 1\n\n    def value(self):\n        with self._lock:\n            return self._value\n\ncounter = SafeCounter()\n\ndef add_many_times():\n    for _ in range(1000):\n        counter.increment()\n\nthreads = [threading.Thread(target=add_many_times) for _ in range(5)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\n\nprint(counter.value())  # 5000"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "All five workers share the same SafeCounter instance and therefore the same lock. Every increment acquires that lock before changing the value. The value() method also acquires the lock while reading. After all five threads finish, the expected result is 5000."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Common shutdown and thread-safety mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using daemon=True for work that must save data or complete reliably."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming daemon threads are automatically stopped as soon as the main function returns; interpreter shutdown behavior is what matters."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trying to change a thread's daemon property after start()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Expecting join(timeout=...) to terminate a worker."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming Python provides a safe Thread.kill() method for arbitrary running threads."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Setting an Event but never checking it in the worker loop."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using time.sleep() for a long period and expecting immediate reaction to a stop request."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Setting an Event while a worker is blocked forever in queue.get() and assuming that Event wakes the queue operation."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Sending too few sentinels for the number of queue consumers."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling queue.join() without matching every successful get() with exactly one task_done()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Exiting a worker after receiving a sentinel without accounting for that sentinel when queue task tracking is in use."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming a thread-safe queue makes the mutable objects inside it safe for concurrent mutation."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Interview questions and detailed answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is a daemon thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A daemon thread is a background thread that does not keep the Python interpreter alive by itself. It may be abandoned when interpreter shutdown occurs, so it should not be used for essential cleanup or work that must finish."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. What is the difference between daemon and non-daemon threads?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The interpreter waits for non-daemon threads to finish before exiting. Daemon threads do not independently prevent interpreter shutdown. Threads are non-daemon by default unless configured otherwise."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. Can we change daemon after start()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. Set the daemon property in the Thread constructor or assign it before start(). Attempting to change it after the thread has started raises RuntimeError."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. Why does Python not provide a general safe thread-kill operation?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread might be holding a lock, updating shared state, or writing a resource. Forcibly interrupting it at an arbitrary point could leave the program inconsistent. Cooperative cancellation lets the worker exit at a safe point."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. What is threading.Event?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Event is a synchronization primitive containing a flag. One thread can call set() to signal; another can check is_set() or wait() for the signal. It is commonly used for cooperative shutdown."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. What is cooperative cancellation?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It is a shutdown design where a controller requests cancellation and the worker periodically checks that request, finishes or cleans up safely, and then returns."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. Does join(timeout=...) stop a thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. It only limits how long the calling thread waits. If the worker is still running, it continues. Use is_alive() to check its state after the timed wait."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q8. Why is Event.wait(timeout) useful compared with time.sleep(timeout)?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Event.wait() can return early when another thread calls set(). A sleeping thread normally waits until its sleep interval expires, so Event.wait() can make periodic workers respond to shutdown more quickly."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q9. Why does setting an Event not wake a thread blocked in Queue.get()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The Event and queue are separate synchronization objects. A worker blocked in get() is waiting for a queue item, not for the Event. Use a sentinel or another explicit wake-up protocol to release it."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q10. What does thread-safe mean?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It means an object's documented operations can be used concurrently without corrupting that object's internal state. It does not automatically protect other shared mutable objects that application code accesses."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q11. When should we use a daemon thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Use one only for disposable background work that can safely be abandoned during interpreter shutdown. For important work, use non-daemon threads and explicitly coordinate their completion."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If the main thread finishes while one non-daemon worker is still running, what happens to the Python process?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Does daemon=True mean that a thread runs at a lower CPU priority?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why must daemon be configured before start()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is forcibly stopping a thread dangerous?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does Event.set() do, and how can a worker observe it?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the difference between Event.wait(timeout) and time.sleep(timeout) for a stoppable worker?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If join(timeout=1) returns, how can you check whether the worker actually stopped?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why does setting an Event not automatically wake a consumer blocked in queue.get()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should a queue-based shutdown send one sentinel per consumer in the simple pattern?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Does queue.Queue make a dictionary safe if two threads mutate that dictionary after retrieving it?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Daemon thread: a thread that does not keep the interpreter alive by itself. Non-daemon thread: a thread the interpreter waits for before exiting. Cooperative cancellation: requesting a worker to stop at a safe point. threading.Event: a shared signal flag with set(), is_set(), clear(), and wait(). set(): turn the Event flag on. is_set(): check the flag. wait(): block until the flag is set or a timeout expires. join(timeout): wait for a limited time; it does not kill the thread. Graceful shutdown: stop accepting work, coordinate worker exit, wait for completion, and release resources. Thread-safe: safe concurrent use within the object's documented guarantees."
             }
           ]
         }
