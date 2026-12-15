@@ -934,62 +934,22 @@
               "attrs": {
                 "class": "topic-title"
               },
-              "text": "Topic 02 — Module vs Script — What Actually Happens on import"
+              "text": "Topic 02 — Module vs Script"
             },
             {
               "tag": "p",
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A Python file can be run directly or imported by another file. The same file can behave differently in those two situations. This lesson explains what Python actually does when it sees import: it finds the module, creates or reuses a module object, executes its top-level code when it is first loaded, and binds a name in the importing file."
+              "text": "The same Python file can be used in two different ways: you can run it directly as a script, or another Python file can import it as a module. Let's see what Python does in each case."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "1. First understand the problem"
+              "text": "1. Running a file as a script"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "If you import a file and it immediately prints messages, opens a database connection, or starts a server, you need to know why. Import is not simply copying text from one file into another. Python executes the imported module's top-level statements as part of loading it. Understanding this prevents surprising side effects."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "2. Build a simple mental picture"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Imagine borrowing a machine from a workshop. The first time, someone locates it, sets it up, and makes it ready. Later, another worker can use the already-prepared machine. Importing a module is similar: Python locates and loads it, then later imports normally reuse the loaded module object."
-            },
-            {
-              "tag": "figure",
-              "attrs": {
-                "class": "ill"
-              },
-              "children": [
-                "\n    ",
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "ill-svg"
-                  },
-                  "children": [
-                    "\n      ",
-                    {
-                      "svg": "<svg class=\"art\" viewBox=\"0 0 680 250\">\n        <rect class=\"sh\" x=\"19\" y=\"89\" width=\"112\" height=\"58\" rx=\"7\"></rect>\n        <rect class=\"il-gold-box\" x=\"16\" y=\"86\" width=\"112\" height=\"58\" rx=\"7\"></rect>\n        <text class=\"lb\" x=\"72\" y=\"111\" text-anchor=\"middle\">app.py</text>\n        <text class=\"lb-a\" x=\"72\" y=\"128\" text-anchor=\"middle\">import user</text>\n\n        <path class=\"ac flow\" d=\"M 128 115 L 182 115\"></path>\n        <path class=\"pkt\" d=\"M 128 115 L 182 115\"></path>\n        <polygon class=\"acf\" points=\"180,110 190,115 180,120\"></polygon>\n\n        <rect class=\"sh\" x=\"193\" y=\"75\" width=\"146\" height=\"86\" rx=\"7\"></rect>\n        <rect class=\"il-blue-box\" x=\"190\" y=\"72\" width=\"146\" height=\"86\" rx=\"7\"></rect>\n        <text class=\"lb\" x=\"263\" y=\"94\" text-anchor=\"middle\">1. sys.modules</text>\n        <rect class=\"o\" x=\"204\" y=\"104\" width=\"118\" height=\"40\" rx=\"5\"></rect>\n        <text class=\"lb-m\" x=\"263\" y=\"121\" text-anchor=\"middle\">\"user\" in cache?</text>\n        <text class=\"lb-g\" x=\"263\" y=\"136\" text-anchor=\"middle\">dict lookup O(1)</text>\n\n        <path class=\"ac flow\" d=\"M 263 72 L 263 30 L 72 30 L 72 84\"></path>\n        <path class=\"pkt-green\" d=\"M 263 72 L 263 30 L 72 30 L 72 84\"></path>\n        <polygon class=\"il-green\" points=\"67,78 72,86 77,78\"></polygon>\n        <text class=\"lb-g\" x=\"168\" y=\"22\" text-anchor=\"middle\">CACHE HIT → return existing &lt;module 'user'&gt; instantly</text>\n\n        <path class=\"ac flow\" d=\"M 336 115 L 392 115\"></path>\n        <path class=\"pkt\" d=\"M 336 115 L 392 115\"></path>\n        <polygon class=\"acf\" points=\"390,110 400,115 390,120\"></polygon>\n        <text class=\"lb-r\" x=\"364\" y=\"104\" text-anchor=\"middle\">MISS</text>\n\n        <rect class=\"sh\" x=\"403\" y=\"31\" width=\"256\" height=\"72\" rx=\"7\"></rect>\n        <rect class=\"o\" x=\"400\" y=\"28\" width=\"256\" height=\"72\" rx=\"7\"></rect>\n        <text class=\"lb\" x=\"414\" y=\"50\">2. Locate &amp; Compile Bytecode</text>\n        <text class=\"lb-m\" x=\"414\" y=\"68\">Find user.py via sys.path</text>\n        <text class=\"lb-a\" x=\"414\" y=\"84\">→ __pycache__/user.cpython-312.pyc</text>\n\n        <path class=\"ac flow\" d=\"M 528 100 L 528 134\"></path>\n        <polygon class=\"acf\" points=\"523,132 528,140 533,132\"></polygon>\n\n        <rect class=\"sh\" x=\"403\" y=\"143\" width=\"256\" height=\"86\" rx=\"7\"></rect>\n        <rect class=\"il-green-box\" x=\"400\" y=\"140\" width=\"256\" height=\"86\" rx=\"7\"></rect>\n        <text class=\"lb\" x=\"414\" y=\"162\">3. Register &amp; Execute Once</text>\n        <text class=\"lb-m\" x=\"414\" y=\"180\">sys.modules[\"user\"] = mod_obj</text>\n        <text class=\"lb-m\" x=\"414\" y=\"196\">Run top-level statements → populate</text>\n        <text class=\"lb-g\" x=\"414\" y=\"212\">mod_obj.__dict__[\"create_user\"]</text>\n\n        <path class=\"ac flow\" d=\"M 400 184 L 263 184 L 263 158\"></path>\n        <circle class=\"acf pulse\" cx=\"400\" cy=\"184\" r=\"4\"></circle>\n      </svg>"
-                    },
-                    "\n    "
-                  ]
-                },
-                "\n  "
-              ]
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "3. See the concept in a real example"
+              "text": "Create a file named calculator.py. It contains a function and a print statement:"
             },
             {
               "tag": "pre",
@@ -999,14 +959,13 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# File: greeting.py\nprint(\"greeting.py is being loaded\")\n\ndef hello(name):\n    return f\"Hello, {name}\"\n\n# File: app.py\nimport greeting\nprint(\"app.py is running\")\nprint(greeting.hello(\"Asha\"))"
+                  "text": "# calculator.py\n\ndef add(a, b):\n    return a + b\n\nprint(add(10, 20))"
                 }
               ]
             },
             {
-              "tag": "h3",
-              "attrs": {},
-              "text": "4. Expected output and what it tells us"
+              "tag": "p",
+              "text": "Run the file directly from the terminal:"
             },
             {
               "tag": "pre",
@@ -1016,88 +975,109 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "greeting.py is being loaded\napp.py is running\nHello, Asha"
+                  "text": "python calculator.py"
                 }
               ]
             },
             {
-              "tag": "h3",
-              "attrs": {},
-              "text": "5. Walk through the execution step by step"
+              "tag": "p",
+              "text": "Output:"
             },
             {
-              "tag": "ol",
+              "tag": "pre",
               "attrs": {
-                "class": "step-list"
+                "class": "teach-code"
               },
               "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Python starts executing app.py from top to bottom."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It reaches import greeting and looks for a module with that import name using its import system."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "If greeting has not been loaded in this interpreter, Python creates a module object and executes greeting.py's top-level statements. That is why the loading message appears."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The def hello statement creates a function and binds it to the name hello inside the greeting module. The function body does not run just because it was defined."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "After loading, the name greeting in app.py refers to the module object. The expression greeting.hello looks up the function stored on that object."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Calling greeting.hello(\"Asha\") executes the function and prints its returned string."
+                  "tag": "code",
+                  "text": "30"
                 }
               ]
             },
             {
-              "tag": "h3",
-              "attrs": {},
-              "text": "6. Common mistakes and misunderstandings"
+              "tag": "p",
+              "text": "Python opens calculator.py, creates the add() function, reaches the print() statement, calls add(10, 20), and displays 30. Because you ran this file directly, it is being used as a script."
             },
             {
-              "tag": "ul",
-              "attrs": {},
+              "tag": "h3",
+              "text": "2. Using the same file as a module"
+            },
+            {
+              "tag": "p",
+              "text": "Now create another file named main.py in the same folder:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
               "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Defining a function does not execute its body. A top-level print statement does execute when the module is loaded."
-                },
+                  "tag": "code",
+                  "text": "# main.py\n\nimport calculator\n\nprint(\"Main file is running\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Run main.py:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Importing a module does not normally execute its top-level code again on every later import in the same interpreter; Python uses sys.modules."
-                },
+                  "tag": "code",
+                  "text": "python main.py"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Avoid expensive or risky startup actions at module top level. Put actions such as starting a server or opening a connection inside an explicit function or entry point."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Do not describe import as copying the source code into the importing file. The importing file gets references to names or to a module object."
+                  "tag": "code",
+                  "text": "30\nMain file is running"
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "7. Explain it in an interview"
+              "text": "3. Why did 30 appear?"
+            },
+            {
+              "tag": "p",
+              "text": "Look carefully: main.py never calls add(). It only says import calculator. But when Python imports calculator for the first time, it loads calculator.py and executes its top-level statements (the statements that are not inside a function or class)."
+            },
+            {
+              "tag": "p",
+              "text": "So Python executes this line from calculator.py during the import:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "print(add(10, 20))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "That is why 30 appears before 'Main file is running'. After the import has finished, Python continues running the next line in main.py."
             },
             {
               "tag": "div",
@@ -1107,72 +1087,53 @@
               "children": [
                 {
                   "tag": "strong",
-                  "attrs": {},
-                  "text": "Interview-ready answer"
+                  "text": "Remember"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "When Python encounters an import, it resolves the module name, checks the module cache, loads and executes the module if needed, and binds the requested module or names in the importing namespace. Top-level statements run during the module's initial loading."
+                  "text": "Importing a module does not simply copy its functions into another file. When a module is first imported, Python executes its top-level code. Function and class bodies are created at that time, but the code inside a function runs only when that function is called."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "8. Check whether you understood"
+              "text": "4. Check your understanding"
             },
             {
-              "tag": "details",
+              "tag": "p",
+              "text": "Suppose message.py contains:"
+            },
+            {
+              "tag": "pre",
               "attrs": {
-                "class": "predict"
+                "class": "teach-code"
               },
               "children": [
                 {
-                  "tag": "summary",
-                  "attrs": {},
-                  "text": "If greeting.py contains print(\"loaded\") at its top level and app.py imports greeting twice, will that print normally happen twice in one interpreter? Why?"
-                },
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "predict-body"
-                  },
-                  "children": [
-                    {
-                      "tag": "p",
-                      "attrs": {},
-                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
-                    }
-                  ]
+                  "tag": "code",
+                  "text": "# message.py\nprint(\"Hello from message.py\")\n\ndef greet():\n    print(\"Welcome!\")"
                 }
               ]
             },
             {
-              "tag": "details",
+              "tag": "p",
+              "text": "And main.py contains:"
+            },
+            {
+              "tag": "pre",
               "attrs": {
-                "class": "predict"
+                "class": "teach-code"
               },
               "children": [
                 {
-                  "tag": "summary",
-                  "attrs": {},
-                  "text": "Does import copy all the module's code into app.py?"
-                },
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "predict-body"
-                  },
-                  "children": [
-                    {
-                      "tag": "p",
-                      "attrs": {},
-                      "text": "No. Python loads a module object and binds a name to it. With import greeting, you access its contents through greeting.name."
-                    }
-                  ]
+                  "tag": "code",
+                  "text": "# main.py\nimport message\n\nprint(\"Hello from main.py\")"
                 }
               ]
+            },
+            {
+              "tag": "p",
+              "text": "What will appear in the terminal when you run python main.py? Predict the exact order before opening the answer."
             },
             {
               "tag": "details",
@@ -1182,8 +1143,7 @@
               "children": [
                 {
                   "tag": "summary",
-                  "attrs": {},
-                  "text": "What is top-level code?"
+                  "text": "Show the answer and explanation"
                 },
                 {
                   "tag": "div",
@@ -1192,9 +1152,20 @@
                   },
                   "children": [
                     {
+                      "tag": "pre",
+                      "attrs": {
+                        "class": "teach-code"
+                      },
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "Hello from message.py\nHello from main.py"
+                        }
+                      ]
+                    },
+                    {
                       "tag": "p",
-                      "attrs": {},
-                      "text": "Statements in a module that are not inside a function, class, or another deferred block. They execute as the module is loaded."
+                      "text": "First, Python imports message, so it executes the top-level print statement in message.py. It creates the greet() function but does not run its body because greet() was never called. Then Python returns to main.py and runs its print statement."
                     }
                   ]
                 }
@@ -1202,27 +1173,17 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "9. What to remember"
+              "text": "Interview answer"
             },
             {
-              "tag": "ul",
-              "attrs": {},
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
               "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "A Python file can be run directly or imported by another file. The same file can behave differently in those two situations. This lesson explains what Python actually does when it sees import: it finds the module, creates or reuses a module object, executes its top-level code when it is first loaded, and binds a name in the importing file."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Understand the reason behind the feature before memorising its syntax."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Trace the example in execution order and predict the output before running it."
+                  "tag": "p",
+                  "text": "A Python file is used as a script when we run it directly. It is used as a module when another Python file imports it. When a module is imported for the first time, Python executes its top-level statements, which is why print statements outside functions can run during import."
                 }
               ]
             },
