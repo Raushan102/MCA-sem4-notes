@@ -4333,6 +4333,154 @@
               ]
             },
             {
+              "tag": "h3",
+              "text": "5.4A What does suppress actually mean?"
+            },
+            {
+              "tag": "p",
+              "text": "Suppress means to stop an exception from continuing out of the with block. The exception did happen; Python does not pretend the failing line succeeded. Instead, __exit__ tells Python that this particular exception has been dealt with, so execution can continue after the with statement."
+            },
+            {
+              "tag": "p",
+              "text": "If __exit__ returns True or another truthy value, Python suppresses the active exception. If it returns False, None, or another falsy value, Python allows the exception to propagate. The cleanup still happens either way."
+            },
+            {
+              "tag": "h3",
+              "text": "Trace it line by line"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "class Quiet:\n    def __enter__(self):\n        print(\"Entering context\")\n        return self\n\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"Cleanup performed\")\n        print(\"Exception type:\", exc_type.__name__ if exc_type else None)\n        if exc_type is ValueError:\n            print(\"ValueError suppressed\")\n            return True\n        return False\n\nwith Quiet():\n    print(\"Inside with block\")\n    raise ValueError(\"Something went wrong\")\n\nprint(\"Program continues\")"
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Entering context\nInside with block\nCleanup performed\nException type: ValueError\nValueError suppressed\nProgram continues"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Python calls __enter__() before the block starts."
+                },
+                {
+                  "tag": "li",
+                  "text": "The block prints its message, then raise ValueError(...) raises the exception."
+                },
+                {
+                  "tag": "li",
+                  "text": "Python stops the remaining statements in the block and calls __exit__(). It passes ValueError as exc_type, the exception object as exc_value, and the traceback as the third argument."
+                },
+                {
+                  "tag": "li",
+                  "text": "__exit__() performs cleanup and checks the exception type."
+                },
+                {
+                  "tag": "li",
+                  "text": "It returns True. Python interprets this as: do not propagate this exception."
+                },
+                {
+                  "tag": "li",
+                  "text": "Execution resumes at the first statement after the with block, so Program continues is printed."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "What if __exit__ returns False?"
+            },
+            {
+              "tag": "p",
+              "text": "If __exit__() returns False (or returns nothing, which means None), cleanup still happens, but the original ValueError is not swallowed. It continues outward to an enclosing try/except or becomes an unhandled exception."
+            },
+            {
+              "tag": "h3",
+              "text": "Cleanup is not the same as suppression"
+            },
+            {
+              "tag": "p",
+              "text": "Most context managers clean up but do not suppress errors. A file context manager closes the file when the block ends, even if reading or processing raises an exception. It normally returns a falsy value so the original error remains visible. Cleanup asks: have resources been released? Suppression asks: should this exception continue to the caller? They are separate decisions."
+            },
+            {
+              "tag": "h3",
+              "text": "Built-in example: contextlib.suppress"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from contextlib import suppress\n\nwith suppress(FileNotFoundError):\n    open(\"missing.txt\", encoding=\"utf-8\")\n\nprint(\"Program continues\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "contextlib.suppress(FileNotFoundError) is a ready-made context manager. It ignores only the listed exception type and its subclasses. Other exception types still propagate. Use it only when the missing file is genuinely acceptable; otherwise, ignoring the error can hide a real bug."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview-ready answer"
+                },
+                {
+                  "tag": "p",
+                  "text": "__exit__() is called when control leaves a with block, including when an exception occurs. It receives the exception type, exception instance, and traceback. It performs cleanup. If it returns a truthy value, Python suppresses the active exception; if it returns a falsy value or None, the exception propagates. Cleanup does not automatically mean suppression."
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "If a file context manager closes the file and returns False, has it handled the exception?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It has handled the cleanup responsibility, but it has not suppressed the exception. The exception still propagates so the calling code can respond to the failure."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "tag": "details",
               "attrs": {
                 "class": "original-reference"
