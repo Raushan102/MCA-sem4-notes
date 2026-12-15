@@ -18,6 +18,6 @@ module.exports = [
   ['exceptions','Exceptions — All 33 Built-in Errors','exceptions.json'],
   ['modules-packages','Modules & Packages','modules-packages.json'],
   ['files-paths-env-serialization','Files, Paths, Environment Variables & Serialization','files-paths-env-serialization.json'],
-  ['asyncio','Asynchronous Programming with asyncio','asyncio.json'],
+  ['asyncio','Asynchronous Programming with asyncio','asyncio.json'],\n  ['threading','Python Threading — From Beginner to Advanced','threading.json'],
   ['uv','Environments & Dependencies with uv','uv.json']],
   extras:[['handwritten-notes','Exceptions — Handwritten Notes (PDF)','handwritten-notes.json']]}];
