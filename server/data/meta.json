@@ -1358,8 +1358,82 @@
     ]
    },
    {
-    "key": "uv",
+    "key": "threading",
     "n": 6,
+    "title": "Python Threading — From Beginner to Advanced",
+    "file": "threading.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Why Threading Exists — Sequential Execution and Waiting",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "What Is a Process?",
+      "priority": "red"
+     },
+     {
+      "id": "sec-3",
+      "title": "What Is a Thread?",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Creating and Managing Threads with threading.Thread",
+      "priority": "red"
+     },
+     {
+      "id": "sec-5",
+      "title": "Thread Lifecycle and Scheduling",
+      "priority": "red"
+     },
+     {
+      "id": "sec-6",
+      "title": "Concurrency, Parallelism and the Global Interpreter Lock (GIL)",
+      "priority": "red"
+     },
+     {
+      "id": "sec-7",
+      "title": "Race Conditions and Shared Data",
+      "priority": "red"
+     },
+     {
+      "id": "sec-8",
+      "title": "Deadlocks and Synchronization Patterns",
+      "priority": "red"
+     },
+     {
+      "id": "sec-9",
+      "title": "Thread Pools and Executor Patterns",
+      "priority": "red"
+     },
+     {
+      "id": "sec-10",
+      "title": "Thread Communication and Producer-Consumer Patterns",
+      "priority": "red"
+     },
+     {
+      "id": "sec-11",
+      "title": "Daemon Threads, Thread Safety and Graceful Shutdown",
+      "priority": "red"
+     },
+     {
+      "id": "sec-12",
+      "title": "Thread Cancellation, Timeouts and Worker Supervision",
+      "priority": "red"
+     },
+     {
+      "id": "sec-13",
+      "title": "Thread Performance, Monitoring and Debugging",
+      "priority": "red"
+     }
+    ]
+   },
+   {
+    "key": "uv",
+    "n": 7,
     "title": "Environments & Dependencies with uv",
     "file": "uv.json",
     "missing": false,

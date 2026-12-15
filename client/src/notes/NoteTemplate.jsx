@@ -73,20 +73,39 @@ function Img({ node }) {
   return <img ref={ref} {...toProps(node.attrs)} onError={node.fallback ? () => setFailed(true) : undefined} />;
 }
 
-function Element({ node }) {
+const PY_TOK = /(#[^\n]*)|((?:[frbuFRBU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|match|case)\b|\b(int|float|str|bool|list|dict|set|tuple|bytes|object|type|len|range|print|open|enumerate|zip|map|filter|sorted|sum|min|max|abs|any|all|isinstance|issubclass|id|next|iter|super|property|classmethod|staticmethod|uv|pip|python|BaseException|KeyboardInterrupt|SystemExit|GeneratorExit|StopIteration|Path|TaskGroup|Semaphore|Lock|Queue|BaseSettings|BaseModel|[A-Z][A-Za-z0-9_]*(?:Error|Exception))\b|\b([a-z_][A-Za-z0-9_]*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+
+function highlightCode(text) {
+  const out = [];
+  let last = 0, i = 0;
+  PY_TOK.lastIndex = 0;
+  for (const m of text.matchAll(PY_TOK)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] || m[6] ? 'f' : m[4] ? 'k' : m[5] ? 't' : 'n';
+    out.push(<span key={i++} className={cls}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function Element({ node, inPre = false }) {
   const ref = useLeadingComment(node.comment);
   const props = { ...toProps(node.attrs), ref };
   // a script or a stylesheet is text; React inserts it without running it, as innerHTML does
   if (node.tag === 'script' || node.tag === 'style') return createElement(node.tag, { ...props, dangerouslySetInnerHTML: { __html: node.text || '' } });
-  const children = node.text !== undefined ? node.text : node.children ? node.children.map((child, i) => <Node key={i} node={child} />) : undefined;
+  const isPre = inPre || node.tag === 'pre';
+  const children = node.text !== undefined
+    ? (isPre && node.tag === 'code' ? highlightCode(node.text) : node.text)
+    : node.children ? node.children.map((child, i) => <Node key={i} node={child} inPre={isPre} />) : undefined;
   return createElement(node.tag, props, children);
 }
 
-function Node({ node }) {
+function Node({ node, inPre = false }) {
   if (typeof node === 'string') return node;
   if (node.svg !== undefined) return <Svg node={node} />;
   if (node.tag === 'img') return <Img node={node} />;
-  return <Element node={node} />;
+  return <Element node={node} inPre={inPre} />;
 }
 
 export default function NoteTemplate({ note }) {
