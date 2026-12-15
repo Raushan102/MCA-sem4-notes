@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–09: Foundations, Synchronization and Thread Pools",
+  "title": "Python Threading — Topics 01–10: Foundations, Synchronization, Pools and Communication",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -49,6 +49,11 @@
     {
       "id": "sec-9",
       "title": "Thread Pools and Executor Patterns",
+      "priority": "red"
+    },
+    {
+      "id": "sec-10",
+      "title": "Thread Communication and Producer-Consumer Patterns",
       "priority": "red"
     }
   ],
@@ -160,17 +165,17 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Thread pools and executor patterns — this topic"
-            },
-            {
-              "tag": "li",
-              "attrs": {},
               "text": "Thread pools and executor patterns — completed"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "Thread communication and producer-consumer patterns — next"
+              "text": "Thread communication and producer-consumer patterns — completed"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Daemon threads, thread safety and graceful shutdown — next"
             }
           ]
         },
@@ -7493,6 +7498,679 @@
               "tag": "p",
               "attrs": {},
               "text": "Thread pool: a reusable group of worker threads. Executor: an object that schedules and manages tasks. ThreadPoolExecutor: the thread-based executor in concurrent.futures. max_workers: maximum worker thread count. submit(): schedule one function call and receive a Future. Future: handle for a task's eventual result or exception. map(): apply one function to iterable inputs and yield results in input order. as_completed(): iterate over futures in completion order. shutdown(): stop accepting new work and manage executor termination."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-10",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 10 — Thread Communication and Producer-Consumer Patterns"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A thread can perform work on its own, but real programs often need threads to exchange tasks or results. A common design is to let producer threads place work into a shared queue and consumer threads take that work out and process it. Python's queue.Queue provides synchronized operations so you do not have to build the queue's locking logic yourself."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Begin with a real-world problem"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine an online store receiving orders. One part of the program receives new orders. Another part checks stock, prepares invoices, and sends confirmation emails. The part receiving orders should not have to wait until every order is fully processed before accepting the next one. It can place each order into a waiting line, and worker threads can take orders from that line."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The waiting line separates two jobs: creating work and performing work. This is the producer-consumer pattern."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What are producers and consumers?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A producer is code (often a thread) that creates work items and puts them into a queue. A consumer is code (often a worker thread) that takes items out of the queue and processes them. The queue is the shared meeting point between them."
+            },
+            {
+              "svg": "<svg class=\"ill-svg\" viewBox=\"0 0 720 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"12\" width=\"696\" height=\"276\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"34\" y=\"92\" width=\"150\" height=\"112\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#3b82f6\"/><text x=\"109\" y=\"125\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e3a8a\">Producer</text><text x=\"109\" y=\"151\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e3a8a\">creates tasks</text><text x=\"109\" y=\"173\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e3a8a\">put(item)</text><path d=\"M185 148 H260\" stroke=\"#475569\" stroke-width=\"3\"/><path d=\"M250 140 L262 148 L250 156\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\"/><rect x=\"265\" y=\"75\" width=\"190\" height=\"146\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"360\" y=\"108\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#92400e\">queue.Queue</text><rect x=\"288\" y=\"124\" width=\"144\" height=\"24\" rx=\"5\" fill=\"#fff\" stroke=\"#d97706\"/><rect x=\"288\" y=\"157\" width=\"144\" height=\"24\" rx=\"5\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"360\" y=\"141\" text-anchor=\"middle\" font-size=\"12\" fill=\"#78350f\">task A</text><text x=\"360\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" fill=\"#78350f\">task B</text><path d=\"M456 148 H530\" stroke=\"#475569\" stroke-width=\"3\"/><path d=\"M520 140 L532 148 L520 156\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\"/><rect x=\"535\" y=\"92\" width=\"150\" height=\"112\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"610\" y=\"125\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#166534\">Consumers</text><text x=\"610\" y=\"151\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">take tasks</text><text x=\"610\" y=\"173\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">get() + process</text><text x=\"360\" y=\"255\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">The queue safely coordinates access between producers and consumers</text></svg>"
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. What is queue.Queue?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "queue.Queue is a class from Python's built-in queue module. It gives threads a shared first-in, first-out (FIFO) queue. FIFO means the item placed earliest is normally the item removed earliest. Its put() and get() operations are designed for safe use by multiple threads at the same time."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\n\nwork_queue = queue.Queue()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The import statement loads Python's queue module. queue.Queue() creates one queue object. Every producer and consumer must use the same object if they are meant to exchange items through that queue."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Important distinction"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Queue protects its own internal operations. It does not automatically protect a mutable object after a consumer has removed that object. If two workers later modify the same dictionary or object, you may still need a lock or another ownership rule."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Add work with put()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "put(item) inserts an item into the queue. By default, it waits if the queue is full. This waiting is called blocking: the producer pauses until space becomes available."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\n\nwork_queue = queue.Queue()\nwork_queue.put(\"file-A.pdf\")\nwork_queue.put(\"file-B.pdf\")\n\nprint(work_queue.qsize())  # 2"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The first put adds file-A.pdf. The second put adds file-B.pdf. qsize() reports an approximate current size; in a multithreaded program, another thread may change the queue immediately after the size is checked."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Remove work with get()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "get() removes and returns the next available item. By default, if the queue is empty, the consumer waits until an item arrives. This is useful because a worker can sleep while there is no work instead of repeatedly checking the queue in a busy loop."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "item = work_queue.get()\nprint(\"Received:\", item)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "If file-A.pdf is at the front, get() returns that string and removes it from the queue. The item is now in the consumer's hands. The queue no longer contains it, even though the consumer may still be processing it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Blocking and non-blocking operations"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The default put() and get() operations can wait. You can choose not to wait by using put_nowait() and get_nowait(), or by passing block=False. If a non-blocking put cannot insert because the queue is full, Python raises queue.Full. If a non-blocking get cannot retrieve an item because the queue is empty, Python raises queue.Empty."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\n\nwork_queue = queue.Queue(maxsize=2)\nwork_queue.put(\"A\")\nwork_queue.put(\"B\")\n\ntry:\n    work_queue.put_nowait(\"C\")\nexcept queue.Full:\n    print(\"Queue is full\")\n\ntry:\n    item = work_queue.get_nowait()\n    print(\"Got:\", item)\nexcept queue.Empty:\n    print(\"Queue is empty\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Here the queue can hold at most two waiting items. A and B fill it, so adding C immediately raises queue.Full. The get_nowait() call then removes A. It does not wait if no item is available."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. What does maxsize mean?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Queue(maxsize=3) allows up to three items to wait in the queue. If it is full, a producer using the default blocking put() waits until a consumer removes an item. If it is empty, a consumer using the default blocking get() waits until a producer adds an item."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A maxsize of 0 (the default) means an unbounded queue: it has no configured maximum capacity. It does not mean the queue can hold zero items."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Backpressure"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A bounded queue creates backpressure. When consumers cannot keep up, the queue fills and producers slow down because put() blocks. This can help prevent a program from accepting unlimited work and consuming too much memory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Why do we need task_done()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Removing an item with get() does not mean the work has finished. The consumer may still be downloading a file, resizing an image, or saving a database record. queue.Queue therefore tracks unfinished tasks separately from the number of items currently waiting in the queue."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "After a consumer finishes processing one item returned by get(), it should call task_done() exactly once for that item if the program uses task tracking. This tells the queue that one unit of work has been completed."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "item = work_queue.get()\ntry:\n    process(item)\nfinally:\n    work_queue.task_done()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The finally block is important: it runs even if process(item) raises an exception or the function returns early. In production code, decide how failures should be reported or retried; task_done() only updates the queue's task counter. It does not mean the processing succeeded."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What does queue.join() actually wait for?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "work_queue.join() blocks the calling thread until the queue's unfinished-task count becomes zero. Every put() increases that count. Every matching task_done() decreases it. When all submitted items have been accounted for, join() returns."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Do not confuse these two methods"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "queue.join() waits for queued work to be marked complete. thread.join() waits for a particular thread to terminate. They are different methods on different objects."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. A complete producer-consumer example"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "In this example, the main thread places three file names into a bounded queue. Two consumer threads take items and process them. A special sentinel object tells each consumer to stop after all real work has been added."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\nimport threading\nimport time\n\nwork_queue = queue.Queue(maxsize=3)\nSTOP = object()  # unique sentinel value\n\ndef worker(worker_number):\n    while True:\n        item = work_queue.get()\n        try:\n            if item is STOP:\n                print(f\"Worker {worker_number} stopping\")\n                return\n\n            print(f\"Worker {worker_number} processing {item}\")\n            time.sleep(1)  # simulate work\n        except Exception as error:\n            print(f\"Worker {worker_number} failed: {error}\")\n        finally:\n            work_queue.task_done()\n\nworkers = [\n    threading.Thread(target=worker, args=(number,))\n    for number in (1, 2)\n]\n\nfor thread in workers:\n    thread.start()\n\n# Add all ordinary work first.\nfor filename in (\"a.pdf\", \"b.pdf\", \"c.pdf\"):\n    work_queue.put(filename)\n\n# One sentinel is needed for each consumer.\nfor _ in workers:\n    work_queue.put(STOP)\n\n# Wait until real tasks and sentinels are all accounted for.\nwork_queue.join()\n\n# Then wait until the consumer threads have exited.\nfor thread in workers:\n    thread.join()\n\nprint(\"All work and workers are finished\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The STOP object is a unique sentinel. Using object() avoids accidentally treating a legitimate file name or data value such as None as a shutdown command. The queue receives three real file names and then two sentinels because there are two consumers."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python creates the queue and the unique STOP object."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Two Thread objects are created. Each runs the same worker() function but receives a different worker number."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "start() launches both consumers. Each reaches get() and waits if the queue is empty."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread puts a.pdf, b.pdf, and c.pdf into the queue."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The consumers take available file names. Which worker receives a particular file depends on scheduling."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After all real work has been submitted, the main thread puts one STOP sentinel per consumer."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Each consumer eventually receives a sentinel, prints its stopping message, and returns."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The finally block calls task_done() for ordinary items and sentinels alike, so every successful get() is matched once."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "work_queue.join() returns only after all six queue entries (three files and two sentinels) have been marked done."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "thread.join() then waits for both worker functions to exit. Only after that does the final print run."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The exact order of worker messages is not guaranteed. With two consumers, two files may be processed at the same time, and completion order can differ from queue removal order."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Why use one sentinel per consumer?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A sentinel is an ordinary queue item with a special meaning agreed upon by the program: stop working. One consumer removes one sentinel and exits. If there are three consumers, placing only one sentinel normally stops only one consumer; the other two may remain blocked forever in get(). Therefore this simple pattern places one sentinel for every consumer."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Place sentinels only after all producers have finished submitting ordinary work. Otherwise, a consumer might receive a sentinel and exit while a producer is still planning to add more work. For more complex applications, use an explicit shutdown protocol and define how producers, consumers, errors, and cancellation interact."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Multiple producers and multiple consumers"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A queue can be shared by many producers and many consumers. Every producer calls put() on the same queue. Every consumer calls get() on that same queue. The queue coordinates those operations so that two consumers do not both remove the same queued entry."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\nimport threading\nimport time\n\njobs = queue.Queue()\n\ndef producer(label, items):\n    for item in items:\n        job = f\"{label}-{item}\"\n        jobs.put(job)\n        print(\"Produced:\", job)\n\ndef consumer(label):\n    while True:\n        job = jobs.get()\n        try:\n            if job is STOP:\n                return\n            print(label, \"consumed\", job)\n            time.sleep(0.2)\n        finally:\n            jobs.task_done()\n\nSTOP = object()\nconsumers = [threading.Thread(target=consumer, args=(f\"C{i}\",)) for i in range(2)]\nfor thread in consumers:\n    thread.start()\n\nproducers = [\n    threading.Thread(target=producer, args=(\"P1\", [1, 2, 3])),\n    threading.Thread(target=producer, args=(\"P2\", [4, 5, 6])),\n]\nfor thread in producers:\n    thread.start()\nfor thread in producers:\n    thread.join()  # all producers have finished adding jobs\n\nfor _ in consumers:\n    jobs.put(STOP)\njobs.join()\nfor thread in consumers:\n    thread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This example uses two producers and two consumers. The producer threads are joined before sentinels are inserted, which guarantees that both producers have finished adding ordinary jobs. The queue's FIFO behavior determines removal order, but it does not guarantee which consumer gets each job or which job finishes first."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Sending results back to another thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Sometimes consumers must return results rather than only print them. A common design uses two queues: one queue carries tasks from producers to workers, and a second queue carries results from workers back to the coordinating thread. Each queue has its own synchronization."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "task_queue = queue.Queue()\nresult_queue = queue.Queue()\n\n# Producer side:\ntask_queue.put((10, 20))\n\n# Worker side:\na, b = task_queue.get()\ntry:\n    result_queue.put(a + b)\nfinally:\n    task_queue.task_done()\n\n# Coordinator side:\nanswer = result_queue.get()\nprint(answer)  # 30"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The task queue carries the input pair (10, 20). A worker removes it, calculates 30, and puts that result into result_queue. The coordinating thread can collect the result separately. A full program should also define how many results to expect and how worker errors are communicated."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. queue.Queue versus queue.SimpleQueue"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "queue.Queue supports an optional maximum size and task tracking through task_done() and join(). queue.SimpleQueue is a simpler unbounded queue and does not provide that task-tracking API or a maxsize setting. Use Queue when you need bounded capacity or unfinished-task tracking; use SimpleQueue when its simpler behavior is enough."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Common mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling task_done() without a matching successful get(). This can raise ValueError because the unfinished-task count would go below zero."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Forgetting task_done() after get(). Then queue.join() may wait forever."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling task_done() twice for one item. Each successful get() should be matched exactly once."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking queue.join() means all worker threads have exited. It only waits for queue tasks to be marked done."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Sending one sentinel when several consumers need to stop. Each consumer needs a shutdown signal in this simple pattern."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Sending sentinels before producers have finished adding ordinary work, allowing consumers to exit too early."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming maxsize=0 means no items are allowed. It means the queue is unbounded."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming FIFO means tasks finish in FIFO order. Multiple consumers can process removed items at different speeds."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming Queue makes every object placed inside it permanently thread-safe. It protects queue operations, not arbitrary later changes to the object."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Interview questions and detailed answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is the producer-consumer problem?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It is a coordination pattern in which producer code creates work and places it into a shared queue, while consumer code removes and processes that work. The queue separates the speed and timing of production from consumption."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. Why is queue.Queue thread-safe?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Its put() and get() operations coordinate concurrent access using internal synchronization. Multiple threads can safely use the same Queue object for those operations without writing their own lock around the queue's internal data structure."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. What is the difference between put() and get()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "put(item) inserts an item into the queue. get() removes and returns the next available item. By default, put() waits when a bounded queue is full, and get() waits when the queue is empty."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. What are queue.Full and queue.Empty?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "They are exceptions raised by non-blocking or timed queue operations when an item cannot be inserted because the queue is full or cannot be retrieved because it is empty."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. What does task_done() do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It tells the queue that processing for one item previously returned by get() has been accounted for. Call it exactly once for each successful get() when using queue task tracking."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. What does queue.join() do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It blocks until the queue's unfinished-task counter reaches zero. It does not wait for consumer threads to terminate; use thread.join() for that."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. What is a sentinel value?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A sentinel is a special item that a consumer recognizes as an instruction to stop. A unique object() is useful when ordinary data might otherwise equal the chosen sentinel value."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q8. Why use a bounded queue?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A bounded queue limits how much work can wait in memory. When it becomes full, producers block or handle queue.Full, creating backpressure when consumers are slower than producers."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q9. Does FIFO guarantee the order in which tasks finish?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. FIFO describes the order in which items are removed from the queue. With multiple consumers, an earlier item may take longer to process and finish after a later item."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q10. What is the difference between Queue and SimpleQueue?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Queue supports optional maxsize and task tracking with task_done() and join(). SimpleQueue is a simpler unbounded queue without those task-tracking methods."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If a queue is empty, what happens when a consumer calls get() with its default arguments?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does Queue(maxsize=0) mean?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If three consumer threads are waiting for work, how many sentinels does the simple shutdown pattern need?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should task_done() normally be placed in a finally block after get()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the difference between queue.join() and thread.join()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If a queue is FIFO, can the second task finish before the first when two consumers process tasks? Explain."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What exception can put_nowait() raise when a bounded queue is full?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Does queue.Queue protect a dictionary from concurrent mutation after a worker has retrieved it?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Producer: code that creates and enqueues work. Consumer: code that retrieves and processes work. queue.Queue: a synchronized FIFO queue for communication between threads. put(): add an item. get(): remove and return an item. Blocking: waiting until an operation can proceed. queue.Full: cannot add immediately because the queue is full. queue.Empty: cannot retrieve immediately because the queue is empty. maxsize: maximum number of waiting entries; zero means unbounded. Backpressure: slowing producers when consumers cannot keep up. task_done(): mark one retrieved task as accounted for. queue.join(): wait for all queued tasks to be marked done. Sentinel: special item used to request worker shutdown."
             }
           ]
         }
