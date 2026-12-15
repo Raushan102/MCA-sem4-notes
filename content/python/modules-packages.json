@@ -999,7 +999,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# File: greeting.py\\nprint(\"greeting.py is being loaded\")\\n\\ndef hello(name):\\n    return f\"Hello, {name}\"\\n\\n# File: app.py\\nimport greeting\\nprint(\"app.py is running\")\\nprint(greeting.hello(\"Asha\"))"
+                  "text": "# File: greeting.py\nprint(\"greeting.py is being loaded\")\n\ndef hello(name):\n    return f\"Hello, {name}\"\n\n# File: app.py\nimport greeting\nprint(\"app.py is running\")\nprint(greeting.hello(\"Asha\"))"
                 }
               ]
             },
@@ -1016,7 +1016,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "greeting.py is being loaded\\napp.py is running\\nHello, Asha"
+                  "text": "greeting.py is being loaded\napp.py is running\nHello, Asha"
                 }
               ]
             },
@@ -2087,7 +2087,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# File: counter.py\\nprint(\"counter module loaded\")\\nvalue = 10\\n\\n# File: app.py\\nimport sys\\nimport counter\\nfirst = counter\\n\\nimport counter\\nsecond = counter\\n\\nprint(first is second)\\nprint(sys.modules[\"counter\"] is counter)"
+                  "text": "# File: counter.py\nprint(\"counter module loaded\")\nvalue = 10\n\n# File: app.py\nimport sys\nimport counter\nfirst = counter\n\nimport counter\nsecond = counter\n\nprint(first is second)\nprint(sys.modules[\"counter\"] is counter)"
                 }
               ]
             },
@@ -2104,7 +2104,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "counter module loaded\\nTrue\\nTrue"
+                  "text": "counter module loaded\nTrue\nTrue"
                 }
               ]
             },
@@ -3148,7 +3148,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# File: report.py\\ndef build_report():\\n    return \"Report ready\"\\n\\nif __name__ == \"__main__\":\\n    print(build_report())\\n\\n# Run directly: python report.py\\n# Or import from another file: import report"
+                  "text": "# File: report.py\ndef build_report():\n    return \"Report ready\"\n\nif __name__ == \"__main__\":\n    print(build_report())\n\n# Run directly: python report.py\n# Or import from another file: import report"
                 }
               ]
             },
@@ -3165,7 +3165,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "When run directly:\\nReport ready\\n\\nWhen imported:\\n(no output from the guarded print)"
+                  "text": "When run directly:\nReport ready\n\nWhen imported:\n(no output from the guarded print)"
                 }
               ]
             },
@@ -3890,7 +3890,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "myapp/\\n    __init__.py\\n    users.py\\n    payments.py\\n\\n# myapp/users.py\\ndef get_user(user_id):\\n    return {\"id\": user_id, \"name\": \"Asha\"}\\n\\n# myapp/__init__.py\\nfrom .users import get_user\\n\\n# another file\\nfrom myapp import get_user\\nprint(get_user(7))"
+                  "text": "myapp/\n    __init__.py\n    users.py\n    payments.py\n\n# myapp/users.py\ndef get_user(user_id):\n    return {\"id\": user_id, \"name\": \"Asha\"}\n\n# myapp/__init__.py\nfrom .users import get_user\n\n# another file\nfrom myapp import get_user\nprint(get_user(7))"
                 }
               ]
             },
@@ -4649,7 +4649,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "myapp/\\n    __init__.py\\n    main.py\\n    services/\\n        __init__.py\\n        users.py\\n\\n# Inside myapp/main.py\\nfrom myapp.services.users import get_user  # absolute\\nfrom .services.users import get_user       # relative alternative\\n\\n# From the directory containing myapp, run:\\n# python -m myapp.main"
+                  "text": "myapp/\n    __init__.py\n    main.py\n    services/\n        __init__.py\n        users.py\n\n# Inside myapp/main.py\nfrom myapp.services.users import get_user  # absolute\nfrom .services.users import get_user       # relative alternative\n\n# From the directory containing myapp, run:\n# python -m myapp.main"
                 }
               ]
             },
@@ -5681,7 +5681,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import sys\\n\\nprint(\"Python executable:\", sys.executable)\\nprint(\"First search location:\", sys.path[0])\\n\\nfor location in sys.path:\\n    print(location)\\n\\n# Avoid naming your own project file json.py,\\n# email.py, or typing.py."
+                  "text": "import sys\n\nprint(\"Python executable:\", sys.executable)\nprint(\"First search location:\", sys.path[0])\n\nfor location in sys.path:\n    print(location)\n\n# Avoid naming your own project file json.py,\n# email.py, or typing.py."
                 }
               ]
             },
@@ -6364,7 +6364,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# Namespace package layout (two import locations):\\n# location_a/acme/users.py\\n# location_b/acme/payments.py\\n# Neither location needs acme/__init__.py for an implicit namespace package.\\n\\n# Circular import pattern to avoid:\\n# a.py: from b import function_b\\n# b.py: from a import function_a\\n\\n# Better design: move shared definitions to common.py\\n# a.py and b.py can both import from common.py."
+                  "text": "# Namespace package layout (two import locations):\n# location_a/acme/users.py\n# location_b/acme/payments.py\n# Neither location needs acme/__init__.py for an implicit namespace package.\n\n# Circular import pattern to avoid:\n# a.py: from b import function_b\n# b.py: from a import function_a\n\n# Better design: move shared definitions to common.py\n# a.py and b.py can both import from common.py."
                 }
               ]
             },
@@ -7545,7 +7545,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "[build-system]\\nrequires = [\"hatchling\"]\\nbuild-backend = \"hatchling.build\"\\n\\n[project]\\nname = \"study-helper\"\\nversion = \"0.1.0\"\\nrequires-python = \">=3.11\"\\ndependencies = [\\n    \"fastapi>=0.110\",\\n    \"pydantic>=2.0\",\\n]"
+                  "text": "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"study-helper\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\n    \"fastapi>=0.110\",\n    \"pydantic>=2.0\",\n]"
                 }
               ]
             },
@@ -8449,7 +8449,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "study_helper/\\n    pyproject.toml\\n    README.md\\n    src/\\n        study_helper/\\n            __init__.py\\n            api.py\\n            routes/\\n                __init__.py\\n                notes.py\\n            services/\\n                __init__.py\\n                note_generation.py\\n            repositories/\\n                __init__.py\\n                notes.py\\n    tests/\\n        test_notes.py"
+                  "text": "study_helper/\n    pyproject.toml\n    README.md\n    src/\n        study_helper/\n            __init__.py\n            api.py\n            routes/\n                __init__.py\n                notes.py\n            services/\n                __init__.py\n                note_generation.py\n            repositories/\n                __init__.py\n                notes.py\n    tests/\n        test_notes.py"
                 }
               ]
             },
@@ -9284,7 +9284,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# Run from the project root using the documented command:\\n# python -m study_helper.api\\n\\nimport sys\\nprint(\"Interpreter:\", sys.executable)\\nprint(\"Search path:\")\\nfor path in sys.path:\\n    print(\" -\", path)\\n\\n# Example package import:\\nfrom study_helper.services.note_generation import generate_notes"
+                  "text": "# Run from the project root using the documented command:\n# python -m study_helper.api\n\nimport sys\nprint(\"Interpreter:\", sys.executable)\nprint(\"Search path:\")\nfor path in sys.path:\n    print(\" -\", path)\n\n# Example package import:\nfrom study_helper.services.note_generation import generate_notes"
                 }
               ]
             },

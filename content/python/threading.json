@@ -263,7 +263,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import time\\n\\ndef fetch_data(site):\\n    print(f\\\"Starting request to {site}\\\")\\n    time.sleep(2)  # Pretend the website takes 2 seconds to reply\\n    print(f\\\"Finished request to {site}\\\")\\n\\nstart = time.perf_counter()\\n\\nfetch_data(\\\"Website A\\\")\\nfetch_data(\\\"Website B\\\")\\nfetch_data(\\\"Website C\\\")\\n\\nelapsed = time.perf_counter() - start\\nprint(f\\\"Total time: {elapsed:.1f} seconds\\\")"
+                  "text": "import time\n\ndef fetch_data(site):\n    print(f\"Starting request to {site}\")\n    time.sleep(2)  # Pretend the website takes 2 seconds to reply\n    print(f\"Finished request to {site}\")\n\nstart = time.perf_counter()\n\nfetch_data(\"Website A\")\nfetch_data(\"Website B\")\nfetch_data(\"Website C\")\n\nelapsed = time.perf_counter() - start\nprint(f\"Total time: {elapsed:.1f} seconds\")"
                 }
               ]
             },
@@ -691,7 +691,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import os\\n\\nprint(\\\"Hello from Python\\\")\\nprint(\\\"My process ID is:\\\", os.getpid())"
+                  "text": "import os\n\nprint(\"Hello from Python\")\nprint(\"My process ID is:\", os.getpid())"
                 }
               ]
             },
@@ -708,7 +708,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "Hello from Python\\nMy process ID is: 18420"
+                  "text": "Hello from Python\nMy process ID is: 18420"
                 }
               ]
             },
@@ -1228,7 +1228,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\\n\\nprint(\\\"Current thread:\\\", threading.current_thread().name)\\nprint(\\\"Is this the main thread?\\\", threading.current_thread() is threading.main_thread())"
+                  "text": "import threading\n\nprint(\"Current thread:\", threading.current_thread().name)\nprint(\"Is this the main thread?\", threading.current_thread() is threading.main_thread())"
                 }
               ]
             },
@@ -1245,7 +1245,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "Current thread: MainThread\\nIs this the main thread? True"
+                  "text": "Current thread: MainThread\nIs this the main thread? True"
                 }
               ]
             },
@@ -1434,7 +1434,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\\n\\ndef worker():\\n    print(\\\"Worker: I am running in another thread\\\")\\n\\nprint(\\\"Main: before starting worker\\\")\\nt = threading.Thread(target=worker)\\nt.start()\\nprint(\\\"Main: after starting worker\\\")\\nt.join()\\nprint(\\\"Main: worker has finished\\\")"
+                  "text": "import threading\n\ndef worker():\n    print(\"Worker: I am running in another thread\")\n\nprint(\"Main: before starting worker\")\nt = threading.Thread(target=worker)\nt.start()\nprint(\"Main: after starting worker\")\nt.join()\nprint(\"Main: worker has finished\")"
                 }
               ]
             },
@@ -1524,7 +1524,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "Main: before starting worker\\nMain: after starting worker\\nWorker: I am running in another thread\\nMain: worker has finished"
+                  "text": "Main: before starting worker\nMain: after starting worker\nWorker: I am running in another thread\nMain: worker has finished"
                 }
               ]
             },
@@ -4620,7 +4620,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "def calculate_total(limit):\\n    total = 0\\n    for number in range(limit):\\n        total += number * number\\n    return total"
+                  "text": "def calculate_total(limit):\n    total = 0\n    for number in range(limit):\n        total += number * number\n    return total"
                 }
               ]
             },
@@ -4647,7 +4647,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import time\\n\\ndef download_simulation(site):\\n    print(f\\\"Requesting {site}\\\")\\n    time.sleep(2)  # stands in for waiting on a remote response\\n    print(f\\\"Received response from {site}\\\")"
+                  "text": "import time\n\ndef download_simulation(site):\n    print(f\"Requesting {site}\")\n    time.sleep(2)  # stands in for waiting on a remote response\n    print(f\"Received response from {site}\")"
                 }
               ]
             },
@@ -4924,7 +4924,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\\nimport time\\n\\ndef task(name):\\n    print(f\\\"{name}: starting\\\")\\n    time.sleep(2)\\n    print(f\\\"{name}: finished\\\")\\n\\nstart = time.perf_counter()\\nthreads = [\\n    threading.Thread(target=task, args=(f\\\"Task {i}\\\",))\\n    for i in range(1, 4)\\n]\\n\\nfor thread in threads:\\n    thread.start()\\n\\nfor thread in threads:\\n    thread.join()\\n\\nprint(f\\\"Elapsed: {time.perf_counter() - start:.2f} seconds\\\")"
+                  "text": "import threading\nimport time\n\ndef task(name):\n    print(f\"{name}: starting\")\n    time.sleep(2)\n    print(f\"{name}: finished\")\n\nstart = time.perf_counter()\nthreads = [\n    threading.Thread(target=task, args=(f\"Task {i}\",))\n    for i in range(1, 4)\n]\n\nfor thread in threads:\n    thread.start()\n\nfor thread in threads:\n    thread.join()\n\nprint(f\"Elapsed: {time.perf_counter() - start:.2f} seconds\")"
                 }
               ]
             },
@@ -5007,7 +5007,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\\nimport time\\n\\ndef cpu_work(count):\\n    total = 0\\n    for number in range(count):\\n        total += number * number\\n    return total\\n\\nCOUNT = 2_000_000\\n\\nstart = time.perf_counter()\\ncpu_work(COUNT)\\ncpu_work(COUNT)\\nsequential_time = time.perf_counter() - start\\n\\nstart = time.perf_counter()\\nt1 = threading.Thread(target=cpu_work, args=(COUNT,))\\nt2 = threading.Thread(target=cpu_work, args=(COUNT,))\\nt1.start()\\nt2.start()\\nt1.join()\\nt2.join()\\nthreaded_time = time.perf_counter() - start\\n\\nprint(f\\\"Sequential: {sequential_time:.2f}s\\\")\\nprint(f\\\"Two threads: {threaded_time:.2f}s\\\")"
+                  "text": "import threading\nimport time\n\ndef cpu_work(count):\n    total = 0\n    for number in range(count):\n        total += number * number\n    return total\n\nCOUNT = 2_000_000\n\nstart = time.perf_counter()\ncpu_work(COUNT)\ncpu_work(COUNT)\nsequential_time = time.perf_counter() - start\n\nstart = time.perf_counter()\nt1 = threading.Thread(target=cpu_work, args=(COUNT,))\nt2 = threading.Thread(target=cpu_work, args=(COUNT,))\nt1.start()\nt2.start()\nt1.join()\nt2.join()\nthreaded_time = time.perf_counter() - start\n\nprint(f\"Sequential: {sequential_time:.2f}s\")\nprint(f\"Two threads: {threaded_time:.2f}s\")"
                 }
               ]
             },
@@ -5034,7 +5034,7 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\\n\\nshared_total = 0\\nlock = threading.Lock()\\n\\ndef add_many():\\n    global shared_total\\n    for _ in range(1000):\\n        with lock:\\n            shared_total += 1"
+                  "text": "import threading\n\nshared_total = 0\nlock = threading.Lock()\n\ndef add_many():\n    global shared_total\n    for _ in range(1000):\n        with lock:\n            shared_total += 1"
                 }
               ]
             },
