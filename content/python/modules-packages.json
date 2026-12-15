@@ -332,23 +332,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A module is a Python file that contains code you can reuse from another file. A small script is fine for a tiny task, but as a program grows, putting every function and class in one file makes it hard to find things and easy to create accidental dependencies."
+              "text": "A module is a Python file that groups related code so another file can reuse it. The reason modules exist is simple: when a program grows, keeping every function, class, database operation, and API route in one file becomes confusing. In this lesson, start with that problem and see how splitting code into files makes a program easier to understand, test, and maintain."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "Modules let you split a program into parts with clear jobs. One file can validate input, another can talk to a database, and another can start the application. Each part can be tested and reused separately."
+              "attrs": {},
+              "text": "Imagine your NOTES-MAKER backend in one enormous Python file. Authentication, note generation, database queries, and API routes would all be mixed together. Finding one function would take longer, and changing one feature could accidentally affect another. Modules let us put related responsibilities in separate files while keeping them part of one application."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "Think of a toolbox with different compartments. You do not throw every screwdriver, hammer, and measuring tape into one pile. Modules give each group of related tools its own place."
+              "attrs": {},
+              "text": "Think of a college divided into departments. The computer-science department handles its own subjects, the mathematics department handles its own subjects, and the administration office handles administration. They belong to one college, but each has a clear responsibility. A Python module is like one department: a separate place for related code."
             },
             {
               "tag": "figure",
@@ -375,7 +379,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -385,42 +390,100 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# maths_tools.py\n\ndef add(a, b):\n    return a + b\n\n# main.py\nfrom maths_tools import add\n\nprint(add(4, 6))  # 10"
+                  "text": "# File 1: maths_tools.py\\ndef add(a, b):\\n    return a + b\\n\\ndef multiply(a, b):\\n    return a * b\\n\\n# File 2: app.py\\nfrom maths_tools import add\\n\\nanswer = add(10, 5)\\nprint(answer)"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "15"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Create a file called `maths_tools.py`. Python treats that file as a module."
+                  "attrs": {},
+                  "text": "Create a file named maths_tools.py. The .py extension tells you it is a Python source file; its import name is maths_tools, without .py."
                 },
                 {
                   "tag": "li",
-                  "text": "Put reusable functions in the module. Keep the function focused on its job."
+                  "attrs": {},
+                  "text": "Define add() and multiply() inside maths_tools.py. These functions are now grouped in one reusable module."
                 },
                 {
                   "tag": "li",
-                  "text": "In `main.py`, import the function by its module name, without the `.py` suffix."
+                  "attrs": {},
+                  "text": "Create app.py in the same directory. This is the file that uses the module."
                 },
                 {
                   "tag": "li",
-                  "text": "Call the imported function like any other function."
+                  "attrs": {},
+                  "text": "Write from maths_tools import add. Python loads or reuses the maths_tools module and makes the name add available in app.py."
                 },
                 {
                   "tag": "li",
-                  "text": "The main file uses the module; it does not need to copy and paste the function's source code."
+                  "attrs": {},
+                  "text": "Call add(10, 5). The function runs and returns 15, which print() displays."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not include the .py extension in a normal import: write import maths_tools, not import maths_tools.py."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not copy and paste the same function into many files. Put shared logic in one module and import it where needed."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Avoid one giant utils.py containing unrelated functions. Prefer names that explain responsibility, such as users.py, payments.py, or report_generation.py."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A module is not automatically a separate process. Modules are code organisation units; importing a module does not create a new operating-system process."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -429,44 +492,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not put every reusable function in a file named `utils.py` just because it is easy. Give modules names that describe their responsibility, such as `payments.py`, `users.py`, or `email_service.py`."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "A module is a single Python file that groups related code. Modules help organise an application, reuse functions and classes, and keep responsibilities separate."
+                  "attrs": {},
+                  "text": "A Python module is a .py file that groups related functions, classes, and variables. Other Python files can import and reuse those definitions. Modules help organise large programs, reduce duplication, and make code easier to test and maintain."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -476,7 +516,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Why split a large Python program into modules instead of keeping everything in `main.py`?"
+                  "attrs": {},
+                  "text": "If both app.py and report.py need the same format_date() function, should you duplicate it in both files or place it in a shared module? Explain why."
                 },
                 {
                   "tag": "div",
@@ -486,9 +527,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "Smaller modules give code clear responsibilities, make it easier to test and reuse, and reduce the amount of unrelated code a developer must understand at one time."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Is a module the same thing as a process?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. A module is a Python code file loaded into an interpreter. A process is an operating-system running program. One process can load many modules."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Why is splitting code into modules useful?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "It gives code clear responsibilities, supports reuse, and makes testing and maintenance easier."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A module is a Python file that groups related code so another file can reuse it. The reason modules exist is simple: when a program grows, keeping every function, class, database operation, and API route in one file becomes confusing. In this lesson, start with that problem and see how splitting code into files makes a program easier to understand, test, and maintain."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -905,23 +1025,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "An `import` statement does more than copy a function name into your file. Python finds the module, creates or reuses its module object, runs its top-level code the first time it is loaded, and then makes the requested names available."
+              "text": "A Python file can be run directly or imported by another file. The same file can behave differently in those two situations. This lesson explains what Python actually does when it sees import: it finds the module, creates or reuses a module object, executes its top-level code when it is first loaded, and binds a name in the importing file."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "This explains why print statements at the top level of an imported file run during import, why circular imports happen, and why a module's code normally does not run again every time you import it."
+              "attrs": {},
+              "text": "If you import a file and it immediately prints messages, opens a database connection, or starts a server, you need to know why. Import is not simply copying text from one file into another. Python executes the imported module's top-level statements as part of loading it. Understanding this prevents surprising side effects."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "Imagine opening a book for the first time: the library retrieves it and registers it. Later, another person can use the already-open book rather than fetching and setting it up from zero again."
+              "attrs": {},
+              "text": "Imagine borrowing a machine from a workshop. The first time, someone locates it, sets it up, and makes it ready. Later, another worker can use the already-prepared machine. Importing a module is similar: Python locates and loads it, then later imports normally reuse the loaded module object."
             },
             {
               "tag": "figure",
@@ -948,7 +1072,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -958,42 +1083,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# greeting.py\nprint(\"greeting module is loading\")\n\ndef hello(name):\n    return f\"Hello, {name}\"\n\n# app.py\nimport greeting\nprint(greeting.hello(\"Asha\"))"
+                  "text": "# File: greeting.py\\nprint(\"greeting.py is being loaded\")\\n\\ndef hello(name):\\n    return f\"Hello, {name}\"\\n\\n# File: app.py\\nimport greeting\\nprint(\"app.py is running\")\\nprint(greeting.hello(\"Asha\"))"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "greeting.py is being loaded\\napp.py is running\\nHello, Asha"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Python evaluates `import greeting` and searches for a module named `greeting`."
+                  "attrs": {},
+                  "text": "Python starts executing app.py from top to bottom."
                 },
                 {
                   "tag": "li",
-                  "text": "If the module is not already loaded, Python creates a module object and places it in `sys.modules`."
+                  "attrs": {},
+                  "text": "It reaches import greeting and looks for a module with that import name using its import system."
                 },
                 {
                   "tag": "li",
-                  "text": "Python executes the module's top-level statements. That is why the message prints once during the first import."
+                  "attrs": {},
+                  "text": "If greeting has not been loaded in this interpreter, Python creates a module object and executes greeting.py's top-level statements. That is why the loading message appears."
                 },
                 {
                   "tag": "li",
-                  "text": "The imported module object is bound to the name `greeting` in the importing file."
+                  "attrs": {},
+                  "text": "The def hello statement creates a function and binds it to the name hello inside the greeting module. The function body does not run just because it was defined."
                 },
                 {
                   "tag": "li",
-                  "text": "The call `greeting.hello(\"Asha\")` looks up the function on that module object."
+                  "attrs": {},
+                  "text": "After loading, the name greeting in app.py refers to the module object. The expression greeting.hello looks up the function stored on that object."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling greeting.hello(\"Asha\") executes the function and prints its returned string."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Defining a function does not execute its body. A top-level print statement does execute when the module is loaded."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Importing a module does not normally execute its top-level code again on every later import in the same interpreter; Python uses sys.modules."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Avoid expensive or risky startup actions at module top level. Put actions such as starting a server or opening a connection inside an explicit function or entry point."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not describe import as copying the source code into the importing file. The importing file gets references to names or to a module object."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -1002,44 +1190,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not place database connections, network calls, or application startup work at module top level unless you intentionally want them to run during import. Keep imports mostly about defining functions, classes, and constants."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "Importing a module makes its module object available to the current file. On the first import Python executes its top-level code; later imports normally reuse the object cached in `sys.modules`."
+                  "attrs": {},
+                  "text": "When Python encounters an import, it resolves the module name, checks the module cache, loads and executes the module if needed, and binds the requested module or names in the importing namespace. Top-level statements run during the module's initial loading."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -1049,7 +1214,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Does Python normally execute a module's top-level code on every `import` statement?"
+                  "attrs": {},
+                  "text": "If greeting.py contains print(\"loaded\") at its top level and app.py imports greeting twice, will that print normally happen twice in one interpreter? Why?"
                 },
                 {
                   "tag": "div",
@@ -1059,9 +1225,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "No. The first import executes it and stores the module in `sys.modules`. Later imports normally reuse that cached module object."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Does import copy all the module's code into app.py?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. Python loads a module object and binds a name to it. With import greeting, you access its contents through greeting.name."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is top-level code?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "Statements in a module that are not inside a function, class, or another deferred block. They execute as the module is loaded."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A Python file can be run directly or imported by another file. The same file can behave differently in those two situations. This lesson explains what Python actually does when it sees import: it finds the module, creates or reuses a module object, executes its top-level code when it is first loaded, and binds a name in the importing file."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -1868,23 +2113,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "Python keeps loaded modules in a dictionary called `sys.modules`. The dictionary is a cache: its keys are module names and its values are module objects. This is why importing the same module many times normally does not repeat its top-level execution."
+              "text": "Python stores loaded module objects in a dictionary named sys.modules. This is the module cache. It prevents Python from repeatedly loading and executing the same module during one interpreter session. This lesson also compares common import styles and explains why changing a file on disk does not automatically update the module already loaded in memory."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "The cache saves work and helps modules share one set of definitions. It also explains why changing a source file while a Python process is running does not automatically reload the already-imported module."
+              "attrs": {},
+              "text": "Without a cache, every import could repeat module setup, create duplicate module objects, and rerun top-level code. The cache makes imports more efficient and usually gives the program one shared module object for each loaded module name."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "Think of `sys.modules` as a list of books already checked out and placed on your desk. When you ask for the same book again, Python checks the desk first instead of searching the library again."
+              "attrs": {},
+              "text": "Imagine a library desk that keeps a record of books already issued. When you request a book again, the librarian checks the desk record instead of starting the whole search and registration process again. sys.modules is like that record, except its values are actual module objects."
             },
             {
               "tag": "figure",
@@ -1911,7 +2160,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -1921,42 +2171,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import sys\nimport math\n\nprint(\"math\" in sys.modules)   # True\nfirst = sys.modules[\"math\"]\nimport math\nsecond = sys.modules[\"math\"]\nprint(first is second)           # True"
+                  "text": "# File: counter.py\\nprint(\"counter module loaded\")\\nvalue = 10\\n\\n# File: app.py\\nimport sys\\nimport counter\\nfirst = counter\\n\\nimport counter\\nsecond = counter\\n\\nprint(first is second)\\nprint(sys.modules[\"counter\"] is counter)"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "counter module loaded\\nTrue\\nTrue"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "The first `import math` asks Python to find and load the module if it is not already present."
+                  "attrs": {},
+                  "text": "The first import counter asks Python to load the module if it is not already cached."
                 },
                 {
                   "tag": "li",
-                  "text": "Python stores the resulting module object in `sys.modules[\"math\"]`."
+                  "attrs": {},
+                  "text": "During loading, Python creates a module object and records it under the key \"counter\" in sys.modules."
                 },
                 {
                   "tag": "li",
-                  "text": "A later `import math` checks the cache and reuses the existing module object."
+                  "attrs": {},
+                  "text": "The module's top-level print executes once, and the value name is created on the module object."
                 },
                 {
                   "tag": "li",
-                  "text": "The two variables in the example refer to the same module object, so `first is second` is `True`."
+                  "attrs": {},
+                  "text": "first = counter stores another reference to the same module object; it does not make a copy."
                 },
                 {
                   "tag": "li",
-                  "text": "`importlib.reload` can re-execute a module, but reloading has side effects and does not magically update every old reference."
+                  "attrs": {},
+                  "text": "The second import counter finds the existing module in sys.modules and reuses it, so the loading message does not print again."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The is operator checks object identity. Both comparisons are True because the references point to the same module object."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not confuse importing the same module twice with creating two independent copies. Normal repeated imports reuse the cached module object."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Changing counter.py on disk does not automatically change the already-loaded object in a running interpreter."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "importlib.reload(module) re-executes a module's code, but reload has subtleties: old references to objects defined earlier may remain, and reload is not a universal reset button."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Avoid manually deleting sys.modules entries as an ordinary fix. It can leave old references alive and create confusing states."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -1965,44 +2278,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not edit `sys.modules` in normal application code just to fix an import problem. Also remember that deleting a key from the cache does not destroy every reference to the module object that might already exist."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "`sys.modules` is Python's module cache. It maps module names to loaded module objects and prevents repeated loading and execution of the same module during the normal import process."
+                  "attrs": {},
+                  "text": "sys.modules is a dictionary maintained by Python's import system. It maps module names to loaded module objects. Python checks this cache during imports so a module is normally loaded and executed once per interpreter session, rather than on every import statement."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -2012,7 +2302,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "What is the main purpose of `sys.modules`?"
+                  "attrs": {},
+                  "text": "What does first is second prove in the example: that the two variables contain equal values, or that they refer to the same object?"
                 },
                 {
                   "tag": "div",
@@ -2022,9 +2313,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "It caches loaded module objects so Python can reuse them instead of finding and executing the same module again."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is the difference between == and is here?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "== checks equality of values. is checks whether two references point to exactly the same object. The example uses is to demonstrate module-object reuse."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Does the cache survive after the Python process exits?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. sys.modules belongs to that running interpreter. A new Python process starts with a new module cache."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python stores loaded module objects in a dictionary named sys.modules. This is the module cache. It prevents Python from repeatedly loading and executing the same module during one interpreter session. This lesson also compares common import styles and explains why changing a file on disk does not automatically update the module already loaded in memory."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -2804,23 +3174,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "When Python runs a file normally, it gives that file the special name `__main__`. When another file imports it, the module gets its import name instead, such as `math_tools`. This lets one file behave differently when it is run directly versus imported."
+              "text": "Python gives a special value to a module's __name__ variable. When you run a file directly, its __name__ is usually \"__main__\". When another file imports it, __name__ is the module's import name. The if __name__ == \"__main__\" check lets a file provide reusable definitions without automatically running its command-line behaviour when imported."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "A module should usually define reusable functions without automatically starting the whole application when another module imports it. The `if __name__ == \"__main__\"` guard protects the entry-point code."
+              "attrs": {},
+              "text": "A file often needs to do two jobs: provide functions for other files and act as the starting point when you run it yourself. Without a main guard, code intended only for starting the application could run unexpectedly during import."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "A building can be used as a public office or simply visited as part of a guided tour. The same place has different tasks depending on how you entered it. The `__main__` check tells Python whether this file is the starting point."
+              "attrs": {},
+              "text": "Think of a kitchen that can be used in two ways. A chef can enter the kitchen to prepare a meal, or another person can visit to borrow a recipe. The main guard distinguishes running the file as the main program from importing it as a reusable module."
             },
             {
               "tag": "figure",
@@ -2847,7 +3221,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -2857,42 +3232,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# report.py\n\ndef build_report():\n    return \"Report ready\"\n\nif __name__ == \"__main__\":\n    print(build_report())"
+                  "text": "# File: report.py\\ndef build_report():\\n    return \"Report ready\"\\n\\nif __name__ == \"__main__\":\\n    print(build_report())\\n\\n# Run directly: python report.py\\n# Or import from another file: import report"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "When run directly:\\nReport ready\\n\\nWhen imported:\\n(no output from the guarded print)"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "If you run `python report.py`, Python sets `__name__` in that file to `\"__main__\"`."
+                  "attrs": {},
+                  "text": "Python creates the module namespace and assigns a value to __name__."
                 },
                 {
                   "tag": "li",
-                  "text": "The function is defined, then the condition is true, so the report is printed."
+                  "attrs": {},
+                  "text": "If you execute python report.py, Python sets report.py's __name__ to \"__main__\"."
                 },
                 {
                   "tag": "li",
-                  "text": "If a different file uses `import report`, the module name is `\"report\"`, not `\"__main__\"`."
+                  "attrs": {},
+                  "text": "The function build_report is defined in either case. Defining it does not call it."
                 },
                 {
                   "tag": "li",
-                  "text": "The function is defined, but the guarded print statement is skipped."
+                  "attrs": {},
+                  "text": "When run directly, the condition is true, so Python calls build_report() and prints the result."
                 },
                 {
                   "tag": "li",
-                  "text": "The importing file can call `report.build_report()` when it is ready."
+                  "attrs": {},
+                  "text": "If another file imports report, its __name__ is \"report\". The condition is false, so the print statement is skipped."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The importing file can still call report.build_report() whenever it wants."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not write if __name__ = \"__main__\":. The condition uses == for comparison, not = for assignment."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not put reusable function definitions inside the main guard. If you do, importing the module will not define those functions."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The string is exactly \"__main__\" with two underscores on each side."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main guard does not prevent all module code from running. Top-level statements before the guard still run during import."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -2901,44 +3339,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not place reusable function definitions inside the `if __name__ == \"__main__\"` block. They would not be created when another module imports the file."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "`__name__` is a module-level variable. It equals `\"__main__\"` when the file is executed as the program's entry point. The main guard lets a file provide reusable code without running its command-line behavior during import."
+                  "attrs": {},
+                  "text": "The __name__ variable identifies how a module is being used. When a file is executed as the program's entry point, __name__ is \"__main__\". When imported, it normally contains the module name. The main guard ensures entry-point code runs only when the file is executed directly as the main program."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -2948,7 +3363,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "What is `__name__` when `report.py` is imported by another file as `import report`?"
+                  "attrs": {},
+                  "text": "If another file executes import report, what value does report.py normally see in its own __name__ variable?"
                 },
                 {
                   "tag": "div",
@@ -2958,9 +3374,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "It is `\"report\"`, not `\"__main__\"`, so the guarded entry-point code does not run."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Does the main guard stop Python from importing the module?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. The module is still imported and its top-level definitions are executed. The guard only skips the statements inside its block when the module is imported."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Why put the guard at the bottom of a file?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "Usually, definitions are placed first so they exist before the entry-point code calls them. The guard is commonly the final block."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python gives a special value to a module's __name__ variable. When you run a file directly, its __name__ is usually \"__main__\". When another file imports it, __name__ is the module's import name. The if __name__ == \"__main__\" check lets a file provide reusable definitions without automatically running its command-line behaviour when imported."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -3421,23 +3916,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A package is a way to group related Python modules under one folder-like name. The file `__init__.py` can run package setup code and can expose a clean set of names that other files are expected to use."
+              "text": "A module is usually one Python file. A package groups related modules into a directory hierarchy so a project can grow without becoming one flat collection of files. This lesson explains package folders, __init__.py, importing from a package, and how a package can present a small public API while keeping internal modules organised."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "A project with many modules needs a structure. Packages help group code by feature and make imports easier to understand."
+              "attrs": {},
+              "text": "A project with dozens of modules needs more structure. For example, a web application may have separate user, payment, note, and authentication modules. A package groups related modules under one importable name, such as myapp.users or myapp.payments."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "A package is like a department in a company. The department contains different teams (modules). Its reception desk (`__init__.py`) can tell visitors which services are public and where they are handled."
+              "attrs": {},
+              "text": "A package is like a department in a company. The department contains different teams. __init__.py can act like the department's reception desk: it can initialise the package and provide a convenient place to expose selected services."
             },
             {
               "tag": "figure",
@@ -3464,7 +3963,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -3474,42 +3974,110 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "myapp/\n    __init__.py\n    users.py\n    payments.py\n\n# myapp/__init__.py\nfrom .users import get_user\n\n# another file\nfrom myapp import get_user"
+                  "text": "myapp/\\n    __init__.py\\n    users.py\\n    payments.py\\n\\n# myapp/users.py\\ndef get_user(user_id):\\n    return {\"id\": user_id, \"name\": \"Asha\"}\\n\\n# myapp/__init__.py\\nfrom .users import get_user\\n\\n# another file\\nfrom myapp import get_user\\nprint(get_user(7))"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "{'id': 7, 'name': 'Asha'}"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Create a folder named `myapp`."
+                  "attrs": {},
+                  "text": "Create a directory named myapp. This directory will hold related Python modules."
                 },
                 {
                   "tag": "li",
-                  "text": "Place related module files inside it, such as `users.py` and `payments.py`."
+                  "attrs": {},
+                  "text": "Create users.py and payments.py inside it. Each file is a module with a focused responsibility."
                 },
                 {
                   "tag": "li",
-                  "text": "Add `__init__.py` when you want a regular package with package initialization code."
+                  "attrs": {},
+                  "text": "Add __init__.py to make this a regular package. Python executes this file when the package is imported."
                 },
                 {
                   "tag": "li",
-                  "text": "Inside `__init__.py`, import names that you want to expose as a simple public interface."
+                  "attrs": {},
+                  "text": "The statement from .users import get_user inside __init__.py imports get_user from the users module in the same package. The leading dot means relative to this package."
                 },
                 {
                   "tag": "li",
-                  "text": "Other files can use `from myapp import get_user` instead of knowing the internal module layout."
+                  "attrs": {},
+                  "text": "The statement from myapp import get_user can now access the name exposed by the package initializer."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The function itself still lives in users.py. The package initializer provides a convenient public route to it."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A package is not the same as a module: a module is commonly a single .py file; a regular package is a package directory with an __init__.py file."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "__init__.py does not have to contain code. It can be empty and still mark a regular package."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Modern Python also supports namespace packages without __init__.py; those are covered later."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not import every internal module from __init__.py without a reason. Large initializers can create slow imports and circular dependencies."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "__all__ mainly controls the names imported by from package import *. It is not a security boundary and does not prevent explicit imports of other names."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -3518,44 +4086,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not import every module from `__init__.py` automatically. A large import chain can slow package loading and create circular imports. Export only the names that make sense as the package's public interface."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "A package groups modules. In a regular package, `__init__.py` marks the package and may define its public API. `__all__` can list the names intended for wildcard imports, although explicit imports are usually clearer."
+                  "attrs": {},
+                  "text": "A Python package organises related modules under a package name. A regular package commonly contains __init__.py, which is executed when the package is imported and can expose selected names as a public API. Packages help organise larger applications into meaningful feature areas."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -3565,7 +4110,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "What is the role of `__init__.py` in a regular Python package?"
+                  "attrs": {},
+                  "text": "In the example, where is get_user actually defined: in myapp/__init__.py or myapp/users.py? What role does __init__.py play?"
                 },
                 {
                   "tag": "div",
@@ -3575,9 +4121,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "It marks the directory as a regular package and can contain initialization code or expose selected public names."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What does __all__ do?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "When defined in a module or package, __all__ lists names included by from module_or_package import *. It documents the intended star-import interface, but it is not an access-control mechanism."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Is __init__.py required for every importable package?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. Regular packages use it, but Python also supports implicit namespace packages that do not have it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A module is usually one Python file. A package groups related modules into a directory hierarchy so a project can grow without becoming one flat collection of files. This lesson explains package folders, __init__.py, importing from a package, and how a package can present a small public API while keeping internal modules organised."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -4050,23 +4675,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "An absolute import starts from a package's top-level name. A relative import starts from the current package and uses dots to move between nearby modules. Running a package module with `python -m` gives Python the package context needed for many relative imports."
+              "text": "An absolute import names a module from the top-level package name. A relative import uses dots to refer to a module near the current module inside the same package. The python -m command runs a module using its import name and package context. Understanding all three helps avoid the common problem where code works when imported but fails when a file is run directly."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "A clear import style makes a project easier to move and run. Relative imports can be convenient inside a package; absolute imports make the full location obvious."
+              "attrs": {},
+              "text": "A relative import such as from .services import users needs Python to know which package the current module belongs to. If you run a package file as an ordinary file path, Python may treat it as a standalone script and not know its package context. The way you start the program therefore matters."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "An absolute address starts from a known city and street. A relative direction says 'go to the next room from here'. Both can work, but you must know your starting point."
+              "attrs": {},
+              "text": "An absolute import is like giving a complete postal address from the country and city. A relative import is like saying 'the room next door' when everyone knows which building you are in. python -m tells Python to run the module by its package address."
             },
             {
               "tag": "figure",
@@ -4093,7 +4722,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -4103,42 +4733,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "myapp/\n    __init__.py\n    main.py\n    services/\n        __init__.py\n        users.py\n\n# Inside myapp/main.py\nfrom myapp.services.users import get_user  # absolute\n# or\nfrom .services.users import get_user       # relative\n\n# Run from the folder containing myapp:\n# python -m myapp.main"
+                  "text": "myapp/\\n    __init__.py\\n    main.py\\n    services/\\n        __init__.py\\n        users.py\\n\\n# Inside myapp/main.py\\nfrom myapp.services.users import get_user  # absolute\\nfrom .services.users import get_user       # relative alternative\\n\\n# From the directory containing myapp, run:\\n# python -m myapp.main"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Both import statements identify the same users module when used in the correct package context. Use one import statement at a time in a real file; the two lines are alternatives, not lines to keep together."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "An absolute import names the package from its top-level import name."
+                  "attrs": {},
+                  "text": "The absolute import starts at the top-level package name myapp and follows services.users."
                 },
                 {
                   "tag": "li",
-                  "text": "A relative import uses dots: one dot means the current package, two dots mean its parent package."
+                  "attrs": {},
+                  "text": "The relative import begins from the current package. One leading dot means the current package; two dots mean the parent package."
                 },
                 {
                   "tag": "li",
-                  "text": "Relative imports need Python to know the module's package context."
+                  "attrs": {},
+                  "text": "Relative imports rely on package context, which Python records for imported modules."
                 },
                 {
                   "tag": "li",
-                  "text": "Running a package module with `python -m myapp.main` tells Python to execute it as part of the package."
+                  "attrs": {},
+                  "text": "From the directory that contains myapp, python -m myapp.main asks Python to locate myapp.main as a module and execute it."
                 },
                 {
                   "tag": "li",
-                  "text": "Running `python myapp/main.py` directly may remove that package context and can make relative imports fail."
+                  "attrs": {},
+                  "text": "Running python myapp/main.py executes the path as a script. In that mode, the module may not have the package context needed for the relative import."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Choose one documented way to run the application and use it consistently in development, tests, and deployment."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not assume python -m package.module and python path/to/module.py are equivalent. They set up the module differently."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A single dot in a relative import means the current package, not the current filesystem directory in a general sense."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not run python -m myapp.main from inside a directory where myapp itself is not importable. Usually run it from the project root or an environment where the package is installed."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Avoid mixing many different import styles without a consistent project convention."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -4147,44 +4840,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not use `python -m` and direct file execution as if they were identical. They set up the module differently. For package code, prefer the documented project command, commonly `python -m package.module`."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "Absolute imports name a module from the package root. Relative imports use dots to refer to modules inside the current package. `python -m` executes a module using Python's import system, which preserves package context."
+                  "attrs": {},
+                  "text": "An absolute import uses the full top-level package path, while a relative import uses dot notation from the current package. Running a module with python -m gives it package-aware execution context, which is important for relative imports."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -4194,7 +4864,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Why might `from .services import users` work with `python -m myapp.main` but fail with `python myapp/main.py`?"
+                  "attrs": {},
+                  "text": "Why can from .services import users work with python -m myapp.main but fail with python myapp/main.py?"
                 },
                 {
                   "tag": "div",
@@ -4204,9 +4875,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "With `-m`, Python knows the module belongs to the `myapp` package. Direct file execution may not give the file a package context for relative imports."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "How many dots mean the parent package?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "Two dots refer to the parent package. One dot refers to the current package."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Does python -m install a package?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. It runs a module by its import name. The package still needs to be importable from the current environment and search path."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "An absolute import names a module from the top-level package name. A relative import uses dots to refer to a module near the current module inside the same package. The python -m command runs a module using its import name and package context. Understanding all three helps avoid the common problem where code works when imported but fails when a file is run directly."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -4957,23 +5707,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "When Python imports a module, it searches a list of locations. That list is available as `sys.path`. The environment variable `PYTHONPATH` can add extra locations to the import search path."
+              "text": "When Python sees import something, it must decide where to look for that name. Python uses an import search system, and sys.path is the list of locations used by the standard path-based finder. PYTHONPATH is an environment variable that can add locations to that path. This lesson helps you understand ModuleNotFoundError and accidental imports of the wrong file."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "Knowing the search path helps you understand why Python imports one file instead of another, why a module works on one computer but not another, and why a badly named file can shadow a standard-library module."
+              "attrs": {},
+              "text": "A module can exist on your computer and still fail to import if its containing directory is not on the search path. Conversely, Python may import a different file with the same name from an earlier search location. Understanding sys.path is often the key to debugging these problems."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "Imagine looking for a book in a sequence of libraries. Python checks the locations in order. If it finds a matching name early, it may never reach the copy you expected."
+              "attrs": {},
+              "text": "Imagine searching for a book in several libraries in a fixed order. You check the first library, then the second, and continue until you find it. Python similarly searches locations. If it finds a matching name earlier than expected, that file may be the one it imports."
             },
             {
               "tag": "figure",
@@ -5000,7 +5754,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -5010,42 +5765,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import sys\n\nfor location in sys.path:\n    print(location)\n\n# A file named json.py in your project may shadow\n# the standard-library json module."
+                  "text": "import sys\\n\\nprint(\"Python executable:\", sys.executable)\\nprint(\"First search location:\", sys.path[0])\\n\\nfor location in sys.path:\\n    print(location)\\n\\n# Avoid naming your own project file json.py,\\n# email.py, or typing.py."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "The exact paths depend on the Python installation, how the program was started, the current environment, and any configured environment variables. The loop prints the locations Python will search."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Python builds `sys.path` for the current interpreter and process."
+                  "attrs": {},
+                  "text": "Import sys so you can inspect interpreter information."
                 },
                 {
                   "tag": "li",
-                  "text": "The search path commonly includes the script or working-directory location, standard-library locations, and installed package locations."
+                  "attrs": {},
+                  "text": "sys.executable shows which Python interpreter is running. This matters when several Python installations or virtual environments exist."
                 },
                 {
                   "tag": "li",
-                  "text": "Python checks locations while resolving an import."
+                  "attrs": {},
+                  "text": "sys.path is a list of search locations. Its exact contents depend on how Python was started and configured."
                 },
                 {
                   "tag": "li",
-                  "text": "`PYTHONPATH` can add locations to this search path before the program starts."
+                  "attrs": {},
+                  "text": "Python's import machinery consults finders and loaders; for ordinary filesystem imports, path entries are important search locations."
                 },
                 {
                   "tag": "li",
-                  "text": "The first matching module may be imported, which is why project files should not casually reuse important module names such as `json`, `email`, or `typing`."
+                  "attrs": {},
+                  "text": "PYTHONPATH can add directories to the import search path before Python starts."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If your project contains json.py and that directory is searched before the standard-library location, import json may load your file instead of the standard-library module."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not assume sys.path is identical on every computer or every way of launching Python."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not name project files after standard-library modules such as json.py, typing.py, email.py, or logging.py."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not fix every import problem by randomly appending directories to sys.path. First check the interpreter, working directory, package layout, and command used to start the program."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Remember that PYTHONPATH is an environment setting, not a Python statement."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -5054,44 +5872,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not solve every import error by adding random folders to `PYTHONPATH`. First check your working directory, package structure, active interpreter, and actual import name."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "`sys.path` is the ordered list of locations Python searches for imports. `PYTHONPATH` is an environment variable that can add extra search locations. Search order matters because an earlier file can shadow a later module."
+                  "attrs": {},
+                  "text": "sys.path is a list of locations Python uses during module searching. PYTHONPATH is an environment variable that can add locations to the search path. These mechanisms help Python find modules and explain many import errors and module-shadowing problems."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -5101,7 +5896,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Why can naming your own file `json.py` cause unexpected imports?"
+                  "attrs": {},
+                  "text": "If a package is installed but import fails, name two things you would inspect before changing your code."
                 },
                 {
                   "tag": "div",
@@ -5111,9 +5907,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "Because the project folder may be searched before the standard library. Python can import your file instead of the standard-library `json` module."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is module shadowing?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "It happens when a different module with the same import name is found earlier in the search process. For example, a local json.py can shadow the standard-library json module."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What does sys.executable tell you?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "It tells you the path of the Python interpreter running the program. It helps identify whether you are using the expected virtual environment."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When Python sees import something, it must decide where to look for that name. Python uses an import search system, and sys.path is the list of locations used by the standard path-based finder. PYTHONPATH is an environment variable that can add locations to that path. This lesson helps you understand ModuleNotFoundError and accidental imports of the wrong file."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -5515,23 +6390,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A namespace package lets one package name be spread across more than one directory. Unlike a regular package, it does not need an `__init__.py` in every namespace portion. A circular import happens when modules depend on each other while they are still being loaded."
+              "text": "This lesson covers two advanced problems that often appear in larger Python projects. A namespace package allows one package name to be contributed by multiple directories or distributions. A circular import happens when modules depend on each other during loading, so one module tries to use a name before the other has finished defining it."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "Namespace packages help large organisations split one package across separate distributions. Understanding circular imports helps you avoid code that tries to use a name before the other module has finished defining it."
+              "attrs": {},
+              "text": "Large organisations sometimes split one logical package across multiple separately installed distributions. That is where namespace packages are useful. Circular imports, on the other hand, often reveal that two modules know too much about each other's internals. Understanding both helps you design clearer package boundaries."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "A namespace package is like one company department with offices in different buildings. A circular import is like two people waiting for each other to finish speaking before either one begins."
+              "attrs": {},
+              "text": "A namespace package is like one organisation whose offices are in different buildings but share one department name. A circular import is like two people introducing each other at the same time: each expects the other to have finished speaking, but neither has."
             },
             {
               "tag": "figure",
@@ -5558,7 +6437,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -5568,42 +6448,105 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# Namespace package example (two different import locations):\n# location_a/acme/users.py\n# location_b/acme/payments.py\n# Both can contribute to the acme namespace package.\n\n# Circular import idea:\n# a.py imports b.py\n# b.py imports a.py\n# Keep shared definitions in a third module when possible."
+                  "text": "# Namespace package layout (two import locations):\\n# location_a/acme/users.py\\n# location_b/acme/payments.py\\n# Neither location needs acme/__init__.py for an implicit namespace package.\\n\\n# Circular import pattern to avoid:\\n# a.py: from b import function_b\\n# b.py: from a import function_a\\n\\n# Better design: move shared definitions to common.py\\n# a.py and b.py can both import from common.py."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "The namespace package can expose acme.users and acme.payments when both locations are on the import path. The circular-import example is a dependency pattern, not a complete runnable application."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "A namespace package can combine portions from multiple directories on the import search path."
+                  "attrs": {},
+                  "text": "A namespace package can be formed from portions found in multiple locations on the import path."
                 },
                 {
                   "tag": "li",
-                  "text": "Because there may be no `__init__.py`, the package can be extended by another distribution."
+                  "attrs": {},
+                  "text": "Unlike a regular package, an implicit namespace package does not require an __init__.py in each contributing directory."
                 },
                 {
                   "tag": "li",
-                  "text": "During a circular import, module A begins loading and imports B."
+                  "attrs": {},
+                  "text": "For a circular import, module A begins loading and imports module B."
                 },
                 {
                   "tag": "li",
-                  "text": "Module B then imports A before A has finished executing its top-level code."
+                  "attrs": {},
+                  "text": "Module B starts loading and imports module A before A has finished executing its top-level code."
                 },
                 {
                   "tag": "li",
-                  "text": "B may see a partially initialized A module, so a name it expects may not exist yet."
+                  "attrs": {},
+                  "text": "Python has already created A's module object and placed it in sys.modules, but A may still be partially initialized. B can therefore fail when it asks for a name that A has not defined yet."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A common architectural fix is to move shared definitions into a third module that both A and B can import without depending on each other."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not assume every directory without __init__.py is automatically a useful namespace package; it must participate in the import system and be discoverable on the path."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not solve a circular import by blindly adding more top-level imports. That often makes the dependency cycle worse."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Moving a necessary import inside a function can sometimes defer the dependency, but first consider whether the modules should be separated differently."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A partially initialized module is not a different kind of module. It is a module whose top-level execution has not completed."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -5612,44 +6555,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not try to fix a circular import by adding more imports at the top of both files. Move shared data or functions into a third module, or move an import inside a function when that is a well-justified dependency."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "A namespace package can span multiple directories and generally does not require `__init__.py`. A circular import occurs when modules import each other during initialization, potentially exposing a partially initialized module."
+                  "attrs": {},
+                  "text": "An implicit namespace package can combine package portions from multiple directories without requiring __init__.py. A circular import occurs when modules import each other during initialization. It can expose partially initialized modules and missing names. Common fixes include moving shared code to a third module and reducing bidirectional dependencies."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -5659,7 +6579,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Why can a circular import produce an error saying a name cannot be imported from a partially initialized module?"
+                  "attrs": {},
+                  "text": "If users.py and payments.py both need a shared constant, why might placing it in common.py be cleaner than having each module import the other?"
                 },
                 {
                   "tag": "div",
@@ -5669,9 +6590,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "Because one module is trying to use a name from another module before that second module has finished executing its top-level code."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What does partially initialized module mean?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "Python has created the module object and started executing its top-level code, but that execution has not completed. Some expected names may not exist yet."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "When are namespace packages useful?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "They are useful when separate distributions or directories need to contribute modules under one shared top-level package name."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "This lesson covers two advanced problems that often appear in larger Python projects. A namespace package allows one package name to be contributed by multiple directories or distributions. A circular import happens when modules depend on each other during loading, so one module tries to use a name before the other has finished defining it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -6594,27 +7594,32 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "Modern Python projects commonly describe themselves in a file called `pyproject.toml`. It can declare the project name, version, Python version requirement, dependencies, and tool settings. A package is more than a folder of files: it also needs metadata describing how it is built and installed."
+              "text": "Writing Python files is only one part of creating software that other people can install. A distributable project also needs metadata: its name, version, supported Python versions, dependencies, and build configuration. Modern Python projects commonly store this information in pyproject.toml. This lesson also explains why the name used by pip is not always the same as the name used in import statements."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "Project metadata helps other developers and build tools understand what the project needs. It makes installing, testing, packaging, and releasing the project more predictable."
+              "attrs": {},
+              "text": "A project may work on your computer because you manually installed dependencies or because your current folder happens to be on the import path. Another developer needs a repeatable way to install and run it. Project metadata describes what the project is and what tools need to build and install it."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "A parcel needs a label showing its name, destination, and contents. `pyproject.toml` is a project label that tells tools what the software is and what it requires."
+              "attrs": {},
+              "text": "Think of a parcel. The software is the item inside the parcel; the package metadata is the label describing its name, version, requirements, and how it should be prepared for delivery. pyproject.toml provides standard project configuration for Python packaging tools."
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -6624,42 +7629,110 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "[project]\nname = \"study-helper\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\n    \"fastapi>=0.110\",\n    \"pydantic>=2.0\",\n]\n\n[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\""
+                  "text": "[build-system]\\nrequires = [\"hatchling\"]\\nbuild-backend = \"hatchling.build\"\\n\\n[project]\\nname = \"study-helper\"\\nversion = \"0.1.0\"\\nrequires-python = \">=3.11\"\\ndependencies = [\\n    \"fastapi>=0.110\",\\n    \"pydantic>=2.0\",\\n]"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "This is TOML configuration, not Python code. It declares the project metadata and the build backend. A packaging tool reads it when building or installing the project."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "The `[project]` table contains standard project metadata."
+                  "attrs": {},
+                  "text": "The [build-system] table tells build tools which package provides the build backend and which backend should perform the build."
                 },
                 {
                   "tag": "li",
-                  "text": "`name` and `version` identify the distribution."
+                  "attrs": {},
+                  "text": "The [project] table contains standard project metadata."
                 },
                 {
                   "tag": "li",
-                  "text": "`requires-python` describes which Python versions the project supports."
+                  "attrs": {},
+                  "text": "name is the distribution name used by packaging tools. It is not required to match the Python import name."
                 },
                 {
                   "tag": "li",
-                  "text": "`dependencies` lists packages the application needs at runtime."
+                  "attrs": {},
+                  "text": "version identifies this release of the project."
                 },
                 {
                   "tag": "li",
-                  "text": "`[build-system]` tells packaging tools which build backend to use."
+                  "attrs": {},
+                  "text": "requires-python declares the Python versions the project supports."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "dependencies lists runtime packages that should be installed for the project to work."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A developer can install a project into the active environment using a packaging workflow, often pip install .; during development, pip install -e . is commonly used for an editable install when the project is configured for it."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not confuse a distribution name with an import name. For example, a distribution may be installed with one name and imported using a different module name."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not put Python statements in pyproject.toml. It uses TOML syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not confuse runtime dependencies in [project].dependencies with build requirements in [build-system].requires."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not assume that adding a dependency to pyproject.toml installs it immediately. You still need to install or update the project environment."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -6668,44 +7741,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not confuse the import name with the installable package name. A package published as `beautifulsoup4` is imported as `bs4`; the two names are related but do not have to be identical."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "`pyproject.toml` is the standard configuration file for modern Python projects. It can describe metadata, Python requirements, dependencies, build settings, and configuration for tools such as formatters and test runners."
+                  "attrs": {},
+                  "text": "pyproject.toml is the standard configuration file used by modern Python packaging tools. It can define project metadata, supported Python versions, runtime dependencies, and the build backend. It makes builds and installations more reproducible."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -6715,7 +7765,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "What is the difference between a dependency and a build-system requirement?"
+                  "attrs": {},
+                  "text": "What is the difference between a runtime dependency and a build-system requirement? Give one example of each."
                 },
                 {
                   "tag": "div",
@@ -6725,9 +7776,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "A dependency is needed by the project when it runs. A build-system requirement is needed by the packaging tool to build or package the project."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is an editable install?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "An editable install, commonly pip install -e ., installs project metadata while allowing Python to use the source in the working project directory. It is useful during development because code changes are available without reinstalling after every edit."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Must distribution name and import name match?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "No. They often match, but they do not have to. The name used by pip identifies a distribution; import statements use Python module or package names."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Writing Python files is only one part of creating software that other people can install. A distributable project also needs metadata: its name, version, supported Python versions, dependencies, and build configuration. Modern Python projects commonly store this information in pyproject.toml. This lesson also explains why the name used by pip is not always the same as the name used in import statements."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -7345,23 +8475,27 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "A good Python project structure makes it clear where application code, tests, configuration, and documentation belong. The exact structure can vary, but each folder should have a clear purpose."
+              "text": "A production Python project should make it obvious where application code, tests, configuration, and documentation live. There is no single directory layout that every project must use, but a clear structure reduces accidental imports and makes testing, packaging, and teamwork easier. We will connect these ideas to a realistic backend project."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "A predictable layout helps teammates find code, avoids accidental imports from the wrong place, and makes packaging and automated tests more reliable."
+              "attrs": {},
+              "text": "When every file sits in one directory, or when one main.py contains API routes, database queries, authentication, and business logic, the project becomes difficult to change safely. A clear structure gives each module and package a responsibility and makes dependencies easier to follow."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "A well-organised workshop has separate areas for tools, materials, finished products, and instructions. A software project should also keep different kinds of work in clear places."
+              "attrs": {},
+              "text": "A workshop separates tools, raw materials, finished work, and instructions. If everything is thrown into one box, people waste time searching and may damage something by mistake. A software project benefits from the same kind of organisation."
             },
             {
               "tag": "figure",
@@ -7388,7 +8522,8 @@
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -7398,42 +8533,115 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "study_helper/\n    pyproject.toml\n    README.md\n    src/\n        study_helper/\n            __init__.py\n            api.py\n            services/\n                __init__.py\n                notes.py\n    tests/\n        test_notes.py"
+                  "text": "study_helper/\\n    pyproject.toml\\n    README.md\\n    src/\\n        study_helper/\\n            __init__.py\\n            api.py\\n            routes/\\n                __init__.py\\n                notes.py\\n            services/\\n                __init__.py\\n                note_generation.py\\n            repositories/\\n                __init__.py\\n                notes.py\\n    tests/\\n        test_notes.py"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "This is an example layout, not a rule that every project must copy exactly. The important idea is that each package and module has a clear responsibility."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Keep project metadata and dependency declarations in `pyproject.toml`."
+                  "attrs": {},
+                  "text": "pyproject.toml describes the project and its dependencies."
                 },
                 {
                   "tag": "li",
-                  "text": "Put installable application code in a package, often under `src/package_name/` when using a src layout."
+                  "attrs": {},
+                  "text": "README.md explains what the project does and how to install, configure, test, and run it."
                 },
                 {
                   "tag": "li",
-                  "text": "Keep tests in a separate `tests/` directory."
+                  "attrs": {},
+                  "text": "src/study_helper is the application package. The src layout helps ensure tests use the installed package rather than accidentally importing source files merely because the repository root is on the path."
                 },
                 {
                   "tag": "li",
-                  "text": "Keep setup and usage instructions in `README.md`."
+                  "attrs": {},
+                  "text": "routes/ contains API endpoint definitions. services/ contains application or business operations. repositories/ contains data-access logic."
                 },
                 {
                   "tag": "li",
-                  "text": "Use meaningful module names and avoid importing modules by changing the working directory in fragile ways."
+                  "attrs": {},
+                  "text": "tests/ contains automated tests. Test files are kept separate from application modules."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Imports should follow the package structure, for example from study_helper.services.note_generation import generate_notes."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A documented command such as python -m study_helper.api gives the team a repeatable way to start the application."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not put all application responsibilities into one enormous main.py file."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not use vague module names that hide what the code does."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not run tests only from a working directory that accidentally makes broken imports succeed. Test the project using its documented installation and execution workflow."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not create packages and subpackages without a reason. Structure should clarify the project, not add unnecessary layers."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Avoid circular dependencies between routes, services, and repositories. A common direction is routes call services, and services use repositories."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -7442,44 +8650,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Avoid naming your test file or project module after a standard-library module. Also avoid a single giant `main.py` that contains routing, business rules, database work, and input validation together."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "A clean Python project separates application packages, tests, metadata, and documentation. Clear module boundaries make code easier to test, maintain, package, and run consistently."
+                  "attrs": {},
+                  "text": "A maintainable Python project separates application packages, tests, configuration, and documentation. A src layout can make import behaviour more predictable, while feature-focused packages and clear dependency direction make the code easier to test and maintain."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -7489,7 +8674,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "Why might a project use a `src/` directory instead of putting the package directly at the repository root?"
+                  "attrs": {},
+                  "text": "In the example layout, should note-generation business logic live in routes/notes.py or services/note_generation.py? Explain the responsibility of each folder."
                 },
                 {
                   "tag": "div",
@@ -7499,9 +8685,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "It helps ensure tests and tools import the installed package rather than accidentally importing source files just because the repository root is on the search path."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "Why use a src layout?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "It helps prevent the repository root from accidentally making the source package importable during tests. This encourages testing the package as users will install and import it."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is a useful dependency direction?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "API routes call application services; services use repositories or other infrastructure. Lower-level data-access modules should not need to import API route modules."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A production Python project should make it obvious where application code, tests, configuration, and documentation live. There is no single directory layout that every project must use, but a clear structure reduces accidental imports and makes testing, packaging, and teamwork easier. We will connect these ideas to a realistic backend project."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
@@ -8068,27 +9333,32 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "This topic brings imports and project structure together. When debugging an import problem, check the exact module name, the package structure, the active Python interpreter, the current working directory, and the way the program is started."
+              "text": "This final topic connects the whole chapter and prepares you to answer interview questions and debug real import problems. Instead of memorising isolated definitions, learn to trace what Python is doing: which interpreter is running, where it searches, how the package is structured, how the file was started, and whether the module is already cached."
             },
             {
               "tag": "h3",
-              "text": "1. Why this idea matters"
+              "attrs": {},
+              "text": "1. First understand the problem"
             },
             {
               "tag": "p",
-              "text": "Many import bugs are environment or project-layout problems rather than mistakes in the function itself. A repeatable checklist is more useful than memorising one fix."
+              "attrs": {},
+              "text": "Many import errors are caused by the environment or project layout rather than by the function itself. A reliable debugging checklist prevents random changes and helps you explain the cause clearly during interviews."
             },
             {
               "tag": "h3",
-              "text": "2. A simple way to picture it"
+              "attrs": {},
+              "text": "2. Build a simple mental picture"
             },
             {
               "tag": "p",
-              "text": "When a parcel does not arrive, check the address, route, destination office, and delivery method before assuming the item was lost. Import debugging follows the same careful process."
+              "attrs": {},
+              "text": "If a parcel does not arrive, you check the address, delivery route, destination office, and delivery method. You do not immediately rebuild the parcel. Import debugging follows the same process: inspect the name, interpreter, path, package structure, and execution command."
             },
             {
               "tag": "h3",
-              "text": "3. See it in Python"
+              "attrs": {},
+              "text": "3. See the concept in a real example"
             },
             {
               "tag": "pre",
@@ -8098,46 +9368,120 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "# Example project command from the repository root:\n# python -m study_helper.api\n\n# Inside the package, prefer clear imports:\nfrom study_helper.services.notes import create_note\n\n# During diagnosis:\nimport sys\nprint(sys.executable)\nprint(sys.path[0])"
+                  "text": "# Run from the project root using the documented command:\\n# python -m study_helper.api\\n\\nimport sys\\nprint(\"Interpreter:\", sys.executable)\\nprint(\"Search path:\")\\nfor path in sys.path:\\n    print(\" -\", path)\\n\\n# Example package import:\\nfrom study_helper.services.note_generation import generate_notes"
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Read the example step by step"
+              "attrs": {},
+              "text": "4. Expected output and what it tells us"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "The diagnostic code prints the interpreter path and import search locations. The final import works only if study_helper is installed or otherwise discoverable by the active interpreter."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Walk through the execution step by step"
             },
             {
               "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
               "children": [
                 {
                   "tag": "li",
-                  "text": "Check the spelling of the import and whether the installed package name differs from its import name."
+                  "attrs": {},
+                  "text": "Read the exact import statement and verify spelling, dots, and package names."
                 },
                 {
                   "tag": "li",
-                  "text": "Check `sys.executable` to see which Python interpreter is running."
+                  "attrs": {},
+                  "text": "Check sys.executable to confirm which Python interpreter is running. Activate the intended virtual environment if necessary."
                 },
                 {
                   "tag": "li",
-                  "text": "Check the working directory and `sys.path` to understand where Python searches."
+                  "attrs": {},
+                  "text": "Check sys.path and the current working directory to understand where Python searches."
                 },
                 {
                   "tag": "li",
-                  "text": "Check whether the folder is a regular package, namespace package, or simply a directory of scripts."
+                  "attrs": {},
+                  "text": "Inspect the folder structure. Confirm that regular packages and module files are where the import expects them to be."
                 },
                 {
                   "tag": "li",
-                  "text": "Use the same documented command locally, in tests, and in deployment."
+                  "attrs": {},
+                  "text": "Check whether the project is installed in the active environment and whether its distribution name differs from its import name."
                 },
                 {
                   "tag": "li",
-                  "text": "Keep reusable definitions separate from startup code and protect entry-point code with the main guard."
+                  "attrs": {},
+                  "text": "Check the command used to start the program. Package modules often need python -m package.module rather than direct file execution."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Look for local files that shadow standard-library or third-party modules, such as json.py or requests.py."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Only after checking these facts should you change package configuration or import statements."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "5. A mistake to avoid"
+              "attrs": {},
+              "text": "6. Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not install a package into one interpreter and run the application with another interpreter."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not assume that a successful import from the repository root proves the package is correctly installed."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not fix a circular import by repeatedly changing import order without understanding the dependency cycle."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not confuse module, package, distribution, process, and interpreter; they describe different things."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not treat __all__ as security, or the main guard as a mechanism that prevents the module from being imported."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Explain it in an interview"
             },
             {
               "tag": "div",
@@ -8146,44 +9490,21 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
-                  "text": "Remember this"
-                },
-                {
-                  "tag": "p",
-                  "text": "Do not repeatedly reinstall packages without first checking the active interpreter. You may be installing a dependency into one virtual environment while running Python from another."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "6. How to explain it in an interview"
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "callout-title"
-                  },
+                  "tag": "strong",
+                  "attrs": {},
                   "text": "Interview-ready answer"
                 },
                 {
                   "tag": "p",
-                  "text": "I debug imports by checking the module name, interpreter, environment, package structure, search path, and execution command. I also avoid circular imports and keep startup work behind a clear entry point."
+                  "attrs": {},
+                  "text": "To debug an import error, I first verify the import name and active interpreter, then inspect the working directory and sys.path. I check the package layout, installation state, and execution command. I also look for name shadowing and circular imports. This identifies whether the issue is code, packaging, or environment configuration."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "7. Check your understanding"
+              "attrs": {},
+              "text": "8. Check whether you understood"
             },
             {
               "tag": "details",
@@ -8193,7 +9514,8 @@
               "children": [
                 {
                   "tag": "summary",
-                  "text": "What is the first environment detail you would check if a package is installed but Python says `ModuleNotFoundError`?"
+                  "attrs": {},
+                  "text": "A package imports correctly in one terminal but fails in another. List the first four things you would compare between the two environments."
                 },
                 {
                   "tag": "div",
@@ -8203,9 +9525,88 @@
                   "children": [
                     {
                       "tag": "p",
-                      "text": "Check `sys.executable` to confirm that the program is using the same Python interpreter or virtual environment where the package was installed."
+                      "attrs": {},
+                      "text": "Try to explain the answer in your own words first. Then compare your reasoning with the explanation in the relevant sections above."
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is the difference between a module, package, and distribution?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "A module is an importable unit, commonly one Python file. A package groups modules under a package name. A distribution is the installable project artifact managed by packaging tools such as pip."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "attrs": {},
+                  "text": "What is the most important lesson from this chapter?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-body"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "text": "Imports depend on module names, package structure, the interpreter, search paths, and how code is executed. Understanding those pieces is more reliable than memorising one-off fixes."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "This final topic connects the whole chapter and prepares you to answer interview questions and debug real import problems. Instead of memorising isolated definitions, learn to trace what Python is doing: which interpreter is running, where it searches, how the package is structured, how the file was started, and whether the module is already cached."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Understand the reason behind the feature before memorising its syntax."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Trace the example in execution order and predict the output before running it."
                 }
               ]
             },
