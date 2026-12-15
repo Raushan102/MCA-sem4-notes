@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–08: Foundations, Management, GIL and Synchronization",
+  "title": "Python Threading — Topics 01–09: Foundations, Synchronization and Thread Pools",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -44,6 +44,11 @@
     {
       "id": "sec-8",
       "title": "Deadlocks and Synchronization Patterns",
+      "priority": "red"
+    },
+    {
+      "id": "sec-9",
+      "title": "Thread Pools and Executor Patterns",
       "priority": "red"
     }
   ],
@@ -150,12 +155,22 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Deadlocks and synchronization patterns — this topic"
+              "text": "Deadlocks and synchronization patterns — completed"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "Thread pools and executor patterns — next"
+              "text": "Thread pools and executor patterns — this topic"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread pools and executor patterns — completed"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread communication and producer-consumer patterns — next"
             }
           ]
         },
@@ -6680,6 +6695,804 @@
               "tag": "p",
               "attrs": {},
               "text": "Deadlock: threads wait indefinitely for resources held by one another. Mutual exclusion: one owner at a time. Hold and wait: keep one resource while requesting another. No pre-emption: resources are not forcibly taken away. Circular wait: a cycle of resource dependencies. Lock ordering: a consistent order for acquiring multiple locks. RLock: reentrant lock. Semaphore: limits concurrent access. Event: notification flag. Condition: wait and notify around a shared-state predicate."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-9",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 09 — Thread Pools and Executor Patterns"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Creating threads manually is useful when learning the threading model, but real applications often have many tasks to perform. Creating a new thread for every task can waste resources and make the program harder to manage. A thread pool keeps a limited group of worker threads and reuses them to perform submitted tasks. Python's concurrent.futures module provides a convenient interface for this through ThreadPoolExecutor."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Why not create a new thread for every task?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine your application needs to fetch information from 300 web pages. One approach would be to create 300 Thread objects and start all of them. But every thread has management costs: it needs operating-system resources, a stack, scheduling time, and coordination. A large number of active threads can consume memory and create extra context-switching overhead. It can also overload the remote service or exhaust a limited resource such as database connections."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The goal is not to create as many threads as possible. The goal is to use a reasonable number of workers to process many tasks efficiently."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What is a thread pool?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread pool is a group of worker threads that are created and managed for you. You submit tasks to the pool. If a worker is free, it can take a task. If all workers are busy, additional tasks wait in the executor's work queue until a worker becomes available. When a task finishes, that worker can take another task."
+            },
+            {
+              "svg": "<svg class=\"ill-svg\" viewBox=\"0 0 720 310\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"16\" y=\"14\" width=\"688\" height=\"282\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><text x=\"360\" y=\"43\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">A pool reuses a limited number of workers</text><g fill=\"#dbeafe\" stroke=\"#60a5fa\"><rect x=\"38\" y=\"80\" width=\"100\" height=\"38\" rx=\"8\"/><rect x=\"38\" y=\"132\" width=\"100\" height=\"38\" rx=\"8\"/><rect x=\"38\" y=\"184\" width=\"100\" height=\"38\" rx=\"8\"/></g><g fill=\"#1e3a8a\" font-size=\"13\" text-anchor=\"middle\"><text x=\"88\" y=\"104\">Task A</text><text x=\"88\" y=\"156\">Task B</text><text x=\"88\" y=\"208\">Task C</text></g><path d=\"M140 99 H210 M140 151 H210 M140 203 H210\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"210\" y=\"67\" width=\"150\" height=\"170\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"285\" y=\"91\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e3a8a\">Work queue</text><g fill=\"#bfdbfe\" stroke=\"#60a5fa\"><rect x=\"232\" y=\"105\" width=\"106\" height=\"28\" rx=\"6\"/><rect x=\"232\" y=\"143\" width=\"106\" height=\"28\" rx=\"6\"/><rect x=\"232\" y=\"181\" width=\"106\" height=\"28\" rx=\"6\"/></g><path d=\"M360 151 H416\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M408 144 L418 151 L408 158\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"420\" y=\"66\" width=\"250\" height=\"172\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"545\" y=\"91\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#065f46\">Worker threads</text><g fill=\"#a7f3d0\" stroke=\"#34d399\"><rect x=\"442\" y=\"108\" width=\"94\" height=\"42\" rx=\"8\"/><rect x=\"554\" y=\"108\" width=\"94\" height=\"42\" rx=\"8\"/><rect x=\"498\" y=\"169\" width=\"94\" height=\"42\" rx=\"8\"/></g><g fill=\"#065f46\" font-size=\"13\" text-anchor=\"middle\"><text x=\"489\" y=\"134\">Worker 1</text><text x=\"601\" y=\"134\">Worker 2</text><text x=\"545\" y=\"195\">Worker 3</text></g><text x=\"360\" y=\"270\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">Workers finish tasks and return to the pool for more work</text></svg>"
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. What is ThreadPoolExecutor?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "ThreadPoolExecutor is a class from Python's concurrent.futures module. It manages a pool of worker threads and gives you methods to submit work and collect results. You usually do not need to create Thread objects or manually manage a work queue for each task."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\n\ndef greet(name):\n    return f\"Hello, {name}\"\n\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    future = executor.submit(greet, \"Asha\")\n    result = future.result()\n    print(result)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "ThreadPoolExecutor(max_workers=3) creates an executor configured to use at most three worker threads at a time. submit(greet, \"Asha\") schedules a call to greet with the argument \"Asha\" and returns a Future object. Calling future.result() waits for the task to finish and gives back the function's return value. The with statement shuts down the executor when the block ends, waiting for submitted work to finish by default."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Understand max_workers"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "max_workers is the maximum number of worker threads that the executor will use concurrently. It is not the number of tasks you are allowed to submit. You can submit hundreds of tasks to an executor with only four workers. The executor schedules those tasks as workers become available."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\nimport threading\nimport time\n\ndef work(task_number):\n    print(f\"Task {task_number} running on \"\n          f\"{threading.current_thread().name}\")\n    time.sleep(1)\n    return f\"Task {task_number} complete\"\n\nwith ThreadPoolExecutor(max_workers=2) as executor:\n    futures = [\n        executor.submit(work, number)\n        for number in range(1, 6)\n    ]\n\n    for future in futures:\n        print(future.result())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Five tasks are submitted, but no more than two worker threads run tasks at the same time. When one task finishes, its worker can take another waiting task. The exact order of printed lines can vary because the operating system schedules threads."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. What is submit()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "submit(fn, *args, **kwargs) schedules a function call to run in the executor and returns a Future. The function itself is not called immediately in the main thread. The executor arranges for a worker to execute it."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\n\ndef multiply(a, b):\n    return a * b\n\nwith ThreadPoolExecutor(max_workers=2) as executor:\n    future = executor.submit(multiply, 6, 7)\n    print(\"Task submitted\")\n    answer = future.result()\n    print(\"Answer:\", answer)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The first positional argument is the function. The values after it are arguments passed to that function. In this example, the worker eventually calls multiply(6, 7). The Future represents that scheduled call and its eventual outcome."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. What is a Future?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Future is an object representing a result that may not be ready yet. It is a handle to a task's eventual result, exception, or cancellation state. The Future does not itself perform the calculation; the executor's worker runs the function."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Important Future methods include:"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "result(): return the task's result, waiting if it has not finished. If the task raised an exception, result() raises that exception in the thread calling result()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "done(): return True when the task has completed or been cancelled."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "running(): return True if the task is currently executing."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "cancel(): attempt to cancel the task. It generally succeeds only if the task has not started running; it cannot stop a function that is already executing."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "exception(): return the exception raised by the task, or None if it completed successfully. It waits for completion unless a timeout is supplied."
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\nimport time\n\ndef slow_task():\n    time.sleep(2)\n    return \"Finished\"\n\nwith ThreadPoolExecutor(max_workers=1) as executor:\n    future = executor.submit(slow_task)\n\n    print(\"Done now?\", future.done())\n    result = future.result()\n    print(\"Result:\", result)\n    print(\"Done later?\", future.done())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The first done() check will normally be False because the task sleeps for two seconds, although timing can vary. result() waits until the task completes. After it returns, done() is True."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. What does map() do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "executor.map(function, iterable) schedules calls using items from one or more iterables and returns an iterator of results. It is convenient when you want to apply the same function to many inputs. Results are yielded in the order of the input iterable, not in the order tasks happen to finish."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\nimport time\n\ndef square(number):\n    time.sleep(0.2)\n    return number * number\n\nnumbers = [1, 2, 3, 4, 5]\n\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    results = executor.map(square, numbers)\n\n    for value in results:\n        print(value)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The printed results are 1, 4, 9, 16, 25, in input order. A later task might finish before an earlier one, but map() still yields values in the original input order. In current Python versions, map() also supports a buffersize parameter; availability depends on the Python version. Do not assume it exists in older versions."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. submit() versus map()"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-section",
+                  "header": true,
+                  "children": [
+                    {
+                      "tag": "table-row",
+                      "children": [
+                        {
+                          "tag": "table-cell",
+                          "children": [
+                            {
+                              "tag": "strong",
+                              "attrs": {},
+                              "text": "Point"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "table-cell",
+                          "children": [
+                            {
+                              "tag": "strong",
+                              "attrs": {},
+                              "text": "submit()"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "table-cell",
+                          "children": [
+                            {
+                              "tag": "strong",
+                              "attrs": {},
+                              "text": "map()"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Input"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "One function call per submit()."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Applies one function across iterable inputs."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Return"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "One Future per submitted task."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "An iterator of results."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Result order"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "You choose how to collect results."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Input order is preserved."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Control"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "More flexible for different arguments and per-task handling."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Concise for similar tasks over input items."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Errors"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Raised when you call result() for the failed Future."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Raised while retrieving the corresponding result from the iterator."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What is as_completed()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "as_completed(futures) returns an iterator that yields Future objects as they complete. It is useful when you want to process whichever task finishes first rather than waiting for results in submission order."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor, as_completed\nimport time\n\ndef download(name, seconds):\n    time.sleep(seconds)\n    return f\"{name} downloaded\"\n\njobs = [\n    (\"File A\", 3),\n    (\"File B\", 1),\n    (\"File C\", 2),\n]\n\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    futures = [\n        executor.submit(download, name, delay)\n        for name, delay in jobs\n    ]\n\n    for future in as_completed(futures):\n        print(future.result())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "File B will usually appear first because its simulated wait is shortest, then File C, then File A. The important guarantee is that as_completed yields futures as they finish; real-world timing can still be affected by scheduling and machine load."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Handling exceptions from worker tasks"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "An exception raised inside a submitted function is stored in its Future. It does not normally crash the main thread at the exact moment the worker raises it. The exception is re-raised in the thread that calls future.result(). This means you should handle failures when collecting results."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\n\ndef divide(a, b):\n    return a / b\n\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    futures = [\n        executor.submit(divide, 10, 2),\n        executor.submit(divide, 10, 0),\n        executor.submit(divide, 20, 4),\n    ]\n\n    for future in futures:\n        try:\n            print(\"Result:\", future.result())\n        except ZeroDivisionError as error:\n            print(\"A task failed:\", error)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The second task raises ZeroDivisionError. The error is observed when result() is called for that Future. The try/except around result() lets the main thread handle that task's failure and continue collecting the other results."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Shutting down the executor"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The executor must eventually be shut down so its worker threads can finish and resources can be released. The recommended beginner-friendly pattern is a with statement. Exiting the with block calls shutdown(wait=True) for you, so the program waits for submitted work to complete."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\n\nexecutor = ThreadPoolExecutor(max_workers=3)\n\ntry:\n    future = executor.submit(sum, [10, 20, 30])\n    print(future.result())\nfinally:\n    executor.shutdown(wait=True)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "shutdown(wait=True) stops the executor from accepting new tasks and waits for already submitted tasks to finish. shutdown(wait=False) returns without waiting for all running tasks to finish, but it does not forcibly terminate those running functions. Python will still manage the executor's worker threads as they complete. For ordinary application code, prefer the with statement unless you need explicit lifecycle control."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. What happens if you submit more tasks than workers?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The executor queues tasks that cannot start immediately. For example, if max_workers is 3 and you submit 20 tasks, at most three tasks run at once; the remaining tasks wait until workers become available. This is why a thread pool is useful: the number of tasks can be much larger than the number of worker threads."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A pool limits concurrent worker threads, but it does not automatically make an unlimited number of submitted tasks cheap. If you submit millions of tasks at once, the queued work and its associated Future objects can still consume substantial memory. For very large workloads, submit work in controlled batches or use a bounded producer-consumer design."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. How should you choose max_workers?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "There is no single correct worker count for every program. For I/O-bound tasks, several workers can overlap periods when tasks wait for network or disk operations. For CPU-heavy pure-Python work in standard GIL-enabled CPython, adding threads usually does not create CPU parallelism; consider processes or suitable native libraries instead. Also consider remote service limits, connection pools, memory, and the cost of each task."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Practical rule"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Start with a modest worker count, measure using realistic workloads, and increase it only when measurements show a benefit. More workers do not automatically mean more speed."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. A realistic example: fetching many independent resources"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The next example uses time.sleep() to simulate network waiting so you can run it without an external website or API key. In a real project, the worker function would make an HTTP request using a suitable client, handle status codes and timeouts, and return the downloaded data."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor, as_completed\nimport time\n\ndef fetch_page(page_number):\n    print(f\"Starting page {page_number}\")\n    time.sleep(1)  # Simulate network waiting\n    return f\"Content from page {page_number}\"\n\npages = range(1, 7)\nstart = time.perf_counter()\n\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    future_to_page = {\n        executor.submit(fetch_page, page): page\n        for page in pages\n    }\n\n    for future in as_completed(future_to_page):\n        page = future_to_page[future]\n        try:\n            content = future.result()\n            print(f\"Page {page} completed: {content}\")\n        except Exception as error:\n            print(f\"Page {page} failed: {error}\")\n\nprint(f\"Elapsed: {time.perf_counter() - start:.2f} seconds\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Six tasks are submitted to a pool with three workers. The first three can start, and the other three wait in the executor's queue. When a worker finishes, it can take another page. as_completed() lets the main thread handle whichever page finishes first. The total time will often be around two one-second waves plus overhead, rather than six sequential one-second waits, but exact timing is not guaranteed."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Common mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling future.result() immediately after every submit() inside the submission loop. That can make the program wait task by task and reduce the benefit of overlapping work."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming map() returns results in completion order. It yields results in input order."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming cancel() can stop a task that is already running. It generally cannot."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Forgetting to shut down an executor when not using a with statement."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Setting max_workers extremely high without considering memory, service limits, and scheduling overhead."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming a thread pool makes CPU-bound pure-Python code run in parallel under the traditional GIL."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Submitting huge numbers of tasks all at once and forgetting that queued tasks and Future objects consume memory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Interview questions and answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is a thread pool?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread pool is a managed group of reusable worker threads. Tasks are submitted to the pool and executed by available workers, avoiding the need to create a new thread for every task."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. What is ThreadPoolExecutor?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "ThreadPoolExecutor is a concurrent.futures class that manages a pool of worker threads and provides methods such as submit() and map() to schedule work."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. What is a Future?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Future represents the eventual outcome of an asynchronous task. It provides methods to check completion, retrieve a result, inspect an exception, or attempt cancellation."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. What is the difference between submit() and map()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "submit() schedules one function call and returns a Future. map() applies a function to items from an iterable and yields results in input order."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. What is as_completed()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "as_completed() yields Future objects as their tasks complete, allowing the caller to process results in completion order."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. How do you handle an exception raised by a worker?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Call result() on its Future inside a try/except block. The worker's exception is re-raised in the thread that retrieves the result."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. What does max_workers control?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It sets the maximum number of worker threads that can execute tasks concurrently in that executor. It does not limit how many tasks can be submitted."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q8. Can cancel() stop a running task?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Generally no. Future.cancel() can cancel a task only if it has not started running. A running function needs its own cooperative cancellation design if it must stop early."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If you submit 50 tasks to ThreadPoolExecutor(max_workers=4), what is the maximum number of tasks that can run in its worker threads at once?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does submit() return, and why is that object useful?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why can calling result() immediately after each submit() reduce concurrency?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the difference between map() result ordering and as_completed() ordering?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Where does an exception from a submitted function appear when you call result()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Can Future.cancel() forcibly stop a function that is already executing?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why can submitting a million tiny tasks still consume a lot of memory?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why might a thread pool be a poor choice for pure-Python CPU-bound calculations on standard GIL-enabled CPython?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Thread pool: a reusable group of worker threads. Executor: an object that schedules and manages tasks. ThreadPoolExecutor: the thread-based executor in concurrent.futures. max_workers: maximum worker thread count. submit(): schedule one function call and receive a Future. Future: handle for a task's eventual result or exception. map(): apply one function to iterable inputs and yield results in input order. as_completed(): iterate over futures in completion order. shutdown(): stop accepting new work and manage executor termination."
             }
           ]
         }
