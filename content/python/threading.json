@@ -4008,37 +4008,35 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "Concurrency and parallelism sound similar, but they describe different ideas. Concurrency is about organizing multiple tasks so their progress overlaps. Parallelism means multiple tasks are literally executing at the same instant. The Global Interpreter Lock (GIL) in standard GIL-enabled CPython affects how Python threads execute Python bytecode, but it does not make threading useless."
+              "text": "In the previous topic, we learned that threads can take turns and wait. Now we will understand three connected ideas: concurrency, parallelism, and the GIL. We will also learn why Python threads are useful for some tasks but may not speed up other tasks."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "1. Begin with a simple everyday example"
+              "text": "1. First understand two people and two jobs"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Imagine one cook preparing three dishes. The cook chops vegetables for dish A, puts it on the stove to simmer, and while it simmers starts chopping vegetables for dish B. The cook is managing several dishes whose work overlaps. That is like concurrency. But if two cooks stand at two separate workstations and chop vegetables at exactly the same time, that is like parallelism."
+              "text": "Imagine one person cooking two dishes. They chop vegetables for dish A, put it on the stove, and while it cooks they prepare dish B. The person is managing both jobs, but they are not physically chopping and stirring at the exact same instant. The jobs make progress during overlapping periods."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The important difference is not how many tasks exist. The difference is whether the tasks are merely making progress during overlapping periods or are actually executing at the same instant."
+              "text": "Now imagine two cooks. One prepares dish A while the other prepares dish B at the same time. That is actual simultaneous work."
+            },
+            {
+              "tag": "p",
+              "text": "These two situations help us understand concurrency and parallelism."
             },
             {
               "tag": "h3",
-              "attrs": {},
               "text": "2. What is concurrency?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Concurrency is a way of structuring a program so that more than one task can make progress during overlapping periods. A task may run for a while, pause because it is waiting, and let another task run. The tasks do not have to execute at the exact same instant."
+              "text": "Concurrency means a program manages multiple tasks so that each task can make progress during overlapping periods. A task may run for a little while, pause because it is waiting, and allow another task to run. Later, the first task can continue."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "For example, on a single CPU core, the operating system can run a little of task A, switch to task B, then return to task A. Their progress overlaps over time even though that one core executes only one instruction stream at a particular instant."
+              "text": "Think of one cashier serving several customers. The cashier starts helping customer A, pauses while A looks for a payment card, and serves customer B. The cashier is handling several customers in overlapping time, even though the cashier is not serving two people with the same hands at the exact same instant."
             },
             {
               "tag": "div",
@@ -4047,36 +4045,46 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Remember"
+                  "tag": "strong",
+                  "text": "Simple meaning"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "Concurrency is about dealing with multiple tasks during the same period. It does not promise that two tasks execute simultaneously."
+                  "text": "Concurrency is about dealing with multiple tasks during the same period. The tasks do not have to execute at the exact same instant."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
               "text": "3. What is parallelism?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Parallelism means two or more tasks are executing at the same instant. A computer with multiple CPU cores can run different threads or processes on different cores at the same time, provided the runtime and workload allow it."
+              "text": "Parallelism means two or more tasks are actually executing at the same instant. For example, a computer with multiple CPU cores may run one task on one core and another task on a different core at the same time."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "For example, if a machine has four available CPU cores, it may execute four independent instruction streams simultaneously. Parallelism is especially useful when work can be divided into independent pieces that need substantial CPU computation."
+              "text": "Think of two cashiers working at two separate counters. Both can serve customers simultaneously."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Simple meaning"
+                },
+                {
+                  "tag": "p",
+                  "text": "Parallelism means doing multiple pieces of work at the same time, usually using multiple CPU cores."
+                }
+              ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "4. Concurrency versus parallelism — compare them"
+              "text": "4. Concurrency vs parallelism"
             },
             {
               "tag": "table",
@@ -4085,107 +4093,76 @@
               },
               "children": [
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Point"
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Concurrency"
+                        }
+                      ]
                     },
                     {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Concurrency"
-                    },
-                    {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Parallelism"
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Parallelism"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Main idea"
+                      "tag": "table-cell",
+                      "children": [
+                        "Managing multiple tasks whose progress overlaps."
+                      ]
                     },
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Multiple tasks make progress in overlapping periods."
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Multiple tasks execute at the same instant."
+                      "tag": "table-cell",
+                      "children": [
+                        "Executing multiple tasks at the exact same time."
+                      ]
                     }
                   ]
                 },
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Must have multiple CPU cores?"
+                      "tag": "table-cell",
+                      "children": [
+                        "Can happen on a single CPU core by switching between tasks."
+                      ]
                     },
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "No. A single core can interleave tasks."
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Usually requires multiple execution units/cores for simultaneous CPU execution."
+                      "tag": "table-cell",
+                      "children": [
+                        "Needs more than one execution resource, such as multiple CPU cores, for simultaneous CPU execution."
+                      ]
                     }
                   ]
                 },
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Example"
+                      "tag": "table-cell",
+                      "children": [
+                        "Focus: coordinating tasks and handling waiting."
+                      ]
                     },
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "One worker alternates between two customer requests while each waits."
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Two workers process separate requests at the same time."
-                    }
-                  ]
-                },
-                {
-                  "tag": "tr",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Focus"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Coordination and progress across tasks."
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Simultaneous execution and computational throughput."
+                      "tag": "table-cell",
+                      "children": [
+                        "Focus: doing work simultaneously."
+                      ]
                     }
                   ]
                 }
@@ -4204,28 +4181,27 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
               "text": "5. Can concurrency happen on one CPU core?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Yes. A single core can switch between tasks. Suppose Task A runs for a short time and then waits for a network response. The scheduler can let Task B run. Later, when Task A's response arrives, Task A can become ready and continue. The tasks have overlapping lifetimes, so the program is concurrent even though the core is not executing both Python instruction streams simultaneously."
+              "text": "Yes. A single CPU core can run a little of task A, switch to task B, and later return to task A. The core is only executing one instruction stream at a time, but both tasks make progress during overlapping periods. That is concurrency without parallel execution."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "This is why concurrency and parallelism are not synonyms. A program can be concurrent without being parallel. A program can also use concurrency on a multi-core machine and gain parallel execution when its runtime and code permit it."
+              "text": "On a multi-core computer, concurrency can also happen, and some tasks may run in parallel on separate cores."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "6. What does CPU-bound mean?"
+              "text": "6. What is a CPU-bound task?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A CPU-bound task spends most of its time performing calculations or processing data on the CPU. Examples include pure-Python number crunching, repeatedly transforming large data structures, or running a computational algorithm."
+              "text": "A CPU-bound task spends most of its time doing calculations or processing data using the CPU. The main thing it needs is computing power."
+            },
+            {
+              "tag": "p",
+              "text": "Examples include calculating thousands of mathematical values, processing a large amount of data, or performing image transformations using CPU calculations."
             },
             {
               "tag": "pre",
@@ -4235,24 +4211,25 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "def calculate_total(limit):\n    total = 0\n    for number in range(limit):\n        total += number * number\n    return total"
+                  "text": "def calculate():\n    total = 0\n    for number in range(10_000_000):\n        total += number\n    return total"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The loop above repeatedly performs arithmetic. It is not mainly waiting for a website, a disk, or a user. Its progress depends largely on CPU execution, so it is CPU-bound."
+              "text": "This function repeatedly performs arithmetic. It is not mainly waiting for a website or a file. Its work depends mostly on the CPU, so it is CPU-bound."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "7. What does I/O-bound mean?"
+              "text": "7. What is an I/O-bound task?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "An I/O-bound task spends much of its elapsed time waiting for input or output. I/O includes network requests, database queries, file reads and writes, and communication with another device or service."
+              "text": "I/O means Input/Output. An I/O-bound task spends much of its total time waiting for something outside the CPU, such as a network response, a database, a file, or another device."
+            },
+            {
+              "tag": "p",
+              "text": "For example, when your program downloads a file, it sends a request and then waits for data to arrive. The CPU does not need to continuously calculate while the network is responding."
             },
             {
               "tag": "pre",
@@ -4262,29 +4239,13 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import time\n\ndef download_simulation(site):\n    print(f\"Requesting {site}\")\n    time.sleep(2)  # stands in for waiting on a remote response\n    print(f\"Received response from {site}\")"
+                  "text": "import time\n\ndef download_file(name):\n    print(\"Starting\", name)\n    time.sleep(2)  # stands in for waiting for a network response\n    print(\"Finished\", name)"
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "time.sleep() is only a teaching stand-in for waiting. A real network or database client performs I/O. During many blocking I/O operations, the waiting thread does not need to hold the CPython GIL, so another Python thread can run."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "8. What is the Global Interpreter Lock (GIL)?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "GIL stands for Global Interpreter Lock. In a standard GIL-enabled CPython build, it is a lock used by the interpreter so that only one thread at a time executes Python bytecode in a given interpreter. You can think of it as a permission token: a thread needs the token to execute Python bytecode, and the interpreter coordinates which thread holds it."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "The GIL is an implementation detail of CPython's GIL-enabled build. It is not a rule that applies identically to every Python implementation or every CPython build. Free-threaded CPython builds, introduced as an optional configuration starting with Python 3.13, can run without the traditional GIL; whether such a build is used depends on how Python was built and installed."
+              "text": "Here time.sleep() is only a simple demonstration of waiting. A real download would use a network library. The important point is that the task spends much of its time waiting, so it represents I/O-bound work."
             },
             {
               "tag": "div",
@@ -4293,89 +4254,66 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "A precise interview definition"
+                  "tag": "strong",
+                  "text": "Remember the difference"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "The GIL is a lock in standard GIL-enabled CPython that protects interpreter-level operations by allowing only one thread at a time per interpreter to execute Python bytecode. It affects CPU-bound Python threading, but blocking I/O and native extensions that release the GIL can still allow useful overlap."
+                  "text": "CPU-bound = mostly calculating. I/O-bound = mostly waiting for input or output."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "9. What does the GIL control — and what does it not control?"
+              "text": "8. What is the GIL?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The GIL controls access to interpreter execution in a GIL-enabled CPython interpreter. It does not mean that only one thread exists, that only one thread can be scheduled by the operating system, or that the whole computer can do only one thing."
+              "text": "GIL stands for Global Interpreter Lock. In a normal GIL-enabled CPython build, the GIL is a lock that allows only one thread at a time to execute Python bytecode in a particular interpreter."
             },
             {
-              "tag": "ul",
+              "tag": "p",
+              "text": "Imagine a room with several workers but only one key to a shared machine. The workers can all exist, and the operating system can schedule them, but only the worker holding the key can execute Python bytecode in that interpreter at that moment. The GIL is like that key."
+            },
+            {
+              "tag": "div",
               "attrs": {
-                "class": "key-list"
+                "class": "callout"
               },
               "children": [
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It limits simultaneous execution of Python bytecode by threads in the same GIL-enabled interpreter."
+                  "tag": "strong",
+                  "text": "Important"
                 },
                 {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It does not stop the operating system from scheduling different native threads."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It does not prevent a thread from waiting for network, disk, or database I/O."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It does not automatically protect every shared variable or make multi-step application operations thread-safe."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "It does not mean every Python implementation or every CPython build must have a GIL."
+                  "tag": "p",
+                  "text": "The GIL does not stop Python from creating multiple threads. It limits simultaneous execution of Python bytecode in a standard GIL-enabled CPython interpreter."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "10. Why was the GIL used in CPython?"
+              "text": "9. Why does the GIL matter?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "CPython manages Python objects, including their memory and reference counts. The traditional GIL provides a broad interpreter-level synchronization mechanism that simplifies important parts of this object-management model and the interaction with many C extensions. This design has historical and engineering trade-offs: it makes some interpreter operations simpler, but it restricts CPU-bound Python bytecode execution across threads in a standard GIL-enabled build."
+              "text": "Suppose you create two threads, and both spend their time doing pure-Python calculations. In standard GIL-enabled CPython, they cannot both execute Python bytecode at the same instant in the same interpreter. They take turns holding the GIL."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The GIL is not a magical requirement of the Python language itself. It is a design choice in the traditional CPython implementation. Other implementations and newer free-threaded CPython builds can use different approaches."
+              "text": "So creating two threads does not automatically mean your CPU calculations will run twice as fast. The threads may take turns, and managing the threads also has some cost."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "11. If the GIL exists, why are Python threads still useful?"
+              "text": "10. If there is a GIL, why are threads useful?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Because the GIL is not held continuously during every kind of operation. When a thread performs many blocking I/O operations, it generally releases the GIL while waiting. Another thread can then acquire the GIL and execute Python code. When the I/O completes, the waiting thread can become ready to continue."
+              "text": "Remember I/O-bound work: a thread often spends time waiting for a network, file, or database operation. During many blocking I/O operations, CPython releases the GIL. Another thread can then use the interpreter while the first thread is waiting."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Imagine three threads downloading three independent web pages. While Thread A waits for its server, Thread B can run Python code or wait for its own server. The waiting periods overlap. Threading can therefore improve responsiveness and total elapsed time for suitable I/O-bound work even in GIL-enabled CPython."
+              "text": "Imagine three downloads. Download A is waiting for its server. While A waits, the program can work on download B. B may then wait, allowing work on C. Their waiting periods overlap, which can reduce the total time."
             },
             {
               "tag": "div",
@@ -4390,23 +4328,83 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "12. Why CPU-bound Python threads often do not become faster"
+              "text": "11. A simple example: doing waiting tasks one after another"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import time\n\ndef task(name):\n    print(\"Starting\", name)\n    time.sleep(2)  # pretend this is network waiting\n    print(\"Finished\", name)\n\nstart = time.perf_counter()\ntask(\"A\")\ntask(\"B\")\ntask(\"C\")\nprint(\"Total:\", round(time.perf_counter() - start, 1), \"seconds\")"
+                }
+              ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "In a standard GIL-enabled CPython build, two threads doing pure-Python CPU calculations generally cannot execute Python bytecode simultaneously in the same interpreter. They take turns obtaining the GIL. The operating system may schedule them on different cores, but the GIL still limits which one can execute Python bytecode at a time."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "As a result, splitting one CPU-heavy pure-Python calculation across threads often does not produce a speedup. Thread creation, coordination, context switching, and GIL hand-offs can add overhead. Depending on the program, threaded code may take about the same time or even become slower. Measure your actual workload rather than assuming."
+              "text": "Each task waits for about two seconds. Because we call them one after another, the total waiting time is about six seconds, plus a little overhead."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "13. A practical way to choose the tool"
+              "text": "12. Run the same waiting tasks using threads"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef task(name):\n    print(\"Starting\", name)\n    time.sleep(2)  # pretend this is network waiting\n    print(\"Finished\", name)\n\nstart = time.perf_counter()\nthreads = []\n\nfor name in [\"A\", \"B\", \"C\"]:\n    thread = threading.Thread(target=task, args=(name,))\n    threads.append(thread)\n    thread.start()\n\nfor thread in threads:\n    thread.join()\n\nprint(\"Total:\", round(time.perf_counter() - start, 1), \"seconds\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The three waits can overlap. So the total time is usually close to two seconds plus overhead, rather than six seconds. The exact output order and timing can vary because the operating system schedules the threads."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "What did threading improve?"
+                },
+                {
+                  "tag": "p",
+                  "text": "It did not make the waiting itself faster. It allowed the program to wait for several tasks at the same time instead of waiting for each one to finish before starting the next."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "13. Why CPU-heavy Python threads may not become faster"
+            },
+            {
+              "tag": "p",
+              "text": "Now imagine each thread performs a large pure-Python calculation instead of waiting. In standard GIL-enabled CPython, only one thread at a time can execute Python bytecode in that interpreter. The threads therefore take turns rather than calculating in parallel."
+            },
+            {
+              "tag": "p",
+              "text": "Thread creation, switching, and coordination also take time. For this kind of CPU-bound pure-Python work, multiple threads may give little improvement or can even make the program slower."
+            },
+            {
+              "tag": "h3",
+              "text": "14. What should we use for CPU-bound work?"
+            },
+            {
+              "tag": "p",
+              "text": "For CPU-heavy work that can be split into independent tasks, multiprocessing is often a better starting point. It uses separate processes, and separate processes can run on different CPU cores. Each process has its own Python interpreter and, in normal CPython, its own GIL."
+            },
+            {
+              "tag": "p",
+              "text": "This is a general guideline, not an absolute rule. Some libraries perform heavy calculations in native code and release the GIL, and optional free-threaded Python builds change the picture. Measure performance with your real workload."
             },
             {
               "tag": "table",
@@ -4415,121 +4413,71 @@
               },
               "children": [
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Workload"
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Work type"
+                        }
+                      ]
                     },
                     {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Often suitable"
-                    },
-                    {
-                      "tag": "th",
-                      "attrs": {},
-                      "text": "Reason"
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Common starting point"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Many independent network requests"
+                      "tag": "table-cell",
+                      "children": [
+                        "I/O-bound: network calls, file waiting, database requests"
+                      ]
                     },
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Threading or async I/O"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Most time is spent waiting; tasks can overlap."
+                      "tag": "table-cell",
+                      "children": [
+                        "Threading or asyncio, depending on the library and program design"
+                      ]
                     }
                   ]
                 },
                 {
-                  "tag": "tr",
-                  "attrs": {},
+                  "tag": "table-row",
                   "children": [
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Many file or socket operations"
+                      "tag": "table-cell",
+                      "children": [
+                        "CPU-bound: pure-Python calculations"
+                      ]
                     },
                     {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Threading or async I/O"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Waiting can leave the interpreter available for other work."
-                    }
-                  ]
-                },
-                {
-                  "tag": "tr",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Pure-Python CPU-heavy calculations"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Multiprocessing"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Separate processes can execute on separate cores."
-                    }
-                  ]
-                },
-                {
-                  "tag": "tr",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Numerical work in native libraries"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "A library that releases the GIL / vectorized operations"
-                    },
-                    {
-                      "tag": "td",
-                      "attrs": {},
-                      "text": "Native code may execute outside the GIL and use optimized CPU routines."
+                      "tag": "table-cell",
+                      "children": [
+                        "Multiprocessing is often a good starting point"
+                      ]
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "p",
-              "attrs": {},
-              "text": "These are starting points, not absolute rules. Some libraries release the GIL during CPU-heavy native work. Some workloads have dependencies or shared-state requirements. Benchmark with realistic data and consider memory use, startup cost, and coordination complexity."
+              "tag": "h3",
+              "text": "15. Does the GIL make shared data automatically safe?"
             },
             {
-              "tag": "h3",
-              "attrs": {},
-              "text": "14. Demonstration: overlap I/O waits with threads"
+              "tag": "p",
+              "text": "No. The GIL is not a replacement for locks in your application. A task may need to perform several steps that must stay together. Another thread can run between those steps, causing an incorrect result. We will study this problem in the next topic, race conditions and shared data."
             },
             {
               "tag": "pre",
@@ -4539,192 +4487,66 @@
               "children": [
                 {
                   "tag": "code",
-                  "text": "import threading\nimport time\n\ndef task(name):\n    print(f\"{name}: starting\")\n    time.sleep(2)\n    print(f\"{name}: finished\")\n\nstart = time.perf_counter()\nthreads = [\n    threading.Thread(target=task, args=(f\"Task {i}\",))\n    for i in range(1, 4)\n]\n\nfor thread in threads:\n    thread.start()\n\nfor thread in threads:\n    thread.join()\n\nprint(f\"Elapsed: {time.perf_counter() - start:.2f} seconds\")"
+                  "text": "import threading\n\ncounter = 0\nlock = threading.Lock()\n\ndef increase():\n    global counter\n    for _ in range(1000):\n        with lock:\n            counter += 1"
                 }
               ]
             },
             {
-              "tag": "ol",
-              "attrs": {
-                "class": "step-list"
-              },
-              "children": [
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Python imports threading and time. The task() function is defined but has not run yet."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "time.perf_counter() records a start time for measuring elapsed duration."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The list comprehension creates three Thread objects. Each object is configured to call task() with a different name; creating the objects does not start them."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The first loop calls start() on each thread. Each worker becomes eligible to run independently."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Each worker prints its starting message and sleeps for about two seconds. These waits overlap instead of occurring one after another."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The second loop calls join() on each thread. The main thread waits until all workers have terminated."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "The elapsed time is printed. It should be roughly around the duration of one sleep rather than three sleeps in sequence, plus scheduling and startup overhead."
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Output order and timing"
-                },
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "The order of the starting and finishing messages is not guaranteed. The elapsed time is not an exact fixed value; machine load and scheduling affect it. This example simulates waiting with sleep and demonstrates concurrency, not faster network response."
-                }
-              ]
+              "tag": "p",
+              "text": "Here the Lock is an application-level tool. It protects the update so that only one thread at a time enters that protected section. The GIL and a threading.Lock solve different problems."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "15. Demonstration: CPU-bound threads are different"
+              "text": "16. What about newer free-threaded Python?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "A CPU-bound demonstration would run a large pure-Python loop in multiple threads and compare it with running the same work sequentially. On standard GIL-enabled CPython, you should not expect the threads to calculate Python bytecode in parallel. The exact benchmark result varies, so there is no universal timing or guaranteed slowdown."
-            },
-            {
-              "tag": "pre",
-              "attrs": {
-                "class": "teach-code"
-              },
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "import threading\nimport time\n\ndef cpu_work(count):\n    total = 0\n    for number in range(count):\n        total += number * number\n    return total\n\nCOUNT = 2_000_000\n\nstart = time.perf_counter()\ncpu_work(COUNT)\ncpu_work(COUNT)\nsequential_time = time.perf_counter() - start\n\nstart = time.perf_counter()\nt1 = threading.Thread(target=cpu_work, args=(COUNT,))\nt2 = threading.Thread(target=cpu_work, args=(COUNT,))\nt1.start()\nt2.start()\nt1.join()\nt2.join()\nthreaded_time = time.perf_counter() - start\n\nprint(f\"Sequential: {sequential_time:.2f}s\")\nprint(f\"Two threads: {threaded_time:.2f}s\")"
-                }
-              ]
+              "text": "Starting with Python 3.13, CPython offers an optional free-threaded build that can run without the traditional GIL. This makes it possible for Python threads to execute Python code in parallel in supported situations. However, not every Python installation from version 3.13 onward is free-threaded; the standard build generally still uses the GIL."
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "This is a benchmark exercise, not a test with one correct numeric answer. Run it several times on the same machine, use the same Python build, and compare results. For a fairer benchmark, repeat measurements and account for warm-up, background activity, and process startup costs. The example's purpose is to show why adding threads alone does not guarantee CPU parallelism."
+              "text": "For interviews, avoid saying “Python always has a GIL.” A more accurate answer is that traditional GIL-enabled CPython has a GIL, while optional free-threaded CPython builds and other Python implementations can behave differently."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "16. The GIL is not the same as a lock for your application data"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Do not assume the GIL makes your program's shared data safe. Your code may perform a sequence of operations that must happen together. Another thread can run between steps, and the sequence may not be atomic. If multiple threads update shared mutable data, use suitable synchronization such as threading.Lock, queues, or other coordination tools."
-            },
-            {
-              "tag": "pre",
-              "attrs": {
-                "class": "teach-code"
-              },
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "import threading\n\nshared_total = 0\nlock = threading.Lock()\n\ndef add_many():\n    global shared_total\n    for _ in range(1000):\n        with lock:\n            shared_total += 1"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "The lock in this example is an application-level lock. It expresses the rule that only one thread at a time may perform the protected update. We will study race conditions and locks in later topics. The important point here is that the GIL and your program's synchronization rules solve different problems."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "17. What about free-threaded Python?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "Starting with Python 3.13, CPython offers an optional free-threaded build that can run without the traditional GIL. It is not safe to assume that every Python 3.13-or-newer installation is free-threaded: many standard installations still use a GIL-enabled build. Extension compatibility and performance characteristics also matter."
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "The correct interview answer is therefore qualified: standard GIL-enabled CPython limits Python bytecode execution to one thread at a time per interpreter; free-threaded CPython builds are an optional alternative, and other Python implementations may behave differently."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "18. Common mistakes and myths"
+              "text": "17. Common misunderstandings"
             },
             {
               "tag": "ul",
-              "attrs": {
-                "class": "key-list"
-              },
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Concurrency and parallelism mean exactly the same thing. They do not: concurrency is overlapping progress; parallelism is simultaneous execution."
+                  "text": "Concurrency and parallelism do not mean the same thing. Concurrency is overlapping progress; parallelism is simultaneous execution."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "The GIL means Python can run only one thread in the entire computer. It does not; it limits Python bytecode execution within a GIL-enabled interpreter."
+                  "text": "A single CPU core can support concurrency by switching between tasks, but it cannot execute two instruction streams at the exact same instant."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "The GIL makes threading useless. It does not; I/O-bound threads can overlap their waits."
+                  "text": "The GIL does not prevent creating multiple threads."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Every Python implementation has the GIL. The traditional GIL description is specific to GIL-enabled CPython."
+                  "text": "Threads are often useful for I/O-bound work because waiting periods can overlap."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Every Python 3.13+ installation is free-threaded. Free-threaded CPython is an optional build, not an automatic property of every installation."
+                  "text": "Pure-Python CPU-bound work often does not become faster with threads in standard GIL-enabled CPython."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "The GIL protects all my shared application data. It is not a substitute for locks and correct synchronization."
+                  "text": "The GIL does not make every multi-step operation on shared data safe. Use proper synchronization."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Threads always make a program faster. They add overhead and help only when the workload benefits from overlap or parallel native execution."
+                  "text": "Python 3.13+ does not automatically mean the installation is free-threaded."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "19. Interview-ready answers"
+              "text": "18. Interview-ready answer"
             },
             {
               "tag": "div",
@@ -4733,429 +4555,186 @@
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "What is the difference between concurrency and parallelism?"
+                  "tag": "strong",
+                  "text": "Explain concurrency, parallelism and the GIL"
                 },
                 {
                   "tag": "p",
-                  "attrs": {},
-                  "text": "Concurrency means multiple tasks make progress during overlapping periods, possibly by taking turns on one CPU core. Parallelism means multiple tasks execute at the same instant, usually on separate CPU cores."
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "What is the GIL in Python?"
-                },
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "In standard GIL-enabled CPython, the Global Interpreter Lock allows only one thread at a time in an interpreter to execute Python bytecode. This limits CPU-bound pure-Python threading, but I/O-bound threads remain useful because blocking I/O generally releases the GIL."
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Why does threading help I/O-bound tasks?"
-                },
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "I/O-bound tasks spend much of their time waiting for external operations. During many blocking I/O operations, the waiting thread releases the GIL, allowing another thread to execute Python code. The waits can overlap, improving responsiveness and often reducing total elapsed time."
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Why might multiprocessing help CPU-bound work?"
-                },
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Separate processes have separate interpreters and can run on different CPU cores. This can provide CPU parallelism for CPU-heavy Python code, at the cost of process startup, memory, and communication overhead."
+                  "text": "Concurrency means managing multiple tasks whose progress overlaps; tasks may take turns, especially on one CPU core. Parallelism means executing multiple tasks at the same instant, usually on different CPU cores. In standard GIL-enabled CPython, the Global Interpreter Lock allows only one thread at a time to execute Python bytecode in a given interpreter. Threads are still useful for I/O-bound tasks because blocking waits often release the GIL, while multiprocessing is often a better starting point for CPU-bound pure-Python calculations."
                 }
               ]
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "20. Interview questions and detailed answers"
+              "text": "19. Interview questions"
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q1. Can a program be concurrent but not parallel?"
+              "text": "Q1. Can concurrency happen without parallelism?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Yes. On one CPU core, the system can switch between tasks so both make progress over overlapping periods. They are concurrent, but they are not executing at the same instant on that single core."
+              "text": "Yes. On one CPU core, tasks can take turns and make progress during overlapping periods. They are concurrent but not executing at the same instant."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q2. Can concurrency and parallelism exist together?"
+              "text": "Q2. What is the difference between CPU-bound and I/O-bound work?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Yes. A multi-core application can manage many concurrent tasks, and some of those tasks can execute in parallel on different cores."
+              "text": "CPU-bound work mostly performs calculations. I/O-bound work spends much of its time waiting for input or output, such as network or file operations."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q3. Does the GIL prevent Python from creating multiple threads?"
+              "text": "Q3. Does the GIL prevent multiple threads from existing?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "No. Python can create multiple threads. In standard GIL-enabled CPython, the GIL limits how many threads execute Python bytecode simultaneously in one interpreter; it does not prevent the threads from existing or being scheduled."
+              "text": "No. Multiple threads can exist. In standard GIL-enabled CPython, only one thread at a time executes Python bytecode in a given interpreter."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q4. Why can threads help when downloading many files?"
+              "text": "Q4. Why can threads improve downloading several files?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Downloading files involves network waits. While one thread waits for its network operation, another thread can perform work or wait for its own response. Overlapping those waits can reduce total elapsed time."
+              "text": "Because while one thread waits for a network response, another thread can work or wait for its own response. The waiting periods overlap."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q5. Why are threads often not ideal for pure-Python CPU-heavy calculations in standard CPython?"
+              "text": "Q5. Why might multiprocessing be better for CPU-bound pure-Python work?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "The GIL generally allows only one thread at a time to execute Python bytecode in the same interpreter. Threads therefore do not provide CPU parallelism for that pure-Python work, and their overhead can reduce performance."
+              "text": "Separate processes can run on separate CPU cores. Each process has its own interpreter, so the traditional GIL in one process does not prevent another process from executing Python code."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q6. Is the GIL a Python language rule?"
+              "text": "Q6. Does the GIL make shared data safe?"
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "No. It describes the traditional GIL-enabled CPython implementation. Python implementations and free-threaded CPython builds can have different execution behavior."
+              "text": "No. Use explicit synchronization, such as locks, when multiple threads need to update shared mutable data safely."
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "Q7. Does the GIL make a shared list or dictionary automatically safe for every operation?"
+              "text": "20. Check your understanding"
             },
             {
-              "tag": "p",
-              "attrs": {},
-              "text": "No. Application correctness depends on the operations being performed and the synchronization rules. Use explicit locks or thread-safe coordination when shared mutable state requires it."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "Q8. What is the difference between CPU-bound and I/O-bound work?"
-            },
-            {
-              "tag": "p",
-              "attrs": {},
-              "text": "CPU-bound work spends most of its time calculating or processing on the CPU. I/O-bound work spends most of its elapsed time waiting for external input or output, such as a network response or file operation."
-            },
-            {
-              "tag": "h3",
-              "attrs": {},
-              "text": "21. Check your understanding"
-            },
-            {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 1: A single-core computer switches between two tasks. Is that concurrency or parallelism?"
+                  "tag": "summary",
+                  "text": "Question 1: One cashier switches between helping three customers. Is this concurrency or parallelism?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "Concurrency. Their progress overlaps, but the single core does not execute both instruction streams at the same instant."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "Concurrency. The cashier manages multiple tasks during overlapping periods, but does not serve all three at the exact same instant."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 2: Two CPU cores execute separate tasks at the same instant. What is this called?"
+                  "tag": "summary",
+                  "text": "Question 2: Two CPU cores execute two independent tasks at the same instant. What is this called?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "Parallelism."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "Parallelism. The tasks are executing simultaneously on separate CPU cores."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 3: A program spends most of its time waiting for API responses. Is it CPU-bound or I/O-bound?"
+                  "tag": "summary",
+                  "text": "Question 3: Your program spends most of its time waiting for web responses. Is it CPU-bound or I/O-bound?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "I/O-bound, because the main delay is waiting for network input."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "I/O-bound. Most of the elapsed time is spent waiting for network input."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 4: Does the GIL stop a second thread from existing?"
+                  "tag": "summary",
+                  "text": "Question 4: In standard GIL-enabled CPython, will two threads doing pure-Python calculations automatically use two CPU cores for Python bytecode at the same instant?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. It limits simultaneous Python bytecode execution in a GIL-enabled CPython interpreter."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "No. The GIL generally allows only one thread at a time to execute Python bytecode in that interpreter."
                     }
                   ]
                 }
               ]
             },
             {
-              "tag": "div",
+              "tag": "details",
               "attrs": {
                 "class": "predict"
               },
               "children": [
                 {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 5: Will two threads always make a pure-Python CPU loop faster?"
+                  "tag": "summary",
+                  "text": "Question 5: Why can threading help with multiple network requests?"
                 },
                 {
-                  "tag": "details",
+                  "tag": "div",
                   "attrs": {
-                    "class": "predict"
+                    "class": "predict-body"
                   },
                   "children": [
                     {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. In standard GIL-enabled CPython they generally cannot execute Python bytecode in parallel, and overhead may make them slower."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 6: Does every Python 3.13 installation automatically run without a GIL?"
-                },
-                {
-                  "tag": "details",
-                  "attrs": {
-                    "class": "predict"
-                  },
-                  "children": [
-                    {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. Free-threaded CPython is an optional build; check the actual interpreter build."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "predict"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "attrs": {},
-                  "text": "Question 7: Does the GIL replace threading.Lock for protecting shared application state?"
-                },
-                {
-                  "tag": "details",
-                  "attrs": {
-                    "class": "predict"
-                  },
-                  "children": [
-                    {
-                      "tag": "summary",
-                      "attrs": {},
-                      "text": "Reveal answer"
-                    },
-                    {
-                      "tag": "div",
-                      "attrs": {
-                        "class": "predict-body"
-                      },
-                      "children": [
-                        {
-                          "tag": "p",
-                          "attrs": {},
-                          "text": "No. The GIL and application-level synchronization have different purposes."
-                        }
-                      ]
+                      "tag": "p",
+                      "text": "Because a thread can release the GIL while blocked on I/O, allowing another thread to make progress. The requests' waiting periods can overlap."
                     }
                   ]
                 }
@@ -5163,71 +4742,48 @@
             },
             {
               "tag": "h3",
-              "attrs": {},
-              "text": "22. Key terms"
+              "text": "21. What to remember"
             },
             {
               "tag": "ul",
-              "attrs": {
-                "class": "key-list"
-              },
               "children": [
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Concurrency: organizing tasks so their progress overlaps over time."
+                  "text": "Concurrency = managing multiple tasks with overlapping progress."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Parallelism: executing multiple tasks at the same instant."
+                  "text": "Parallelism = tasks executing at the same instant."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "CPU core: a hardware execution unit capable of running an instruction stream."
+                  "text": "CPU-bound = mostly calculating; I/O-bound = mostly waiting for input/output."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "CPU-bound: a workload whose time is mainly spent doing CPU computation."
+                  "text": "The GIL in standard GIL-enabled CPython limits Python bytecode execution to one thread at a time per interpreter."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "I/O-bound: a workload whose time is mainly spent waiting for input or output."
+                  "text": "Threading is commonly useful for I/O-bound work."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "GIL: Global Interpreter Lock; in standard GIL-enabled CPython, it limits Python bytecode execution to one thread at a time per interpreter."
+                  "text": "Multiprocessing is often useful for CPU-bound pure-Python work."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "GIL-enabled CPython: a CPython build that uses the traditional Global Interpreter Lock."
+                  "text": "The GIL is not a replacement for application-level locks."
                 },
                 {
                   "tag": "li",
-                  "attrs": {},
-                  "text": "Free-threaded CPython: an optional CPython build that can run without the traditional GIL."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Multiprocessing: using separate processes, often to achieve CPU parallelism."
-                },
-                {
-                  "tag": "li",
-                  "attrs": {},
-                  "text": "Synchronization: coordinating access to shared resources so operations remain correct."
+                  "text": "Free-threaded CPython is an optional build starting with Python 3.13."
                 }
               ]
             },
             {
               "tag": "p",
-              "attrs": {},
-              "text": "Next topic: Race Conditions and Shared Data — learn how threads can interfere with one another, why lost updates happen, and how to protect shared state."
+              "text": "Next topic: Race Conditions and Shared Data — we will see how two threads can interfere with the same variable and how to prevent lost updates."
             }
           ]
         },
