@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Modules & Packages — Imports, sys.path & Production Layout",
+  "title": "Python Modules & Packages — Beginner-Friendly Teacher Notes",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -98,24 +98,9 @@
                 "class": "lesson-lede"
               },
               "children": [
-                "An ",
-                {
-                  "tag": "code",
-                  "text": "import"
-                },
-                " statement is not a compiler text-paste like C's ",
-                {
-                  "tag": "code",
-                  "text": "#include"
-                },
-                ". It is an ordinary runtime operation that checks a live singleton cache, compiles bytecode, executes a file top-to-bottom inside its own isolated dictionary, and binds a variable name. Once you see that machinery clearly, every mysterious ",
-                {
-                  "tag": "code",
-                  "text": "ImportError"
-                },
-                ", circular-import crash, and packaging setup makes total sense."
+                "We will learn Python modules and packages from the beginning. You will see why we split code into files, what Python does when it imports a file, how packages organise a project, and how to fix common import problems. Every topic explains the idea in simple words, walks through code step by step, shows the expected result, points out common mistakes, and gives you an interview-ready answer."
               ],
-              "text": "Learn what happens when Python imports a file, finds a package, and runs your project. Each topic uses a small example to explain the steps in simple words, so you can describe imports confidently in an interview."
+              "text": "We will learn Python modules and packages from the beginning. You will see why we split code into files, what Python does when it imports a file, how packages organise a project, and how to fix common import problems. Every topic explains the idea in simple words, walks through code step by step, shows the expected result, points out common mistakes, and gives you an interview-ready answer."
             },
             "\n  ",
             {
