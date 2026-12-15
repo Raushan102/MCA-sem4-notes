@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–02: Foundations",
+  "title": "Python Threading — Topics 01–03: Foundations",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -14,6 +14,11 @@
     {
       "id": "sec-2",
       "title": "What Is a Process?",
+      "priority": "red"
+    },
+    {
+      "id": "sec-3",
+      "title": "What Is a Thread?",
       "priority": "red"
     }
   ],
@@ -95,12 +100,12 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "What is a thread? — next"
+              "text": "What is a thread? — this topic"
             },
             {
               "tag": "li",
               "attrs": {},
-              "text": "Concurrency and parallelism — upcoming"
+              "text": "Creating and managing threads — next"
             }
           ]
         },
@@ -1040,6 +1045,715 @@
               "tag": "p",
               "attrs": {},
               "text": "Next topic: What is a thread? Now that you know what a process is and what it contains, we can zoom inside one process and understand the execution paths that threading creates."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-3",
+            "class": "topic-section tp"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {},
+              "text": "Topic 03 — What Is a Thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "In the previous topic, we learned that a process is a running instance of a program. A process can contain one or more threads. Now imagine that the process is a small office: the office is the process, and the people doing different pieces of work inside it are the threads. They work in the same office and can use many of the same resources, but each person has their own current task and working state."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Begin with the simplest definition"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread is a single path of execution inside a process. It is the sequence of instructions that the CPU can execute for that thread. A process can have one thread or multiple threads. When a process has multiple threads, the operating system can schedule those threads so that their execution overlaps."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "In plain English"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A process is the running program's container. A thread is one worker path running inside that container. More threads mean the program has more than one path of execution; it does not automatically mean all paths execute at the exact same instant."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What does a path of execution mean?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Think about a normal Python script. Python starts at the first instruction, performs the work, moves to the next instruction, and continues. That flow of instructions is an execution path. In a simple program, there is one such path: the main thread."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "When you create another thread, you create another execution path. That new path can run a function while the original path continues with its own work. The operating system and Python runtime coordinate when each thread gets a chance to run."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. Every normal Python program starts with a main thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "When Python starts your script, it creates the initial thread that begins executing your code. This is commonly called the main thread. When your code calls a function directly, that function runs on the current thread. If the main thread calls a slow blocking operation, the main thread waits at that operation."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\\n\\nprint(\\\"Current thread:\\\", threading.current_thread().name)\\nprint(\\\"Is this the main thread?\\\", threading.current_thread() is threading.main_thread())"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Typical output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Current thread: MainThread\\nIs this the main thread? True"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The exact display name can be changed, but the initial Python thread is normally named MainThread. current_thread() returns a Thread object representing the thread that is currently executing this line. main_thread() returns the Thread object representing the main thread."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. A process can contain several threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A process can create additional threads to perform separate tasks. For example, a desktop application might use one thread for its user interface, another for downloading data, and another for processing a background task. This can keep the interface responsive while background work is waiting."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ill-svg"
+              },
+              "children": [
+                {
+                  "svg": "<svg viewBox=\"0 0 760 330\" role=\"img\" aria-label=\"One Python process containing a main thread and two worker threads with separate execution paths\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"758\" height=\"328\" rx=\"14\" fill=\"#fff\" stroke=\"#e5e2da\"/><rect x=\"42\" y=\"20\" width=\"676\" height=\"286\" rx=\"12\" fill=\"#f4f2ec\" stroke=\"#a8a29e\" stroke-width=\"1.5\"/><text x=\"380\" y=\"47\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#29231d\">One Python process</text><rect x=\"76\" y=\"68\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#4d83c5\"/><rect x=\"290\" y=\"68\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#39956a\"/><rect x=\"504\" y=\"68\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#c47b2c\"/><g text-anchor=\"middle\" fill=\"#29231d\"><text x=\"166\" y=\"96\" font-size=\"14\" font-weight=\"700\">MainThread</text><text x=\"166\" y=\"117\" font-size=\"11\">main program flow</text><text x=\"380\" y=\"96\" font-size=\"14\" font-weight=\"700\">Worker A</text><text x=\"380\" y=\"117\" font-size=\"11\">background task A</text><text x=\"594\" y=\"96\" font-size=\"14\" font-weight=\"700\">Worker B</text><text x=\"594\" y=\"117\" font-size=\"11\">background task B</text></g><path d=\"M166 138 V165 M380 138 V165 M594 138 V165\" stroke=\"#9a5b2a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"78\" y=\"166\" width=\"604\" height=\"88\" rx=\"8\" fill=\"#fff\" stroke=\"#a8a29e\"/><text x=\"380\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#29231d\">Shared process environment</text><text x=\"380\" y=\"219\" text-anchor=\"middle\" font-size=\"12\" fill=\"#62594f\">same process memory • shared Python objects • open resources</text><text x=\"380\" y=\"239\" text-anchor=\"middle\" font-size=\"11\" fill=\"#62594f\">Each thread still has its own execution state and call stack.</text><text x=\"380\" y=\"282\" text-anchor=\"middle\" font-size=\"11\" fill=\"#74695d\">Conceptual diagram — the operating system schedules runnable threads.</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. What is different between threads in the same process?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Threads in the same process share many resources. Most importantly, they operate in the same process memory space. If two threads have a reference to the same Python list, both can read or modify that same list. They also share process-level resources such as open files and sockets, subject to the operating system and runtime."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "But a thread is not just a second copy of the first thread. Each thread has its own execution state. That includes its own instruction position when it is paused, its own CPU register state when not running, and its own call stack. The call stack tracks active function calls and their local execution frames."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "th",
+                              "attrs": {},
+                              "text": "Shared by threads in one process"
+                            },
+                            {
+                              "tag": "th",
+                              "attrs": {},
+                              "text": "Separate for each thread"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Process virtual address space"
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Call stack"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Heap objects, including shared Python objects"
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Execution position / instruction state"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Many process resources, such as open file handles"
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "CPU register state while saved / scheduled"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "attrs": {},
+                          "children": [
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Process identity and process-level environment"
+                            },
+                            {
+                              "tag": "td",
+                              "attrs": {},
+                              "text": "Thread identity and thread-local execution context"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "A very important distinction"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A function's local variables are associated with that function call's execution frame on a thread's stack. Two threads calling the same function get separate call frames. However, if those frames both refer to the same shared list or object, that object is still shared."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Create a second thread in Python"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python provides the threading module. Its Thread class represents a thread. You give a Thread object a function to run, then call start() to ask Python to start that thread. The function supplied as target is executed by the new thread."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\\n\\ndef worker():\\n    print(\\\"Worker: I am running in another thread\\\")\\n\\nprint(\\\"Main: before starting worker\\\")\\nt = threading.Thread(target=worker)\\nt.start()\\nprint(\\\"Main: after starting worker\\\")\\nt.join()\\nprint(\\\"Main: worker has finished\\\")"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Understand each line"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "import threading loads Python's threading module, which contains the Thread class and thread-related tools."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "def worker(): defines a function. Defining it does not start a thread; it only creates a function that can be called later."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "threading.Thread(target=worker) creates a Thread object and stores it in t. target=worker passes the function itself, not the result of calling the function."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "t.start() starts the new thread. The new thread begins executing worker() when it gets scheduled."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread continues after start(). It does not automatically wait for the worker function to finish."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "t.join() makes the calling thread (here, the main thread) wait until t has finished."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The final print runs after join() returns, so the worker has completed by then."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Do not confuse start() and run()"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Call start() when you want a new thread to execute the target function. Calling t.run() directly just calls the method in the current thread; it does not create a new operating-system thread."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Why can the print order change?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "After t.start(), both the main thread and the worker thread are eligible to make progress. The operating system scheduler decides when a thread runs. Therefore, the worker's print may appear before or after the main thread's 'after starting worker' print. Both outcomes can be correct."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Main: before starting worker\\nMain: after starting worker\\nWorker: I am running in another thread\\nMain: worker has finished"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This is one possible output, not a guaranteed output. The worker might print before the main thread prints 'after starting worker'. The guaranteed facts are: the first main message happens before start(); and the last main message happens after join() has returned."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. What does join() really mean?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "join() does not merge two threads or move the worker's work into the main thread. It is a waiting operation. The thread that calls join() pauses until the target thread terminates. In this example, the main thread waits for the worker. If you remove join(), the main thread may reach its next statement without waiting for the worker to complete."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Threads are not automatically parallel"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Concurrency means multiple tasks can make progress during overlapping periods. Parallelism means tasks are literally executing at the same instant on different CPU cores. Multiple threads provide multiple execution paths and can be scheduled concurrently. Whether they run in parallel depends on the hardware, operating system, Python implementation, and workload."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For standard CPython builds, the Global Interpreter Lock (GIL) affects how threads execute Python bytecode. In the usual GIL-enabled build, only one thread at a time executes Python bytecode within a given interpreter, although threads can still overlap while waiting for I/O and some native operations can release the GIL. We will study the GIL separately; do not conclude that threads are useless."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Common beginner mistakes"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking a Thread object starts immediately when it is created. Creating it prepares the thread; start() starts it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Writing target=worker(). The parentheses call worker immediately and pass its return value as target. Usually you want target=worker."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming the worker always prints first or always prints last. Scheduling makes the order nondeterministic unless you coordinate it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking join() starts a thread. It does not; it waits for a thread that has been started."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking each thread has a completely separate copy of process memory. Threads in one process share the process memory space."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking shared memory is always safe. Multiple threads accessing or changing shared mutable data can create race conditions."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Interview-ready answer"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "What is a thread in Python?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A thread is a separate path of execution within a process. A Python process starts with a main thread and can create additional threads using the threading module. Threads in the same process share process memory and many resources, but each thread has its own execution state and call stack. Threads are useful for overlapping I/O-bound tasks and improving responsiveness, although scheduling, synchronization, and the GIL must be considered."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Check your understanding"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 1: Does creating threading.Thread(target=worker) immediately execute worker()?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. It creates a Thread object configured to run worker. Calling start() starts the new thread."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 2: If two threads in one process refer to the same list object, are they looking at separate copies?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. They can refer to the same object in shared process memory. If both modify it, synchronization may be needed."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 3: Does join() start the worker thread?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. start() starts it. join() waits for it to finish."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 4: Is the order of prints from two threads guaranteed?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No, not unless the program uses coordination that enforces an order. Scheduling can produce different valid orders."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Key terms"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread: a path of execution inside a process."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Main thread: the initial thread that begins running the Python program."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Worker thread: an additional thread created to perform a task."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread object: the Python threading.Thread instance used to configure and control a thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "target: the callable that the new thread will execute."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "start(): starts a thread's execution."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "join(): waits for a thread to finish."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Call stack: per-thread structure that tracks active function calls."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Concurrency: overlapping progress of multiple tasks."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Parallelism: execution at the same instant on multiple processing units."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Next topic: Creating and managing threads with threading.Thread. We will study target, args, kwargs, start(), run(), join(), daemon threads, thread names, and practical examples in more depth."
             }
           ]
         }
