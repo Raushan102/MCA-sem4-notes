@@ -41,23 +41,29 @@
           },
           "text": "Start from the problem: learn why sequential programs get stuck waiting, then build a clear mental model of processes, threads, concurrency, synchronization, and real Python applications."
         },
-        [
-          {
-            "tag": "p",
-            "attrs": {},
-            "text": "UNIT — THREADING FOUNDATIONS"
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "lesson-meta"
           },
-          {
-            "tag": "p",
-            "attrs": {},
-            "text": "TOPIC 01 OF THE THREADING SERIES"
-          },
-          {
-            "tag": "p",
-            "attrs": {},
-            "text": "Beginner level · Detailed teacher walkthrough"
-          }
-        ],
+          "children": [
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "UNIT — THREADING FOUNDATIONS"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "TOPIC 01 OF THE THREADING SERIES"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Beginner level · Detailed teacher walkthrough"
+            }
+          ]
+        },
         {
           "tag": "p",
           "attrs": {
@@ -65,28 +71,34 @@
           },
           "text": "Lesson roadmap"
         },
-        [
-          {
-            "tag": "li",
-            "attrs": {},
-            "text": "Why threading exists"
+        {
+          "tag": "ol",
+          "attrs": {
+            "class": "toc-list"
           },
-          {
-            "tag": "li",
-            "attrs": {},
-            "text": "What is a process? — next"
-          },
-          {
-            "tag": "li",
-            "attrs": {},
-            "text": "What is a thread? — upcoming"
-          },
-          {
-            "tag": "li",
-            "attrs": {},
-            "text": "Concurrency and parallelism — upcoming"
-          }
-        ],
+          "children": [
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Why threading exists"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "What is a process? — next"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "What is a thread? — upcoming"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Concurrency and parallelism — upcoming"
+            }
+          ]
+        },
         {
           "tag": "section",
           "attrs": {
@@ -150,43 +162,49 @@
               "attrs": {},
               "text": "3. Walk through the program in execution order"
             },
-            [
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Python defines the function fetch_data. Defining the function does not download anything yet; it only creates the function object and binds its name."
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
               },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Python records the start time with time.perf_counter(). This gives us a high-resolution clock suitable for measuring elapsed time."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Python calls fetch_data for Website A. The function prints its starting message and reaches time.sleep(2)."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "time.sleep(2) pauses the current thread for approximately two seconds. In this simple program, that is the main thread. No request to Website B has started yet."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "After the pause, the function prints that Website A finished and returns. Only now does Python move to the next function call."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "The same sequence happens for Website B and then Website C. The waits occur one after another."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Finally, Python measures the elapsed time and prints it. The total is approximately six seconds, plus a small amount of overhead."
-              }
-            ],
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python defines the function fetch_data. Defining the function does not download anything yet; it only creates the function object and binds its name."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python records the start time with time.perf_counter(). This gives us a high-resolution clock suitable for measuring elapsed time."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python calls fetch_data for Website A. The function prints its starting message and reaches time.sleep(2)."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "time.sleep(2) pauses the current thread for approximately two seconds. In this simple program, that is the main thread. No request to Website B has started yet."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After the pause, the function prints that Website A finished and returns. Only now does Python move to the next function call."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The same sequence happens for Website B and then Website C. The waits occur one after another."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Finally, Python measures the elapsed time and prints it. The total is approximately six seconds, plus a small amount of overhead."
+                }
+              ]
+            },
             {
               "tag": "h3",
               "attrs": {},
@@ -238,88 +256,112 @@
               "attrs": {},
               "text": "7. Important: threading is not automatically faster"
             },
-            [
-              {
-                "tag": "p",
-                "attrs": {
-                  "class": "callout-title"
-                },
-                "text": "Remember this"
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
               },
-              {
-                "tag": "p",
-                "attrs": {},
-                "text": "Threading is often useful when tasks spend time waiting for I/O. It is not a universal speed button. Threads add coordination and scheduling overhead, and CPU-heavy Python code may not become faster merely by using more threads. We will study the Global Interpreter Lock (GIL), multiprocessing, and the cases where each tool is appropriate later."
-              }
-            ],
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Remember this"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Threading is often useful when tasks spend time waiting for I/O. It is not a universal speed button. Threads add coordination and scheduling overhead, and CPU-heavy Python code may not become faster merely by using more threads. We will study the Global Interpreter Lock (GIL), multiprocessing, and the cases where each tool is appropriate later."
+                }
+              ]
+            },
             {
               "tag": "h3",
               "attrs": {},
               "text": "8. Interview-ready explanation"
             },
-            [
-              {
-                "tag": "p",
-                "attrs": {
-                  "class": "callout-title"
-                },
-                "text": "How would you explain the need for threading?"
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
               },
-              {
-                "tag": "p",
-                "attrs": {},
-                "text": "A sequential program completes one operation before starting the next. When an operation spends a long time waiting for I/O, the program's current execution path cannot use that waiting period to begin another task. Threading allows multiple threads within one process to make progress concurrently, which can improve responsiveness and throughput for suitable I/O-bound workloads. It does not guarantee parallel execution or a speedup for every workload."
-              }
-            ],
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "How would you explain the need for threading?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A sequential program completes one operation before starting the next. When an operation spends a long time waiting for I/O, the program's current execution path cannot use that waiting period to begin another task. Threading allows multiple threads within one process to make progress concurrently, which can improve responsiveness and throughput for suitable I/O-bound workloads. It does not guarantee parallel execution or a speedup for every workload."
+                }
+              ]
+            },
             {
               "tag": "h3",
               "attrs": {},
               "text": "9. Check your understanding"
             },
-            [
-              {
-                "tag": "p",
-                "attrs": {},
-                "text": "Question: Three independent API calls each take about two seconds. If your program performs them strictly one after another, what is the approximate total waiting time?"
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict-body"
               },
-              {
-                "tag": "p",
-                "attrs": {},
-                "text": "Answer: About six seconds, because the waits happen sequentially: 2 + 2 + 2. The exact measured time may be slightly higher because of program and network overhead."
-              }
-            ],
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question: Three independent API calls each take about two seconds. If your program performs them strictly one after another, what is the approximate total waiting time?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Answer: About six seconds, because the waits happen sequentially: 2 + 2 + 2. The exact measured time may be slightly higher because of program and network overhead."
+                }
+              ]
+            },
             {
               "tag": "h3",
               "attrs": {},
               "text": "10. Key terms from this topic"
             },
-            [
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Sequential execution: completing one step before starting the next."
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "key-list"
               },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Blocking wait: a wait that prevents the current thread from continuing."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "I/O-bound task: a task whose elapsed time is largely spent waiting for input or output."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Concurrency: structuring work so multiple tasks can make progress during overlapping periods."
-              },
-              {
-                "tag": "li",
-                "attrs": {},
-                "text": "Threading: using multiple threads of execution within one process."
-              }
-            ],
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Sequential execution: completing one step before starting the next."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Blocking wait: a wait that prevents the current thread from continuing."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "I/O-bound task: a task whose elapsed time is largely spent waiting for input or output."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Concurrency: structuring work so multiple tasks can make progress during overlapping periods."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Threading: using multiple threads of execution within one process."
+                }
+              ]
+            },
             {
               "tag": "p",
               "attrs": {},
