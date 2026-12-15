@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–03: Foundations",
+  "title": "Python Threading — Topics 01–04: Foundations and Thread Management",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -19,6 +19,11 @@
     {
       "id": "sec-3",
       "title": "What Is a Thread?",
+      "priority": "red"
+    },
+    {
+      "id": "sec-4",
+      "title": "Creating and Managing Threads with threading.Thread",
       "priority": "red"
     }
   ],
@@ -105,7 +110,12 @@
             {
               "tag": "li",
               "attrs": {},
-              "text": "Creating and managing threads — next"
+              "text": "Creating and managing threads — this topic"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread lifecycle and scheduling — next"
             }
           ]
         },
@@ -1754,6 +1764,1405 @@
               "tag": "p",
               "attrs": {},
               "text": "Next topic: Creating and managing threads with threading.Thread. We will study target, args, kwargs, start(), run(), join(), daemon threads, thread names, and practical examples in more depth."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-4",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 04 — Creating and Managing Threads with threading.Thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "In Topic 03, you learned that a thread is a path of execution inside a process. Now we will make that idea practical. Python gives us the threading.Thread class. We create a Thread object, configure the function it should execute, start it, and—when necessary—wait for it to finish. The important thing is to understand what each operation does and which thread performs it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. First understand the complete idea"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine that you are preparing three reports. You want one worker to prepare the sales report, another to prepare the stock report, and a third to prepare the customer report. Instead of writing three separate programs, you can define one function and start it in three different threads with different input values."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Thread object is like a work order: it describes what function should run and what information should be passed to that function. Creating the work order does not mean the work has started. Calling start() asks Python to begin executing that work on a separate thread."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "teach-figure ill"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewBox": "0 0 720 205",
+                    "role": "img",
+                    "aria-label": "Thread creation and execution flow"
+                  },
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 12,
+                        "y": 54,
+                        "width": 150,
+                        "height": 82,
+                        "rx": 10,
+                        "class": "teach-node"
+                      }
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 87,
+                        "y": 86,
+                        "text-anchor": "middle",
+                        "class": "teach-label"
+                      },
+                      "text": "Create Thread object"
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 87,
+                        "y": 108,
+                        "text-anchor": "middle",
+                        "class": "teach-sub"
+                      },
+                      "text": "target + arguments"
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M162 95 H202",
+                        "class": "teach-flow"
+                      }
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M194 88 L202 95 L194 102",
+                        "stroke": "#b4500a",
+                        "fill": "none",
+                        "stroke-width": "2"
+                      }
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 205,
+                        "y": 54,
+                        "width": 135,
+                        "height": 82,
+                        "rx": 10,
+                        "class": "teach-node"
+                      }
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 272,
+                        "y": 86,
+                        "text-anchor": "middle",
+                        "class": "teach-label"
+                      },
+                      "text": "start()"
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 272,
+                        "y": 108,
+                        "text-anchor": "middle",
+                        "class": "teach-sub"
+                      },
+                      "text": "new thread begins"
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M340 95 H380",
+                        "class": "teach-flow"
+                      }
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M372 88 L380 95 L372 102",
+                        "stroke": "#b4500a",
+                        "fill": "none",
+                        "stroke-width": "2"
+                      }
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 383,
+                        "y": 54,
+                        "width": 145,
+                        "height": 82,
+                        "rx": 10,
+                        "class": "teach-node"
+                      }
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 455,
+                        "y": 86,
+                        "text-anchor": "middle",
+                        "class": "teach-label"
+                      },
+                      "text": "Target function"
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 455,
+                        "y": 108,
+                        "text-anchor": "middle",
+                        "class": "teach-sub"
+                      },
+                      "text": "runs in worker"
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M528 95 H568",
+                        "class": "teach-flow"
+                      }
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M560 88 L568 95 L560 102",
+                        "stroke": "#b4500a",
+                        "fill": "none",
+                        "stroke-width": "2"
+                      }
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": 571,
+                        "y": 54,
+                        "width": 137,
+                        "height": 82,
+                        "rx": 10,
+                        "class": "teach-node"
+                      }
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 639,
+                        "y": 86,
+                        "text-anchor": "middle",
+                        "class": "teach-label"
+                      },
+                      "text": "join()"
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 639,
+                        "y": 108,
+                        "text-anchor": "middle",
+                        "class": "teach-sub"
+                      },
+                      "text": "caller waits"
+                    },
+                    {
+                      "tag": "text",
+                      "attrs": {
+                        "x": 360,
+                        "y": 177,
+                        "text-anchor": "middle",
+                        "class": "teach-sub"
+                      },
+                      "text": "Creation ≠ execution. start() begins the separate thread; join() only waits."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. Import the threading module"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The threading module is part of Python's standard library. You do not need to install it separately. Import it before using Thread."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\nprint(threading)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The name threading refers to the module. The expression threading.Thread refers to the Thread class inside that module. We use the class to create individual thread objects."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. Create a Thread object"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef greet():\n    print(\"Hello from the worker thread\")\n\nworker = threading.Thread(target=greet)\nprint(\"Thread object created\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The expression threading.Thread(...) constructs a Thread object and stores the reference in worker. The target=greet argument tells the object which callable should run when the thread is started. At this point, greet has not been executed by a new thread."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Important: creating is not starting"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "This line only prepares the thread: worker = threading.Thread(target=greet). The worker function begins running in a separate thread only after worker.start() is called."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Understand the Thread constructor"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The constructor accepts several arguments. The most useful ones for everyday programs are target, name, args, kwargs, and daemon. A simplified view of the constructor is:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "threading.Thread(\n    group=None,\n    target=None,\n    name=None,\n    args=(),\n    kwargs=None,\n    *,\n    daemon=None\n)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "group is reserved for a future extension and should normally be left as None. You will rarely need to write it. The other parameters configure the work and identity of the thread."
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "target: the function or other callable that the thread should execute."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "name: a human-readable name used to identify the thread in logs and debugging."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "args: positional arguments passed to the target function. Supply them as a tuple."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "kwargs: keyword arguments passed to the target function. Supply them as a dictionary."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "daemon: controls whether the thread is a daemon thread. If omitted, a new thread inherits the daemon status of the thread that creates it."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. target means the function to run"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A function name without parentheses refers to the function object itself. That is what target needs: a callable that Python can invoke later inside the worker thread."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def show_message():\n    print(\"The worker is running\")\n\n# Correct: pass the function itself\nthread = threading.Thread(target=show_message)\n\n# Incorrect for this purpose: calls the function immediately\n# thread = threading.Thread(target=show_message())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Compare the two forms carefully. show_message means 'the function'. show_message() means 'call the function now and give me its return value'. The Thread constructor expects a callable as target, not the result of calling your function."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview and debugging trap"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "If you write target=show_message(), Python evaluates show_message() immediately in the current thread while constructing the Thread object. If the function returns None, the new Thread receives None as its target and has no useful function to execute."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Pass positional arguments with args"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Suppose the worker function needs a person's name. You can pass that value through args. The args parameter must be an iterable of positional arguments; the usual and clearest choice is a tuple."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef greet(name):\n    print(f\"Hello, {name}!\")\n\nthread = threading.Thread(\n    target=greet,\n    args=(\"Asha\",)\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The tuple contains one item: the string Asha. Python calls the target as though it had executed greet(\"Asha\") inside the worker thread."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Why is there a comma?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "In Python, parentheses alone do not create a tuple. ('Asha') is just a string inside parentheses. ('Asha',) is a one-item tuple. That trailing comma is essential when passing exactly one positional argument using args."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Pass multiple positional arguments"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef introduce(name, age, city):\n    print(f\"Name: {name}\")\n    print(f\"Age: {age}\")\n    print(f\"City: {city}\")\n\nthread = threading.Thread(\n    target=introduce,\n    args=(\"Asha\", 22, \"Ranchi\")\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python matches tuple values to function parameters by position: the first value goes to name, the second to age, and the third to city. The order matters. If you provide the values in a different order, the function receives them in that different order."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Pass keyword arguments with kwargs"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Sometimes you want to pass values by parameter name instead of relying on their position. Use kwargs for that. It must be a dictionary whose keys match the target function's parameter names."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef create_profile(name, role, city):\n    print(f\"{name} works as a {role} in {city}.\")\n\nthread = threading.Thread(\n    target=create_profile,\n    kwargs={\n        \"name\": \"Asha\",\n        \"role\": \"developer\",\n        \"city\": \"Ranchi\"\n    }\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The dictionary key name is matched with the function parameter name name, role is matched with role, and city is matched with city. Because the names are explicit, the order of dictionary entries does not determine which parameter receives each value."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Use args and kwargs together"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef book_trip(destination, *, days, budget):\n    print(f\"Destination: {destination}\")\n    print(f\"Days: {days}\")\n    print(f\"Budget: Rs. {budget}\")\n\nthread = threading.Thread(\n    target=book_trip,\n    args=(\"Jaipur\",),\n    kwargs={\"days\": 4, \"budget\": 12000}\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Here, destination is supplied positionally through args. The days and budget values are supplied by name through kwargs. The asterisk in the function definition makes days and budget keyword-only parameters, so passing them through kwargs is appropriate."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Give a thread a useful name"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef download_file():\n    current = threading.current_thread()\n    print(\"Running thread:\", current.name)\n\nthread = threading.Thread(\n    target=download_file,\n    name=\"file-downloader\"\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "name is a readable label, not a special execution mode. You can inspect it through thread.name or from inside the running function using threading.current_thread().name. Meaningful names make logs easier to understand when many threads are active."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. start() versus run() — a crucial difference"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Both names exist on a Thread object, but they do different things. start() arranges for the target to execute as a separate thread. run() contains the work performed by the thread; calling run() directly is just a normal method call in the thread that called it."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef worker():\n    print(\"Worker function is running\")\n\nthread = threading.Thread(target=worker, name=\"worker-1\")\n\nprint(\"Before run\")\nthread.run()       # Runs in the current thread\nprint(\"After run\")\n\nthread2 = threading.Thread(target=worker, name=\"worker-2\")\nthread2.start()    # Starts a separate thread\nthread2.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "When thread.run() is called directly, no new thread is started. The current thread executes the method. When thread2.start() is called, Python starts the thread and arranges for its run() method to execute in that new thread. Normally, call start(), not run(), when you want concurrency."
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "start(): starts a Thread object. A Thread object can be started only once."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "run(): performs the thread's target operation. Calling it directly does not start a new thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling start() a second time on the same Thread object raises RuntimeError."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling run() directly does not give you a second independent execution path."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. join() makes the calling thread wait"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "After starting a worker, the main thread may continue immediately. If the main thread needs the worker to finish before it continues, call join() on that worker's Thread object."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef worker():\n    print(\"Worker: starting\")\n    time.sleep(2)\n    print(\"Worker: finished\")\n\nthread = threading.Thread(target=worker)\nthread.start()\n\nprint(\"Main: waiting for worker\")\nthread.join()\nprint(\"Main: worker has completed\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The worker sleeps for about two seconds. During that time, the main thread reaches join() and waits. Once the worker function returns and the thread terminates, join() returns and the main thread prints its final message."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "join() does not run the worker"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "join() is not a start command and does not move the worker's code into the main thread. It simply blocks the thread that calls join() until the target thread finishes (or until a timeout expires)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Use join(timeout) when you cannot wait forever"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef slow_worker():\n    time.sleep(3)\n    print(\"Worker finished\")\n\nthread = threading.Thread(target=slow_worker)\nthread.start()\n\nthread.join(timeout=1)\nprint(\"Is worker still running?\", thread.is_alive())\n\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "timeout=1 means the caller waits for at most about one second during that particular join() call. It does not stop or cancel the worker after one second. The worker continues running. The later join() without a timeout waits until it really finishes."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "join() returns None, so do not use its return value to decide whether the thread completed. After a timed join, call is_alive() to check. If is_alive() is True, the thread has not terminated yet."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Check thread state with is_alive()"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef worker():\n    time.sleep(1)\n\nthread = threading.Thread(target=worker)\nprint(thread.is_alive())  # False: not started yet\nthread.start()\nprint(thread.is_alive())  # Usually True while it is working\nthread.join()\nprint(thread.is_alive())  # False: finished"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "is_alive() returns True after the thread has started and before it has terminated. It returns False before start() and after the thread has finished. The middle print is timing-dependent: a very short worker could finish before the main thread checks it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Find the current thread and the main thread"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef worker():\n    print(\"Inside worker:\", threading.current_thread().name)\n    print(\"Main thread:\", threading.main_thread().name)\n\nprint(\"At program start:\", threading.current_thread().name)\nthread = threading.Thread(target=worker, name=\"report-worker\")\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "threading.current_thread() returns a Thread object representing the thread that is currently executing the code. threading.main_thread() returns the Thread object for the program's main thread. These are useful when a function may be called from different threads and needs to identify its caller."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Understand ident and native_id"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Thread object can expose identifiers that help with debugging. ident is the Python threading identifier assigned to the thread. native_id is the operating-system thread ID, where supported. These values are identifiers, not thread names, and should not be treated as permanent identifiers across the lifetime of a process."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef worker():\n    t = threading.current_thread()\n    print(\"Name:\", t.name)\n    print(\"Python ident:\", t.ident)\n    print(\"Native OS id:\", t.native_id)\n\nthread = threading.Thread(target=worker, name=\"worker-A\")\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The identifiers are normally available after the thread has been started. Use name for human-readable logs; use ident or native_id when a debugging or operating-system tool specifically needs an identifier."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Understand daemon and non-daemon threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python threads have a daemon flag. A non-daemon thread is allowed to keep the Python process alive. When the main thread finishes, Python waits for non-daemon threads to finish before the process exits. A daemon thread does not keep the process alive: if only daemon threads remain, Python can shut down without waiting for them."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef background_task():\n    while True:\n        print(\"Background task is working\")\n        time.sleep(1)\n\nthread = threading.Thread(\n    target=background_task,\n    daemon=True\n)\nthread.start()\n\nprint(\"Main function is ending\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This example creates a daemon worker. Once the main program finishes and no non-daemon threads remain, Python may exit even though this loop has not completed. The daemon thread can be stopped abruptly during interpreter shutdown."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Do not use daemon threads for essential work"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "A daemon thread is not a safe way to guarantee that a file is saved, a database transaction is completed, or important cleanup is performed. If the work must finish reliably, use a non-daemon thread and coordinate its shutdown explicitly."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Non-daemon is the normal default"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "By default, a new thread inherits the daemon status of the thread that creates it. Threads created by the normal main thread are therefore normally non-daemon. You can set daemon explicitly when constructing the thread or by setting its daemon property before calling start()."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef worker():\n    print(\"Important work completed\")\n\nthread = threading.Thread(target=worker, daemon=False)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Set daemon before starting the thread. Once a thread has been started, changing its daemon property raises RuntimeError. For important tasks, the safe pattern is usually to use a non-daemon thread, signal it when to stop, and join it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. A practical example: start three named workers"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef make_report(report_name, delay):\n    print(f\"{report_name}: started\")\n    time.sleep(delay)\n    print(f\"{report_name}: completed\")\n\nworkers = [\n    threading.Thread(\n        target=make_report,\n        args=(\"Sales report\", 2),\n        name=\"sales-worker\"\n    ),\n    threading.Thread(\n        target=make_report,\n        args=(\"Stock report\", 1),\n        name=\"stock-worker\"\n    ),\n    threading.Thread(\n        target=make_report,\n        args=(\"Customer report\", 1.5),\n        name=\"customer-worker\"\n    )\n]\n\nfor worker in workers:\n    worker.start()\n\nfor worker in workers:\n    worker.join()\n\nprint(\"All reports are complete\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "First, the program creates three Thread objects. Each object receives the same target function but a different report name and delay. The first loop starts all three threads. The second loop waits for each one. The final message cannot appear until all three join() calls have returned."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The exact order of the started and completed messages is not guaranteed. The scheduler decides when each thread runs. The delays make the completion times likely to differ, but they do not guarantee the exact order in which print statements appear. The one important guarantee is that 'All reports are complete' appears after every worker has terminated."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "20. Count and list active threads"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef worker():\n    time.sleep(2)\n\nthread = threading.Thread(target=worker, name=\"temporary-worker\")\nthread.start()\n\nprint(\"Active thread count:\", threading.active_count())\nfor active in threading.enumerate():\n    print(active.name)\n\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "active_count() returns the number of Thread objects that are currently alive. enumerate() returns a list of currently alive Thread objects. The main thread is included. These functions are useful for diagnostics, but the number can change as threads start and finish."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "21. What happens if the target function raises an exception?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "An exception raised inside a worker thread does not normally behave like a return value from join(). join() waits for termination; it does not return the worker's result or re-raise its exception in the main thread. Python reports an unhandled worker exception through its thread exception handling mechanism, usually by printing a traceback."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\n\ndef worker():\n    raise ValueError(\"Something went wrong in the worker\")\n\nthread = threading.Thread(target=worker)\nthread.start()\nthread.join()\n\nprint(\"Main thread continues\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The main thread can continue after join() even though the worker failed. In real applications, catch expected exceptions inside the worker and communicate the error to the main thread using a shared result container, a queue, or a higher-level abstraction. We will study safe communication and synchronization in later topics."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "22. Common mistakes to avoid"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Creating a Thread object and expecting it to run automatically. You must call start()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Writing target=my_function() when you mean target=my_function. Parentheses call the function immediately."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Passing args=(value) for one argument. That is not a tuple; use args=(value,)."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Passing a list or dictionary in the wrong parameter. args is for positional arguments; kwargs is for keyword arguments."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling run() and expecting a new thread. Call start() to create a separate execution path."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling start() twice on the same Thread object. A Thread object can be started only once."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming join(timeout) cancels the worker. A timeout only limits how long the caller waits."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming join() returns the worker's result. It returns None."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using daemon=True for work that must save data or finish cleanup."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Changing daemon after start(). Set it before starting the thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming thread output always appears in the same order. Thread scheduling makes much of the order nondeterministic."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "23. Interview-ready explanation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "How do you create and manage a thread in Python?"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Python provides the Thread class in the threading module. I create a Thread object and pass the function to execute using target. I can pass positional arguments using args and keyword arguments using kwargs, and I can assign a readable name using name. Calling start() begins execution in a separate thread, while calling join() makes the calling thread wait for completion. I can inspect a thread using is_alive() and current_thread(). Threads can be daemon or non-daemon; daemon threads do not keep the interpreter alive, so they should not be used for essential work that must complete."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "24. Interview questions with answers"
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q1. What is the difference between creating a Thread object and starting a thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Creating a Thread object configures a future unit of work. It does not execute the target. Calling start() begins the separate thread and causes its run() method to execute."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q2. Why do we pass target=function instead of target=function()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "target needs a callable that can be invoked later by the new thread. function() calls the function immediately in the current thread and passes its return value instead."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q3. What is the purpose of args and kwargs?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "args supplies positional arguments as a tuple. kwargs supplies keyword arguments as a dictionary. They allow the target function to receive input values when the worker starts."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q4. What is the difference between start() and run()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "start() starts a new thread and arranges for its run() method to execute there. Calling run() directly is an ordinary method call in the current thread; it does not start another thread."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q5. Does join() stop a thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. join() waits for the thread to terminate. join(timeout) limits how long the caller waits, but it does not cancel or stop the worker."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q6. What is a daemon thread?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A daemon thread does not keep the Python interpreter running. The interpreter may exit when only daemon threads remain, without waiting for their work to finish. Therefore, daemon threads are suitable only for work that can safely be abandoned at shutdown."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q7. Can the same Thread object be started more than once?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. A Thread object can be started only once. To perform the same task again in another thread, create a new Thread object."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Q8. Does join() give the result returned by the target function?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. join() returns None. To send a result back, store it in a shared result container with appropriate coordination, use a queue, or use a higher-level abstraction such as concurrent.futures.Future."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "25. Check your understanding"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 1: What happens when you write threading.Thread(target=work)? Has work started?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. A Thread object has been created and configured. The target begins in a new thread only after start() is called."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 2: Why is args=(10,) different from args=(10)?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "The comma makes a one-item tuple. Without the comma, (10) is simply the integer 10 inside parentheses."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 3: Which operation creates the separate thread: start() or run()?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "start() creates/starts the separate thread. Calling run() directly executes in the current thread."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 4: If join(timeout=1) returns, is the worker guaranteed to be finished?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. The timeout may have expired while the worker is still running. Check is_alive() to determine whether it has terminated."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 5: Should a daemon thread be responsible for saving the only copy of important data?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. The interpreter may exit without waiting for a daemon thread. Important work needs explicit coordination and reliable completion."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Question 6: Can you call start() twice on the same Thread object?"
+                },
+                {
+                  "tag": "details",
+                  "attrs": {
+                    "class": "predict"
+                  },
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "attrs": {},
+                      "text": "Reveal answer"
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "predict-body"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "No. A Thread object can be started only once. Construct another Thread object for another execution."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "26. Key terms to remember"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thread object: an instance of threading.Thread that describes and controls a thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "target: the callable the thread executes."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "args: tuple of positional arguments passed to target."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "kwargs: dictionary of keyword arguments passed to target."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "name: a readable label for identifying a thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "start(): starts execution in a separate thread; call it once per Thread object."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "run(): the method that performs the thread's work; direct calls do not start a new thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "join(): waits for a thread to terminate."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "join(timeout): waits for at most the specified time; it does not cancel the thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "is_alive(): tells whether the thread has started and has not yet terminated."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "current_thread(): returns the Thread object for the currently executing thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "main_thread(): returns the Thread object representing the main thread."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "daemon thread: a thread that does not keep the interpreter alive."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "non-daemon thread: a thread that keeps the interpreter alive until it terminates."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Next topic: Thread lifecycle and scheduling. We will follow a thread from creation through starting, running, waiting, and termination, and understand why the operating system may switch between threads."
             }
           ]
         }
