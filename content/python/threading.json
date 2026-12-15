@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–12: Foundations, Synchronization, Pools, Communication, Shutdown and Supervision",
+  "title": "Python Threading — Topics 01–13: Foundations, Synchronization, Pools, Communication, Shutdown, Supervision and Debugging",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -64,6 +64,11 @@
     {
       "id": "sec-12",
       "title": "Thread Cancellation, Timeouts and Worker Supervision",
+      "priority": "red"
+    },
+    {
+      "id": "sec-13",
+      "title": "Thread Performance, Monitoring and Debugging",
       "priority": "red"
     }
   ],
@@ -196,6 +201,11 @@
               "tag": "li",
               "attrs": {},
               "text": "Thread cancellation, timeouts and worker supervision — completed"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread performance, monitoring and debugging — completed"
             }
           ]
         },
@@ -10076,6 +10086,777 @@
               "tag": "p",
               "attrs": {},
               "text": "Cooperative cancellation: requesting a worker to stop at a safe point. threading.Event: a shared signal flag. set(): turn the Event flag on. is_set(): check whether the flag is set. wait(timeout): wait for the Event or a timeout, returning early if signalled. join(timeout): wait for a thread for a limited time; it does not terminate it. is_alive(): check whether a thread is still running. Timeout: a limit on how long an operation or caller waits; it does not automatically cancel work. Future: an object representing a task's eventual result or exception. Future.cancel(): cancel work that has not started, but not normally work already running. Worker supervision: monitor workers and coordinate failure handling, timeouts, and shutdown."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-13",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 13 — Thread Performance, Monitoring and Debugging"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A threaded program can appear to work correctly and still be slow, stuck, or difficult to diagnose. One worker may be waiting forever, several workers may be competing for the same lock, or creating too many threads may make performance worse. This lesson teaches you how to observe threads, measure performance, recognize bottlenecks, and debug problems using Python's standard tools."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. Why do we need to monitor threads?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine that your application starts ten worker threads. The application becomes slow, but you do not know why. Are the workers doing useful work? Are they waiting for network responses? Are they blocked on a lock? Has one worker crashed? Are too many threads competing for CPU time? Monitoring helps answer these questions using evidence instead of guesses."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Thread monitoring means observing the state and behavior of workers while the program runs. Debugging means using that information to find and correct the cause of a problem."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. First understand what performance means"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Performance is not just how quickly one line of code runs. For threaded applications, consider at least four things: execution time, throughput, responsiveness, and resource usage."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Execution time"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Execution time is how long a task takes from beginning to completion. For example, if downloading ten files takes eight seconds, the elapsed time for that batch is eight seconds."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Throughput"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Throughput is how much work the application completes per unit of time. For example, a server may process 200 requests per second. Higher throughput is useful only if the application still meets its correctness and latency requirements."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Latency and responsiveness"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Latency is the time one operation takes from the user's perspective. A system can have high total throughput but still make an individual request wait too long. Responsiveness describes how quickly the system reacts to input, cancellation, or new work."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Resource usage"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Threads consume resources, including memory for thread stacks and operating-system scheduling effort. A large number of threads can increase context switching and contention instead of improving performance."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. Why adding more threads does not always make a program faster"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread is not free. The operating system must schedule it, switch between threads, and manage its resources. If many threads compete for the same lock or CPU, they can spend more time waiting than doing useful work."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Think of a single checkout counter. Adding more customers does not make the cashier serve one customer faster. Similarly, adding more threads does not make a single shared bottleneck disappear."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\ncounter = 0\nlock = threading.Lock()\n\ndef worker():\n    global counter\n    for _ in range(100_000):\n        with lock:\n            counter += 1\n\nthreads = [threading.Thread(target=worker) for _ in range(4)]\nstart = time.perf_counter()\n\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\n\nelapsed = time.perf_counter() - start\nprint(\"Counter:\", counter)\nprint(\"Elapsed seconds:\", elapsed)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "All four threads need the same lock to update counter. Only one thread can execute the protected update at a time. The lock is necessary for correctness, but it also limits how much those updates can overlap. This is an example of lock contention."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. CPU-bound and I/O-bound work affect performance differently"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "CPU-bound work spends most of its time performing calculations. I/O-bound work spends much of its time waiting for an external operation, such as a network response, disk access, or database query."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Threads are often useful for I/O-bound work because while one thread waits, another may make progress. For ordinary Python code in a conventional GIL-enabled CPython build, CPU-bound Python bytecode usually does not run in parallel across threads because of the Global Interpreter Lock. Threads can still be useful when native extensions release the GIL, and Python implementations or builds may differ."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\ndef io_like_task(task_id):\n    print(\"Starting\", task_id)\n    time.sleep(1)  # represents waiting for I/O\n    print(\"Finished\", task_id)\n\nstart = time.perf_counter()\nthreads = [\n    threading.Thread(target=io_like_task, args=(i,))\n    for i in range(4)\n]\n\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\n\nprint(\"Elapsed:\", round(time.perf_counter() - start, 2), \"seconds\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Each task waits for about one second. Because the waits overlap, the total elapsed time can be close to one second rather than four seconds, excluding startup and scheduling overhead. This illustrates why threads can help when tasks spend time waiting."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Measure elapsed time with time.perf_counter()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Do not judge performance by looking at how quickly output appears on the screen. Use a timer. time.perf_counter() is a high-resolution clock designed for measuring elapsed time."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import time\n\nstart = time.perf_counter()\n\n# Code you want to measure\nsum(range(1_000_000))\n\nend = time.perf_counter()\nprint(\"Elapsed:\", end - start, \"seconds\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The first call records the starting point. The code runs. The second call records the ending point. Subtracting the two gives elapsed duration. Do not use time.time() as your default performance timer when perf_counter() is available."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. Compare sequential and threaded execution carefully"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\ndef task():\n    time.sleep(1)\n\n# Sequential execution\nstart = time.perf_counter()\nfor _ in range(4):\n    task()\nsequential = time.perf_counter() - start\n\n# Threaded execution\nstart = time.perf_counter()\nthreads = [threading.Thread(target=task) for _ in range(4)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nthreaded = time.perf_counter() - start\n\nprint(\"Sequential:\", round(sequential, 2))\nprint(\"Threaded:\", round(threaded, 2))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The sequential version waits for each one-second task to finish before starting the next. The threaded version starts all four tasks, then waits for all of them. Because the tasks mostly sleep, their waiting periods overlap."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This is a demonstration, not a universal benchmark. Real measurements should use representative work, multiple runs, warm-up where relevant, and the same conditions. Thread creation itself also has a cost."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. Inspect currently running threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python's threading module provides functions to inspect threads. threading.enumerate() returns a list of Thread objects that are currently alive. threading.current_thread() identifies the thread executing the current code."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\ndef show_threads():\n    current = threading.current_thread()\n    print(\"I am:\", current.name)\n\n    for thread in threading.enumerate():\n        print(\n            \"Name:\", thread.name,\n            \"Alive:\", thread.is_alive(),\n            \"Daemon:\", thread.daemon\n        )\n\nshow_threads()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The main thread is normally included in the list. A thread that has completed is no longer considered alive and will not normally appear in enumerate(). Use these details to check whether expected workers were started and whether they are still running."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Give threads meaningful names"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Default names such as Thread-1 and Thread-2 are not helpful when an application has many workers. Give threads descriptive names so logs and debugging output tell you which worker produced a message."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\ndef process_job():\n    print(\"Running in:\", threading.current_thread().name)\n\nthread = threading.Thread(\n    target=process_job,\n    name=\"invoice-worker-1\"\n)\nthread.start()\nthread.join()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "You can also use thread.name when inspecting a Thread object. A name does not change scheduling or priority; it is a label that makes diagnostics easier."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Understand ident and native_id"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Thread object exposes ident and native_id. ident is the Python thread identifier, while native_id is the operating-system thread ID when available. These values are useful when correlating Python logs with operating-system diagnostic tools."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\ndef show_ids():\n    thread = threading.current_thread()\n    print(\"Thread name:\", thread.name)\n    print(\"Python ident:\", thread.ident)\n    print(\"OS native_id:\", thread.native_id)\n\nshow_ids()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Identifiers are diagnostic values, not permanent user IDs. They may be reused after a thread exits. Do not use them as durable identifiers for jobs or users."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. Use logging instead of relying only on print()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "In a multithreaded application, messages from different workers can appear mixed together. The logging module supports timestamps, severity levels, and thread names, which makes it easier to understand what happened."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import logging\nimport threading\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s [%(threadName)s] %(message)s\"\n)\n\ndef worker():\n    logging.info(\"Worker started\")\n    logging.warning(\"Example warning from worker\")\n\nthread = threading.Thread(target=worker, name=\"email-worker\")\nthread.start()\nthread.join()\nlogging.info(\"Main thread finished\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The format includes the time, log level, and thread name. When several workers write logs, the thread name helps you associate each message with its source. In larger applications, configure logging once at application startup and use module-level loggers."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Find a thread that is stuck"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A stuck thread may be waiting for a lock, waiting for a queue item, blocked on I/O, or caught in a loop. First determine which threads are alive. Then inspect what each thread is doing and what resource it may be waiting for."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A timeout on join() can help detect that a worker has not finished by a deadline, but it does not tell you why. To understand the cause, you need diagnostic information such as stack traces."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Use faulthandler to dump thread tracebacks"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python's faulthandler module can print tracebacks for all threads. A traceback shows the call stack: the chain of function calls a thread is currently executing or waiting inside."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import faulthandler\nimport threading\nimport time\n\nfaulthandler.dump_traceback()\n\n# In a long-running diagnostic session, you can also schedule\n# a traceback dump if the program does not make progress:\nfaulthandler.dump_traceback_later(10, repeat=False)\n\n# Cancel the scheduled dump when it is no longer needed:\n# faulthandler.cancel_dump_traceback_later()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "dump_traceback() prints the current tracebacks. dump_traceback_later(10) schedules a dump after ten seconds, which can be useful when investigating a hang. Cancel the scheduled dump when it is no longer needed. The output goes to the configured file, or to standard error by default."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Use this deliberately in diagnostics: a scheduled dump is not a fix for the hang. It gives you evidence about where threads are spending their time."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Read thread stack frames with sys._current_frames()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For advanced debugging, sys._current_frames() returns a mapping from thread identifiers to their current stack frames. This is a low-level diagnostic facility. It can help a debugger or monitoring tool inspect where threads are paused, but most application code should prefer logging and faulthandler."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import sys\nimport threading\nimport traceback\n\nframes = sys._current_frames()\n\nfor thread in threading.enumerate():\n    frame = frames.get(thread.ident)\n    if frame is not None:\n        print(\"\\nThread:\", thread.name)\n        traceback.print_stack(frame)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The code gets the frame for each currently enumerated thread and prints its stack. This is useful when a thread appears stuck and you need to know which function it is inside. Because this is a low-level interface, use it for diagnostics rather than ordinary application logic."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. Recognize lock contention"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Lock contention happens when multiple threads frequently try to acquire the same lock and must wait for one another. A lock protects shared state, but holding it for too long can reduce throughput."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A common improvement is to keep the critical section small: acquire the lock only for the shared-state operation that truly needs protection. Do not perform slow network requests, long calculations, or unnecessary sleeps while holding a lock."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nlock = threading.Lock()\nshared_results = []\n\ndef worker(value):\n    # Do expensive independent work outside the lock.\n    result = value * value\n\n    # Keep the protected section short.\n    with lock:\n        shared_results.append(result)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Each worker calculates its result without holding the lock. It acquires the lock only while appending to the shared list. This reduces the time other workers must wait. Do not remove synchronization if it is needed for correctness; optimize the protected region instead."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Monitor queues and worker throughput"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For producer-consumer systems, queue.Queue.qsize() can provide an approximate indication of backlog. If the queue keeps growing, producers may be creating work faster than consumers can process it. qsize(), empty(), and full() are not reliable synchronization decisions because the queue can change immediately after the check. Use queue operations and timeouts to coordinate safely."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\n\njobs = queue.Queue()\n\n# Add work\nfor job_id in range(5):\n    jobs.put(job_id)\n\nprint(\"Approximate queued jobs:\", jobs.qsize())\n\n# A worker should retrieve work with get(),\n# process it, and call task_done() when complete."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A growing backlog can indicate slow consumers, insufficient worker capacity, or a sudden increase in incoming work. Measure how long jobs wait in the queue as well as how long processing takes. Queue length alone does not tell the whole story."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Choose a sensible number of worker threads"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "There is no one correct thread count for every program. The right number depends on the type of work, the external service limits, memory use, and how much waiting occurs."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Start with a small worker count and measure the result."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use representative tasks rather than artificial work that behaves differently from production."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Increase the count gradually and observe throughput, latency, memory, and error rates."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Watch for rate limits imposed by databases, APIs, or remote services."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Stop increasing the count when performance stops improving or starts getting worse."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For I/O-bound work, more workers may allow more operations to wait concurrently. But too many simultaneous requests can overload a remote service or exhaust local resources. For CPU-bound pure Python work under a conventional GIL-enabled CPython build, threads often do not provide parallel execution of Python bytecode; consider multiprocessing or other approaches when CPU parallelism is required."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. A practical thread-monitoring example"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport logging\nimport time\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s [%(threadName)s] %(message)s\"\n)\n\nstop_event = threading.Event()\n\ndef worker(worker_number):\n    logging.info(\"Worker started\")\n    while not stop_event.is_set():\n        # Simulate a small unit of work.\n        stop_event.wait(0.5)\n    logging.info(\"Worker stopping\")\n\nthreads = [\n    threading.Thread(\n        target=worker,\n        args=(i,),\n        name=f\"worker-{i}\"\n    )\n    for i in range(3)\n]\n\nfor thread in threads:\n    thread.start()\n\n# Monitor which workers are still alive.\ntime.sleep(1)\nfor thread in threading.enumerate():\n    logging.info(\n        \"Observed thread=%s alive=%s ident=%s native_id=%s\",\n        thread.name, thread.is_alive(), thread.ident, thread.native_id\n    )\n\nstop_event.set()\nfor thread in threads:\n    thread.join(timeout=2)\n    if thread.is_alive():\n        logging.error(\"Worker did not stop: %s\", thread.name)\n\nlogging.info(\"Monitoring example complete\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This example combines thread names, logging, enumeration, identifiers, cooperative shutdown, timed joins, and alive checks. Notice that monitoring does not replace safe synchronization or shutdown. It gives you visibility into what the workers are doing."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Common debugging mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming that more threads always means faster execution."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Measuring only one run and drawing a conclusion from it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using time.time() when perf_counter() is the better elapsed-time measurement tool."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Giving every thread the default name and then struggling to identify log messages."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming join(timeout) explains why a worker is stuck. It only tells you that the wait deadline expired."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Holding a lock while performing slow work or waiting for network I/O."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using qsize(), empty(), or full() as if they guarantee what the queue state will be on the next line."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Ignoring exceptions and worker logs."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Treating a traceback dump as a solution rather than diagnostic evidence."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Choosing a worker count without measuring the actual workload and external service limits."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. Interview questions and detailed answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is thread monitoring?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Thread monitoring is observing worker state and behavior, such as whether threads are alive, what tasks they are performing, how long they take, and whether they are blocked or failing."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. How can you list active threads in Python?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Use threading.enumerate(). It returns Thread objects for currently alive threads. You can inspect properties such as name, daemon, ident, native_id, and is_alive()."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. What is the difference between threading.current_thread() and threading.enumerate()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "current_thread() returns the Thread object representing the thread executing the current code. enumerate() returns a list of currently alive Thread objects."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. Why should we name threads?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Meaningful names make logs and diagnostic output easier to understand, especially when many workers perform different jobs. Names are labels; they do not change thread priority."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. Which timer should you use to measure elapsed time?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "time.perf_counter() is designed for measuring elapsed duration with high resolution. Record it before and after the operation, then subtract the values."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. What is lock contention?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Lock contention occurs when multiple threads compete for the same lock and must wait. It can reduce throughput. Keep critical sections short while preserving correctness."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. How can you investigate a stuck Python program?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Check which threads are alive, inspect logs and thread names, and capture stack traces with faulthandler. For advanced diagnostics, sys._current_frames() can expose the current stack frames."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q8. What does faulthandler.dump_traceback_later() do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It schedules a traceback dump after a specified delay. It can provide stack information when a program appears hung. Cancel the scheduled dump when it is no longer needed."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q9. Why is qsize() not a safe way to coordinate queue consumers?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The queue may change immediately after qsize() returns. The value is approximate and should be used for monitoring, not as a guarantee that a subsequent get() or put() will succeed."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q10. Why can too many threads reduce performance?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Threads have resource and scheduling overhead. Too many workers can increase context switching, memory use, lock contention, and pressure on external services."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "20. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What four dimensions of performance should you consider in a threaded application?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why might four threads waiting for I/O finish sooner than four sequential tasks?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why might adding more threads make a shared-counter program slower?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does threading.enumerate() return?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the purpose of a descriptive thread name?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is time.perf_counter() suitable for measuring elapsed time?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What information can faulthandler provide when a program is stuck?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is lock contention, and how can you reduce it safely?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should qsize() not be used to decide whether a queue get() is guaranteed to succeed?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "How would you decide whether to increase the number of worker threads?"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "21. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Monitoring: observing worker state and behavior while the program runs. Execution time: elapsed time for an operation. Throughput: amount of work completed per unit of time. Latency: time taken by an individual operation. Resource usage: CPU, memory, and other resources consumed. Lock contention: competition among threads for a lock. time.perf_counter(): high-resolution timer for elapsed duration. threading.enumerate(): list of currently alive Thread objects. current_thread(): Thread object for the caller. ident: Python thread identifier. native_id: operating-system thread ID when available. faulthandler: module for dumping Python tracebacks, including thread stacks. sys._current_frames(): low-level mapping of thread identifiers to current stack frames. Queue backlog: work waiting to be processed."
             }
           ]
         }
