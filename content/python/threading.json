@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "Python Threading — Topics 01–11: Foundations, Synchronization, Pools, Communication and Shutdown",
+  "title": "Python Threading — Topics 01–12: Foundations, Synchronization, Pools, Communication, Shutdown and Supervision",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
   ],
@@ -59,6 +59,11 @@
     {
       "id": "sec-11",
       "title": "Daemon Threads, Thread Safety and Graceful Shutdown",
+      "priority": "red"
+    },
+    {
+      "id": "sec-12",
+      "title": "Thread Cancellation, Timeouts and Worker Supervision",
       "priority": "red"
     }
   ],
@@ -186,6 +191,11 @@
               "tag": "li",
               "attrs": {},
               "text": "Thread cancellation, timeouts and worker supervision — next"
+            },
+            {
+              "tag": "li",
+              "attrs": {},
+              "text": "Thread cancellation, timeouts and worker supervision — completed"
             }
           ]
         },
@@ -9299,6 +9309,773 @@
               "tag": "p",
               "attrs": {},
               "text": "Daemon thread: a thread that does not keep the interpreter alive by itself. Non-daemon thread: a thread the interpreter waits for before exiting. Cooperative cancellation: requesting a worker to stop at a safe point. threading.Event: a shared signal flag with set(), is_set(), clear(), and wait(). set(): turn the Event flag on. is_set(): check the flag. wait(): block until the flag is set or a timeout expires. join(timeout): wait for a limited time; it does not kill the thread. Graceful shutdown: stop accepting work, coordinate worker exit, wait for completion, and release resources. Thread-safe: safe concurrent use within the object's documented guarantees."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-12",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 12 — Thread Cancellation, Timeouts and Worker Supervision"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Starting a thread is only the beginning. Reliable applications must also request that workers stop, avoid waiting forever, notice failures, and decide what to do when a worker takes too long. This lesson explains each responsibility from the beginning, with complete examples and execution walkthroughs."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "1. First, understand the problem"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine an application starts a worker to download a report. The user clicks Cancel, but the worker keeps running. Or a worker waits for a queue item that never arrives. If the main program waits forever, the application may look frozen. We need a way to request a stop, a way to limit waiting time, and a way to detect whether a worker completed or failed."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "2. What does cancellation mean in Python threading?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Cancellation means asking a worker to stop its work. Python does not provide a generally safe Thread.kill() method for abruptly terminating any running thread. A worker might be holding a lock, writing a file, or updating shared data. Killing it at an arbitrary moment could leave the program inconsistent."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Python commonly uses cooperative cancellation: one thread sends a stop request, and the worker checks that request at safe points before exiting."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Mental model: the controller raises a stop sign. The worker must look at the sign and decide to stop safely; the controller does not cut the worker's power."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "3. Use threading.Event as a stop signal"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "threading.Event is a synchronization object containing a flag. Initially the flag is unset. A controller calls set() to turn it on. A worker checks is_set() to find out whether a stop request has arrived."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport time\n\nstop_event = threading.Event()\n\ndef worker():\n    while not stop_event.is_set():\n        print(\"Working...\")\n        time.sleep(0.5)\n    print(\"Worker received the stop request.\")\n\nthread = threading.Thread(target=worker)\nthread.start()\n\ntime.sleep(2)\nstop_event.set()\nthread.join()\nprint(\"Main program finished.\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Execution, step by step:"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread creates one Event. Its flag is initially unset, so is_set() returns False."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker starts and checks the flag. Because no stop request exists, it enters the loop."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker prints a message, sleeps briefly, and checks the flag again."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After about two seconds, the main thread calls stop_event.set(). The shared flag becomes set."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "At its next check, the worker sees True. The while condition is now false, so the worker exits the loop."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The worker function returns. join() allows the main thread to wait until that happens."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Calling set() does not forcibly interrupt the worker in the middle of a statement. The worker responds when it reaches a cancellation check."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "4. Check cancellation at safe and frequent points"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A worker that never checks the Event cannot respond to the request. Put checks between units of work, such as between files, records, or jobs."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "def worker():\n    for item in very_large_collection:\n        if stop_event.is_set():\n            print(\"Stopping before the next item.\")\n            return\n\n        process(item)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This worker checks between items. If process(item) takes ten minutes, cancellation may still take almost ten minutes to take effect. Choose checkpoints that balance responsiveness with finishing the current operation safely."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "5. Event.wait(timeout): pause without ignoring cancellation"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A common mistake is to use time.sleep(10) for a worker that must stop quickly. sleep() does not watch your Event. If the Event is set while the worker is sleeping, the worker normally remains asleep until the sleep interval ends."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "def worker():\n    while not stop_event.is_set():\n        do_one_check()\n\n        # Wait for at most five seconds.\n        # Wake early if another thread sets the Event.\n        if stop_event.wait(timeout=5):\n            break\n\n    print(\"Worker stopped.\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Event.wait(5) waits for at most five seconds. If another thread calls set() during that wait, wait() wakes early and returns True. If five seconds pass without a signal, it returns False. This is useful for periodic background workers."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "sleep() compared with Event.wait()"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "time.sleep(5)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Waits for the sleep interval; it does not wake early because an Event was set."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "stop_event.wait(5)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Waits up to five seconds, but wakes early when the Event is set."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "6. What is a timeout?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A timeout is a maximum amount of time an operation is allowed to wait. A timeout does not automatically cancel the underlying work. It may only limit how long the calling thread waits. This distinction appears with join(), Future.result(), queues, and network requests."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "7. join(timeout): limit how long you wait for a thread"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "thread.start()\nthread.join(timeout=2)\n\nif thread.is_alive():\n    print(\"The worker is still running.\")\nelse:\n    print(\"The worker has finished.\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "join(timeout=2) tells the calling thread to wait for at most two seconds. If the worker has not finished after two seconds, join() returns anyway and the worker continues running. It does not terminate the worker."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "That is why we check is_alive() afterwards. True means the worker is still running. False means it has finished. The program can then decide whether to wait again, request cancellation, or report that the deadline was missed."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Important: join(timeout=2) means 'stop waiting after two seconds', not 'stop the worker after two seconds'."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "8. Combine an Event with a timed join"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nstop_event = threading.Event()\n\ndef worker():\n    while not stop_event.is_set():\n        do_one_unit_of_work()\n\nthread = threading.Thread(target=worker)\nthread.start()\n\n# The controller requests shutdown.\nstop_event.set()\nthread.join(timeout=3)\n\nif thread.is_alive():\n    print(\"Worker did not stop within the deadline.\")\nelse:\n    print(\"Worker stopped cleanly.\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The Event communicates the request. join(timeout=3) gives the worker up to three seconds to respond. is_alive() checks the actual state. These are three different jobs, not three ways of doing the same thing."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "9. Timeouts for blocking operations"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A worker may be blocked while waiting for a queue item, network response, lock, or other resource. If that wait has no timeout, the worker may never regain control to check its cancellation flag. Use the timeout feature provided by the operation whenever it is available."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Queue.get(timeout=...)"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import queue\n\nwork_queue = queue.Queue()\n\ndef worker():\n    while not stop_event.is_set():\n        try:\n            item = work_queue.get(timeout=0.5)\n        except queue.Empty:\n            continue\n\n        try:\n            process(item)\n        finally:\n            work_queue.task_done()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "get(timeout=0.5) waits up to half a second for an item. If nothing arrives, it raises queue.Empty. The worker catches that exception, returns to the loop, and checks the stop Event again."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Setting an Event does not automatically wake a thread blocked inside Queue.get(). The queue is waiting for an item, not for the Event. A timeout or a sentinel message gives the worker a way to wake and notice shutdown. When using task tracking, every successful get() must be matched by exactly one task_done(), including a sentinel if it was retrieved."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Network and database operations"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Configure timeouts in the network or database client itself. A threading.Event cannot reliably interrupt every third-party blocking call. If a request has no timeout, a worker may remain stuck inside that call even after a cancellation request. The exact timeout argument depends on the library."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "10. What is worker supervision?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Worker supervision means watching workers and responding when they finish, raise exceptions, or take too long. Starting a thread is not the same as supervising it. Imagine three workers: one succeeds, one crashes, and one never finishes. A supervisor should distinguish all three outcomes."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "11. Capture exceptions raised inside a thread"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "An exception raised inside a normal Thread does not become the return value of join(). join() only waits; it does not return the worker's result or re-raise its exception in the main thread. If the main program needs to know about failures, the worker must report them through a Queue, shared result object, or logging."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport queue\n\nresults = queue.Queue()\n\ndef worker():\n    try:\n        result = 10 / 0\n        results.put((\"success\", result))\n    except Exception as exc:\n        results.put((\"error\", repr(exc)))\n\nthread = threading.Thread(target=worker)\nthread.start()\nthread.join()\n\nstatus, value = results.get()\nprint(status, value)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The worker catches the exception and sends an error message through a thread-safe Queue. The main thread reads that message after joining. In a real application, include the task identifier and useful context in the error report."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "12. Supervise tasks with concurrent.futures"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "When you use ThreadPoolExecutor, submit() returns a Future object. A Future represents the task's eventual result. It lets you wait for a result, set a timeout for that wait, and observe an exception raised by the task."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "from concurrent.futures import ThreadPoolExecutor, TimeoutError\nimport time\n\ndef download_report():\n    time.sleep(3)\n    return \"report ready\"\n\nwith ThreadPoolExecutor(max_workers=2) as executor:\n    future = executor.submit(download_report)\n\n    try:\n        result = future.result(timeout=1)\n        print(result)\n    except TimeoutError:\n        print(\"The result was not ready within one second.\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "future.result(timeout=1) waits at most one second. If the task is not finished, it raises concurrent.futures.TimeoutError. The timeout does not automatically stop the task. Also notice that leaving the executor's with block normally waits for submitted work to finish, so this whole program may take around three seconds despite the one-second result timeout."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "13. Can Future.cancel() stop a running task?"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "from concurrent.futures import ThreadPoolExecutor\nimport time\n\ndef task():\n    time.sleep(2)\n    return \"finished\"\n\nwith ThreadPoolExecutor(max_workers=1) as executor:\n    future = executor.submit(task)\n    time.sleep(0.1)\n\n    cancelled = future.cancel()\n    print(\"Cancelled:\", cancelled)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Future.cancel() can cancel work that has not started. If the task is already running, cancel() returns False and does not forcibly stop its thread. Running tasks need their own cooperative cancellation mechanism, such as a shared Event that the task checks."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Remember the difference: Future.cancel() is for work that has not started; threading.Event is a way to ask already-running code to stop cooperatively."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "14. A practical supervised worker pattern"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\nimport queue\nimport time\n\nstop_event = threading.Event()\nmessages = queue.Queue()\n\ndef worker(worker_id):\n    try:\n        while not stop_event.is_set():\n            time.sleep(0.2)  # simulate one unit of work\n            messages.put((worker_id, \"heartbeat\"))\n    except Exception as exc:\n        messages.put((worker_id, \"error\", repr(exc)))\n    finally:\n        messages.put((worker_id, \"stopped\"))\n\nthreads = [\n    threading.Thread(target=worker, args=(i,))\n    for i in range(2)\n]\n\nfor thread in threads:\n    thread.start()\n\ntime.sleep(1)       # allow work to happen\nstop_event.set()    # request all workers to stop\n\nfor thread in threads:\n    thread.join(timeout=2)\n\nfor worker_id, thread in enumerate(threads):\n    if thread.is_alive():\n        print(\"Worker still alive:\", worker_id)\n\nwhile not messages.empty():\n    print(messages.get())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This small supervisor starts two workers, receives status messages, requests shutdown, waits with a deadline, and checks whether any worker is still alive. A production supervisor would also decide how to handle failed tasks, how to log them, and whether a retry is safe."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "15. Should a supervisor automatically restart a failed worker?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Not always. Restarting may help with a temporary failure, but blindly restarting can create an endless crash loop. Before retrying, ask whether the error is temporary, whether repeating the task is safe, and whether the previous attempt may have partially changed data."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Record the exception and identify the task that failed."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Classify the failure as temporary, permanent, or unknown."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Retry only if repeating the operation is safe, or if it is designed to be idempotent."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Set a maximum retry count and, where appropriate, a delay between attempts."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If retries are exhausted, report the failure and let the application decide whether to continue or shut down."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "16. Common mistakes"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming Python can safely kill any running thread. It cannot provide a general safe Thread.kill() operation."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Calling Event.set() but never checking the Event in the worker."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Using a long sleep and expecting an immediate cancellation response."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Thinking join(timeout=...) terminates the worker. It only limits how long the caller waits."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming Future.result(timeout=...) cancels the underlying task."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Assuming Future.cancel() can stop work that is already running."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Waiting forever in queue.get() without a timeout or sentinel-based shutdown protocol."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Ignoring exceptions raised by worker functions."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Restarting failed workers forever without a retry limit or checking whether repeating the work is safe."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Interview questions and detailed answers"
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q1. What is cooperative cancellation?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It is a design where one thread requests that another stop, and the worker checks the request at safe points before exiting. threading.Event is commonly used to communicate the request."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q2. Does Python provide Thread.kill()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No general safe operation exists to forcibly terminate an arbitrary running Python thread. Abrupt termination could leave locks held, shared data inconsistent, or resources unclosed. Use cooperative cancellation."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q3. What does join(timeout) do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It waits for a thread for at most the specified time. If the timeout expires, the thread may still be running. Check is_alive() to determine whether it has finished."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q4. What is the difference between Event.set() and Event.is_set()?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "set() changes the Event flag to the set state and signals threads waiting on it. is_set() checks whether the flag is currently set."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q5. Why is Event.wait(timeout) useful in a stoppable worker?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Event.wait(timeout) wakes early when another thread sets the Event. time.sleep() normally waits until its sleep interval ends, so it may delay the worker's response."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q6. Does future.result(timeout=...) cancel a task?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. It limits how long the caller waits for the result. The task may continue running after TimeoutError is raised."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q7. Can Future.cancel() cancel a running task?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Normally no. It can cancel work that has not started. If the task is already running, cancel() returns False. Running tasks need cooperative cancellation."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q8. What is worker supervision?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "It is monitoring workers for completion, failure, or excessive runtime and coordinating an appropriate response, such as logging, cancellation, safe retrying, or reporting failure."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q9. Why should blocking operations have their own timeouts?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A worker cannot check a cancellation flag while blocked indefinitely inside an operation. Operation-level timeouts let it regain control and check whether it should stop."
+            },
+            {
+              "tag": "h4",
+              "attrs": {},
+              "text": "Q10. Does Thread.join() return the worker's result or exception?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "No. join() only waits for completion. Use a Queue, shared result structure, logging, or concurrent.futures.Future to communicate results and failures."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Check your understanding"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is forcibly killing a thread dangerous?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does stop_event.set() do, and when does the worker actually stop?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the difference between join(timeout=2) and cancelling a thread?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What does Event.wait(5) return if another thread sets the Event before five seconds pass?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why might queue.get() need a timeout in a worker that supports cancellation?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Does future.result(timeout=1) stop a task that is still running?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "When can Future.cancel() successfully cancel a submitted task?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should a worker report exceptions to a supervisor?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is an unlimited automatic retry policy dangerous?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Name two ways a worker can communicate its status to another thread."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. Key terms to remember"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Cooperative cancellation: requesting a worker to stop at a safe point. threading.Event: a shared signal flag. set(): turn the Event flag on. is_set(): check whether the flag is set. wait(timeout): wait for the Event or a timeout, returning early if signalled. join(timeout): wait for a thread for a limited time; it does not terminate it. is_alive(): check whether a thread is still running. Timeout: a limit on how long an operation or caller waits; it does not automatically cancel work. Future: an object representing a task's eventual result or exception. Future.cancel(): cancel work that has not started, but not normally work already running. Worker supervision: monitor workers and coordinate failure handling, timeouts, and shutdown."
             }
           ]
         }
