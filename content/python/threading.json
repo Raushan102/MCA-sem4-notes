@@ -3171,6 +3171,91 @@
             {
               "tag": "h3",
               "attrs": {},
+              "text": "26. A complete example — create, start, and join three workers"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Now combine the important ideas in one small program. Each worker receives a task name and a delay. We create all three Thread objects first, start all three, and then join all three. This order matters: starting every worker before joining lets their waiting periods overlap."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import threading\nimport time\n\ndef do_task(task_name, seconds):\n    current = threading.current_thread()\n    print(f\"{current.name} started: {task_name}\")\n    time.sleep(seconds)\n    print(f\"{current.name} finished: {task_name}\")\n\nworkers = [\n    threading.Thread(\n        target=do_task,\n        args=(\"download report\", 2),\n        name=\"download-worker\"\n    ),\n    threading.Thread(\n        target=do_task,\n        args=(\"process image\", 1),\n        name=\"image-worker\"\n    ),\n    threading.Thread(\n        target=do_task,\n        args=(\"send email\", 3),\n        name=\"email-worker\"\n    ),\n]\n\nfor worker in workers:\n    worker.start()\n\nfor worker in workers:\n    worker.join()\n\nprint(\"Main: all tasks are finished\")"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Understand the program in the order Python executes it"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python imports threading so we can create and control threads. It imports time so each worker can simulate waiting."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Python defines do_task. Defining this function does not start any work. The function will run later when a thread starts."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The list comprehension is not used here: instead, the list literal constructs three separate Thread objects. Each object is configured with the same target function but different args and name values."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The first loop calls start() on each object. Each call starts a separate worker thread. The main thread does not wait for one worker to finish before starting the next."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Each worker enters do_task, asks current_thread() which thread is executing it, prints its name, and sleeps for its assigned number of seconds."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The second loop calls join() for each worker. The main thread waits for each thread that has not finished yet. A worker may already have completed by the time its join() is reached; joining it then returns immediately."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Only after all three joins return does the main thread print the final message. This guarantees that the final message appears after all worker completion messages."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The exact order of the worker start and finish messages can vary between runs. The operating system schedules threads, so do not expect a fixed interleaving. The guarantee is that the final main-thread message appears after all three workers have terminated."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "Why start all workers before calling join()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "If you start one worker and immediately join it before starting the next, you make the main thread wait for the first worker before it can start the second. That reduces the overlap you wanted. Start the workers in one loop, then join them in a second loop. This is a common pattern when several independent tasks can run concurrently."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
               "text": "26. Key terms to remember"
             },
             {
