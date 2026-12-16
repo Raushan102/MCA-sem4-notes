@@ -1,0 +1,2680 @@
+{
+  "version": 2,
+  "title": "Idiomatic Python — Functions, Comprehensions, OOP & Clean Patterns",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
+  ],
+  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n\n.teacher-expansion{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-strong)}.teach-figure{padding:14px 18px 12px}.teach-diagram{width:100%;height:auto;display:block}.teach-node{fill:#fff;stroke:#a8a29e;stroke-width:1.5}.teach-label{fill:#1c1917;font:700 14px system-ui,sans-serif}.teach-sub{fill:#57534e;font:12px system-ui,sans-serif}.teach-flow{fill:none;stroke:#b4500a;stroke-width:2.5;stroke-dasharray:7 6;animation:teach-flow 1.8s linear infinite}.teach-code{border-left:3px solid #b4500a}.teach-check{margin-top:18px}.teach-check summary{color:#8b3c08}.teach-check .predict-answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}@keyframes teach-flow{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.teach-flow{animation:none!important}}\n\n.nb-body h3.teacher-expansion{display:block;margin:26px 0 12px;padding-top:22px;border-top:1px dashed var(--line-strong);font:800 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)!important}\n@media (max-width: 640px) {\n  .teach-figure {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-x: auto;\n    padding-left: 10px;\n    padding-right: 10px;\n  }\n  .teach-diagram {\n    width: 640px;\n    min-width: 640px;\n    max-width: none;\n  }\n  .teach-figure::after {\n    content: \"Swipe horizontally to explore diagram\";\n    display: block;\n    padding-top: 6px;\n    color: var(--muted);\n    font: 600 .67rem/1.4 var(--font-mono);\n    text-align: right;\n  }\n  .callout {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-wrap: anywhere;\n  }\n  .callout > *, .callout :is(code, span, strong) {\n    overflow-wrap: anywhere;\n    word-break: break-word;\n  }\n}\n\n@media (max-width: 640px) {\n  .topic-section p { overflow-wrap: anywhere; }\n}\n",
+  "topics": [
+    {
+      "id": "sec-1",
+      "title": "Functions, Parameters, *args/**kwargs & First-Class Functions",
+      "priority": "red"
+    },
+    {
+      "id": "sec-2",
+      "title": "Comprehensions — List, Dict, Set & Generator Expressions",
+      "priority": "red"
+    },
+    {
+      "id": "sec-3",
+      "title": "Classes & OOP — __init__, self, Methods, Inheritance & Dunder Methods",
+      "priority": "red"
+    },
+    {
+      "id": "sec-4",
+      "title": "Essential Standard-Library Utilities (collections, itertools, functools, enumerate, zip)",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-5",
+      "title": "Clean, Idiomatic Python Patterns (EAFP vs LBYL, Unpacking, Truthiness, Guard Clauses)",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-6",
+      "title": "Idiomatic Python Interview Challenges & Final Revision",
+      "priority": "black"
+    }
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {
+        "id": "top",
+        "class": "lsd-note"
+      },
+      "children": [
+        "\n  ",
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "lesson-hero"
+          },
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-eyebrow"
+              },
+              "text": "Python Fluency & Clean Design"
+            },
+            "\n    ",
+            {
+              "tag": "h1",
+              "text": "Idiomatic Python"
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-lede"
+              },
+              "text": "Write Python the way experienced Python engineers do: clear functions, readable comprehensions, clean classes, built-in standard-library tools, and simple everyday patterns."
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "lesson-meta"
+              },
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "6 Core Topics"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "2 Animated Runtime Diagrams"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "Verified Python 3 Outputs"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "Interview & Production Ready"
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "nav",
+          "attrs": {
+            "class": "toc-card",
+            "aria-label": "Lesson outline"
+          },
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "toc-title"
+              },
+              "text": "Lesson Outline"
+            },
+            "\n    ",
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "toc-grid"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-1"
+                      },
+                      "text": "01. Functions & *args/**kwargs"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-2"
+                      },
+                      "text": "02. Comprehensions & Generators"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-3"
+                      },
+                      "text": "03. Classes, self & OOP"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-4"
+                      },
+                      "text": "04. Stdlib Utilities"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-5"
+                      },
+                      "text": "05. EAFP & Clean Patterns"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-6"
+                      },
+                      "text": "06. Interview Challenges"
+                    }
+                  ]
+                }
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-1",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "01"
+                    },
+                    "Functions, Parameters, *args/**kwargs & First-Class Functions"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "High Priority"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A function is a named, reusable block of code that takes inputs, does a job, and hands back a result. In Python, functions are also first-class objects: you can store them in variables, pass them to other functions, and return them like any other value."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a function like a coffee machine at a cafe. You press a button and pass in ingredients (milk, sugar, coffee). The machine follows the same recipe every time and hands you a cup. Parameters are the empty slots on the machine (\"drink_size\", \"sugar_spoons\"); arguments are the real values you put into those slots (\"large\", 2) when you place an order."
+            },
+            {
+              "tag": "p",
+              "text": "What about *args and **kwargs? Imagine a catering order form: you must write the customer name first, then you can list any number of food items (*args, collected into a tuple), and at the bottom you can add any extra labelled notes like table=4 or takeaway=False (**kwargs, collected into a dictionary)."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Positional vs Keyword Arguments: Positional arguments match parameters by order (first goes to first, second to second). Keyword arguments match by name (discount=10), so order does not matter for them."
+                },
+                {
+                  "tag": "li",
+                  "text": "Default Parameters: You can give a parameter a fallback value like discount=0. If the caller skips it, Python uses the default. Never use a mutable object like [] or {} as a default value — use None instead and create the list inside the function."
+                },
+                {
+                  "tag": "li",
+                  "text": "*args (Extra Positional Arguments): The single star * packs any extra positional arguments into a tuple inside the function. You can loop over args or check len(args)."
+                },
+                {
+                  "tag": "li",
+                  "text": "**kwargs (Extra Keyword Arguments): The double star ** packs any extra name=value arguments into a dictionary inside the function."
+                },
+                {
+                  "tag": "li",
+                  "text": "Parameter Order Rule: Python requires parameters in this exact order: (regular_positional, *args, keyword_only, **kwargs)."
+                },
+                {
+                  "tag": "li",
+                  "text": "First-Class Functions: In Python, def creates a function object and binds it to a name. Writing double = make_multiplier(2) stores a function without calling it; adding () actually runs it."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def build_order(customer, *items, discount=0, **meta):\n    total_items = len(items)\n    summary = f\"Order for {customer}: {total_items} item(s) -> {items}\"\n    print(summary)\n    print(\"Discount:\", discount)\n    print(\"Meta:\", meta)\n    return summary\n\nbuild_order(\"Asha\", \"chai\", \"samosa\", discount=10, table=4, takeaway=False)\n\ndef make_multiplier(factor):\n    def multiply(value):\n        return value * factor\n    return multiply\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nprint(\"First-class calls:\", double(5), triple(5))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Order for Asha: 2 item(s) -> ('chai', 'samosa')\nDiscount: 10\nMeta: {'table': 4, 'takeaway': False}\nFirst-class calls: 10 15"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "build_order(\"Asha\", ...) binds \"Asha\" to customer."
+                },
+                {
+                  "tag": "li",
+                  "text": "\"chai\" and \"samosa\" are extra positional values, so *items packs them into the tuple ('chai', 'samosa')."
+                },
+                {
+                  "tag": "li",
+                  "text": "discount=10 matches the keyword-only parameter discount (which sits after *items)."
+                },
+                {
+                  "tag": "li",
+                  "text": "table=4 and takeaway=False are unmatched keyword arguments, so **meta packs them into {'table': 4, 'takeaway': False}."
+                },
+                {
+                  "tag": "li",
+                  "text": "make_multiplier(2) defines an inner function multiply that remembers factor=2, and returns that function object without calling it."
+                },
+                {
+                  "tag": "li",
+                  "text": "double(5) calls the returned function with value=5 and returns 10; triple(5) returns 15."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Comparison: *args vs **kwargs"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "*args"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "**kwargs"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "What it collects"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Extra positional arguments"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Extra keyword (name=value) arguments"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Container type inside function"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "tuple (immutable)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "dict (mutable)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Position in signature"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "After regular positional parameters"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Always last in the parameter list"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Unpacking at call site"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "func(*my_list) spreads items"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "func(**my_dict) spreads key=value pairs"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes to Avoid"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Mutable Default Arguments & Missing Parentheses"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Never write def add_item(item, bucket=[]):. That empty list is created once when the function is defined, not each time you call it, so every call shares the same list! Always write bucket=None and if bucket is None: bucket = []."
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Confusing f with f(): passing f passes the function object itself (useful for callbacks like sorted(words, key=len)); writing f() calls it right now and passes its return value."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Decorators and middleware in Flask/FastAPI use *args, **kwargs to wrap any function without knowing its exact parameters."
+                },
+                {
+                  "tag": "li",
+                  "text": "Sorting and callbacks: sorted(users, key=get_age) passes a function as a first-class value."
+                },
+                {
+                  "tag": "li",
+                  "text": "Configuration builders and logging helpers accept **kwargs so callers can attach optional metadata."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: *args, **kwargs, and First-Class Functions"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: What do *args and **kwargs do in Python, and what does it mean that functions are first-class objects?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: *args collects extra positional arguments into a tuple, while **kwargs collects extra keyword arguments into a dictionary. They let a function accept a flexible number of inputs or forward arguments to another function. Saying functions are first-class means functions are objects just like integers or strings: they can be assigned to variables, stored in lists or dicts, passed as arguments (like key=len in sorted), and returned from other functions (closures and decorators)."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"*args packs extra positional arguments into a tuple, **kwargs packs extra named arguments into a dict, and first-class functions means Python treats functions like any other value you can pass around and return.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) Can you name *args and **kwargs something else? Yes, *items and **options work—the stars matter, not the names. (2) What is the required parameter order? Positional, *args, keyword-only, **kwargs."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Thinking *args is a list (it is a tuple) or thinking def f(x=[]) creates a fresh list per call."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: how a call binds arguments to parameters"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Python binds positional args, *args, keyword args, and **kwargs in order"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Function call argument binding\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"idio-arrow-1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">Call Site</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">(\"Asha\", \"chai\", table=4)</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#idio-arrow-1)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">customer</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">\"Asha\" (positional)</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#idio-arrow-1)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">*items</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">('chai',) tuple</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#idio-arrow-1)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"148\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"674\" y=\"65\" text-anchor=\"middle\">**meta</text><text class=\"teach-sub\" x=\"674\" y=\"86\" text-anchor=\"middle\">{'table': 4} dict</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Try writing a function log_event(level, *messages, **tags) that prints the level, joins messages with spaces, and prints any tags."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: What does def f(a, *b, **c): return type(b).__name__, type(c).__name__ return when called as f(1, 2, 3, x=4)?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It returns ('tuple', 'dict'). Here a=1, b=(2, 3), and c={'x': 4}."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Use *args for variable positional inputs (tuple), **kwargs for variable named inputs (dict), avoid mutable defaults, and remember functions are objects you can pass and return."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-2",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "02"
+                    },
+                    "Comprehensions — List, Dict, Set & Generator Expressions"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "High Priority"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Comprehensions give you a short, readable way to build a new list, dictionary, or set from an existing iterable in one clear expression. Generator expressions look almost identical, except they produce one item at a time on demand instead of storing everything in memory."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Imagine washing and slicing apples from a crate. A list comprehension is like slicing all the good apples at once and putting them into a bowl on the table — every slice is ready in memory. A generator expression is like a juicer that slices one apple only when you press the cup against it — nothing is stored in a bowl ahead of time."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "List Comprehension [expr for x in iterable if cond]: Builds a new list eagerly. Read it left-to-right: what to compute, what to loop over, and an optional filter."
+                },
+                {
+                  "tag": "li",
+                  "text": "Dict Comprehension {k: v for x in iterable}: Builds a dictionary of key-value pairs in one line, great for inverting maps or indexing items."
+                },
+                {
+                  "tag": "li",
+                  "text": "Set Comprehension {expr for x in iterable}: Builds a set, automatically removing duplicate results."
+                },
+                {
+                  "tag": "li",
+                  "text": "Generator Expression (expr for x in iterable): Uses parentheses instead of square brackets. It returns a lazy iterator that computes each value only when next() or a loop asks for it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Single-Use Exhaustion: Once you loop through a generator expression, it is empty! If you need the data multiple times, use a list comprehension."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "nums = [1, 2, 3, 4, 5, 6]\neven_squares = [n * n for n in nums if n % 2 == 0]\nword_lengths = {w: len(w) for w in [\"apple\", \"tea\", \"banana\"]}\nunique_remainders = {n % 3 for n in nums}\ngen_squares = (n * n for n in nums if n % 2 == 0)\n\nprint(\"List comp:\", even_squares)\nprint(\"Dict comp:\", word_lengths)\nprint(\"Set comp:\", sorted(unique_remainders))\nprint(\"Gen expr first:\", next(gen_squares))\nprint(\"Gen expr rest:\", list(gen_squares))\nprint(\"Gen expr exhausted:\", list(gen_squares))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "List comp: [4, 16, 36]\nDict comp: {'apple': 5, 'tea': 3, 'banana': 6}\nSet comp: [0, 1, 2]\nGen expr first: 4\nGen expr rest: [16, 36]\nGen expr exhausted: []"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "even_squares loops through nums, keeps only even numbers (2, 4, 6), squares each, and stores [4, 16, 36] in memory."
+                },
+                {
+                  "tag": "li",
+                  "text": "word_lengths maps each word to its length, producing {'apple': 5, 'tea': 3, 'banana': 6}."
+                },
+                {
+                  "tag": "li",
+                  "text": "unique_remainders computes n % 3 for all 6 numbers and deduplicates them into {0, 1, 2}."
+                },
+                {
+                  "tag": "li",
+                  "text": "gen_squares does no work yet when created! next(gen_squares) computes only the first value: 4."
+                },
+                {
+                  "tag": "li",
+                  "text": "list(gen_squares) pulls the remaining values [16, 36]. Calling list(gen_squares) again returns [] because the generator is exhausted."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Comparison: List Comprehension vs for Loop vs Generator Expression"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Approach"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Memory Usage"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Reusable?"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Best Used When"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "List comprehension [...]"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Stores all items in RAM"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (it is a list)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You need indexing, len(), or multiple passes"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Regular for loop"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Depends on what you append"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Logic has multiple statements, try/except, or side effects"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Generator expression (...)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "O(1) — one item at a time"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No (exhausts after 1 pass)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Streaming large files or passing to sum(), any(), all()"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes to Avoid"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Over-Nesting & Parentheses Confusion"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Thinking (x for x in items) creates a tuple comprehension — Python has NO tuple comprehension; parentheses always create a generator!"
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Writing deeply nested comprehensions with 3+ for/if clauses. If a comprehension takes more than two lines to read, switch to a clean for loop."
+                },
+                {
+                  "tag": "p",
+                  "text": "3) Using a list comprehension just for side effects like [print(x) for x in items]. That builds a useless list of [None, None, ...]. Use a normal for loop for side effects."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Transforming API payloads: ids = [u[\"id\"] for u in users if u[\"active\"]]."
+                },
+                {
+                  "tag": "li",
+                  "text": "Memory-safe log scanning: error_count = sum(1 for line in open(\"app.log\") if \"ERROR\" in line)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Building fast lookup tables with dict comprehensions: by_id = {row.id: row for row in rows}."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: Comprehensions vs Generators"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: When would you choose a generator expression over a list comprehension?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: A list comprehension evaluates eagerly and allocates the entire list in memory, which is great when you need random access, len(), or multiple iterations. A generator expression evaluates lazily, yielding one item at a time with constant O(1) memory overhead. For large datasets or single-pass reductions like sum(), max(), or any(), a generator expression avoids unnecessary memory spikes."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"List comprehensions build the whole list in memory right away; generator expressions compute one item at a time on demand, saving memory on big streams.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) Can you index a generator like g[0]? No, iterators do not support indexing. (2) What happens if you iterate a generator twice? The second pass yields nothing."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Assuming generators are always faster for small lists—building a small list in C is often slightly faster than generator suspension overhead; generators win on memory and early exit (like any())."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: eager list vs lazy generator"
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Convert total = sum([x * x for x in range(1_000_000)]) into a memory-friendly version by removing the square brackets."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: After g = (x * 10 for x in [1, 2]), what do list(g) and a second call list(g) print?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "The first list(g) prints [10, 20]. The second list(g) prints [] because a generator can only be consumed once."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Use [...] for small/reusable lists, {...} for dicts/sets, (...) for lazy single-pass streams, and a regular for loop whenever logic gets complex."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-3",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "03"
+                    },
+                    "Classes & OOP — __init__, self, Methods, Inheritance & Dunder Methods"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "High Priority"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A class is a blueprint for creating objects that bundle data (attributes) and behavior (methods) together. Understanding self, __init__, inheritance, and dunder methods lets you read and design clean Python codebases."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a class as a house blueprint and an instance as a real house built from that blueprint. Every house built from the same blueprint has the same layout (methods), but each house has its own address, paint color, and furniture (instance attributes). When a method runs inside a specific house, self is simply the word Python uses to mean \"this exact house right here.\""
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Class vs Instance Attributes: Attributes defined directly on the class (like bank_name = \"City Bank\") are shared by all instances. Attributes set on self inside __init__ (like self.balance = balance) belong to that specific object."
+                },
+                {
+                  "tag": "li",
+                  "text": "__init__ and self: When you call BankAccount(\"Riya\", 1000), Python creates an empty object and automatically passes it as the first argument (self) to __init__ so you can attach initial data."
+                },
+                {
+                  "tag": "li",
+                  "text": "Instance, Class, and Static Methods: Normal methods take self. @classmethod takes cls (the class itself, great for alternative constructors). @staticmethod takes neither (a helper grouped inside the class namespace)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Inheritance & super(): A child class like SavingsAccount(BankAccount) reuses all methods of the parent. Use super().__init__(...) when overriding __init__ so the parent still sets up its attributes."
+                },
+                {
+                  "tag": "li",
+                  "text": "Dunder (Magic) Methods: Double-underscore methods hook into Python syntax. __str__ gives a friendly string for print(obj), while __repr__ gives an unambiguous developer string for debugging and logs."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "class BankAccount:\n    bank_name = \"City Bank\"\n\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Deposit must be positive\")\n        self.balance += amount\n        return self.balance\n\n    def __repr__(self):\n        return f\"BankAccount(owner={self.owner!r}, balance={self.balance})\"\n\n    def __str__(self):\n        return f\"{self.owner}'s account: Rs.{self.balance}\"\n\nclass SavingsAccount(BankAccount):\n    def add_interest(self, rate):\n        interest = int(self.balance * rate)\n        self.deposit(interest)\n        return self.balance\n\nacc = SavingsAccount(\"Riya\", 1000)\nacc.deposit(500)\nacc.add_interest(0.10)\nprint(\"str:\", str(acc))\nprint(\"repr:\", repr(acc))\nprint(\"bank_name:\", acc.bank_name)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "str: Riya's account: Rs.1650\nrepr: BankAccount(owner='Riya', balance=1650)\nbank_name: City Bank"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "SavingsAccount(\"Riya\", 1000) has no __init__ of its own, so Python inherits BankAccount.__init__ and sets self.owner = \"Riya\" and self.balance = 1000."
+                },
+                {
+                  "tag": "li",
+                  "text": "acc.deposit(500) translates to BankAccount.deposit(acc, 500), increasing acc.balance to 1500."
+                },
+                {
+                  "tag": "li",
+                  "text": "acc.add_interest(0.10) computes 150 and calls self.deposit(150), bringing balance to 1650."
+                },
+                {
+                  "tag": "li",
+                  "text": "str(acc) calls __str__, producing the user-friendly message; repr(acc) calls __repr__, producing a clear developer representation."
+                },
+                {
+                  "tag": "li",
+                  "text": "acc.bank_name is not on the instance, so Python looks up the class and finds \"City Bank\"."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Comparison: __str__ vs __repr__ and Method Types"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Purpose"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "First Parameter / Trigger"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Instance method"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Reads/modifies one object's state"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "self (passed automatically on obj.method())"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "@classmethod"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Works on the class (e.g. factory constructors)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "cls (passed automatically)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "@staticmethod"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Utility function logically grouped in class"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "None (no self or cls)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "__str__"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Readable display for end users"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Triggered by str(obj) and print(obj)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "__repr__"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Unambiguous debug string for developers"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Triggered by repr(obj), REPL, and inside lists"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes to Avoid"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Mutable Class Attributes & Forgetting self"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Putting a mutable list on the class body (e.g. items = [] inside class Cart:) means every Cart instance shares the exact same list! Always initialize mutable attributes inside __init__ as self.items = []."
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Forgetting self in a method definition causes TypeError: method() takes 0 positional arguments but 1 was given."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Data models and API schemas (dataclasses, Pydantic BaseModel, Django/SQLAlchemy ORM models)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Custom exceptions that inherit from Exception and add structured fields."
+                },
+                {
+                  "tag": "li",
+                  "text": "Service clients (e.g. PaymentClient) that hold a session/token on self and expose clean methods."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: self, __init__, and __str__ vs __repr__"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: What is self in Python, and what is the difference between __str__ and __repr__?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: self is a reference to the current instance on which a method is called; Python passes it automatically as the first argument. __init__ is the initializer that populates attributes on that newly created instance. For string representation, __str__ is meant to be human-readable for end users (used by print()), whereas __repr__ is meant to be unambiguous for developers and debugging (used in the REPL and when printing containers). If you only implement one, implement __repr__ because Python falls back to it when __str__ is missing."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"self is the current object instance passed automatically to methods. __str__ is for user-friendly output, while __repr__ is for unambiguous developer debugging.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) Is __init__ a constructor? Strictly speaking, __new__ creates the object and __init__ initializes it. (2) What is MRO? Method Resolution Order—the C3 linearization order Python follows to find methods in inheritance hierarchies."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Thinking self is a Python keyword (it is a strong convention, not a reserved keyword)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: class blueprint vs instance objects"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Shared class blueprint vs separate instance state via self"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"Class vs Instance and self\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"idio-arrow-2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"16\" y=\"38\" width=\"200\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"116\" y=\"65\" text-anchor=\"middle\">class BankAccount</text><text class=\"teach-sub\" x=\"116\" y=\"86\" text-anchor=\"middle\">bank_name, deposit()</text><path class=\"teach-flow\" d=\"M216 58 L290 46\" marker-end=\"url(#idio-arrow-2)\"/><path class=\"teach-flow\" d=\"M216 86 L290 102\" marker-end=\"url(#idio-arrow-2)\"/><rect class=\"teach-node\" x=\"292\" y=\"14\" width=\"210\" height=\"54\" rx=\"10\"/><text class=\"teach-label\" x=\"397\" y=\"38\" text-anchor=\"middle\">acc1 (self)</text><text class=\"teach-sub\" x=\"397\" y=\"56\" text-anchor=\"middle\">owner=\"Riya\", balance=1650</text><rect class=\"teach-node\" x=\"292\" y=\"82\" width=\"210\" height=\"54\" rx=\"10\"/><text class=\"teach-label\" x=\"397\" y=\"106\" text-anchor=\"middle\">acc2 (self)</text><text class=\"teach-sub\" x=\"397\" y=\"124\" text-anchor=\"middle\">owner=\"Kabir\", balance=400</text><path class=\"teach-flow\" d=\"M502 41 L564 72\" marker-end=\"url(#idio-arrow-2)\"/><rect class=\"teach-node\" x=\"566\" y=\"38\" width=\"178\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"655\" y=\"65\" text-anchor=\"middle\">acc1.deposit(500)</text><text class=\"teach-sub\" x=\"655\" y=\"86\" text-anchor=\"middle\">updates only acc1</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Add a withdraw(self, amount) method to BankAccount that raises ValueError if amount > self.balance."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: If class Dog has tricks = [] on the class body (not in __init__), and d1.tricks.append(\"sit\") runs, what is d2.tricks?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "d2.tricks is also [\"sit\"]! Because tricks was defined on the class, all Dog instances share that single list object."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Put shared constants on the class, put per-object data on self inside __init__, use super() when extending parent behavior, and always implement __repr__."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-4",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "04"
+                    },
+                    "Essential Standard-Library Utilities (collections, itertools, functools, enumerate, zip)"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Medium Priority"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Python ships with \"batteries included.\" Instead of writing manual index counters, nested counting loops, or custom caching dictionaries, idiomatic Python uses built-ins like enumerate and zip alongside collections, itertools, and functools."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of these utilities as kitchen gadgets. You can chop onions with a butter knife (manual index counters and if-key-in-dict checks), or you can use a sharp chef's knife and food processor (Counter, defaultdict, enumerate, zip). The result is cleaner, faster, and less error-prone."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "enumerate(iterable, start=0): Gives you both the index and the value while looping, replacing the clumsy for i in range(len(items)) pattern."
+                },
+                {
+                  "tag": "li",
+                  "text": "zip(a, b): Pairs up elements from two or more iterables side by side, stopping at the shortest one (or use strict=True in Python 3.10+ to catch mismatched lengths)."
+                },
+                {
+                  "tag": "li",
+                  "text": "collections.Counter: Counts hashable items in one line and gives you .most_common(k) out of the box."
+                },
+                {
+                  "tag": "li",
+                  "text": "collections.defaultdict(factory): Automatically creates a default value (like [] or 0) the first time a missing key is accessed, removing repetitive if k not in d checks."
+                },
+                {
+                  "tag": "li",
+                  "text": "itertools (chain, islice, groupby): Lazily combines, slices, or groups iterators without copying huge lists into memory."
+                },
+                {
+                  "tag": "li",
+                  "text": "functools.lru_cache: Caches function return values by arguments so repeated calls (like recursive Fibonacci or config lookups) return instantly."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from collections import Counter, defaultdict\nfrom itertools import chain, islice\nfrom functools import lru_cache\n\nvotes = [\"tea\", \"coffee\", \"tea\", \"chai\", \"tea\", \"coffee\"]\ncounts = Counter(votes)\nprint(\"Counter:\", counts.most_common(2))\n\ngrouped = defaultdict(list)\nfor word in [\"ant\", \"bat\", \"apple\", \"ball\"]:\n    grouped[word[0]].append(word)\nprint(\"defaultdict:\", dict(grouped))\n\nnames = [\"Asha\", \"Bala\", \"Chetan\"]\nscores = [88, 92, 79]\nfor idx, (name, score) in enumerate(zip(names, scores), start=1):\n    print(f\"{idx}. {name} -> {score}\")\n\ncombined = list(islice(chain([1, 2], [3, 4, 5]), 4))\nprint(\"chain + islice:\", combined)\n\n@lru_cache(maxsize=32)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(\"fib(10):\", fib(10), \"cache hits:\", fib.cache_info().hits)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Counter: [('tea', 3), ('coffee', 2)]\ndefaultdict: {'a': ['ant', 'apple'], 'b': ['bat', 'ball']}\n1. Asha -> 88\n2. Bala -> 92\n3. Chetan -> 79\nchain + islice: [1, 2, 3, 4]\nfib(10): 55 cache hits: 8"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Counter(votes) counts each drink and .most_common(2) returns the top 2 pairs."
+                },
+                {
+                  "tag": "li",
+                  "text": "defaultdict(list) auto-creates an empty list whenever a new first letter like \"a\" or \"b\" is seen."
+                },
+                {
+                  "tag": "li",
+                  "text": "zip(names, scores) pairs each student with their score, and enumerate(..., start=1) adds 1-based numbering."
+                },
+                {
+                  "tag": "li",
+                  "text": "chain([1, 2], [3, 4, 5]) streams both lists as one sequence, and islice(..., 4) takes only the first 4 items lazily."
+                },
+                {
+                  "tag": "li",
+                  "text": "@lru_cache memoizes fib(n), turning exponential recursion into linear time with 8 cache hits."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Comparison: Standard-Library Tool Cheat Sheet"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Utility"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Replaces What Manual Code?"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Key Benefit"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "enumerate(xs, start=1)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "i = 0; for x in xs: i += 1"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Clean index + item together"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "zip(xs, ys)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "for i in range(len(xs)): xs[i], ys[i]"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Works on any iterable, no index bugs"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Counter(xs)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Manual dict counting loop"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Built-in .most_common() and arithmetic"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "defaultdict(list)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "if k not in d: d[k] = []"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Zero boilerplate for grouping"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "itertools.chain / islice"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Concatenating and slicing large lists"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Lazy, O(1) memory"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "functools.lru_cache"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Global memoization dict"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Thread-safe, bounded cache in 1 decorator"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes to Avoid"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Unintentional Key Creation & Unhashable Cache Args"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Reading d[missing_key] on a defaultdict(list) actually inserts an empty list into d! Use d.get(missing_key) if you only want to check without modifying the dict."
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Putting @lru_cache on a function that receives a list or dict raises TypeError: unhashable type, because cache keys must be hashable (like tuples, strings, or ints)."
+                },
+                {
+                  "tag": "p",
+                  "text": "3) zip() silently stops at the shortest iterable. Use zip(a, b, strict=True) when mismatched lengths should be an error."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Log analysis and word-frequency pipelines using Counter."
+                },
+                {
+                  "tag": "li",
+                  "text": "Grouping database rows by category or user_id using defaultdict(list)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Caching expensive pure computations or parsed templates with lru_cache."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: enumerate, zip, Counter & defaultdict"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: Why should you prefer enumerate and zip over range(len(...)), and when do Counter and defaultdict shine?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: range(len(...)) forces index-based lookups and fails on non-indexable iterables like generators or sets. enumerate yields (index, value) pairs directly, and zip pairs multiple iterables cleanly without index math. Counter is specialized for frequency counting with .most_common(), while defaultdict eliminates boilerplate when grouping items into lists or sets."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"enumerate and zip avoid brittle index loops and work on any iterable; Counter and defaultdict replace boilerplate counting and grouping dicts.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) What does zip() do if one list is longer? It stops at the shortest unless strict=True is passed. (2) What is the difference between defaultdict(list) and dict.setdefault(k, [])? defaultdict only creates the default factory value when needed; setdefault evaluates its second argument every time."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Thinking zip returns a list in Python 3 (it returns a lazy zip iterator)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: replacing manual loops with standard-library tools"
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Given two lists keys = [\"a\", \"b\"] and vals = [1, 2], build a dictionary in one line using dict(zip(...))."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: What does list(zip([1, 2, 3], [\"a\", \"b\"])) return?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It returns [(1, 'a'), (2, 'b')]. By default, zip stops as soon as the shortest iterable is exhausted."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Reach for enumerate, zip, Counter, defaultdict, itertools, and lru_cache before writing manual index loops or boilerplate dictionaries."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-5",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "05"
+                    },
+                    "Clean, Idiomatic Python Patterns (EAFP vs LBYL, Unpacking, Truthiness, Guard Clauses)"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Medium Priority"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Writing \"Pythonic\" code means using Python's built-in idioms so your code reads like clear English, handles edge cases gracefully, and avoids deep nesting."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of EAFP vs LBYL like walking through a doorway. LBYL (\"Look Before You Leap\") checks if the door is unlocked, checks if the handle turns, and then opens it. EAFP (\"Easier to Ask Forgiveness than Permission\") simply turns the handle and catches the case where it is locked. In Python, try/except is fast and avoids race conditions where the state changes right after your check."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "EAFP vs LBYL: Python prefers try/except around the operation (EAFP) over checking hasattr/isinstance/key-in-dict beforehand (LBYL), especially when the happy path is common."
+                },
+                {
+                  "tag": "li",
+                  "text": "Sequence & Starred Unpacking: Assign multiple variables at once (a, b = b, a to swap; head, *mid, tail = items to split ends from the middle)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Truthiness: Empty containers ([], {}, \"\", set()), 0, and None are falsy; non-empty containers are truthy. Write if items: instead of if len(items) > 0:."
+                },
+                {
+                  "tag": "li",
+                  "text": "Guard Clauses (Early Returns): Handle invalid or empty inputs at the top of a function and return early, keeping the main logic flat instead of nested inside deep if/else blocks."
+                },
+                {
+                  "tag": "li",
+                  "text": "Identity vs Equality: Always check if x is None: or if x is not None:, never == None."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def get_port(config):\n    try:\n        return int(config[\"port\"])\n    except (KeyError, ValueError):\n        return 8000\n\nprint(\"Valid port:\", get_port({\"port\": \"8080\"}))\nprint(\"Missing port:\", get_port({}))\nprint(\"Bad port:\", get_port({\"port\": \"abc\"}))\n\nhead, *middle, tail = [10, 20, 30, 40, 50]\nprint(\"Unpacking:\", head, middle, tail)\n\ndef process_user(user):\n    if not user:\n        return \"No user provided\"\n    if not user.get(\"active\"):\n        return \"User is inactive\"\n    return f\"Welcome, {user['name']}!\"\n\nprint(process_user(None))\nprint(process_user({\"name\": \"Kabir\", \"active\": False}))\nprint(process_user({\"name\": \"Kabir\", \"active\": True}))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Valid port: 8080\nMissing port: 8000\nBad port: 8000\nUnpacking: 10 [20, 30, 40] 50\nNo user provided\nUser is inactive\nWelcome, Kabir!"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "get_port uses EAFP: it tries int(config[\"port\"]) directly and handles both missing keys (KeyError) and non-numeric strings (ValueError) in one except clause."
+                },
+                {
+                  "tag": "li",
+                  "text": "head, *middle, tail = [10, 20, 30, 40, 50] binds head=10, tail=50, and packs everything in between into the list middle=[20, 30, 40]."
+                },
+                {
+                  "tag": "li",
+                  "text": "process_user uses two guard clauses at the top so the happy path (\"Welcome, Kabir!\") sits at the lowest indentation level."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Comparison: EAFP vs LBYL"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Dimension"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "EAFP (try / except)"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "LBYL (if checks first)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Style"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Try the operation, catch specific errors"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Check preconditions before acting"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Concurrency / Race conditions"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Safer (no gap between check and action)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Vulnerable to TOCTOU races (e.g. file deleted after exists())"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Performance when happy path dominates"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Very fast (zero-cost try in Python 3.11+)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Pays check cost on every single call"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "When to prefer the other"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Default in Python"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "When failure is very frequent or has side effects before failing"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes to Avoid"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Truthiness Trap with 0 vs None & Bare except"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Writing if not count: when 0 is a valid number! Because 0 is falsy, if not count: treats 0 the same as None. When 0 is valid, always write if count is None:."
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Using bare except: or except Exception: inside EAFP. Always catch the narrowest exception types you expect, like (KeyError, ValueError)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Parsing environment variables and JSON configs cleanly with EAFP."
+                },
+                {
+                  "tag": "li",
+                  "text": "Swapping values or unpacking CSV rows with starred unpacking (first, *rest = row)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Writing readable API handlers using guard clauses for auth and validation."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: EAFP vs LBYL and Pythonic Truthiness"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: What does EAFP mean in Python, and when can truthiness cause a bug?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: EAFP stands for \"Easier to Ask Forgiveness than Permission\"—you perform the operation inside a try block and catch specific exceptions rather than writing multiple pre-checks (LBYL). It avoids race conditions and keeps the happy path clean. Truthiness lets you write if items: instead of if len(items) > 0:, but it can cause subtle bugs when 0, 0.0, or False are valid values that you accidentally treat like None. In those cases, check is None explicitly."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"EAFP means try the action and catch specific exceptions instead of pre-checking everything; and watch out for truthiness when 0 is a valid value—use is None.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) Why use is None instead of == None? Custom objects can override __eq__, whereas is checks singleton identity. (2) What type does *middle get in starred unpacking? Always a list, even if empty."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Thinking try/except is slow in modern Python (in Python 3.11+, entering a try block has zero overhead when no exception is raised)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: flattening nested if-statements with guard clauses"
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Rewrite if user is not None: if user.is_active: return user.name else: return \"inactive\" else: return \"none\" using flat guard clauses."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: In a, *b, c = [1, 2], what are the values of a, b, and c?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "a is 1, b is [] (an empty list), and c is 2. Starred unpacking always produces a list."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Prefer EAFP with specific exceptions, use starred unpacking and truthiness cleanly, check None with is None, and flatten code with guard clauses."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-6",
+            "class": "topic-section tp tb"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "06"
+                    },
+                    "Idiomatic Python Interview Challenges & Final Revision"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Final Revision"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "In real interviews, you rarely get asked definitions in isolation—you are asked to combine functions, comprehensions, standard-library tools, and clean patterns to solve a practical problem in 10–15 lines of readable Python."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of this like cooking a full meal after learning knife skills, sauces, and timing separately. Each individual tool—a generator expression, Counter, unpacking, or a guard clause—is simple on its own. Together, they let you write production-grade Python that reads almost like pseudocode."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Detailed Explanation (Step by Step)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Step 1 — Stream, Don't Hoard: When processing lines of text or logs, use a generator expression instead of building a giant intermediate list."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 2 — Reuse Standard-Library Primitives: Let Counter, defaultdict, enumerate, or zip do the heavy lifting instead of writing manual loops."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 3 — Guard Edge Cases Early: Handle empty inputs or k <= 0 at the top of the function."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 4 — Explain Trade-offs Out Loud: Mention time complexity, O(1) vs O(N) memory, and why you chose a generator or Counter."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from collections import Counter\n\ndef top_k_words(lines, k=2):\n    words = (word.lower() for line in lines for word in line.split())\n    return Counter(words).most_common(k)\n\nsample_lines = [\"Python is clean\", \"Clean code is readable\", \"Python is fast\"]\nprint(\"Top 2 words:\", top_k_words(sample_lines, 2))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Output:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Top 2 words: [('is', 3), ('python', 2)]"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "words = (word.lower() for line in lines for word in line.split()) creates a lazy generator that yields lowercased words one at a time without storing all words in a list."
+                },
+                {
+                  "tag": "li",
+                  "text": "Counter(words) consumes the generator in a single pass and counts each unique word."
+                },
+                {
+                  "tag": "li",
+                  "text": ".most_common(k) returns the top k (word, count) tuples sorted by frequency."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Master Comparison & Revision Cheat Sheet"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Topic"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Core Idiom"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Top Mistake to Avoid"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Functions"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "*args (tuple), **kwargs (dict), closures"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Mutable default args like def f(x=[])"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Comprehensions"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "[...] eager list vs (...) lazy generator"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Thinking (...) makes a tuple or reusing an exhausted generator"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Classes & OOP"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "self, __init__, super(), __repr__"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Mutable class attributes shared across all instances"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Stdlib Tools"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "enumerate, zip, Counter, defaultdict, lru_cache"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Unhashable args in lru_cache or mutating defaultdict on read"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Clean Patterns"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "EAFP (try/except), guard clauses, is None"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Using if not x when 0 is a valid value"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Common Mistakes in Coding Interviews"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch Out: Over-Engineering & Silent Edge Cases"
+                },
+                {
+                  "tag": "p",
+                  "text": "1) Writing a 25-line manual counting loop when Counter solves it in 2 lines."
+                },
+                {
+                  "tag": "p",
+                  "text": "2) Forgetting to check what happens when lines is empty (top_k_words([], 2) safely returns [])."
+                },
+                {
+                  "tag": "p",
+                  "text": "3) Using == None instead of is None, or catching bare except:."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Real-World Applications"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Log aggregation, search indexing, and ETL scripts that stream files line-by-line."
+                },
+                {
+                  "tag": "li",
+                  "text": "Clean backend services combining dataclasses, EAFP config loading, and functools caching."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q&A: Putting It All Together"
+                },
+                {
+                  "tag": "p",
+                  "text": "Question: How would you find the top K most frequent words in a 10 GB log file without running out of memory?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: Open the file with a with block (which streams lines lazily), split and normalize words using a generator expression so we never hold all words in memory, and feed that generator into collections.Counter. Then call .most_common(k). Memory stays proportional to the number of unique words rather than the 10 GB file size."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"Stream the file line-by-line with a generator expression into collections.Counter and call most_common(k), so memory depends only on unique words, not file size.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-ups: (1) What if unique words also exceed RAM? Use external hashing/sharding or approximate counting (Count-Min Sketch). (2) What is the time complexity of most_common(k)? O(U log k) using a heap, where U is unique words."
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Misconception: Reading the entire file with f.read().split() first, which spikes RAM to multiple times the file size."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "Teacher walkthrough: final self-check across all five pillars"
+            },
+            {
+              "tag": "p",
+              "text": "Practice: Before an interview, write top_k_words, a BankAccount class with __repr__, and an EAFP config parser from memory without looking at notes."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict: What is the time and memory advantage of feeding a generator expression into Counter(words) instead of a list comprehension?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Memory is saved because Counter receives one word at a time without ever allocating a giant list of every word in the input."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Idiomatic Python is about clarity first: combine lazy generators, standard-library tools, clean classes, and EAFP error handling so your intent is obvious at a glance."
+                }
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n"
+  ]
+}

@@ -1,0 +1,2458 @@
+{
+  "version": 2,
+  "title": "Python Testing, Debugging & Logging — pytest, pdb, logging & M0.1 Capstone",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
+  ],
+  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n\n.teacher-expansion{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-strong)}.teach-figure{padding:14px 18px 12px}.teach-diagram{width:100%;height:auto;display:block}.teach-node{fill:#fff;stroke:#a8a29e;stroke-width:1.5}.teach-label{fill:#1c1917;font:700 14px system-ui,sans-serif}.teach-sub{fill:#57534e;font:12px system-ui,sans-serif}.teach-flow{fill:none;stroke:#b4500a;stroke-width:2.5;stroke-dasharray:7 6;animation:teach-flow 1.8s linear infinite}.teach-code{border-left:3px solid #b4500a}.teach-check{margin-top:18px}.teach-check summary{color:#8b3c08}.teach-check .predict-answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}@keyframes teach-flow{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.teach-flow{animation:none!important}}\n\n.nb-body h3.teacher-expansion{display:block;margin:26px 0 12px;padding-top:22px;border-top:1px dashed var(--line-strong);font:800 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)!important}\n@media (max-width: 640px) {\n  .teach-figure {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-x: auto;\n    padding-left: 10px;\n    padding-right: 10px;\n  }\n  .teach-diagram {\n    width: 640px;\n    min-width: 640px;\n    max-width: none;\n  }\n  .teach-figure::after {\n    content: \"Swipe horizontally to explore diagram\";\n    display: block;\n    padding-top: 6px;\n    color: var(--muted);\n    font: 600 .67rem/1.4 var(--font-mono);\n    text-align: right;\n  }\n  .callout {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-wrap: anywhere;\n  }\n  .callout > *, .callout :is(code, span, strong) {\n    overflow-wrap: anywhere;\n    word-break: break-word;\n  }\n}\n\n@media (max-width: 640px) {\n  .topic-section p { overflow-wrap: anywhere; }\n}\n",
+  "topics": [
+    {
+      "id": "sec-1",
+      "title": "Why Unit Tests Matter & Writing Your First pytest Tests",
+      "priority": "red"
+    },
+    {
+      "id": "sec-2",
+      "title": "pytest Fixtures, @pytest.mark.parametrize & Mocking External APIs (monkeypatch)",
+      "priority": "red"
+    },
+    {
+      "id": "sec-3",
+      "title": "Reading Stack Traces & Debugging with breakpoint() and pdb",
+      "priority": "red"
+    },
+    {
+      "id": "sec-4",
+      "title": "Structured Logging with Python's logging Module (Instead of print())",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-5",
+      "title": "M0.1 Capstone Walkthrough — Typed, Tested, uv-Managed Concurrent API Client",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-6",
+      "title": "Testing & Debugging Interview Prep & Final Revision",
+      "priority": "black"
+    }
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {
+        "id": "top",
+        "class": "lsd-note"
+      },
+      "children": [
+        "\n  ",
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "lesson-hero"
+          },
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-eyebrow"
+              },
+              "text": "Python Reliability & Production Craft"
+            },
+            "\n    ",
+            {
+              "tag": "h1",
+              "text": "Python Testing, Debugging & Logging"
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-lede"
+              },
+              "text": "Learn how professional Python developers catch bugs early with pytest, isolate external APIs with monkeypatch, read Tracebacks and pause code with breakpoint(), replace print() with structured logging, and ship a typed, uv-managed concurrent API client."
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "lesson-meta"
+              },
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "6 Core Topics"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "2 Animated Architecture Diagrams"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "pytest + pdb + logging + uv"
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "text": "M0.1 Capstone & Interview Ready"
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "nav",
+          "attrs": {
+            "class": "toc-card",
+            "aria-label": "Lesson outline"
+          },
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "toc-title"
+              },
+              "text": "Lesson Outline"
+            },
+            "\n    ",
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "toc-grid"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-1"
+                      },
+                      "text": "01. Unit Tests & First pytest"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-2"
+                      },
+                      "text": "02. Fixtures, Parametrize & monkeypatch"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-3"
+                      },
+                      "text": "03. Stack Traces, breakpoint() & pdb"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-4"
+                      },
+                      "text": "04. Structured logging vs print()"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-5"
+                      },
+                      "text": "05. M0.1 Concurrent API Client Capstone"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-6"
+                      },
+                      "text": "06. Interview Prep & Final Revision"
+                    }
+                  ]
+                }
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-1",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 01 — Why Unit Tests Matter & Writing Your First pytest Tests"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "A unit test is a small, automated Python function that checks one small piece of your code (usually one function or method) in isolation. Instead of running your whole app and clicking around to see if things look right, pytest runs dozens or hundreds of checks in less than a second and tells you the exact line that broke."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Imagine you run a bakery and change the oven temperature knob. You do not bake 500 wedding cakes and wait for customers to complain before checking if the oven works. You bake one small test cupcake first and check it with a toothpick. A unit test is that toothpick check for a single Python function."
+            },
+            {
+              "tag": "p",
+              "text": "In Python, the standard tool for this is pytest. You write normal Python functions whose names start with test_, use the plain assert keyword, and run pytest in your terminal. If an assert fails, pytest prints the exact values on both sides so you can spot the bug immediately."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Step-by-Step Breakdown"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. File and function naming: pytest automatically discovers files named test_*.py or *_test.py, and functions named test_*."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. The Arrange-Act-Assert (AAA) pattern: First set up your inputs (Arrange), then call the function under test (Act), then verify the return value or side effect with assert (Assert)."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. Testing expected errors with pytest.raises: Good tests check not only happy paths, but also that invalid inputs raise the right exception (such as ValueError)."
+                },
+                {
+                  "tag": "li",
+                  "text": "4. Floating-point comparisons with pytest.approx: Because 0.1 + 0.2 != 0.3 in binary floating-point, use pytest.approx() instead of == when comparing floats."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "p",
+              "text": "Save the application code in pricing.py and the tests in test_pricing.py in the same folder:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# pricing.py\ndef apply_discount(price: float, percent: float) -> float:\n    if price < 0:\n        raise ValueError(\"price cannot be negative\")\n    if not 0 <= percent <= 100:\n        raise ValueError(\"percent must be between 0 and 100\")\n    return round(price * (1 - percent / 100), 2)"
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# test_pricing.py\nimport pytest\nfrom pricing import apply_discount\n\n\ndef test_apply_discount_normal():\n    assert apply_discount(200.0, 15.0) == 170.0\n\n\ndef test_apply_discount_zero():\n    assert apply_discount(99.99, 0.0) == pytest.approx(99.99)\n\n\ndef test_apply_discount_invalid_percent():\n    with pytest.raises(ValueError, match=\"percent\"):\n        apply_discount(100.0, 150.0)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified terminal output when running uv run --with pytest pytest -v:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "test_pricing.py::test_apply_discount_normal PASSED                       [ 33%]\ntest_pricing.py::test_apply_discount_zero PASSED                         [ 66%]\ntest_pricing.py::test_apply_discount_invalid_percent PASSED              [100%]\n\n======================== 3 passed in 0.04s ========================"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "text": "Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "apply_discount validates price and percent first, raising ValueError early if either is out of range."
+                },
+                {
+                  "tag": "li",
+                  "text": "test_apply_discount_normal calls apply_discount(200.0, 15.0) and asserts the result is 170.0."
+                },
+                {
+                  "tag": "li",
+                  "text": "test_apply_discount_zero uses pytest.approx(99.99) so tiny floating-point rounding differences never cause false failures."
+                },
+                {
+                  "tag": "li",
+                  "text": "test_apply_discount_invalid_percent wraps the bad call in with pytest.raises(ValueError, match=\"percent\"): — the test passes only if ValueError is raised and its message contains \"percent\"."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: Manual print() Checks vs. Unit Tests vs. Integration Tests"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Aspect"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Manual print() Check"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Unit Test (pytest)"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Integration Test"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Scope"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Ad-hoc script run by hand"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Single function/class in isolation"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Multiple modules, DB, or real APIs"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Speed"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Slow (human reads output)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Very fast (milliseconds)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Slower (seconds to minutes)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Repeatability"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Deleted or forgotten later"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Runs automatically on every commit"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Runs in CI or staging"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Failure Signal"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You have to notice wrong text"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Exact line + expected vs actual diff"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Pinpoints boundary/contract issues"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Mistakes & Misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Watch out for these beginner traps"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Naming the file pricing_tests.py instead of test_pricing.py — pytest will collect 0 items because it looks for test_*.py or *_test.py."
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Testing implementation details instead of behavior — assert what the function returns or raises, not internal private variable names that might be refactored tomorrow."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Writing giant tests that check 10 unrelated things — if line 2 fails, lines 3-10 never run. Keep one clear behavior per test function."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "Every serious Python backend (FastAPI, Django, data pipelines, CLI tools) runs a pytest suite in GitHub Actions on every pull request. It lets teams refactor code or upgrade Python versions with confidence because any broken edge case is caught before deployment."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q: Why do we write unit tests instead of just testing the whole app manually?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: Unit tests verify each small function in isolation in milliseconds, giving fast, deterministic feedback. They catch regressions immediately when someone edits code, document expected edge cases (like invalid inputs), and let you refactor safely without re-testing the entire app by hand."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"Unit tests check one function at a time in milliseconds. They catch regressions right away, document edge cases, and let me refactor safely without manual clicking.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Follow-ups: (1) What is the Arrange-Act-Assert pattern? (2) How do you test that a function raises an exception? (Answer: with pytest.raises(SomeError):)."
+                },
+                {
+                  "tag": "p",
+                  "text": "Misconception to avoid: Do not say \"100% test coverage means zero bugs.\" Coverage only tells you lines ran; it does not prove your assertions checked the right edge cases."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Try writing a fourth test test_apply_discount_negative_price() that passes (-10.0, 10.0) and checks that ValueError is raised with match=\"negative\"."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: What happens if you call apply_discount(100.0, 150.0) OUTSIDE the with pytest.raises(...) block?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "The test will FAIL with an unhandled ValueError instead of passing."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "pytest.raises acts as a context manager that catches the expected exception only inside its indented with block. Any exception raised before entering the block crashes the test immediately."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Key Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Name test files test_*.py, follow Arrange-Act-Assert, use plain assert, use pytest.approx() for floats, and use with pytest.raises(...) to test error paths."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-2",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 02 — pytest Fixtures, @pytest.mark.parametrize & Mocking External APIs (monkeypatch)"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Real functions often need sample data or talk to external APIs, databases, or files. Fixtures give each test a clean, reusable setup; @pytest.mark.parametrize runs one test across many inputs; and monkeypatch swaps out real network calls for fast, deterministic fake functions."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a flight simulator. You do not crash a real airplane to test how a pilot handles a storm. You put the pilot in a cockpit (a fixture) and feed fake storm sensor readings (monkeypatch) while testing 10 different wind speeds (@pytest.mark.parametrize). Everything resets cleanly after each run."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. How Fixtures, Parametrize & monkeypatch Work"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "pytest injects fresh fixtures and restores monkeypatch automatically after each test"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"pytest fixture and monkeypatch isolation flow\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"td-arrow-1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">@pytest.fixture</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">fresh sample_payload</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#td-arrow-1)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">monkeypatch</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">swaps http_get_json</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#td-arrow-1)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">test runs offline</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">0 real HTTP calls</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#td-arrow-1)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">auto teardown</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">restores original fn</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. @pytest.fixture: Define a function decorated with @pytest.fixture. Any test that puts that fixture name in its parameter list automatically receives a fresh return value before the test runs."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. @pytest.mark.parametrize: Pass a list of (input, expected) tuples so pytest generates and reports one separate test case per row—without copy-pasting test functions."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. monkeypatch.setattr(module, \"func_name\", fake_func): Temporarily replaces a function or attribute for that single test, then automatically restores the original when the test finishes (even if the test fails)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# weather.py\ndef http_get_json(url: str) -> dict:\n    raise RuntimeError(f\"Real network call attempted: {url}\")\n\n\ndef classify_temp(temp_c: float) -> str:\n    if temp_c < 15.0:\n        return \"Cold\"\n    if temp_c <= 30.0:\n        return \"Mild\"\n    return \"Hot\"\n\n\ndef get_weather_summary(city: str) -> str:\n    data = http_get_json(f\"https://api.example.com/weather?city={city}\")\n    label = classify_temp(data[\"temp_c\"])\n    return f\"{data['city']}: {data['temp_c']}C ({label})\""
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# test_weather.py\nimport pytest\nimport weather\n\n\n@pytest.fixture\ndef sample_payload():\n    return {\"city\": \"Pune\", \"temp_c\": 28.5}\n\n\n@pytest.mark.parametrize(\n    \"temp_c,expected\",\n    [\n        (5.0, \"Cold\"),\n        (22.0, \"Mild\"),\n        (35.0, \"Hot\"),\n    ],\n)\ndef test_classify_temp(temp_c, expected):\n    assert weather.classify_temp(temp_c) == expected\n\n\ndef test_get_weather_summary_mocked(monkeypatch, sample_payload):\n    called_urls = []\n\n    def fake_get(url: str) -> dict:\n        called_urls.append(url)\n        return sample_payload\n\n    monkeypatch.setattr(weather, \"http_get_json\", fake_get)\n    result = weather.get_weather_summary(\"Pune\")\n    assert result == \"Pune: 28.5C (Mild)\"\n    assert called_urls == [\"https://api.example.com/weather?city=Pune\"]"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified terminal output when running uv run --with pytest pytest -v:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "test_weather.py::test_classify_temp[5.0-Cold] PASSED                     [ 25%]\ntest_weather.py::test_classify_temp[22.0-Mild] PASSED                    [ 50%]\ntest_weather.py::test_classify_temp[35.0-Hot] PASSED                     [ 75%]\ntest_weather.py::test_get_weather_summary_mocked PASSED                  [100%]\n\n======================== 4 passed in 0.05s ========================"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "text": "Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "sample_payload is a fixture returning a fresh dict {\"city\": \"Pune\", \"temp_c\": 28.5} for any test that requests it."
+                },
+                {
+                  "tag": "li",
+                  "text": "@pytest.mark.parametrize runs test_classify_temp three times: with 5.0, 22.0, and 35.0, reporting each case separately."
+                },
+                {
+                  "tag": "li",
+                  "text": "In test_get_weather_summary_mocked, monkeypatch.setattr(weather, \"http_get_json\", fake_get) replaces weather.http_get_json with fake_get."
+                },
+                {
+                  "tag": "li",
+                  "text": "When get_weather_summary(\"Pune\") runs, it calls fake_get instead of hitting the network, records the requested URL, and formats \"Pune: 28.5C (Mild)\"."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: Fixture vs. Plain Helper Function"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Plain Helper Function"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "@pytest.fixture"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "How test uses it"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Called manually inside test body"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Injected automatically via parameter name"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Cleanup / Teardown"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You must write try/finally in every test"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Use yield in fixture; pytest runs cleanup automatically"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Sharing across files"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Manual import in every file"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Put in conftest.py; available everywhere with zero imports"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Built-in helpers"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "None"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Built-in fixtures like monkeypatch, tmp_path, caplog"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Mistakes & Misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Avoid these mocking and fixture pitfalls"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Hitting real external APIs in unit tests — real network calls are slow, flaky, rate-limited, and fail offline. Always mock the HTTP boundary."
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Patching the wrong target — if weather.py did from net import http_get_json, you must patch weather.http_get_json (where it is looked up), not net.http_get_json."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Mutating shared module-level dicts instead of returning a fresh object from a fixture — always create a fresh object inside the fixture function so tests do not leak state into each other."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "Backend teams use fixtures for temporary SQLite databases (with tmp_path), parametrize for testing tax/validation rules across 20 edge cases, and monkeypatch for simulating 500 server errors or timeouts from payment gateways like Stripe."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q: What is a pytest fixture, and why do we use monkeypatch in unit tests?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: A pytest fixture is a reusable setup (and optional yield teardown) function injected into tests by parameter name, keeping tests clean and isolated. monkeypatch safely replaces functions, environment variables, or attributes for a single test and automatically restores them afterward—letting us test code that calls external APIs offline and deterministically."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"Fixtures give each test clean setup and automatic teardown by parameter name, while monkeypatch swaps out external APIs or env vars for one test and restores them right after.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Follow-ups: (1) What is conftest.py? (A special file where shared fixtures live without needing imports). (2) When should you use @pytest.mark.parametrize? (When testing the same logic across many input/output pairs)."
+                },
+                {
+                  "tag": "p",
+                  "text": "Misconception to avoid: Mocking everything until you only test your mocks. Mock only the external boundary (network, clock, filesystem), not the business logic you actually want to verify."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Add a fourth parametrized row (15.0, \"Mild\") to test_classify_temp to check the exact boundary between Cold and Mild."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: In test_get_weather_summary_mocked, what happens to weather.http_get_json AFTER that test finishes?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "pytest automatically restores the original weather.http_get_json function."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "Even if an assertion fails mid-test, monkeypatch undoes all its patches during teardown so subsequent tests see the real, unmodified module."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Key Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Use @pytest.fixture for clean setup/teardown, @pytest.mark.parametrize for data-driven test cases, and monkeypatch.setattr() to isolate external I/O."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-3",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 03 — Reading Stack Traces & Debugging with breakpoint() and pdb"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "When Python crashes, it prints a Traceback (stack trace). Learning to read a Traceback from bottom to top, and knowing how to pause a running program with breakpoint() and pdb, turns hours of guessing into two minutes of clear inspection."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "A stack trace is like a receipt of every room you walked through before tripping over a wire. The top of the receipt shows where you entered the building (main()), and the very bottom shows the exact step where you tripped (float(\"free\"))."
+            },
+            {
+              "tag": "p",
+              "text": "Using breakpoint() is like pressing pause on a video game right before the boss fight. While paused, you can look at every variable in memory, step forward one line at a time, and see why a value is not what you expected."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Reading Tracebacks & Using pdb Commands"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. Read Tracebacks bottom-up: Start at the last line (the Exception type and message, e.g. ValueError), then look one frame up to see the exact line that crashed, then walk up to see how you got there."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. Place breakpoint() right before the suspicious line (Python 3.7+ built-in—no import pdb needed)."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. Essential pdb commands: p expr (print value), l (list surrounding code), n (next line, step over), s (step into function), c (continue until next breakpoint or end), w (where—show call stack), q (quit)."
+                },
+                {
+                  "tag": "li",
+                  "text": "4. Disable breakpoints without editing code: Run PYTHONBREAKPOINT=0 python app.py to ignore all breakpoint() calls."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Example & Verified Traceback"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# buggy_orders.py\ndef parse_price(raw: str) -> float:\n    return float(raw)\n\n\ndef calculate_invoice(items: list[str]) -> float:\n    total = 0.0\n    for raw in items:\n        total += parse_price(raw)\n    return round(total, 2)\n\n\ndef main() -> None:\n    cart = [\"19.99\", \"free\", \"5.50\"]\n    print(calculate_invoice(cart))\n\n\nif __name__ == \"__main__\":\n    main()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified terminal output when running python buggy_orders.py:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Traceback (most recent call last):\n  File \"buggy_orders.py\", line 18, in <module>\n    main()\n    ~~~~^^\n  File \"buggy_orders.py\", line 14, in main\n    print(calculate_invoice(cart))\n          ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"buggy_orders.py\", line 8, in calculate_invoice\n    total += parse_price(raw)\n             ~~~~~~~~~~~^^^^^\n  File \"buggy_orders.py\", line 2, in parse_price\n    return float(raw)\nValueError: could not convert string to float: 'free'"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "text": "How to Debug This With breakpoint()"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Step 1 (Read bottom line): ValueError: could not convert string to float: 'free'."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 2 (Read frame above): parse_price failed on line 2 when calling float(raw)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 3 (Inspect with pdb): If you put breakpoint() inside calculate_invoice before total += parse_price(raw), running p raw in pdb prints 'free', and w shows the full call stack from main -> calculate_invoice."
+                },
+                {
+                  "tag": "li",
+                  "text": "Step 4 (Fix & test): Decide whether parse_price should reject \"free\" with a clear error or treat \"free\" as 0.0, then add a unit test so it never regresses."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: print() Debugging vs. breakpoint() / pdb vs. IDE Debugger"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Method"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Best For"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Limitation"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "print() debugging"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Quick one-line sanity check"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Requires editing/rerunning; hard to inspect nested objects"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "breakpoint() + pdb"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Terminal, SSH, Docker, pytest --pdb"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Interactive; must remove before committing"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "VS Code / PyCharm Debugger"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Visual stepping, watch expressions, breakpoints"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Requires IDE setup; less handy over plain SSH"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Mistakes & Misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Debugging mistakes to avoid"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Leaving breakpoint() in committed or production code — in a web server or CI job, hitting breakpoint() hangs the process waiting for keyboard input!"
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Reading only the top of a Traceback — the top is usually just main() or framework boilerplate; the root cause is at the bottom."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Guessing fixes without reproducing first — always reproduce the bug reliably (ideally in a failing unit test) before changing code."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "When a pytest test fails mysteriously, running pytest --pdb drops you directly into pdb at the exact failing line with all local variables intact. That is one of the fastest debugging workflows in Python."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q: How do you read a Python Traceback and debug a failing function?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: I read a Traceback from bottom to top: the last line gives the exception type and message, and the frames above show the call chain from the crash site back to the entry point. To inspect runtime state, I reproduce the bug in a test or use breakpoint() (or pytest --pdb) to pause execution and check variables with p, l, n, and w."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"I read the Traceback bottom-up to see the error type and exact line, then reproduce it in a test or pause with breakpoint() / pytest --pdb to inspect variables.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Follow-ups: (1) What is the difference between n (next) and s (step) in pdb? (n steps over a function call; s steps inside it). (2) How do you disable all breakpoint() calls quickly? (Set PYTHONBREAKPOINT=0)."
+                },
+                {
+                  "tag": "p",
+                  "text": "Misconception to avoid: Thinking breakpoint() requires importing pdb. Since Python 3.7, breakpoint() is a built-in function."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Run python -m pdb buggy_orders.py in your terminal, type c (continue) to let it hit the crash, and type w to view the call stack."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: In the Traceback above, which line of code actually raised the ValueError, and how many stack frames are shown?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Line 2 (return float(raw)) inside parse_price raised the ValueError."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "There are 4 stack frames shown, from <module> (line 18) -> main (line 14) -> calculate_invoice (line 8) -> parse_price (line 2)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Key Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Read Tracebacks bottom-to-top, use breakpoint() or pytest --pdb to inspect live variables, and never commit breakpoint() to production."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-4",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 04 — Structured Logging with Python's logging Module (Instead of print())"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "print() is fine for quick scripts, but in real applications it has no severity levels, no timestamps, no module names, and cannot be filtered or routed to files easily. Python’s built-in logging module solves all of this cleanly."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of print() as shouting into a hallway: everyone hears everything, and nothing is written down with a time or urgency label. Think of logging as a hospital logbook: every entry has a timestamp, the department name (logger), and a severity level (INFO, WARNING, ERROR) so doctors can filter out routine notes during an emergency."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Log Levels, Formatters & logger.exception()"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. Five standard log levels (lowest to highest): DEBUG (10), INFO (20), WARNING (30), ERROR (40), CRITICAL (50). Setting level=logging.INFO hides DEBUG messages automatically."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. Named loggers: Always create logger = logging.getLogger(__name__) (or a clear component name) instead of calling logging.info() directly, so logs show which module emitted them."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. Lazy % formatting: Write logger.info(\"Paid %.2f\", amount) instead of f-strings so Python skips string formatting if that log level is disabled."
+                },
+                {
+                  "tag": "li",
+                  "text": "4. logger.exception(): Inside an except block, logger.exception(\"...\") logs an ERROR message PLUS the full Traceback automatically."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Example & Verified Output"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# app_logging.py\nimport logging\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(levelname)s | %(name)s | %(message)s\",\n)\nlogger = logging.getLogger(\"billing\")\n\n\ndef split_bill(total: float, people: int) -> float:\n    logger.debug(\"split_bill called with total=%s, people=%s\", total, people)\n    if people <= 0:\n        logger.warning(\"Invalid people count: %s\", people)\n    try:\n        share = round(total / people, 2)\n    except ZeroDivisionError:\n        logger.exception(\"Cannot split bill among 0 people\")\n        return 0.0\n    logger.info(\"Each person pays %.2f\", share)\n    return share\n\n\nif __name__ == \"__main__\":\n    split_bill(120.0, 4)\n    split_bill(120.0, 0)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified terminal output when running python app_logging.py:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "INFO | billing | Each person pays 30.00\nWARNING | billing | Invalid people count: 0\nERROR | billing | Cannot split bill among 0 people\nTraceback (most recent call last):\n  File \"app_logging.py\", line 15, in split_bill\n    share = round(total / people, 2)\n                  ~~~~~~^~~~~~~~\nZeroDivisionError: float division by zero"
+                }
+              ]
+            },
+            {
+              "tag": "h4",
+              "text": "Line-by-Line Walkthrough"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "logging.basicConfig(level=logging.INFO, ...) configures the root logger once at startup to show INFO and above."
+                },
+                {
+                  "tag": "li",
+                  "text": "logger = logging.getLogger(\"billing\") creates a named logger so every line displays | billing |."
+                },
+                {
+                  "tag": "li",
+                  "text": "logger.debug(...) does NOT appear in the output because INFO (20) > DEBUG (10)."
+                },
+                {
+                  "tag": "li",
+                  "text": "On split_bill(120.0, 0), logger.warning(...) prints the warning, and inside except ZeroDivisionError, logger.exception(...) logs ERROR plus the full Traceback."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: print() vs. logging"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "print()"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "logging module"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Severity filtering"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No (all or nothing)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (DEBUG, INFO, WARNING, ERROR, CRITICAL)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Timestamps & module name"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Manual every time"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Automatic via format string"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Output destination"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "stdout only (unless redirected)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Console, rotating files, JSON, external collectors"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Exception tracebacks"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Not included"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "logger.exception() attaches full Traceback"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Mistakes & Misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Logging mistakes to avoid"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Calling logging.basicConfig() inside a library module — libraries should only create logger = logging.getLogger(__name__) and let the main application configure handlers and levels."
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Logging secrets (passwords, API keys, JWT tokens) — logs are often stored in plain text or shared dashboards; always mask or omit credentials."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Catching an exception and logging only logger.error(\"failed\") without the exception — you lose the Traceback! Use logger.exception(...) inside except blocks."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "Production web servers (FastAPI/Uvicorn, Django) emit structured logs with timestamps, request IDs, and severity levels to stdout or log aggregators (Datadog, CloudWatch, ELK), allowing engineers to filter for ERRORs and trace a failing request in seconds."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q: Why should we use Python’s logging module instead of print() in production?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: logging gives us severity levels (DEBUG through CRITICAL) that can be toggled via config without changing code, consistent formatting with timestamps and module names, flexible handlers (console, files, JSON), and logger.exception() to capture full Tracebacks."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"logging lets us filter by severity level without editing code, adds timestamps and module names automatically, routes output to files or collectors, and captures full tracebacks with logger.exception().\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Follow-ups: (1) Why use logging.getLogger(__name__)? (2) Why use %s placeholders instead of f-strings in logger calls? (Lazy evaluation avoids formatting strings for suppressed log levels)."
+                },
+                {
+                  "tag": "p",
+                  "text": "Misconception to avoid: Thinking logging.info() works out of the box with no setup—Python’s default root level is WARNING, so INFO and DEBUG are hidden unless you configure a level."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Change level=logging.INFO to level=logging.DEBUG in app_logging.py and run it again to see the two debug lines appear."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: With level=logging.WARNING, which lines from split_bill(120.0, 4) and split_bill(120.0, 0) will be printed?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Only the WARNING line (\"Invalid people count: 0\") and the ERROR + Traceback from logger.exception() will be printed."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "Both DEBUG (10) and INFO (20) are below WARNING (30), so \"Each person pays 30.00\" is suppressed."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Key Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Use logger = logging.getLogger(__name__), configure logging once at app startup, use %s placeholders, and use logger.exception() inside except blocks."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-5",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 05 — M0.1 Capstone Walkthrough — Typed, Tested, uv-Managed Concurrent API Client"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "This capstone brings together everything from Module M0.1: type hints & dataclasses, asyncio concurrency bounded by Semaphore, structured logging, uv project management, and offline pytest tests using monkeypatch and parametrize."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a restaurant kitchen with 3 chefs (asyncio.Semaphore(3)). Even if 20 orders arrive at once (asyncio.TaskGroup), only 3 dishes are cooked concurrently so the kitchen does not catch fire. Each order gets a typed ticket (FetchResult dataclass), the kitchen keeps a logbook (logging), and we test the kitchen with fake ingredients (monkeypatch) before opening."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Project Layout & Architecture"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "M0.1 Capstone: uv manages dependencies, TaskGroup + Semaphore bound concurrency, and monkeypatch isolates tests"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"M0.1 concurrent API client architecture\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"td-arrow-2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"12\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"92\" y=\"65\" text-anchor=\"middle\">pyproject.toml</text><text class=\"teach-sub\" x=\"92\" y=\"86\" text-anchor=\"middle\">uv deps + pytest</text><path class=\"teach-flow\" d=\"M172 72 L208 72\" marker-end=\"url(#td-arrow-2)\"/><rect class=\"teach-node\" x=\"208\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"288\" y=\"65\" text-anchor=\"middle\">fetch_all()</text><text class=\"teach-sub\" x=\"288\" y=\"86\" text-anchor=\"middle\">TaskGroup + Semaphore</text><path class=\"teach-flow\" d=\"M368 72 L404 72\" marker-end=\"url(#td-arrow-2)\"/><rect class=\"teach-node\" x=\"404\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"484\" y=\"65\" text-anchor=\"middle\">fetch_one()</text><text class=\"teach-sub\" x=\"484\" y=\"86\" text-anchor=\"middle\">FetchResult + logging</text><path class=\"teach-flow\" d=\"M564 72 L600 72\" marker-end=\"url(#td-arrow-2)\"/><rect class=\"teach-node\" x=\"600\" y=\"38\" width=\"160\" height=\"68\" rx=\"10\"/><text class=\"teach-label\" x=\"680\" y=\"65\" text-anchor=\"middle\">test_api_client</text><text class=\"teach-sub\" x=\"680\" y=\"86\" text-anchor=\"middle\">monkeypatch offline</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. uv setup: Initialize with uv init, add dev dependency with uv add --dev pytest, and run tests with uv run pytest -v."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. Typed data model: @dataclass(frozen=True) class FetchResult gives immutable, self-documenting results (url, status, ok)."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. Bounded concurrency: asyncio.Semaphore(max_concurrent) inside fetch_one prevents overwhelming the target API, while asyncio.TaskGroup() runs all URLs concurrently and preserves order."
+                },
+                {
+                  "tag": "li",
+                  "text": "4. Resilient error handling & logging: fetch_one catches network errors, logs them with logger.exception(...), and returns FetchResult(..., status=0, ok=False) instead of crashing the whole batch."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Capstone Code & Verified Outputs"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# api_client.py\nimport asyncio\nfrom dataclasses import dataclass\nimport logging\n\nlogger = logging.getLogger(\"api_client\")\n\n\n@dataclass(frozen=True)\nclass FetchResult:\n    url: str\n    status: int\n    ok: bool\n\n\nasync def http_fetch(url: str) -> int:\n    await asyncio.sleep(0.05)\n    if \"bad\" in url:\n        return 503\n    return 200\n\n\nasync def fetch_one(url: str, sem: asyncio.Semaphore) -> FetchResult:\n    async with sem:\n        try:\n            status = await http_fetch(url)\n            logger.info(\"Fetched %s -> %s\", url, status)\n            return FetchResult(url=url, status=status, ok=(200 <= status < 300))\n        except Exception:\n            logger.exception(\"Request failed for %s\", url)\n            return FetchResult(url=url, status=0, ok=False)\n\n\nasync def fetch_all(urls: list[str], max_concurrent: int = 3) -> list[FetchResult]:\n    sem = asyncio.Semaphore(max_concurrent)\n    async with asyncio.TaskGroup() as tg:\n        tasks = [tg.create_task(fetch_one(u, sem)) for u in urls]\n    return [t.result() for t in tasks]\n\n\nif __name__ == \"__main__\":\n    logging.basicConfig(level=logging.INFO, format=\"%(levelname)s | %(message)s\")\n    sample = [\n        \"https://api.example.com/1\",\n        \"https://api.example.com/bad\",\n        \"https://api.example.com/2\",\n    ]\n    results = asyncio.run(fetch_all(sample, max_concurrent=2))\n    for r in results:\n        print(r)"
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# test_api_client.py\nimport asyncio\nimport pytest\nimport api_client\n\n\n@pytest.mark.parametrize(\n    \"urls,expected_ok\",\n    [\n        ([\"https://a.test/1\", \"https://a.test/2\"], [True, True]),\n        ([\"https://a.test/1\", \"https://a.test/err\"], [True, False]),\n    ],\n)\ndef test_fetch_all_statuses(monkeypatch, urls, expected_ok):\n    async def fake_fetch(url: str) -> int:\n        return 500 if \"err\" in url else 200\n\n    monkeypatch.setattr(api_client, \"http_fetch\", fake_fetch)\n    results = asyncio.run(api_client.fetch_all(urls, max_concurrent=2))\n    assert [r.ok for r in results] == expected_ok\n\n\ndef test_fetch_one_handles_network_error(monkeypatch):\n    async def broken_fetch(url: str) -> int:\n        raise ConnectionError(\"DNS down\")\n\n    monkeypatch.setattr(api_client, \"http_fetch\", broken_fetch)\n\n    async def run():\n        sem = asyncio.Semaphore(1)\n        return await api_client.fetch_one(\"https://a.test/1\", sem)\n\n    res = asyncio.run(run())\n    assert res == api_client.FetchResult(url=\"https://a.test/1\", status=0, ok=False)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified output of python api_client.py:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "INFO | Fetched https://api.example.com/1 -> 200\nINFO | Fetched https://api.example.com/bad -> 503\nINFO | Fetched https://api.example.com/2 -> 200\nFetchResult(url='https://api.example.com/1', status=200, ok=True)\nFetchResult(url='https://api.example.com/bad', status=503, ok=False)\nFetchResult(url='https://api.example.com/2', status=200, ok=True)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified output of uv run --with pytest pytest -v test_api_client.py:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "test_api_client.py::test_fetch_all_statuses[urls0-expected_ok0] PASSED   [ 33%]\ntest_api_client.py::test_fetch_all_statuses[urls1-expected_ok1] PASSED   [ 66%]\ntest_api_client.py::test_fetch_one_handles_network_error PASSED          [100%]\n\n======================== 3 passed in 0.06s ========================"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: Sequential Sync Client vs. Bounded Concurrent Async Client"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Dimension"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Sequential Sync"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Bounded Async (TaskGroup + Semaphore)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "100 URLs @ 100ms each"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "~10.0 seconds"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "~0.5-1.0 seconds (with max_concurrent=10-20)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Rate-limit safety"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Safe (1 at a time)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Controlled via Semaphore(max_concurrent)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Single URL failure"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Can abort loop if uncaught"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Caught in fetch_one, logged, returns ok=False"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Testability"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Mock sync function"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Mock async http_fetch + asyncio.run()"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Mistakes & Misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Capstone pitfalls to watch for"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Creating unbounded tasks without a Semaphore — launching 5,000 simultaneous requests will trigger 429 rate-limits or exhaust file descriptors."
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Forgetting async def on the fake function passed to monkeypatch — if http_fetch is awaited, fake_fetch must also be async def, otherwise Python raises TypeError: object int can't be used in 'await' expression."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Using global mutable state across tasks — FetchResult is frozen=True so tasks cannot accidentally mutate shared result objects."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "This exact pattern—a typed dataclass response, bounded asyncio concurrency, structured logging, uv lockfile, and mocked pytest suite—is the foundation for production microservice clients, web scrapers, and LLM API batch processors."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview Preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Q: How do you bound concurrency and unit-test an async API client in Python?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full Answer: I use asyncio.Semaphore to cap how many requests run at once inside asyncio.TaskGroup, catch per-request errors so one failure does not drop the batch, and log failures with logger.exception(). For unit tests, I use monkeypatch to replace the async HTTP call with an async fake function and run it with asyncio.run() so tests stay fast and offline."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short Spoken Version: \"I bound concurrency with asyncio.Semaphore inside a TaskGroup, handle per-task errors with logging, and monkeypatch the async HTTP call with an async fake in pytest.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Common Follow-ups: (1) Why TaskGroup over gather()? (Structured concurrency: cancels sibling tasks cleanly on unhandled errors). (2) Why frozen=True on the dataclass? (Prevents accidental mutation)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Extend FetchResult with an error: str = \"\" field, set it to str(exc) in the except Exception as exc: block, and assert on it in test_fetch_one_handles_network_error."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: What happens in test_fetch_all_statuses if you forget async def on fake_fetch and write def fake_fetch(url): return 200?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "The test will FAIL with TypeError: object int can't be used in 'await' expression."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "Because fetch_one executes await http_fetch(url), whatever monkeypatch puts in place of http_fetch must return an awaitable (an async def coroutine)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Key Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Combine uv + frozen dataclasses + asyncio.TaskGroup + Semaphore + logging + monkeypatch tests to build production-grade Python clients."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-6",
+            "class": "topic-section tp tb"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "text": "Topic 06 — Testing & Debugging Interview Prep & Final Revision"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "This final section pulls together the complete testing, debugging, and logging toolkit into a quick-reference revision sheet, a regression-test example, and crisp interview answers you can use immediately."
+            },
+            {
+              "tag": "h3",
+              "text": "B. The Basic Idea & Everyday Analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of this section as your pre-flight checklist before a job interview or production deploy: every bug you fix gets a permanent regression test (so the same bug can never return), your logs tell a clear story without leaking secrets, and no debuggers are left behind in the code."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. The Bug-Fix -> Regression Test Workflow"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "1. Reproduce the bug: Read the Traceback bottom-up or check ERROR logs to find the exact failing input."
+                },
+                {
+                  "tag": "li",
+                  "text": "2. Write a failing test FIRST: Capture that exact bad input in a pytest test and watch it fail."
+                },
+                {
+                  "tag": "li",
+                  "text": "3. Fix the code: Make the minimal, clean fix."
+                },
+                {
+                  "tag": "li",
+                  "text": "4. Watch the test pass & keep it forever: That test is now a regression test guarding against the bug ever coming back."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete Runnable Example: A Regression Test"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# test_regression_demo.py\nimport pytest\n\n\ndef normalize_username(name: str) -> str:\n    return name.strip().lower()\n\n\n@pytest.mark.parametrize(\n    \"raw,expected\",\n    [\n        (\"  Alice \", \"alice\"),\n        (\"BOB\", \"bob\"),\n        (\"\", \"\"),\n    ],\n)\ndef test_normalize_username(raw, expected):\n    assert normalize_username(raw) == expected"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified terminal output (all 10 tests across our module suite):"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "======================== 10 passed in 0.25s ========================"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Master Quick-Reference Table"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Need"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Tool / Keyword"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "One-Line Rule"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Check a return value"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "assert x == y"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Use pytest.approx() for floats"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Check an expected error"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "with pytest.raises(Err):"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Put only the failing call inside the with block"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Reuse test setup"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "@pytest.fixture"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Fresh object per test; use yield for cleanup"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Many inputs, one test"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "@pytest.mark.parametrize"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Avoid copy-pasting identical test functions"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Mock external API"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "monkeypatch.setattr(...)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Patch where the name is looked up; auto-restored"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Pause & inspect live"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "breakpoint() / pytest --pdb"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "p, l, n, s, c, w; never commit breakpoint()"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Production diagnostics"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "logging.getLogger(__name__)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Use levels + %s formatting + logger.exception()"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common Interview & Production Pitfalls"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Last-minute red flags to avoid"
+                },
+                {
+                  "tag": "p",
+                  "text": "1. Saying \"I use print() to see what happened in production\" — always say you use structured logging with severity levels."
+                },
+                {
+                  "tag": "p",
+                  "text": "2. Testing against live third-party APIs in CI — always say you mock external boundaries with monkeypatch."
+                },
+                {
+                  "tag": "p",
+                  "text": "3. Committing breakpoint() — mention PYTHONBREAKPOINT=0 and pre-commit / linter checks."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-World Applications"
+            },
+            {
+              "tag": "p",
+              "text": "In real engineering teams, every bug ticket ends with a pull request that contains both the fix and a regression test. Over time, your test suite becomes living documentation of every edge case your system has ever survived."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Rapid-Fire Interview Q&A"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "3 High-Frequency Interview Questions"
+                },
+                {
+                  "tag": "p",
+                  "text": "Q1: Unit test vs. integration test? — \"Unit tests verify one function in isolation with mocks in milliseconds; integration tests verify multiple real components (like DB + API) working together.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Q2: How do you debug a failing test you cannot understand? — \"I read the Traceback bottom-up, then run pytest --pdb (or add breakpoint()) to inspect local variables at the exact failing line.\""
+                },
+                {
+                  "tag": "p",
+                  "text": "Q3: Why logging instead of print()? — \"logging gives configurable severity levels, timestamps, module names, and logger.exception() for tracebacks without editing code.\""
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & Self-Check"
+            },
+            {
+              "tag": "p",
+              "text": "Review all 6 sections and verify you can write a pytest test with a fixture, parametrize, and monkeypatch from memory."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict First: When a user reports a bug in production, what is the very first thing you should write before fixing the function?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Write a failing unit test (regression test) that reproduces the exact bug."
+                    },
+                    {
+                      "tag": "p",
+                      "text": "Seeing the test fail first proves your test actually catches the bug; seeing it turn green after your fix proves the fix works and prevents the bug from ever returning."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "J. Final Revision Takeaway"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Module M0.1 Complete"
+                },
+                {
+                  "tag": "p",
+                  "text": "Test behavior (not internals) with pytest, isolate I/O with monkeypatch, read Tracebacks bottom-up with breakpoint()/pdb, and log with logging.getLogger(__name__)."
+                }
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n"
+  ]
+}

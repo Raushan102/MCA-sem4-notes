@@ -14,11 +14,15 @@ module.exports = [
   ['unit-5','Product Data Management','unit-5.json'],['unit-6','Benefits of ERP and ERP Market','unit-6.json'],['unit-7','Implementation and Case Studies','unit-7.json']],
   extras:[['syllabus-priority','Syllabus, Priority and Predicted Questions','syllabus-priority.json']]},
  {slug:'python',name:'Python',code:'',emoji:'🐍',units:[
+  ['idiomatic-python','Idiomatic Python — Functions, Classes & Comprehensions','idiomatic-python.json'],
+  ['core-data-structures','Core Data Structures — Lists, Tuples, Sets, Dicts & Generators','core-data-structures.json'],
+  ['type-hints-models','Type Hints, Dataclasses & Pydantic Models','type-hints-models.json'],
   ['core-concepts','Core Concepts','core-concepts.json'],
   ['exceptions','Exceptions — All 33 Built-in Errors','exceptions.json'],
   ['modules-packages','Modules & Packages','modules-packages.json'],
   ['files-paths-env-serialization','Files, Paths, Environment Variables & Serialization','files-paths-env-serialization.json'],
   ['asyncio','Asynchronous Programming with asyncio','asyncio.json'],
   ['threading','Python Threading — From Beginner to Advanced','threading.json'],
-  ['uv','Environments & Dependencies with uv','uv.json']],
+  ['uv','Environments & Dependencies with uv','uv.json'],
+  ['testing-debugging','Unit Testing with pytest, Debugging & Logging','testing-debugging.json']],
   extras:[['handwritten-notes','Exceptions — Handwritten Notes (PDF)','handwritten-notes.json']]}];

@@ -9,12 +9,16 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
 const CLIENT = path.join(ROOT, 'client');
 const FILES = [
+  ['idiomatic-python.json', 6, 2],
+  ['core-data-structures.json', 7, 2],
+  ['type-hints-models.json', 6, 2],
   ['core-concepts.json', 8, 8],
   ['exceptions.json', 16, 2],
   ['modules-packages.json', 12, 2],
   ['files-paths-env-serialization.json', 7, 1],
   ['asyncio.json', 29, 2],
-  ['uv.json', 10, 1]
+  ['uv.json', 10, 1],
+  ['testing-debugging.json', 6, 2]
 ];
 
 function fail(message) {

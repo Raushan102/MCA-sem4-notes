@@ -1,0 +1,2520 @@
+{
+  "version": 2,
+  "title": "Python Type Hints, Dataclasses & Typed Models",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500;600;700&display=swap"
+  ],
+  "css": "\n/* Shared learnsystem.design + Paperlight interactive lesson stylesheet for Python notes */\n:root {\n  --canvas: #faf9f6;\n  --card: #ffffff;\n  --inset: #f4f2ec;\n  --pill: #efede6;\n  --pill-hover: #e5e2d9;\n  --line: #e5e2da;\n  --line-strong: #d4cfc4;\n  --text: #1c1917;\n  --muted: #5f584e;\n  --ink: #0c0a09;\n  --ink-text: #fafaf9;\n  --accent: #b4500a;\n  --accent-soft: rgba(180, 80, 10, 0.11);\n  --good: #1f7a4c;\n  --mint: #e8f5ee;\n  --mint-line: #2f8f6b;\n  --warn-bg: #fef6e6;\n  --warn-line: #c08a12;\n  --bad: #b93829;\n  --bad-bg: #fdeeed;\n  --il-gold: #1c1917;\n  --il-gold-soft: #ffffff;\n  --il-tan: #57534e;\n  --il-green: #1c1917;\n  --il-green-soft: #ffffff;\n  --il-red: #1c1917;\n  --il-red-soft: #ffffff;\n  --il-blue: #1c1917;\n  --il-blue-soft: #ffffff;\n  --il-plum: #1c1917;\n  --il-plum-soft: #ffffff;\n  --il-rule: #d4cfc4;\n  --il-ink: #1c1917;\n  --art-shade: rgba(12, 10, 9, 0.08);\n  --font-text: \"DM Mono\", \"Fira Code\", Consolas, \"Courier New\", monospace;\n  --font-mono: \"Fira Code\", \"DM Mono\", Consolas, \"Courier New\", monospace;\n}\n\nbody {\n  margin: 0;\n  padding: 76px 16px 32px;\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-text);\n  font-size: 15.5px;\n  line-height: 1.88;\n  -webkit-font-smoothing: antialiased;\n}\n\n.lsd-note {\n  max-width: 860px;\n  margin: 0 auto;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  border-radius: 10px;\n  padding: 48px 52px 52px;\n  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);\n}\n\n@media (max-width: 640px) {\n  body { padding: 68px 8px 20px; font-size: 15px; }\n  .lsd-note { padding: 24px 18px 28px; }\n}\n\n/* Lesson Hero Header */\n.lesson-hero {\n  padding-bottom: 24px;\n  margin-bottom: 28px;\n  border-bottom: 2px solid var(--ink);\n}\n.lesson-eyebrow {\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin: 0 0 8px;\n}\n.lesson-hero h1 {\n  margin: 0 0 10px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.65rem, 3.4vw, 2.25rem);\n  font-weight: 800;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: var(--ink);\n}\n.lesson-lede {\n  margin: 0;\n  color: var(--muted);\n  font-size: 1.02rem;\n  line-height: 1.65;\n  max-width: 68ch;\n}\n.lesson-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-top: 14px;\n  font-family: var(--font-mono);\n  font-size: 0.74rem;\n  color: var(--muted);\n}\n.lesson-meta span {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n\n/* Compact Outline TOC Card */\n.toc-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 16px 20px;\n  margin: 0 0 34px;\n}\n.toc-title {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: var(--muted);\n  margin: 0 0 10px;\n}\n.toc-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));\n  gap: 6px 14px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.toc-grid a {\n  display: block;\n  padding: 4px 8px;\n  border-radius: 5px;\n  font-family: var(--font-mono);\n  font-size: 0.79rem;\n  color: var(--text);\n  text-decoration: none;\n  transition: background-color 0.15s, color 0.15s;\n}\n.toc-grid a:hover {\n  background: var(--pill-hover);\n  color: var(--accent);\n}\n\n/* Topic Section & Heading (compatible with htmlTopics extractor) */\n.topic-section {\n  padding-top: 38px;\n  margin-top: 42px;\n  border-top: 1px solid var(--line);\n}\n.topic-section:first-of-type {\n  margin-top: 0;\n  padding-top: 4px;\n  border-top: 0;\n}\n.topic-title {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 18px;\n  font-family: var(--font-mono);\n  font-size: clamp(1.2rem, 2.3vw, 1.48rem);\n  font-weight: 800;\n  line-height: 1.3;\n  letter-spacing: -0.025em;\n  color: var(--ink);\n}\n.tnum {\n  display: inline-block;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n  background: var(--ink);\n  color: var(--ink-text);\n  padding: 2px 8px;\n  border-radius: 4px;\n  margin-right: 10px;\n  vertical-align: middle;\n}\n.tp.tr .tnum { background: var(--bad); }\n.tp.ty .tnum { background: var(--il-gold); color: #1c1917; }\n.tprio {\n  font-family: var(--font-mono);\n  font-size: 0.68rem;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  padding: 2px 9px;\n  border-radius: 999px;\n  background: var(--inset);\n  color: var(--muted);\n  border: 1px solid var(--line);\n}\n.tp.tr .tprio { background: var(--bad-bg); color: var(--bad); border-color: rgba(185, 56, 41, 0.25); }\n.tp.ty .tprio { background: var(--warn-bg); color: #946600; border-color: rgba(192, 138, 18, 0.3); }\n\nh3 {\n  margin: 32px 0 12px;\n  font-family: var(--font-mono);\n  font-size: 1.05rem;\n  font-weight: 700;\n  letter-spacing: -0.015em;\n  color: var(--ink);\n}\nh4 {\n  margin: 22px 0 8px;\n  font-family: var(--font-mono);\n  font-size: 0.94rem;\n  font-weight: 700;\n  color: var(--text);\n}\n\np { margin: 0 0 20px; }\nul, ol { margin: 0 0 22px; padding-left: 24px; }\nli { margin-bottom: 10px; }\nli > p { margin: 0; }\nstrong { font-weight: 600; color: var(--ink); }\n\n/* Inline Code & Dark Code Blocks */\ncode {\n  font-family: var(--font-mono);\n  font-size: 0.87em;\n  background: var(--inset);\n  border: 1px solid var(--line);\n  color: #9a3b06;\n  padding: 2px 7px;\n  border-radius: 4px;\n}\npre {\n  margin: 20px 0 24px;\n  padding: 20px 24px;\n  background: #141210;\n  color: #f5f4f0;\n  border: 1px solid #292524;\n  border-radius: 8px;\n  font-family: var(--font-mono);\n  font-size: 0.88rem;\n  line-height: 1.8;\n  overflow-x: auto;\n  tab-size: 4;\n}\npre code {\n  background: none;\n  border: 0;\n  color: inherit;\n  padding: 0;\n  font-size: inherit;\n}\npre .k { color: #f08a3c; font-weight: 600; }\npre .f { color: #fcd34d; }\npre .s { color: #86efac; }\npre .n { color: #93c5fd; }\npre .t { color: #67e8f9; }\npre .c { color: #8a8278; font-style: italic; }\n\n/* Animated Figures & Dot-Grid Diagrams (learnsystem.design .ill + .art) */\n.ill {\n  background-color: var(--inset);\n  background-image: radial-gradient(rgba(28, 25, 23, 0.14) 0.9px, transparent 1px);\n  background-position: 2px 2px;\n  background-size: 12px 12px;\n  border: 1px solid var(--line-strong);\n  border-radius: 8px;\n  margin: 18px 0 22px;\n  padding: 12px 16px 12px;\n  display: flex;\n  flex-direction: column;\n}\n.ill-cap {\n  font-family: var(--font-mono);\n  font-size: 0.71rem;\n  font-weight: 600;\n  letter-spacing: 0.03em;\n  color: var(--il-ink);\n  margin-bottom: 8px;\n}\n.ill-svg svg, .art {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n.art .ln, .art .o, .art .oi, .art .th, .art .ac {\n  stroke: var(--text);\n  stroke-width: 1.45px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n}\n.art .o { fill: var(--card); }\n.art .oi { fill: var(--inset); }\n.art .th { stroke-width: 1px; }\n.art .fil { fill: var(--text); stroke: none; }\n.art .sh { fill: var(--art-shade); stroke: none; }\n.art .ac { stroke: var(--accent); stroke-width: 1.9px; stroke-dasharray: 5 5; }\n.art .acs { stroke: var(--accent); stroke-width: 1.9px; fill: none; }\n.art .acf { fill: var(--accent); stroke: none; }\n.art .acb { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5px; }\n.art .pkt {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .pkt-green {\n  fill: none;\n  stroke: var(--accent);\n  stroke-width: 3.8px;\n  stroke-linecap: round;\n  stroke-dasharray: 0.1 30;\n}\n.art .lead { stroke: var(--ink); stroke-width: 0.85px; fill: none; opacity: 0.65; }\n.art .dot { fill: var(--ink); stroke: none; }\n.art .lb { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 500; }\n.art .lb-m { font-family: var(--font-mono); fill: var(--muted); font-size: 8.6px; }\n.art .lb-a { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-g { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n.art .lb-r { font-family: var(--font-mono); fill: var(--ink); font-size: 9.2px; font-weight: 700; }\n\n.il-rule { stroke: var(--il-rule); fill: none; stroke-width: 1px; }\n.il-gold { fill: var(--ink); }\n.il-gold-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-green { fill: var(--ink); }\n.il-green-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-red { fill: var(--ink); }\n.il-red-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-blue { fill: var(--ink); }\n.il-blue-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-plum { fill: var(--ink); }\n.il-plum-box { fill: var(--card); stroke: var(--ink); stroke-width: 1.45px; }\n.il-tan { fill: #57534e; }\n\n@keyframes art-flow { to { stroke-dashoffset: -20px; } }\n@keyframes pkt-flow { to { stroke-dashoffset: -30.1px; } }\n@keyframes node-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: no-preference) {\n  .art .flow { animation: art-flow 2.2s linear infinite; }\n  .art .pkt, .art .pkt-green { animation: pkt-flow 1.9s linear infinite; }\n  .art .pulse { animation: node-pulse 1.9s ease-in-out infinite; }\n}\n\n/* Callouts (Mental Model / Key Trade / Pitfall) */\n.callout {\n  border-left: 3px solid var(--mint-line);\n  background: var(--mint);\n  border-radius: 0 8px 8px 0;\n  margin: 18px 0;\n  padding: 13px 16px;\n  font-size: 0.94rem;\n}\n.callout.warn {\n  border-left-color: var(--warn-line);\n  background: var(--warn-bg);\n}\n.callout.danger {\n  border-left-color: var(--bad);\n  background: var(--bad-bg);\n}\n.callout-title {\n  margin: 0 0 4px;\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  font-weight: 700;\n  letter-spacing: 0.03em;\n  text-transform: uppercase;\n  color: var(--ink);\n}\n.callout > :last-child { margin-bottom: 0; }\n\n/* Interactive \"Predict First\" Intuition Check (<details class=\"predict\">) */\n.predict {\n  border: 1px solid var(--line-strong);\n  background: var(--inset);\n  border-radius: 8px;\n  margin: 20px 0;\n  padding: 14px 16px;\n}\n.predict summary {\n  cursor: pointer;\n  font-family: var(--font-mono);\n  font-size: 0.84rem;\n  font-weight: 700;\n  color: var(--accent);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.predict summary::-webkit-details-marker { display: none; }\n.predict summary::after {\n  content: \"Reveal answer →\";\n  font-size: 0.75rem;\n  background: var(--card);\n  border: 1px solid var(--line-strong);\n  color: var(--ink);\n  padding: 3px 10px;\n  border-radius: 999px;\n}\n.predict[open] summary::after {\n  content: \"Hide answer\";\n}\n.predict-body {\n  margin-top: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--line);\n  font-size: 0.93rem;\n}\n.predict-body > :last-child { margin-bottom: 0; }\n\n/* Tables */\n.tw { margin: 16px 0 22px; overflow-x: auto; }\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.88rem;\n  border: 1px solid var(--line-strong);\n  border-radius: 6px;\n  overflow: hidden;\n}\nth, td {\n  padding: 10px 12px;\n  text-align: left;\n  vertical-align: top;\n  border-bottom: 1px solid var(--line);\n}\nth {\n  background: var(--inset);\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ink);\n  border-bottom: 2px solid var(--line-strong);\n}\ntr:last-child td { border-bottom: 0; }\n\n/* Step cards / Side-by-side grids */\n.grid-2 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 14px;\n  margin: 16px 0;\n}\n.mini-card {\n  background: var(--inset);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  padding: 14px 16px;\n}\n.mini-card h4 { margin-top: 0; }\n.mini-card > :last-child { margin-bottom: 0; }\n\n\n.teacher-expansion{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line-strong)}.teach-figure{padding:14px 18px 12px}.teach-diagram{width:100%;height:auto;display:block}.teach-node{fill:#fff;stroke:#a8a29e;stroke-width:1.5}.teach-label{fill:#1c1917;font:700 14px system-ui,sans-serif}.teach-sub{fill:#57534e;font:12px system-ui,sans-serif}.teach-flow{fill:none;stroke:#b4500a;stroke-width:2.5;stroke-dasharray:7 6;animation:teach-flow 1.8s linear infinite}.teach-code{border-left:3px solid #b4500a}.teach-check{margin-top:18px}.teach-check summary{color:#8b3c08}.teach-check .predict-answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}@keyframes teach-flow{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.teach-flow{animation:none!important}}\n\n.nb-body h3.teacher-expansion{display:block;margin:26px 0 12px;padding-top:22px;border-top:1px dashed var(--line-strong);font:800 .78rem/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)!important}\n@media (max-width: 640px) {\n  .teach-figure {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-x: auto;\n    padding-left: 10px;\n    padding-right: 10px;\n  }\n  .teach-diagram {\n    width: 640px;\n    min-width: 640px;\n    max-width: none;\n  }\n  .teach-figure::after {\n    content: \"Swipe horizontally to explore diagram\";\n    display: block;\n    padding-top: 6px;\n    color: var(--muted);\n    font: 600 .67rem/1.4 var(--font-mono);\n    text-align: right;\n  }\n  .callout {\n    box-sizing: border-box;\n    max-width: 100%;\n    min-width: 0;\n    overflow-wrap: anywhere;\n  }\n  .callout > *, .callout :is(code, span, strong) {\n    overflow-wrap: anywhere;\n    word-break: break-word;\n  }\n}\n\n@media (max-width: 640px) {\n  .topic-section p { overflow-wrap: anywhere; }\n}\n",
+  "topics": [
+    {
+      "id": "sec-1",
+      "title": "Type Hints & Annotations — Making Interfaces Explicit",
+      "priority": "red"
+    },
+    {
+      "id": "sec-2",
+      "title": "Functions, Callable, Literal, TypedDict & Protocol",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-3",
+      "title": "@dataclass — Clean Data Containers Without Boilerplate",
+      "priority": "red"
+    },
+    {
+      "id": "sec-4",
+      "title": "Pydantic-Style Typed Models — Runtime Validation & Parsing Untrusted Data",
+      "priority": "red"
+    },
+    {
+      "id": "sec-5",
+      "title": "Static Analysis & Linting (mypy, pyright, ruff) — Catching Bugs Before Running Code",
+      "priority": "yellow"
+    },
+    {
+      "id": "sec-6",
+      "title": "Type Systems Interview Prep & Final Revision",
+      "priority": "black"
+    }
+  ],
+  "body": [
+    "\n",
+    {
+      "tag": "main",
+      "attrs": {
+        "id": "top",
+        "class": "lsd-note"
+      },
+      "children": [
+        "\n  ",
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "lesson-hero"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-eyebrow"
+              },
+              "text": "Python Type Systems · Interfaces & Validation"
+            },
+            {
+              "tag": "h1",
+              "text": "Type Hints, Dataclasses & Typed Models"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-lede"
+              },
+              "text": "Learn how Python type hints make interfaces explicit, how @dataclass removes boilerplate, how Pydantic-style models validate untrusted data at runtime, and how mypy, pyright, and ruff catch bugs before your code runs."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "lesson-meta"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "text": "6 Core Topics"
+                },
+                {
+                  "tag": "span",
+                  "text": "2 Animated Architecture Diagrams"
+                },
+                {
+                  "tag": "span",
+                  "text": "Python 3.10+ Syntax"
+                },
+                {
+                  "tag": "span",
+                  "text": "Interview & Production Ready"
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "nav",
+          "attrs": {
+            "class": "toc-card",
+            "aria-label": "Lesson outline"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "toc-title"
+              },
+              "text": "Lesson Outline"
+            },
+            {
+              "tag": "ul",
+              "attrs": {
+                "class": "toc-grid"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-1"
+                      },
+                      "text": "01. Type Hints & Annotations"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-2"
+                      },
+                      "text": "02. Callable, Literal, TypedDict & Protocol"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-3"
+                      },
+                      "text": "03. @dataclass Containers"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-4"
+                      },
+                      "text": "04. Pydantic-Style Validation"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-5"
+                      },
+                      "text": "05. mypy, pyright & ruff"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "#sec-6"
+                      },
+                      "text": "06. Interview Prep & Revision"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-1",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 01"
+                    },
+                    "Type Hints & Annotations — Making Interfaces Explicit"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Must Know · Red"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Type hints let you write down what kind of value a variable, function parameter, or return value should hold — like `str`, `int`, `list[str]`, `dict[str, int]`, or `str | None`. Python remains dynamically typed at runtime, so type hints act as clear contracts for humans, editors, and static type checkers."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Imagine packing labeled storage boxes before moving house. Writing 'Kitchen Plates' on a box does not physically stop someone from putting a shoe inside it, but it tells everyone what belongs there and helps a helper spot mistakes before the truck leaves. In Python, type hints are those labels on your functions and variables."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "B. Teacher walkthrough: static check time vs Python runtime"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Two separate phases: static type checking before running vs Python runtime"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"Static type-check time versus Python runtime\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"thm-arrow-1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"14\" y=\"34\" width=\"195\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"111\" y=\"62\" text-anchor=\"middle\">1. Source Code</text><text class=\"teach-sub\" x=\"111\" y=\"84\" text-anchor=\"middle\">name: str, tags: list[str]</text><text class=\"teach-sub\" x=\"111\" y=\"104\" text-anchor=\"middle\">Hints written as labels</text><path class=\"teach-flow\" d=\"M209 80 L278 80\" marker-end=\"url(#thm-arrow-1)\"/><rect class=\"teach-node\" x=\"278\" y=\"34\" width=\"205\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"380\" y=\"62\" text-anchor=\"middle\">2. Static Check Time</text><text class=\"teach-sub\" x=\"380\" y=\"84\" text-anchor=\"middle\">mypy / pyright reads hints</text><text class=\"teach-sub\" x=\"380\" y=\"104\" text-anchor=\"middle\">Catches mismatches early</text><path class=\"teach-flow\" d=\"M483 80 L550 80\" marker-end=\"url(#thm-arrow-1)\"/><rect class=\"teach-node\" x=\"550\" y=\"34\" width=\"196\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"648\" y=\"62\" text-anchor=\"middle\">3. Python Runtime</text><text class=\"teach-sub\" x=\"648\" y=\"84\" text-anchor=\"middle\">Stores __annotations__</text><text class=\"teach-sub\" x=\"648\" y=\"104\" text-anchor=\"middle\">Does NOT block wrong types</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This separation is the single most important rule about Python type hints. Tools like `mypy` or `pyright` read your annotations before your program runs. When Python actually executes the file, it stores annotations in `__annotations__` and moves on without blocking mismatched types."
+            },
+            {
+              "tag": "h3",
+              "text": "C. Core building blocks in small steps"
+            },
+            {
+              "tag": "h4",
+              "text": "1. Variables, parameters, and return types"
+            },
+            {
+              "tag": "p",
+              "text": "Write `name: str` for a parameter or variable, and `-> str` after the parentheses for the return type. If a function returns nothing, write `-> None`."
+            },
+            {
+              "tag": "h4",
+              "text": "2. Built-in generic collections (list[str], dict[str, int])"
+            },
+            {
+              "tag": "p",
+              "text": "Since Python 3.9+, you can use built-in types directly: `list[str]` means a list whose items are strings, and `dict[str, int]` means a dictionary with string keys and integer values."
+            },
+            {
+              "tag": "h4",
+              "text": "3. Optional values with str | None"
+            },
+            {
+              "tag": "p",
+              "text": "Since Python 3.10+, write `str | None` (read as 'str or None') when a value may be missing. Before using string methods like `.strip()`, check `if nickname is not None:` so neither your code nor a type checker gets surprised."
+            },
+            {
+              "tag": "h4",
+              "text": "4. The escape hatch: Any"
+            },
+            {
+              "tag": "p",
+              "text": "`from typing import Any` turns off type checking for that value. Use `Any` only at messy boundaries where the shape is truly unknown; overusing `Any` silently disables the safety net."
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def format_badge(name: str, tags: list[str], nickname: str | None = None) -> str:\n    label = nickname if nickname is not None else name\n    return f\"{label} ({', '.join(tags)})\"\n\nscores: dict[str, int] = {\"asha\": 92, \"vikram\": 88}\nprint(format_badge(\"Asha\", [\"python\", \"ml\"]))\nprint(format_badge(\"Asha\", [\"python\"], nickname=\"Ash\"))\nprint(\"Annotations:\", format_badge.__annotations__)\n\ndef add_numbers(a: int, b: int) -> int:\n    return a + b\n\nprint(\"Runtime call with strings:\", add_numbers(\"hi \", \"there\"))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Asha (python, ml)\nAsh (python)\nAnnotations: {'name': <class 'str'>, 'tags': list[str], 'nickname': str | None, 'return': <class 'str'>}\nRuntime call with strings: hi there"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Line 1 declares `name` as `str`, `tags` as `list[str]`, `nickname` as `str | None` with default `None`, and the return type as `str`."
+                },
+                {
+                  "tag": "li",
+                  "text": "Line 2 safely handles the `None` case before choosing `label`."
+                },
+                {
+                  "tag": "li",
+                  "text": "Line 5 annotates a dictionary `scores` as `dict[str, int]`."
+                },
+                {
+                  "tag": "li",
+                  "text": "Line 8 prints `format_badge.__annotations__`, proving Python saves the hints as metadata on the function object."
+                },
+                {
+                  "tag": "li",
+                  "text": "Lines 10-13 prove that Python does not enforce `int` at runtime: `add_numbers(\"hi \", \"there\")` still runs and prints `hi there` because `+` works on strings."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: Untyped Python vs Type-Hinted Python"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Aspect"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Without Type Hints"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "With Type Hints"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Readability"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Must read function body to guess inputs/outputs"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Signature documents the contract immediately"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "IDE Autocomplete"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Limited guessing"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Accurate method suggestions and inline warnings"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Bug Detection"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Discovered only when that code path runs"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Caught statically before running tests"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Runtime Speed"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Identical"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Identical (annotations are not runtime checks)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common mistakes & misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mistake: Thinking Python enforces type hints at runtime"
+                },
+                {
+                  "tag": "p",
+                  "text": "Plain Python type hints do NOT raise `TypeError` when you pass the wrong type. If you need runtime enforcement for external JSON or user input, use `@dataclass` validation or Pydantic models (Topic 4)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-world applications"
+            },
+            {
+              "tag": "p",
+              "text": "Backend APIs, data pipelines, and shared libraries use type hints on every public function so teammates can call them without reading the implementation, and CI pipelines can catch mismatched arguments automatically."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Question: Does adding type hints make Python statically typed or slower?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full answer: No. Python remains dynamically typed. Type hints are stored in `__annotations__` and are ignored during normal execution except for evaluating the annotation expressions once at definition time. Static checkers like `mypy` or `pyright` read them offline to catch bugs before runtime."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short spoken version: 'Type hints are metadata for humans, IDEs, and tools like mypy; Python still checks types dynamically at runtime.'"
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-up questions: (1) What is the difference between `str | None` and `Optional[str]`? (They mean the exact same thing; `str | None` is the modern Python 3.10+ syntax.) (2) When would you use `Any` vs `object`? (`Any` disables type checking; `object` accepts anything but only allows operations valid on all objects.)"
+                },
+                {
+                  "tag": "p",
+                  "text": "Common misconception: Assuming `def f(x: int)` rejects `f('hello')` at runtime."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & quick check"
+            },
+            {
+              "tag": "p",
+              "text": "Try predicting what happens when you pass two strings to a function annotated with `int` before opening the answer."
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: What does `def double(x: int) -> int: return x * 2` return if you call `double('ha')` in Python?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It returns `'haha'` without raising an error! Python does not enforce `x: int` at runtime, and `'ha' * 2` is valid string multiplication. A static checker like `mypy` or `pyright`, however, will flag `double('ha')` as an error before you run the code."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Type hints (`list[str]`, `dict[str, int]`, `str | None`, `Any`) make interfaces explicit for tools and teammates, while Python itself stays dynamically typed at runtime."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-2",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 02"
+                    },
+                    "Functions, Callable, Literal, TypedDict & Protocol"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Important · Yellow"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Once you know basic types, real codebases need four richer tools from `typing`: `Callable` for functions passed as arguments, `Literal` for fixed allowed values, `TypedDict` for dictionaries with known keys, and `Protocol` for duck-typed interfaces."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a universal power socket (`Protocol`): any plug with the right two pins fits, regardless of which brand made the toaster or phone charger. `Literal` is like a coffee machine with only `'small'`, `'medium'`, or `'large'` buttons. `TypedDict` is a paper form with labeled boxes (`id`, `email`, `role`), and `Callable` is a job description for a helper you can hire and call later."
+            },
+            {
+              "tag": "h3",
+              "text": "B. Detailed explanation in small subtopics"
+            },
+            {
+              "tag": "h4",
+              "text": "1. Callable[[ArgTypes], ReturnType]"
+            },
+            {
+              "tag": "p",
+              "text": "Use `Callable[[int, int], int]` when a function accepts another function (like a callback, sorter key, or retry handler). The inner list holds parameter types, and the second part is the return type."
+            },
+            {
+              "tag": "h4",
+              "text": "2. Literal['asc', 'desc']"
+            },
+            {
+              "tag": "p",
+              "text": "`Literal` restricts a value to exact constants. Instead of accepting any `str` for sort order, `Literal['asc', 'desc']` lets static checkers flag typos like `'ascending'` immediately."
+            },
+            {
+              "tag": "h4",
+              "text": "3. TypedDict for structured dictionaries"
+            },
+            {
+              "tag": "p",
+              "text": "When working with JSON payloads or database rows that stay as `dict`, `TypedDict` lets you name each key and its value type without converting the dictionary into a class."
+            },
+            {
+              "tag": "h4",
+              "text": "4. Protocol for structural subtyping (duck typing)"
+            },
+            {
+              "tag": "p",
+              "text": "A `Protocol` defines required methods (e.g., `def send(self, message: str) -> bool: ...`). Any class that has that exact method matches the `Protocol` automatically — without needing to inherit from it."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Teacher walkthrough: combining all four cleanly"
+            },
+            {
+              "tag": "p",
+              "text": "Notice in the code below that `EmailNotifier` never inherits from `Notifier`. Because it implements `send(self, message: str) -> bool`, static type checkers accept it wherever a `Notifier` is expected."
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from typing import Callable, Literal, Protocol, TypedDict\n\nclass UserRow(TypedDict):\n    id: int\n    email: str\n    role: Literal[\"admin\", \"member\"]\n\nclass Notifier(Protocol):\n    def send(self, message: str) -> bool: ...\n\nclass EmailNotifier:\n    def send(self, message: str) -> bool:\n        print(f\"Email sent: {message}\")\n        return True\n\ndef run_with_retry(\n    task: Callable[[str], bool],\n    payload: str,\n    order: Literal[\"asc\", \"desc\"] = \"asc\",\n) -> bool:\n    print(f\"Order={order}\")\n    return task(payload)\n\nrow: UserRow = {\"id\": 1, \"email\": \"asha@example.com\", \"role\": \"admin\"}\nnotifier: Notifier = EmailNotifier()\nok = run_with_retry(notifier.send, f\"Welcome {row['email']}\")\nprint(\"Result:\", ok)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Order=asc\nEmail sent: Welcome asha@example.com\nResult: True"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "`UserRow(TypedDict)` describes a plain dictionary that must have `id` (`int`), `email` (`str`), and `role` (`'admin'` or `'member'`)."
+                },
+                {
+                  "tag": "li",
+                  "text": "`Notifier(Protocol)` declares the shape of any object with a `.send(message: str) -> bool` method."
+                },
+                {
+                  "tag": "li",
+                  "text": "`EmailNotifier` does not inherit from `Notifier`, yet satisfies it structurally."
+                },
+                {
+                  "tag": "li",
+                  "text": "`run_with_retry` accepts `task: Callable[[str], bool]` — meaning any function or bound method taking one `str` and returning `bool`."
+                },
+                {
+                  "tag": "li",
+                  "text": "Passing `notifier.send` works smoothly and prints `Result: True`."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: ABC Inheritance vs Protocol"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "ABC (Nominal Subtyping)"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Protocol (Structural Subtyping)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Requires inheritance?"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (`class Foo(MyABC):`)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No (duck typing: matching methods is enough)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Works on third-party classes?"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Only with wrappers/register"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes, immediately if methods match"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Best used when"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You own the hierarchy and share base code"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "You want decoupled, testable interfaces"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common mistakes & misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mistake: Using TypedDict thinking it validates keys at runtime"
+                },
+                {
+                  "tag": "p",
+                  "text": "At runtime, a `TypedDict` is just a regular `dict`. Calling `UserRow(id=1)` creates a normal dictionary without checking whether `role` is `'admin'` or `'bogus'`. Static checkers catch invalid keys/values before you run."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-world applications"
+            },
+            {
+              "tag": "p",
+              "text": "Libraries use `Protocol` for storage backends, loggers, and payment gateways so tests can pass a tiny fake class without subclassing anything. `TypedDict` is widely used to type legacy JSON/dict APIs before migrating to dataclasses or Pydantic."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Question: What is the difference between an ABC and a Protocol in Python?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full answer: An Abstract Base Class (ABC) uses nominal subtyping — a class must explicitly inherit from it to be recognized as a subtype. A `Protocol` uses structural subtyping (static duck typing) — any class that implements the required methods and attributes is compatible without inheriting from the Protocol."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short spoken version: 'ABCs check inheritance; Protocols check behavior — if it has the right methods, it fits.'"
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-up: When would you pick `TypedDict` over `@dataclass`? (When data must stay a plain `dict`, such as JSON-serializable payloads or existing dict-based codebases.)"
+                },
+                {
+                  "tag": "p",
+                  "text": "Common misconception: Thinking `Protocol` checks method signatures at runtime by default (it does not, unless `@runtime_checkable` is used for basic `isinstance` attribute checks)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & quick check"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: If `SlackNotifier` has `def send(self, message: str) -> bool`, do you need to write `class SlackNotifier(Notifier):` for `mypy` to accept it as a `Notifier`?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "No! Because `Notifier` is a `Protocol`, `mypy` and `pyright` use structural subtyping. Having the matching `send` method is enough."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Use `Callable` for function arguments, `Literal` for fixed string/int choices, `TypedDict` for shaped dictionaries, and `Protocol` for clean duck-typed interfaces."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-3",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 03"
+                    },
+                    "@dataclass — Clean Data Containers Without Boilerplate"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Must Know · Red"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Writing `__init__`, `__repr__`, and `__eq__` by hand for every class that mainly holds data is repetitive and error-prone. `@dataclass` reads your type annotations and writes those methods automatically."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a printed hotel registration card vs drawing lines on a blank sheet of paper every time a guest arrives. `@dataclass` is the printed template: you list the fields (`order_id: str`, `total: float`), and Python fills in the constructor, printable summary, and equality check for you."
+            },
+            {
+              "tag": "h3",
+              "text": "B. Detailed explanation in small subtopics"
+            },
+            {
+              "tag": "h4",
+              "text": "1. Automatic __init__, __repr__, and __eq__"
+            },
+            {
+              "tag": "p",
+              "text": "Decorating a class with `@dataclass` generates `__init__` in field order, a clean `__repr__` for debugging, and `__eq__` that compares field values instead of memory addresses."
+            },
+            {
+              "tag": "h4",
+              "text": "2. Mutable defaults need field(default_factory=list)"
+            },
+            {
+              "tag": "p",
+              "text": "Never write `items: list[str] = []` inside a dataclass. Python refuses it with `ValueError: mutable default <class 'list'> for field items is not allowed` because sharing one list across instances causes subtle bugs. Use `field(default_factory=list)` so each instance gets its own fresh list."
+            },
+            {
+              "tag": "h4",
+              "text": "3. frozen=True, slots=True, and __post_init__"
+            },
+            {
+              "tag": "p",
+              "text": "Pass `frozen=True` to make instances read-only (raising `FrozenInstanceError` on attribute assignment) and hashable. Pass `slots=True` (Python 3.10+) to reduce memory usage and speed up attribute access. Use `__post_init__` to run quick checks right after `__init__` finishes."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Teacher walkthrough: safe defaults, immutability & validation"
+            },
+            {
+              "tag": "p",
+              "text": "Look closely at `o1 == o2` and `o3.items` in the example below. Because `items` uses `default_factory=list`, appending `'pen'` to `o3.items` leaves `o1.items` untouched. And with `frozen=True` on `Point`, accidental mutation is blocked immediately."
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from dataclasses import dataclass, field\n\n@dataclass(frozen=False)\nclass Order:\n    order_id: str\n    items: list[str] = field(default_factory=list)\n    total: float = 0.0\n\n    def __post_init__(self) -> None:\n        if self.total < 0:\n            raise ValueError(\"total cannot be negative\")\n\no1 = Order(\"ORD-101\", [\"book\"], 450.0)\no2 = Order(\"ORD-101\", [\"book\"], 450.0)\no3 = Order(\"ORD-102\")\no3.items.append(\"pen\")\nprint(\"o1:\", o1)\nprint(\"o1 == o2:\", o1 == o2)\nprint(\"o3.items:\", o3.items)\nprint(\"o1.items:\", o1.items)\n\n@dataclass(frozen=True, slots=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(3, 4)\nprint(\"Point:\", p)\ntry:\n    p.x = 10\nexcept Exception as exc:\n    print(\"Frozen error:\", type(exc).__name__, exc)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "o1: Order(order_id='ORD-101', items=['book'], total=450.0)\no1 == o2: True\no3.items: ['pen']\no1.items: ['book']\nPoint: Point(x=3, y=4)\nFrozen error: FrozenInstanceError cannot assign to field 'x'"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "`Order` uses `field(default_factory=list)` so each new `Order()` without `items` gets its own separate empty list."
+                },
+                {
+                  "tag": "li",
+                  "text": "`__post_init__` runs right after `__init__` and rejects negative totals."
+                },
+                {
+                  "tag": "li",
+                  "text": "`o1 == o2` is `True` because `@dataclass` compares field values, not object `id()`."
+                },
+                {
+                  "tag": "li",
+                  "text": "`Point` uses `frozen=True, slots=True`, making it lightweight and immutable; trying `p.x = 10` raises `FrozenInstanceError`."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: dict vs TypedDict vs @dataclass"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Feature"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Plain dict"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "TypedDict"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "@dataclass"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Attribute access (`u.name`)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No (`u['name']`)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No (`u['name']`)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (`u.name`)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Static type safety"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Low"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "High (key-level)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "High (field-level)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Default values & methods"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Manual"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No methods"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (`field`, methods, `__post_init__`)"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Immutability option"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (`frozen=True`)"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common mistakes & misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout danger"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mistake: Using a mutable default like items: list[str] = []"
+                },
+                {
+                  "tag": "p",
+                  "text": "Dataclasses explicitly forbid mutable defaults (`list`, `dict`, `set`) because all instances would share the exact same container. Always use `field(default_factory=list)` or `field(default_factory=dict)`. Also remember: `@dataclass` does NOT coerce or validate field types by itself — `Order(123, ['a'], 10.0)` still sets `order_id` to `123` unless you check it in `__post_init__`."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-world applications"
+            },
+            {
+              "tag": "p",
+              "text": "Dataclasses are the standard choice for internal domain models, configuration objects, DTOs (Data Transfer Objects), and return values from services when data is already trusted."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Question: Why does @dataclass require field(default_factory=list) instead of = []?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full answer: In Python, class-level default values are evaluated once when the class is defined. If a dataclass allowed `= []`, every instance created without that argument would share the exact same list object, causing cross-instance state corruption. `default_factory=list` calls `list()` fresh for each new instance."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short spoken version: 'A bare `[]` would be shared across every instance; `default_factory=list` creates a brand-new list per object.'"
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-up: What does `frozen=True` give you besides immutability? (It also generates `__hash__` if all fields are hashable, letting you use instances as dict keys or set members.)"
+                },
+                {
+                  "tag": "p",
+                  "text": "Common misconception: Thinking `@dataclass` validates types at runtime automatically."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & quick check"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: If you create `Order('ORD-9', ['pen'], -5.0)` using our `Order` dataclass above, what happens?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "It raises `ValueError: total cannot be negative` because `__post_init__` runs automatically right after `__init__` sets `self.total = -5.0`."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "`@dataclass` eliminates boilerplate (`__init__`, `__repr__`, `__eq__`), uses `field(default_factory=...)` for mutable defaults, and supports `frozen=True`, `slots=True`, and `__post_init__`."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-4",
+            "class": "topic-section tp tr"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 04"
+                    },
+                    "Pydantic-Style Typed Models — Runtime Validation & Parsing Untrusted Data"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Must Know · Red"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Static type hints and `@dataclass` protect your internal code, but they cannot stop messy JSON arriving over HTTP, environment variables, or CSV files. At system boundaries, you need runtime validation and parsing — the job Pydantic `BaseModel` is built for."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of airport security at the border vs badge checks inside an office. Inside your office (`@dataclass`), everyone already works there and follows the rules. At the airport border (API endpoints, webhooks, config files), you inspect every passport, reject forged or missing fields, and convert valid entries into clean traveler records."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "B. Teacher walkthrough: untrusted JSON to typed Python object"
+            },
+            {
+              "tag": "figure",
+              "attrs": {
+                "class": "ill teach-figure"
+              },
+              "children": [
+                {
+                  "tag": "figcaption",
+                  "attrs": {
+                    "class": "ill-cap"
+                  },
+                  "text": "Boundary parsing: untrusted JSON enters validation and exits as a typed object or error"
+                },
+                {
+                  "svg": "<svg class=\"teach-diagram\" viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"Untrusted JSON flowing through Pydantic validation into a typed Python object\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"thm-arrow-2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"none\" stroke=\"#b4500a\" stroke-width=\"1.2\"/></marker></defs><rect class=\"teach-node\" x=\"14\" y=\"34\" width=\"195\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"111\" y=\"62\" text-anchor=\"middle\">1. Untrusted JSON</text><text class=\"teach-sub\" x=\"111\" y=\"84\" text-anchor=\"middle\">API body / env / file</text><text class=\"teach-sub\" x=\"111\" y=\"104\" text-anchor=\"middle\">Strings, missing keys, bad types</text><path class=\"teach-flow\" d=\"M209 80 L278 80\" marker-end=\"url(#thm-arrow-2)\"/><rect class=\"teach-node\" x=\"278\" y=\"34\" width=\"205\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"380\" y=\"62\" text-anchor=\"middle\">2. Pydantic Validation</text><text class=\"teach-sub\" x=\"380\" y=\"84\" text-anchor=\"middle\">Parses, coerces, checks rules</text><text class=\"teach-sub\" x=\"380\" y=\"104\" text-anchor=\"middle\">Raises ValidationError if bad</text><path class=\"teach-flow\" d=\"M483 80 L550 80\" marker-end=\"url(#thm-arrow-2)\"/><rect class=\"teach-node\" x=\"550\" y=\"34\" width=\"196\" height=\"92\" rx=\"10\"/><text class=\"teach-label\" x=\"648\" y=\"62\" text-anchor=\"middle\">3. Typed Python Object</text><text class=\"teach-sub\" x=\"648\" y=\"84\" text-anchor=\"middle\">Safe attributes &amp; guarantees</text><text class=\"teach-sub\" x=\"648\" y=\"104\" text-anchor=\"middle\">Business logic stays clean</text></svg>"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Never let raw `dict` payloads from `request.json()` wander deep into your business logic. Validate once at the edge, fail loudly with a clear error if invalid, and pass a clean typed object inward."
+            },
+            {
+              "tag": "h3",
+              "text": "C. Detailed explanation in small subtopics"
+            },
+            {
+              "tag": "h4",
+              "text": "1. Why dataclasses alone are not enough at boundaries"
+            },
+            {
+              "tag": "p",
+              "text": "If an API client sends `{\"username\": \"\", \"age\": \"22\"}`, a plain `@dataclass` will happily store an empty string and a string `'22'` instead of an `int`. Later, `user.age + 1` crashes deep inside your app with a confusing `TypeError`."
+            },
+            {
+              "tag": "h4",
+              "text": "2. What Pydantic v2 BaseModel does"
+            },
+            {
+              "tag": "p",
+              "text": "In Pydantic v2 (`from pydantic import BaseModel, Field, ValidationError`), inheriting from `BaseModel` inspects your type annotations at runtime, parses JSON (`model_validate_json`), enforces constraints like `Field(min_length=1, ge=13)`, and raises a structured `ValidationError` listing every bad field."
+            },
+            {
+              "tag": "h4",
+              "text": "3. Building the same boundary pattern in pure stdlib Python"
+            },
+            {
+              "tag": "p",
+              "text": "Even without third-party packages installed, you can see the exact mechanism by writing a `@classmethod def parse_json(cls, raw_json: str)` on a frozen `@dataclass`."
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "p",
+              "text": "First, here is a 100% runnable standard-library boundary parser verified in Python 3.13:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "import json\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass SignupPayload:\n    username: str\n    age: int\n\n    @classmethod\n    def parse_json(cls, raw_json: str) -> \"SignupPayload\":\n        data = json.loads(raw_json)\n        if not isinstance(data, dict):\n            raise TypeError(\"Expected a JSON object\")\n        username = data.get(\"username\")\n        age = data.get(\"age\")\n        if not isinstance(username, str) or not username.strip():\n            raise ValueError(\"username must be a non-empty string\")\n        if isinstance(age, bool) or not isinstance(age, int) or age < 13:\n            raise ValueError(\"age must be an integer >= 13\")\n        return cls(username=username.strip(), age=age)\n\ngood = SignupPayload.parse_json('{\"username\": \"  asha  \", \"age\": 22}')\nprint(\"Parsed:\", good)\nfor bad_raw in ['{\"username\": \"\", \"age\": 22}', '{\"username\": \"asha\", \"age\": \"22\"}']:\n    try:\n        SignupPayload.parse_json(bad_raw)\n    except (ValueError, TypeError) as err:\n        print(\"Rejected:\", type(err).__name__, \"-\", err)"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Parsed: SignupPayload(username='asha', age=22)\nRejected: ValueError - username must be a non-empty string\nRejected: ValueError - age must be an integer >= 13"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "And here is how the exact same contract looks in Pydantic v2 syntax (requires `pip install pydantic` / `uv add pydantic`):"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from pydantic import BaseModel, Field, ValidationError\n\nclass SignupPayload(BaseModel):\n    username: str = Field(min_length=1)\n    age: int = Field(ge=13)\n\n# Usage in a Pydantic project:\n# payload = SignupPayload.model_validate_json('{\"username\": \"asha\", \"age\": 22}')\n# Bad input raises ValidationError with exact field paths and messages."
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "`json.loads(raw_json)` turns raw text into untrusted Python primitives."
+                },
+                {
+                  "tag": "li",
+                  "text": "Checking `isinstance(age, bool)` is a classic Python safety detail: in Python `bool` is a subclass of `int` (`isinstance(True, int)` is `True`!), so we reject booleans explicitly."
+                },
+                {
+                  "tag": "li",
+                  "text": "Valid input is trimmed and returned as a frozen `SignupPayload`."
+                },
+                {
+                  "tag": "li",
+                  "text": "In Pydantic v2, `BaseModel` + `Field(...)` automates all of this checking, coercion, and error reporting in fast Rust-backed code (`pydantic-core`)."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: dict vs TypedDict vs @dataclass vs Pydantic BaseModel"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Tool"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Static Check"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Runtime Validation"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Best Use Case"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "dict"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Dynamic key-value bags"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "TypedDict"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Typing existing dict/JSON shapes"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "@dataclass"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Only if you write __post_init__"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Internal domain models & config"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Pydantic BaseModel"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes (automatic + coercion)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Untrusted API/JSON/env boundaries"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common mistakes & misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mistake: Using Pydantic everywhere inside tight loops or forgetting strict vs lax coercion"
+                },
+                {
+                  "tag": "p",
+                  "text": "Pydantic's default mode coerces `'22'` to `22` (handy for query strings, risky if you want strict JSON). Use `ConfigDict(strict=True)` when coercion should be rejected. Also, avoid re-validating the same trusted object repeatedly inside inner loops — validate once at the boundary."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-world applications"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI request/response schemas, `pydantic-settings` for `.env` configuration, LLM structured outputs, and webhook payload verification all rely on Pydantic models."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Question: When do you choose @dataclass vs Pydantic BaseModel?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full answer: Use `@dataclass` for internal, trusted data structures where you want zero external dependencies and fast instantiation. Use Pydantic `BaseModel` at untrusted boundaries (HTTP requests, JSON files, environment variables) where you need runtime type validation, coercion, and clear `ValidationError` messages."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short spoken version: 'Dataclasses are for trusted internal data; Pydantic is for untrusted external data that needs runtime validation.'"
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-up: Why is `isinstance(True, int)` a gotcha in manual validators? (`bool` subclasses `int` in Python, so `True == 1` and `isinstance(True, int)` is `True`.)"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & quick check"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: Why did our `parse_json` check `if isinstance(age, bool)` before `not isinstance(age, int)`?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Because in Python `bool` is a subclass of `int`! Without that check, JSON `\"age\": true` would pass `isinstance(age, int)` as `1`."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Validate untrusted data once at the system boundary with Pydantic `BaseModel` (or an explicit parser) so the rest of your codebase receives clean, guaranteed types."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-5",
+            "class": "topic-section tp ty"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 05"
+                    },
+                    "Static Analysis & Linting (mypy, pyright, ruff) — Catching Bugs Before Running Code"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Important · Yellow"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "Type hints only reach their full power when an automated tool reads them. Static type checkers (`mypy`, `pyright`) and fast linters (`ruff`) scan your entire project in seconds and catch bugs before you even run `pytest`."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of spellcheck and grammar check in a word processor. You can still print a document with typos, but spellcheck underlines problems while you type. `mypy` and `pyright` check your type grammar; `ruff` checks code style, unused imports, and common bug patterns at lightning speed."
+            },
+            {
+              "tag": "h3",
+              "text": "B. Detailed explanation in small subtopics"
+            },
+            {
+              "tag": "h4",
+              "text": "1. mypy and pyright (type checkers)"
+            },
+            {
+              "tag": "p",
+              "text": "`mypy` is the classic Python type checker. `pyright` (which powers VS Code's Pylance) is written in TypeScript/Node and is very fast with strict type narrowing. Both read your `pyproject.toml` configuration and verify that every call matches its signature."
+            },
+            {
+              "tag": "h4",
+              "text": "2. Type narrowing (if x is not None)"
+            },
+            {
+              "tag": "p",
+              "text": "When a parameter is `raw: str | None`, calling `raw.strip()` directly is flagged by `mypy` and `pyright` because `None` has no `.strip()` method. Adding `if raw is None: return ...` narrows the type in the remaining branch to `str`."
+            },
+            {
+              "tag": "h4",
+              "text": "3. ruff (linter + formatter)"
+            },
+            {
+              "tag": "p",
+              "text": "`ruff` (written in Rust) replaces `flake8`, `isort`, and `black` in one tool. It catches unused variables, shadowed builtins, mutable default arguments (`B006`), and formats code consistently."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "C. Teacher walkthrough: type narrowing prevents AttributeError"
+            },
+            {
+              "tag": "p",
+              "text": "Look at `clean_email` below. Even if tests only ever passed strings, a user without an email (`None`) would crash in production with `AttributeError: 'NoneType' object has no attribute 'strip'`. Type narrowing forces us to handle `None` explicitly."
+            },
+            {
+              "tag": "h3",
+              "text": "D. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "def clean_email(raw: str | None) -> str:\n    if raw is None:\n        return \"no-email@example.com\"\n    # After the None guard, mypy/pyright know `raw` is `str`.\n    return raw.strip().lower()\n\nprint(clean_email(\"  Asha@Example.COM \"))\nprint(clean_email(None))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "asha@example.com\nno-email@example.com"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Typical commands you run in CI or locally (with `uv`):"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv run ruff check .       # lint for bugs, unused imports, style\nuv run mypy src/          # static type check\nuv run pyright            # alternative/IDE-grade static type check"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "`raw: str | None` tells the type checker that `raw` could be `None`."
+                },
+                {
+                  "tag": "li",
+                  "text": "`if raw is None:` handles the missing case early and returns a fallback string."
+                },
+                {
+                  "tag": "li",
+                  "text": "On line 5, `raw` is narrowed to `str`, so `.strip().lower()` is guaranteed safe."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Comparison: ruff vs mypy / pyright vs pytest"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Tool"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "What it checks"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Runs your code?"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Speed"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "ruff"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Syntax, style, unused code, lint bug patterns"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Milliseconds"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "mypy / pyright"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Type consistency, `None` safety, Protocols"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Seconds"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "pytest"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Actual runtime behavior & business logic"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Yes"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Seconds to minutes"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Common mistakes & misunderstandings"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warn"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Mistake: Silencing every warning with # type: ignore"
+                },
+                {
+                  "tag": "p",
+                  "text": "Adding `# type: ignore` without an error code hides real bugs. When you genuinely need an override, write a specific code like `# type: ignore[arg-type]` and add a short comment explaining why."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Real-world applications"
+            },
+            {
+              "tag": "p",
+              "text": "Modern Python teams run `ruff check`, `mypy`/`pyright`, and `pytest` in pre-commit hooks and GitHub Actions so type regressions never reach `main`."
+            },
+            {
+              "tag": "h3",
+              "text": "H. Interview preparation"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Interview Question: How do mypy, ruff, and pytest complement each other?"
+                },
+                {
+                  "tag": "p",
+                  "text": "Full answer: `ruff` catches style and common structural mistakes statically in milliseconds, `mypy`/`pyright` verify that types and `None` branches match across the codebase without running code, and `pytest` verifies actual runtime behavior and edge cases."
+                },
+                {
+                  "tag": "p",
+                  "text": "Short spoken version: 'ruff checks lint and style, mypy checks types statically, and pytest checks runtime behavior.'"
+                },
+                {
+                  "tag": "p",
+                  "text": "Follow-up: What is type narrowing? (Using runtime checks like `if x is not None:` or `isinstance(x, int)` so the static checker knows `x` has a narrower, safer type inside that branch.)"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "I. Practice & quick check"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: If you delete `if raw is None: return ...` from `clean_email(raw: str | None)` and call `clean_email(None)`, what happens?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Both `mypy`/`pyright` flag an error (`Item \"None\" of \"str | None\" has no attribute \"strip\"`) before running, and at runtime Python crashes with `AttributeError: 'NoneType' object has no attribute 'strip'`."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Pair type hints with `mypy`/`pyright` and `ruff` in CI so `None` bugs and interface mismatches are caught before code ever runs."
+                }
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sec-6",
+            "class": "topic-section tp"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "topic-title"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "tnum"
+                      },
+                      "text": "Topic 06"
+                    },
+                    "Type Systems Interview Prep & Final Revision"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "tprio"
+                  },
+                  "text": "Revision · Black"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-intro"
+              },
+              "text": "This final section ties everything together: how `TypedDict`, `@dataclass`, `Protocol`, `Callable`, and runtime validation fit into one clean Python architecture, plus a rapid-fire interview cheat sheet."
+            },
+            {
+              "tag": "h3",
+              "text": "A. Basic idea and everyday analogy"
+            },
+            {
+              "tag": "p",
+              "text": "Think of a restaurant kitchen: the waiter's notepad (`TypedDict` / Pydantic) takes the customer's raw order at the door, the kitchen ticket (`@dataclass`) carries clean, validated items to the chef, and the delivery window (`Protocol`) works with any courier who knows how to `deliver()`."
+            },
+            {
+              "tag": "h3",
+              "attrs": {
+                "class": "teacher-expansion"
+              },
+              "text": "B. Teacher walkthrough: end-to-end typed pipeline"
+            },
+            {
+              "tag": "p",
+              "text": "In the example below, each typing tool plays its exact role without over-engineering: `RawEvent` (`TypedDict`) shapes incoming data, `CleanEvent` (`@dataclass(frozen=True)`) represents the trusted domain object, `EventStore` (`Protocol`) decouples storage, and `Callable` lets callers customize formatting."
+            },
+            {
+              "tag": "h3",
+              "text": "C. Complete runnable Python example & walkthrough"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from dataclasses import dataclass\nfrom typing import Callable, Protocol, TypedDict\n\nclass RawEvent(TypedDict):\n    user: str\n    score: int\n\n@dataclass(frozen=True)\nclass CleanEvent:\n    user: str\n    score: int\n\nclass EventStore(Protocol):\n    def save(self, event: CleanEvent) -> None: ...\n\nclass MemoryStore:\n    def __init__(self) -> None:\n        self.events: list[CleanEvent] = []\n\n    def save(self, event: CleanEvent) -> None:\n        self.events.append(event)\n\ndef process_event(\n    raw: RawEvent,\n    store: EventStore,\n    formatter: Callable[[CleanEvent], str],\n) -> str:\n    event = CleanEvent(user=raw[\"user\"].strip(), score=int(raw[\"score\"]))\n    store.save(event)\n    return formatter(event)\n\nstore = MemoryStore()\nsummary = process_event(\n    {\"user\": \"  Vikram \", \"score\": 95},\n    store,\n    lambda e: f\"{e.user}: {e.score}\",\n)\nprint(\"Summary:\", summary)\nprint(\"Stored count:\", len(store.events))"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Verified Python 3.13 output:"
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "Summary: Vikram: 95\nStored count: 1"
+                }
+              ]
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "`RawEvent` types the incoming dictionary shape."
+                },
+                {
+                  "tag": "li",
+                  "text": "`CleanEvent` creates an immutable, comparable domain object."
+                },
+                {
+                  "tag": "li",
+                  "text": "`EventStore` defines the storage contract via `Protocol`, so `MemoryStore` works in tests without inheriting from anything."
+                },
+                {
+                  "tag": "li",
+                  "text": "`process_event` accepts a `Callable[[CleanEvent], str]` formatter and returns the formatted summary."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "D. Master decision table: which tool should I pick?"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "tw"
+              },
+              "children": [
+                {
+                  "tag": "table",
+                  "children": [
+                    {
+                      "tag": "thead",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "th",
+                              "text": "Situation"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Best Choice"
+                            },
+                            {
+                              "tag": "th",
+                              "text": "Why"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tbody",
+                      "children": [
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Function arguments & return values"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Basic hints + `str | None` + `Literal`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Explicit contract, zero overhead"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Passing a function/callback"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "`Callable[[Args], Return]`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Documents expected signature"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Duck-typed dependency (DB, mailer)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "`Protocol`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "No inheritance needed; easy to mock"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Existing dict / JSON shape (internal)"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "`TypedDict`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Keeps dict behavior with key checking"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Trusted internal data container"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "`@dataclass(frozen=True, slots=True)`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Clean methods, equality, low memory"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "tr",
+                          "children": [
+                            {
+                              "tag": "td",
+                              "text": "Untrusted external JSON / env"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Pydantic `BaseModel`"
+                            },
+                            {
+                              "tag": "td",
+                              "text": "Runtime parsing, coercion, `ValidationError`"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "E. Common mistakes to review before interviews"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Assuming plain Python type hints reject bad types at runtime (they do not)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Writing `items: list[str] = []` in a `@dataclass` instead of `field(default_factory=list)`."
+                },
+                {
+                  "tag": "li",
+                  "text": "Forgetting that `bool` is a subclass of `int` when writing manual runtime checks."
+                },
+                {
+                  "tag": "li",
+                  "text": "Using `Any` everywhere instead of `str | None`, `Protocol`, or `object`."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "F. Rapid-fire interview Q&A"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "30-Second Summary for Interviews"
+                },
+                {
+                  "tag": "p",
+                  "text": "Python's type hints are optional static metadata checked by tools like `mypy` and `pyright`, not enforced by the Python interpreter at runtime. I use `TypedDict` and `Protocol` for structural typing, `@dataclass` for clean internal models, and Pydantic `BaseModel` at untrusted boundaries where runtime validation matters."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "G. Final self-check"
+            },
+            {
+              "tag": "details",
+              "attrs": {
+                "class": "predict teach-check"
+              },
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Predict first: In `process_event` above, why can we pass `MemoryStore()` as `store: EventStore` even though `MemoryStore` does not inherit from `EventStore`?"
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "predict-answer"
+                  },
+                  "children": [
+                    {
+                      "tag": "p",
+                      "text": "Because `EventStore` is a `Protocol` (structural subtyping). Since `MemoryStore` defines `save(self, event: CleanEvent) -> None`, it satisfies the `EventStore` contract automatically."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "callout-title"
+                  },
+                  "text": "Final Revision Takeaway"
+                },
+                {
+                  "tag": "p",
+                  "text": "Combine static type hints (`mypy`/`pyright`), clean data models (`@dataclass`), duck-typed interfaces (`Protocol`), and boundary validation (Pydantic) to get the clarity of static types with Python's flexibility."
+                }
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n"
+  ]
+}

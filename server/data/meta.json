@@ -958,8 +958,130 @@
   "emoji": "🐍",
   "units": [
    {
-    "key": "core-concepts",
+    "key": "idiomatic-python",
     "n": 1,
+    "title": "Idiomatic Python — Functions, Classes & Comprehensions",
+    "file": "idiomatic-python.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Functions, Parameters, *args/**kwargs & First-Class Functions",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "Comprehensions — List, Dict, Set & Generator Expressions",
+      "priority": "red"
+     },
+     {
+      "id": "sec-3",
+      "title": "Classes & OOP — __init__, self, Methods, Inheritance & Dunder Methods",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Essential Standard-Library Utilities (collections, itertools, functools, enumerate, zip)",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-5",
+      "title": "Clean, Idiomatic Python Patterns (EAFP vs LBYL, Unpacking, Truthiness, Guard Clauses)",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-6",
+      "title": "Idiomatic Python Interview Challenges & Final Revision",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "core-data-structures",
+    "n": 2,
+    "title": "Core Data Structures — Lists, Tuples, Sets, Dicts & Generators",
+    "file": "core-data-structures.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Lists (list) — Dynamic Arrays, Indexing, Slicing & In-Place Mutation",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "Tuples (tuple) — Fixed Records, Packing/Unpacking & Hashability",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-3",
+      "title": "Dictionaries (dict) — Hash Tables, O(1) Lookups & Safe Access",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Sets (set & frozenset) — Unique Collections, Membership & Set Math",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-5",
+      "title": "Iterators & the Iterator Protocol (__iter__, __next__, StopIteration)",
+      "priority": "red"
+     },
+     {
+      "id": "sec-6",
+      "title": "Generators & yield — Lazy Evaluation Without Storing Everything in RAM",
+      "priority": "red"
+     },
+     {
+      "id": "sec-7",
+      "title": "Choosing the Right Data Structure — Decision Matrix & Interview Revision",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "type-hints-models",
+    "n": 3,
+    "title": "Type Hints, Dataclasses & Pydantic Models",
+    "file": "type-hints-models.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Type Hints & Annotations — Making Interfaces Explicit",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "Functions, Callable, Literal, TypedDict & Protocol",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-3",
+      "title": "@dataclass — Clean Data Containers Without Boilerplate",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Pydantic-Style Typed Models — Runtime Validation & Parsing Untrusted Data",
+      "priority": "red"
+     },
+     {
+      "id": "sec-5",
+      "title": "Static Analysis & Linting (mypy, pyright, ruff) — Catching Bugs Before Running Code",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-6",
+      "title": "Type Systems Interview Prep & Final Revision",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "core-concepts",
+    "n": 4,
     "title": "Core Concepts",
     "file": "core-concepts.json",
     "missing": false,
@@ -1008,7 +1130,7 @@
    },
    {
     "key": "exceptions",
-    "n": 2,
+    "n": 5,
     "title": "Exceptions — All 33 Built-in Errors",
     "file": "exceptions.json",
     "missing": false,
@@ -1097,7 +1219,7 @@
    },
    {
     "key": "modules-packages",
-    "n": 3,
+    "n": 6,
     "title": "Modules & Packages",
     "file": "modules-packages.json",
     "missing": false,
@@ -1166,7 +1288,7 @@
    },
    {
     "key": "files-paths-env-serialization",
-    "n": 4,
+    "n": 7,
     "title": "Files, Paths, Environment Variables & Serialization",
     "file": "files-paths-env-serialization.json",
     "missing": false,
@@ -1210,7 +1332,7 @@
    },
    {
     "key": "asyncio",
-    "n": 5,
+    "n": 8,
     "title": "Asynchronous Programming with asyncio",
     "file": "asyncio.json",
     "missing": false,
@@ -1364,7 +1486,7 @@
    },
    {
     "key": "threading",
-    "n": 6,
+    "n": 9,
     "title": "Python Threading — From Beginner to Advanced",
     "file": "threading.json",
     "missing": false,
@@ -1438,7 +1560,7 @@
    },
    {
     "key": "uv",
-    "n": 7,
+    "n": 10,
     "title": "Environments & Dependencies with uv",
     "file": "uv.json",
     "missing": false,
@@ -1491,6 +1613,45 @@
      {
       "id": "sec-10",
       "title": "Command Cheat Sheet and Check Your Understanding",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "testing-debugging",
+    "n": 11,
+    "title": "Unit Testing with pytest, Debugging & Logging",
+    "file": "testing-debugging.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "Why Unit Tests Matter & Writing Your First pytest Tests",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "pytest Fixtures, @pytest.mark.parametrize & Mocking External APIs (monkeypatch)",
+      "priority": "red"
+     },
+     {
+      "id": "sec-3",
+      "title": "Reading Stack Traces & Debugging with breakpoint() and pdb",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Structured Logging with Python's logging Module (Instead of print())",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-5",
+      "title": "M0.1 Capstone Walkthrough — Typed, Tested, uv-Managed Concurrent API Client",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-6",
+      "title": "Testing & Debugging Interview Prep & Final Revision",
       "priority": "black"
      }
     ]
