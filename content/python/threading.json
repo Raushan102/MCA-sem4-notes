@@ -7048,6 +7048,190 @@
               "tag": "p",
               "attrs": {},
               "text": "Thread pool: a reusable group of worker threads. Executor: an object that schedules and manages tasks. ThreadPoolExecutor: the thread-based executor in concurrent.futures. max_workers: maximum worker thread count. submit(): schedule one function call and receive a Future. Future: handle for a task's eventual result or exception. map(): apply one function to iterable inputs and yield results in input order. as_completed(): iterate over futures in completion order. shutdown(): stop accepting new work and manage executor termination."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. Understand a thread pool with a real-life example"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Imagine a small restaurant. There are three workers in the kitchen, but twenty customer orders arrive. The restaurant does not hire a new cook for every order. Instead, the three cooks keep preparing orders one after another. If all three cooks are busy, new orders wait in a queue."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread pool works in the same way. The tasks are like customer orders. The worker threads are like cooks. The executor manages the workers and gives each available worker another task. The number of tasks can be much larger than the number of workers."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This is why max_workers=3 does not mean that you can submit only three tasks. It means that the executor will use at most three worker threads to execute tasks concurrently."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "20. Follow one complete example line by line"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Let's use a small example with five tasks and only two worker threads. Each task waits for one second to represent something like waiting for a network response. time.sleep() is only a simulation here; it is not downloading anything."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "from concurrent.futures import ThreadPoolExecutor\nimport time\n\ndef prepare_order(order_number):\n    print(f\"Preparing order {order_number}\")\n    time.sleep(1)\n    return f\"Order {order_number} is ready\"\n\nwith ThreadPoolExecutor(max_workers=2) as executor:\n    futures = []\n\n    for number in range(1, 6):\n        future = executor.submit(prepare_order, number)\n        futures.append(future)\n\n    for future in futures:\n        print(future.result())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Line 1 imports ThreadPoolExecutor, the class that manages the worker threads. time is imported so we can simulate waiting. The prepare_order() function is the task we want a worker to perform. It prints which order it is handling, waits for one second, and returns a message."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The with statement creates an executor with a maximum of two worker threads. Think of this as opening a kitchen with two cooks. The futures list starts empty. The for loop runs five times, and each call to submit() schedules one call to prepare_order(). Each returned Future is saved in the list."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The executor can start two tasks at once. The other submitted tasks wait until a worker becomes free. After submission, the second loop calls result() for each Future. result() waits if that task has not finished yet, then gives us the value returned by prepare_order()."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The exact order of the Preparing messages can vary because the threads are scheduled independently. The results printed by this particular loop are collected in the same order that the Futures were added to the list, because we iterate over the list in submission order."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "21. The most important difference: submit() does not mean result()"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "These two lines have different jobs. submit() schedules the task to run in a worker thread and immediately gives you a Future object. result() asks for the task's actual returned value. If the task is still running, result() waits."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "future = executor.submit(add, 10, 20)  # Schedule the task\nanswer = future.result()                # Wait and collect its return value"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A Future is not the answer itself. It is more like a tracking slip for a parcel: it tells you which task you are tracking and lets you collect its result when it is ready."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "22. Why should you submit tasks before collecting results?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Compare these two approaches. In the first approach, each task is submitted and immediately awaited. That can make the program behave almost one task at a time. In the second approach, all tasks are submitted first, and then their results are collected. This gives the pool an opportunity to keep multiple workers busy."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "# Less useful when you want tasks to overlap\nfor item in items:\n    future = executor.submit(process, item)\n    print(future.result())\n\n# Better pattern for a small batch\nfutures = [executor.submit(process, item) for item in items]\nfor future in futures:\n    print(future.result())"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The second pattern does not guarantee that every task finishes in a particular order. It simply avoids forcing the main thread to wait for each task before submitting the next one."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "23. When should you use ThreadPoolExecutor?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread pool is a good fit when you have many independent tasks that spend time waiting, such as requesting web pages, calling APIs, reading files, or waiting for database operations. While one worker is waiting for I/O, another worker can make progress."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For CPU-heavy pure-Python calculations on standard GIL-enabled CPython, adding more threads usually does not make the calculations run in parallel across CPU cores. A process pool or a suitable native library may be a better fit. Choose based on the kind of work, then measure performance."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "24. Quick mental revision"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "ThreadPoolExecutor manages a limited number of reusable worker threads."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "submit() schedules one function call and returns a Future."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "result() waits for completion if necessary and returns the function's value."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "max_workers controls concurrent worker threads, not the total number of tasks you may submit."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "map() is convenient for applying one function to many inputs and yields results in input order."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "as_completed() lets you handle tasks in the order they finish."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use a with block to shut down the executor cleanly."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A thread pool is often useful for I/O-bound work; it is not a magic speed-up for CPU-bound pure-Python work."
+                }
+              ]
             }
           ]
         },
