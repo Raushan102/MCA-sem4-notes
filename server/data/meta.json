@@ -1655,6 +1655,60 @@
       "priority": "black"
      }
     ]
+   },
+   {
+    "key": "http-rest-json",
+    "n": 12,
+    "title": "The Web: HTTP, REST & JSON",
+    "file": "http-rest-json.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "sec-1",
+      "title": "The HTTP Request/Response Cycle — URL, Method, Headers, Body, Server Processing, Response & Status Code",
+      "priority": "red"
+     },
+     {
+      "id": "sec-2",
+      "title": "HTTP Methods & Idempotency — GET, POST, PUT, PATCH, DELETE in Practice",
+      "priority": "red"
+     },
+     {
+      "id": "sec-3",
+      "title": "HTTP Status Codes — Families & 200, 201, 400, 401, 403, 404, 409, 429, 500",
+      "priority": "red"
+     },
+     {
+      "id": "sec-4",
+      "title": "Headers, Query Params, Path Params, Request Bodies, Content Types & Cookies",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-5",
+      "title": "Working with JSON — Producing, Parsing, Validating & Manipulating JSON Confidently",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-6",
+      "title": "RESTful Resource Design — Clean Endpoints for a Real Application",
+      "priority": "red"
+     },
+     {
+      "id": "sec-7",
+      "title": "Authentication Basics — API Keys, Bearer Tokens, Authorization Headers & Keeping Secrets Out of URLs/Client Code",
+      "priority": "red"
+     },
+     {
+      "id": "sec-8",
+      "title": "Inspecting APIs with curl, Postman/Bruno & Python HTTP Clients",
+      "priority": "yellow"
+     },
+     {
+      "id": "sec-9",
+      "title": "M0.2 Outcome & Interview Revision — Reading Unfamiliar API Docs, Designing a REST API & Interview Q&A",
+      "priority": "black"
+     }
+    ]
    }
   ],
   "extras": [

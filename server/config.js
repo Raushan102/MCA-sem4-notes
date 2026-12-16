@@ -24,5 +24,6 @@ module.exports = [
   ['asyncio','Asynchronous Programming with asyncio','asyncio.json'],
   ['threading','Python Threading — From Beginner to Advanced','threading.json'],
   ['uv','Environments & Dependencies with uv','uv.json'],
-  ['testing-debugging','Unit Testing with pytest, Debugging & Logging','testing-debugging.json']],
+  ['testing-debugging','Unit Testing with pytest, Debugging & Logging','testing-debugging.json'],
+  ['http-rest-json','The Web: HTTP, REST & JSON','http-rest-json.json']],
   extras:[['handwritten-notes','Exceptions — Handwritten Notes (PDF)','handwritten-notes.json']]}];

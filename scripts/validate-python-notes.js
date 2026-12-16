@@ -18,7 +18,8 @@ const FILES = [
   ['files-paths-env-serialization.json', 7, 1],
   ['asyncio.json', 29, 2],
   ['uv.json', 10, 1],
-  ['testing-debugging.json', 6, 2]
+  ['testing-debugging.json', 6, 2],
+  ['http-rest-json.json', 9, 2]
 ];
 
 function fail(message) {
