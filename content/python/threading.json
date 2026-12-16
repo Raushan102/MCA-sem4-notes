@@ -9417,6 +9417,449 @@
               "tag": "p",
               "attrs": {},
               "text": "Daemon thread: a thread that does not keep the interpreter alive by itself. Non-daemon thread: a thread the interpreter waits for before exiting. Cooperative cancellation: requesting a worker to stop at a safe point. threading.Event: a shared signal flag with set(), is_set(), clear(), and wait(). set(): turn the Event flag on. is_set(): check the flag. wait(): block until the flag is set or a timeout expires. join(timeout): wait for a limited time; it does not kill the thread. Graceful shutdown: stop accepting work, coordinate worker exit, wait for completion, and release resources. Thread-safe: safe concurrent use within the object's documented guarantees."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "20. Understand the Event flag as a shared notice board"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Think of an Event as a notice board with one simple state: the notice is either not posted (False) or posted (True). Every thread that has the same Event object can check that state. Calling set() posts the notice. Calling is_set() reads it. Calling wait() pauses until the notice is posted or its timeout expires."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nevent = threading.Event()\nprint(event.is_set())  # False\n\nevent.set()\nprint(event.is_set())  # True\n\nevent.clear()\nprint(event.is_set())  # False"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "clear() resets the flag to False. It does not send a new signal; it removes the current signal. This means Event is a state flag, not a counter or a queue of messages. If three threads call set(), the Event still represents one true state, not three separate requests."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Event is not a message queue"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "Use Event when workers need to know that a condition or request has become true, such as 'begin shutdown'. Use Queue when workers need to receive individual items, such as file names, jobs, or results."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "21. One Event can signal several workers"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "You do not need a separate Event for every worker when all workers should receive the same stop request. Give every worker the same Event object. When the controller calls set(), each worker can observe the flag the next time it checks it or wakes from Event.wait()."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "import threading\n\nstop_event = threading.Event()\n\ndef worker(number, stop_event):\n    while not stop_event.wait(timeout=1):\n        print(f\"Worker {number}: checking\")\n    print(f\"Worker {number}: exiting\")\n\nthreads = [\n    threading.Thread(target=worker, args=(number, stop_event))\n    for number in range(1, 4)\n]\n\nfor thread in threads:\n    thread.start()\n\n# When shutdown is requested:\nstop_event.set()\n\nfor thread in threads:\n    thread.join()\n\nprint(\"All workers exited\")"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "All three workers share stop_event. Each wait(timeout=1) call returns True when the Event is set, so the while condition becomes false and that worker exits. The exact number and order of 'checking' messages vary because the threads are scheduled independently."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "22. Choose daemon or non-daemon by asking one question"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Ask: 'If the Python process exits now, is it acceptable to abandon this work?' If the answer is no—for example, the worker is saving a user's document—use a non-daemon worker and coordinate its shutdown. If the answer is genuinely yes—for example, a disposable diagnostic message—daemon behavior may be acceptable. The label 'background' alone is not a reason to use daemon=True."
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Important file writing, database work, or transactions: normally use non-daemon threads and wait for completion."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A worker that must release a resource or flush buffered data: use explicit cleanup and a controlled shutdown."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Disposable work that can safely be abandoned: daemon may be appropriate, but understand that cleanup is not guaranteed at interpreter shutdown."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "23. What graceful shutdown means in an actual application"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Graceful shutdown is not simply calling join(). It is a sequence of decisions. First, prevent new work from entering the system. Next, tell existing workers what to do: finish their current item, finish all queued items, or stop at a safe point. Then wake workers that are blocked waiting for work. Finally, wait for them to exit and close resources."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Stop accepting new requests or jobs. Otherwise, new work may arrive while shutdown is already underway."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Stop or join producer threads so you know no more ordinary jobs will be submitted."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Choose a worker shutdown signal. Use an Event for loops that check a shared stop flag, or queue sentinels for consumers blocked in Queue.get()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Allow workers to finish or clean up at a safe point. Do not assume a stop request interrupts arbitrary Python code or blocking I/O."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Wait for workers with join(). If you use a timeout, check is_alive() and decide what the application should do if a worker remains active."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After workers have stopped, close files, connections, executors, and other resources in the appropriate owner thread or application layer."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "24. Thread safety: protect the operation, not just the variable"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A common mistake is to think that because a variable is an integer or a dictionary, it is automatically safe to share. The real question is whether the complete operation must happen as one indivisible step. For example, 'read the current count, add one, and store it' is a multi-step update. If two threads perform it together without coordination, their operations can interfere."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "# Unsafe design: several threads update the same shared state\ncount = 0\n\ndef increment():\n    global count\n    count += 1\n\n# Safer design: protect the shared update\nimport threading\n\ncount = 0\ncount_lock = threading.Lock()\n\ndef safe_increment():\n    global count\n    with count_lock:\n        count += 1"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The lock must be shared by every thread that updates this count. Creating a new Lock inside safe_increment() would not coordinate separate calls, because each call would get a different lock. Keep the lock around the whole read-modify-write operation."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "25. Do not hold a lock longer than necessary"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A lock protects a critical section, but other threads that need the same lock must wait. If you hold the lock while downloading a large file or sleeping for several seconds, you prevent other threads from entering the protected section for that entire time. Usually, prepare data outside the lock and keep only the shared-state update inside it."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "# Better structure\nresult = perform_slow_work()  # outside the lock\n\nwith data_lock:\n    shared_results.append(result)  # short shared update"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "This pattern is appropriate when perform_slow_work() does not itself depend on a protected shared value. If it does, identify exactly which read and write operations need coordination before moving code outside the lock."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "26. Topic 11 revision map"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Concept"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Remember this"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Daemon thread"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Does not keep the interpreter alive by itself; work may be abandoned at shutdown."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Non-daemon thread"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "The interpreter waits for it to finish."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Event"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "A shared flag used to signal a condition or stop request."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Sentinel"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "A special queue item that tells a consumer to exit."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "join()"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Waits for thread termination; a timeout does not kill it."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "table-row",
+                  "children": [
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Thread safety"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "table-cell",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "text": "Protect shared operations and state using suitable synchronization or ownership."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "27. Extra interview practice"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is a daemon thread not a good choice for saving a user's document?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "What is the difference between Event.set() and Event.clear()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If several workers share one Event, how can one controller request all of them to stop?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why does Event.set() not release a thread blocked in queue.get()?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why is graceful shutdown a sequence of steps rather than one method call?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should a lock protect the complete read-modify-write operation?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should slow network or disk work usually happen outside a short critical section?"
+                }
+              ]
             }
           ]
         },
