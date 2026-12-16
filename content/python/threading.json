@@ -7905,6 +7905,400 @@
               "tag": "p",
               "attrs": {},
               "text": "Producer: code that creates and enqueues work. Consumer: code that retrieves and processes work. queue.Queue: a synchronized FIFO queue for communication between threads. put(): add an item. get(): remove and return an item. Blocking: waiting until an operation can proceed. queue.Full: cannot add immediately because the queue is full. queue.Empty: cannot retrieve immediately because the queue is empty. maxsize: maximum number of waiting entries; zero means unbounded. Backpressure: slowing producers when consumers cannot keep up. task_done(): mark one retrieved task as accounted for. queue.join(): wait for all queued tasks to be marked done. Sentinel: special item used to request worker shutdown."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. Walk through the producer-consumer program slowly"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Let's replay the complete example as if we were watching the program run. The main thread is the coordinator: it creates the queue, starts the workers, adds jobs, sends stop signals, and waits. The worker threads do not need to know where the jobs came from. They only need to know which queue to read."
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The queue is created once. All workers receive work from this same queue; creating a separate queue inside each worker would prevent them from sharing the same waiting line."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread starts the workers. Each worker calls get(). Because the queue is initially empty, each worker waits without continuously checking the queue."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "The main thread puts the first file name into the queue. One waiting worker receives it. The other worker may still be waiting, or it may receive the next item very soon."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "A worker processes the file. While it is processing, another worker can take a different file. This is where the two workers can make progress independently."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "After all normal files have been added, the coordinator adds one STOP object for each worker. A STOP item is not a real file; it is a message that means 'finish your worker loop'."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Each worker eventually gets a STOP item, reaches return, and exits. Its finally block still calls task_done(), because the STOP item was also retrieved with get()."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "queue.join() waits until every enqueued item—including the STOP items—has a matching task_done(). Then thread.join() waits for the worker functions themselves to finish exiting."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "strong",
+                  "attrs": {},
+                  "text": "Remember the two separate waits"
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "text": "queue.join() answers: 'Has every queued item been marked complete?' thread.join() answers: 'Has this particular thread stopped running?' A program may need both."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "20. Understand what the output can and cannot guarantee"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For the two-worker file example, you may see messages similar to the following. This is an illustration, not a guaranteed exact output; the operating system scheduler decides which worker runs at a particular moment."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "Worker 1 processing a.pdf\nWorker 2 processing b.pdf\nWorker 1 processing c.pdf\nWorker 2 stopping\nWorker 1 stopping\nAll work and workers are finished"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Your run may show Worker 2 processing a.pdf instead, or the stop messages may appear in the opposite order. Do not write tests that depend on a particular worker receiving a particular job unless your program explicitly enforces that assignment. The reliable facts are that each ordinary job is taken once, each consumer receives a stop signal, and the final message appears after the joins return."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "21. What happens if processing a task fails?"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A queue does not decide whether a failed task should be retried, discarded, or reported. That is application logic. The finally block should still call task_done() once after a successful get(), otherwise queue.join() can wait forever. But calling task_done() only updates queue bookkeeping; it does not mean the task succeeded."
+            },
+            {
+              "tag": "pre",
+              "attrs": {
+                "class": "teach-code"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "attrs": {},
+                  "text": "item = work_queue.get()\ntry:\n    process(item)\nexcept Exception as error:\n    error_queue.put((item, error))  # report the failure\nfinally:\n    work_queue.task_done()"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Here error_queue is another queue shared with the coordinator. A production system might store the failed item, log the exception, retry it a limited number of times, or send it to a separate failed-jobs queue. Choose one policy deliberately; do not silently swallow errors."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "22. Choose the right queue operation"
+            },
+            {
+              "tag": "table",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "th",
+                      "attrs": {},
+                      "text": "Operation"
+                    },
+                    {
+                      "tag": "th",
+                      "attrs": {},
+                      "text": "What it does"
+                    },
+                    {
+                      "tag": "th",
+                      "attrs": {},
+                      "text": "When it waits"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "put(item)"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Adds an item"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Waits if a bounded queue is full"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "put_nowait(item)"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Tries to add immediately"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Does not wait; raises queue.Full if full"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "get()"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Removes and returns an item"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Waits if the queue is empty"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "get_nowait()"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Tries to retrieve immediately"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Does not wait; raises queue.Empty if empty"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "task_done()"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Marks one retrieved task as accounted for"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Does not wait for processing"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "join()"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Waits for unfinished-task count to reach zero"
+                    },
+                    {
+                      "tag": "td",
+                      "attrs": {},
+                      "text": "Waits until all tracked tasks are marked done"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "23. A practical design checklist"
+            },
+            {
+              "tag": "ul",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Create one shared queue and pass that same queue to every producer and consumer that must communicate."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Choose a maxsize when you need to limit waiting work and apply backpressure."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "For every successful get(), call task_done() exactly once if you use task tracking; a finally block is a reliable place for it."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Decide how processing errors are reported and whether failed jobs are retried."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Do not send stop sentinels until producers have finished adding ordinary work."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "In the sentinel pattern, send enough stop messages for all consumers."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use queue.join() for task completion and thread.join() for thread termination."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Never assume a specific worker will receive a specific item or that multiple workers will finish tasks in FIFO order."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "24. Interview-ready explanation"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "The producer-consumer pattern separates the creation of work from its processing. Producers put work items into a shared thread-safe queue, and consumers retrieve those items and process them. In Python, queue.Queue provides synchronized put() and get() operations, optional bounded capacity for backpressure, and task tracking through task_done() and join(). A shutdown protocol, such as one sentinel per consumer, lets workers exit cleanly after producers finish submitting work."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "25. Final self-test"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "predict"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why should producers and consumers use the same Queue object?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If a worker gets an item and process(item) raises an exception, why should task_done() still be called?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why does task_done() not prove that processing succeeded?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Why must the coordinator wait for producers before inserting stop sentinels?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If there are four consumers in the simple sentinel design, how many sentinels should be added?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Can two consumers finish tasks in a different order from the order in which they were removed? Why?"
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Explain the difference between queue.join() and thread.join() without using the word 'wait' alone."
+                }
+              ]
             }
           ]
         },
