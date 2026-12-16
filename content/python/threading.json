@@ -5462,7 +5462,7 @@
               "attrs": {
                 "class": "lesson-intro"
               },
-              "text": "In the previous topic, you learned that locks protect shared data. But a lock can also cause a program to get stuck if threads acquire multiple locks in an unsafe order. This lesson explains deadlocks, the conditions that make them possible, and practical synchronization tools in Python."
+              "text": "In Topic 7, you learned how locks protect shared data. In this topic, we will look at what can go wrong when threads use locks in the wrong order. We will first understand deadlock with a simple everyday example, then walk through Python code one step at a time, and finally learn practical ways to prevent it."
             },
             {
               "tag": "h3",
@@ -6157,6 +6157,94 @@
               "tag": "h3",
               "attrs": {},
               "text": "16. Key terms to remember"
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "17. Think through the two-lock example like a teacher"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Before looking at the code again, remember three simple facts. First, acquire() means “I want to take this lock.” Second, if another thread already owns the lock, the requesting thread must wait. Third, a lock inside a with block is released only when execution leaves that block."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Now imagine A has lock_one. A enters its with lock_one block. At the same time, B has lock_two and enters its with lock_two block. Both threads are currently holding one key each."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "Next, A reaches with lock_two. It cannot enter because B has that lock, so A pauses on that line. B reaches with lock_one. It cannot enter because A has that lock, so B pauses too. The code that would release each lock is after the nested with block, but neither thread can reach that point."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "That is the heart of deadlock: each thread is waiting for the other thread to do something, but the other thread is also waiting. No amount of ordinary waiting will solve this cycle."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "18. Understand the difference between waiting and deadlock"
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "A thread waiting for a lock is not automatically in a deadlock. If the thread that owns the lock eventually finishes its work and releases it, the waiting thread can continue. It becomes a deadlock when the waiting relationships form a cycle and the threads involved cannot release what the others need."
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "For example, if A is waiting for B but B is doing useful work and will soon release the lock, that is ordinary waiting. If A waits for B while B waits for A, that is a circular wait and can become a deadlock."
+            },
+            {
+              "tag": "h3",
+              "attrs": {},
+              "text": "19. A practical checklist before using multiple locks"
+            },
+            {
+              "tag": "ol",
+              "attrs": {
+                "class": "step-list"
+              },
+              "children": [
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "List the locks that a function may need."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Choose one fixed order for acquiring those locks."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Make every function and every thread follow that same order."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Keep the time spent holding locks as short as practical."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "Use try/finally or with blocks so acquired locks are released reliably."
+                },
+                {
+                  "tag": "li",
+                  "attrs": {},
+                  "text": "If using timeouts, decide what the program should do when a lock cannot be acquired."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "attrs": {},
+              "text": "These habits reduce the chance of deadlocks and make threaded programs easier to understand and debug."
             },
             {
               "tag": "p",
