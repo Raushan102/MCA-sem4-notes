@@ -1,0 +1,551 @@
+{
+  "version": 3,
+  "title": "FastAPI Masterclass — Section 3: Routes, Path Parameters and Resources",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap",
+    "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "https://fastapi.tiangolo.com/tutorial/path-params/",
+    "https://fastapi.tiangolo.com/tutorial/response-status-code/",
+    "https://www.uvicorn.org/"
+  ],
+  "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.25rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.ill{background:#f6f5f1;border:1px solid #d4cfc4;border-radius:10px;margin:22px 0;padding:14px}.ill-svg svg{width:100%;height:auto;display:block}.art .panel{fill:#fff;stroke:#1c1917;stroke-width:1.5}.art .box{fill:#fff;stroke:#1c1917;stroke-width:1.4}.art .box-in{fill:#f4f2ec;stroke:#1c1917;stroke-width:1.2}.art .ac{stroke:#b4500a;stroke-width:2;stroke-dasharray:6 6;fill:none}.art .pkt{stroke:#b4500a;stroke-width:4;stroke-dasharray:1 36;fill:none}.art .hd{font:700 11px \"Fira Code\";fill:#1c1917}.art .lb{font:600 10px \"Fira Code\";fill:#1c1917}.art .sub{font:9px \"Fira Code\";fill:#57534e}@keyframes flow{to{stroke-dashoffset:-24px}}@keyframes packets{to{stroke-dashoffset:-37px}}@media(prefers-reduced-motion:no-preference){.art .flow{animation:flow 1.8s linear infinite}.art .pkt{animation:packets 1.5s linear infinite}.art .pkt-d1{animation:packets 1.5s linear infinite;animation-delay:-.7s}}@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}.lesson-link a{color:#245d8d;font-weight:700}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}",
+  "topics": [
+    {
+      "id": "lecture-20",
+      "title": "Lecture 20 — Define an Index Route for Rooms",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-21",
+      "title": "Lecture 21 — Path Parameters",
+      "priority": "red"
+    }
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "sheet"
+      },
+      "children": [
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "hero"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "eyebrow"
+              },
+              "text": "FASTAPI MASTERCLASS · SECTION 3 · TEACHER-LED NOTES"
+            },
+            {
+              "tag": "h1",
+              "text": "Working with Collections and Individual Resources"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lead"
+              },
+              "text": "Index routes, reusable in-memory data, dynamic URL segments and FastAPI's parameter parsing."
+            },
+            {
+              "tag": "p",
+              "text": "This section moves beyond a single fixed endpoint. We will build an endpoint that returns a collection of rooms, then build another endpoint that can return one room based on an ID supplied in the URL."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The code examples use the Rent a Room project and Windows-friendly commands. The first two lectures use temporary in-memory data; database persistence comes later."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-20"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 20 — Define an Index Route for Rooms"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016801#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. What problem are we solving?"
+            },
+            {
+              "tag": "p",
+              "text": "Our first endpoint returned one fixed response. A real application usually needs to work with collections of related resources: many rooms, many users, many products, or many payment methods. We need an endpoint that can return the whole collection instead of only one item."
+            },
+            {
+              "tag": "p",
+              "text": "A resource is an identifiable thing that the application manages or exposes. In this project, a room listing is a resource. A collection is a group of resources of the same kind."
+            },
+            {
+              "tag": "h3",
+              "text": "2. What is an index route?"
+            },
+            {
+              "tag": "p",
+              "text": "An index route is a common API naming convention for an endpoint that returns a collection of resources. For this lesson, the collection endpoint is GET /rooms. The word index describes the role of the route; it is not a special FastAPI keyword."
+            },
+            {
+              "tag": "pre",
+              "text": "GET /rooms       -> return the collection of rooms\nGET /rooms/1     -> return one room (we build this next)"
+            },
+            {
+              "tag": "p",
+              "text": "The HTTP method and path together identify the operation. GET /rooms means retrieve the room collection. The plural path is a convention that makes it clear that the endpoint represents a collection."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Register the GET /rooms route"
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI, status\n\napp = FastAPI()\n\n@app.get(\"/rooms\", status_code=status.HTTP_200_OK)\ndef get_rooms():\n    ..."
+            },
+            {
+              "tag": "p",
+              "text": "Read this from top to bottom. First, FastAPI and the status module are imported. The app object is created. Then Python evaluates @app.get(...), which registers a GET operation for /rooms. The decorator associates the route with the function defined immediately below it."
+            },
+            {
+              "tag": "p",
+              "text": "The function name get_rooms is chosen by us. FastAPI does not require that exact name. A descriptive name is useful because it tells another developer what the handler is responsible for."
+            },
+            {
+              "tag": "p",
+              "text": "status.HTTP_200_OK is a named constant for HTTP status 200 (OK). It documents the expected successful response. The route would also work without explicitly specifying this because 200 is the normal default for this GET route, but declaring it makes the intention visible and matches the instructor's example."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Create sample room records"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor creates three dictionaries: apartment, house and studio. Each dictionary has the same five fields. Keeping a consistent shape matters because the client should know what properties to expect on every room."
+            },
+            {
+              "tag": "pre",
+              "text": "apartment = {\n    \"id\": 1,\n    \"name\": \"Sunny 2-bedroom apartment\",\n    \"price_per_night\": 200,\n    \"bedrooms\": 2,\n    \"bathrooms\": 1.5,\n}\n\nhouse = {\n    \"id\": 2,\n    \"name\": \"Cozy 3-bedroom house\",\n    \"price_per_night\": 350,\n    \"bedrooms\": 3,\n    \"bathrooms\": 2.5,\n}\n\nstudio = {\n    \"id\": 3,\n    \"name\": \"Modern studio near museum\",\n    \"price_per_night\": 150,\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n}"
+            },
+            {
+              "tag": "p",
+              "text": "Each dictionary represents one room. The id field is the unique identifier in this sample dataset. The other fields describe the listing. These are ordinary Python dictionaries—not database records and not JSON yet."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Return a list of dictionaries"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms\", status_code=status.HTTP_200_OK)\ndef get_rooms():\n    apartment = {\"id\": 1, \"name\": \"Sunny 2-bedroom apartment\",\n                 \"price_per_night\": 200, \"bedrooms\": 2, \"bathrooms\": 1.5}\n    house = {\"id\": 2, \"name\": \"Cozy 3-bedroom house\",\n             \"price_per_night\": 350, \"bedrooms\": 3, \"bathrooms\": 2.5}\n    studio = {\"id\": 3, \"name\": \"Modern studio near museum\",\n              \"price_per_night\": 150, \"bedrooms\": 1, \"bathrooms\": 1}\n\n    return [apartment, house, studio]"
+            },
+            {
+              "tag": "p",
+              "text": "The square brackets create a Python list. The list contains three dictionary objects. Returning the list gives FastAPI a Python data structure that it can serialize into a JSON response."
+            },
+            {
+              "tag": "p",
+              "text": "The client does not receive a Python list or Python dictionaries. Those exist inside the server process. FastAPI converts the returned data into JSON-compatible response content. A Python list becomes a JSON array, and each Python dictionary becomes a JSON object."
+            },
+            {
+              "tag": "pre",
+              "text": "[\n  {\n    \"id\": 1,\n    \"name\": \"Sunny 2-bedroom apartment\",\n    \"price_per_night\": 200,\n    \"bedrooms\": 2,\n    \"bathrooms\": 1.5\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Cozy 3-bedroom house\",\n    \"price_per_night\": 350,\n    \"bedrooms\": 3,\n    \"bathrooms\": 2.5\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Modern studio near museum\",\n    \"price_per_night\": 150,\n    \"bedrooms\": 1,\n    \"bathrooms\": 1\n  }\n]"
+            },
+            {
+              "tag": "h3",
+              "text": "6. What does in-memory data actually mean?"
+            },
+            {
+              "tag": "p",
+              "text": "These dictionaries are created by Python while the application is running. They are not saved to a database or file. If the server process stops, this data is lost. In this particular version, the dictionaries are also created inside get_rooms, so the function builds them again each time the endpoint is called."
+            },
+            {
+              "tag": "p",
+              "text": "One detail in the lecture needs a more precise explanation: the data does not disappear before FastAPI can send it. The handler returns the list, FastAPI reads/serializes that returned object to build the response, and then the function's local references are no longer needed. The important limitation is that this data is not persistent and is not shared as a stable dataset between requests."
+            },
+            {
+              "tag": "p",
+              "text": "In the next lecture, we need to use the same room records from two different route handlers. That is a good reason to move the dictionaries out of get_rooms and define them at module level. Module-level data can be referenced by multiple functions in that Python process, although it is still temporary and is not a replacement for a database."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Test the endpoint"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Start the development server from the project folder: uv run fastapi dev."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open http://127.0.0.1:8000/rooms in the browser. You should see a JSON array containing three room objects."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open http://127.0.0.1:8000/docs. Expand GET /rooms, choose Try it out, and click Execute."
+                },
+                {
+                  "tag": "li",
+                  "text": "Compare the response body. Both the browser URL and Swagger UI call the same GET /rooms operation."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Swagger UI is a browser interface generated from the API's OpenAPI description. It is another client: when you click Execute, it sends an actual HTTP request to your running FastAPI application."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Do not confuse the Python data structure with the response format: the handler returns a Python list of dictionaries; the HTTP response body contains JSON representing that data."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Important points from Lecture 20"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "An index route returns a collection of resources; here it is GET /rooms."
+                },
+                {
+                  "tag": "li",
+                  "text": "A room is represented by a Python dictionary, and the collection is represented by a Python list."
+                },
+                {
+                  "tag": "li",
+                  "text": "The dictionaries are mock data. They are not persisted and will not survive a server restart."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI serializes the returned Python data into JSON for the HTTP response."
+                },
+                {
+                  "tag": "li",
+                  "text": "The route handler's name is chosen by the developer; the method and path define the public API operation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-21"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 21 — Path Parameters"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016803#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why a fixed route for every ID is the wrong design"
+            },
+            {
+              "tag": "p",
+              "text": "Suppose the application has three rooms. We could imagine separate paths such as /rooms/1, /rooms/2 and /rooms/3. But a real service may contain thousands or millions of rooms. Writing a separate route for every possible ID would be impossible to maintain."
+            },
+            {
+              "tag": "p",
+              "text": "Instead, we define one route whose final path segment is dynamic. FastAPI can match that one route for many different IDs and pass the value from the URL into the handler."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Move shared room data outside the handler"
+            },
+            {
+              "tag": "p",
+              "text": "The previous lecture created apartment, house and studio inside get_rooms. Local variables inside that function are available only while that function's execution is active. But now both get_rooms and get_room need to read the same records."
+            },
+            {
+              "tag": "p",
+              "text": "Move the records to module level—meaning the top level of main.py, outside every function. The module is the Python file being imported. Names defined at module level can be referenced by functions in that module."
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI, status\n\napp = FastAPI()\n\napartment = {\n    \"id\": 1,\n    \"name\": \"Sunny 2-bedroom apartment\",\n    \"price_per_night\": 200,\n    \"bedrooms\": 2,\n    \"bathrooms\": 1.5,\n}\nhouse = {\n    \"id\": 2,\n    \"name\": \"Cozy 3-bedroom house\",\n    \"price_per_night\": 350,\n    \"bedrooms\": 3,\n    \"bathrooms\": 2.5,\n}\nstudio = {\n    \"id\": 3,\n    \"name\": \"Modern studio near museum\",\n    \"price_per_night\": 150,\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n}\n\n@app.get(\"/rooms\")\ndef get_rooms():\n    return [apartment, house, studio]"
+            },
+            {
+              "tag": "p",
+              "text": "Now the dictionaries are created when the module is imported, rather than being recreated inside get_rooms for every request. Both route handlers can refer to these same names. This is still only in-memory sample data: a process restart recreates it from the Python source, and changes made only in memory are not durable."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Define a dynamic path segment with curly braces"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/{room_id}\", status_code=status.HTTP_200_OK)\ndef get_room(room_id: int):\n    ..."
+            },
+            {
+              "tag": "p",
+              "text": "The curly braces are FastAPI's path-parameter syntax. The name room_id is a placeholder for one segment of the URL. For example, the route pattern /rooms/{room_id} can match /rooms/1, /rooms/2 or /rooms/300."
+            },
+            {
+              "tag": "p",
+              "text": "Do not write /rooms/room_id without curly braces. That would be a literal route path whose final segment is the exact text room_id. Curly braces tell FastAPI that the segment is variable."
+            },
+            {
+              "tag": "p",
+              "text": "The placeholder name is up to you. You could call it id or room_id. However, the function parameter must use the same name so FastAPI can connect the captured path value to the correct argument."
+            },
+            {
+              "tag": "h3",
+              "text": "4. How the path parameter reaches the Python function"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    return {\"requested_room_id\": room_id}"
+            },
+            {
+              "tag": "p",
+              "text": "Consider a request to GET /rooms/2. FastAPI matches the route pattern, extracts the text segment 2, associates it with the name room_id, validates/converts it according to the int annotation, and then calls get_room(room_id=2)."
+            },
+            {
+              "tag": "p",
+              "text": "The route decorator is evaluated when the module loads and registers the route. The function body does not run at registration time. It runs later, when a request matches this method and path and the input has passed validation."
+            },
+            {
+              "tag": "h3",
+              "text": "5. What does the int type annotation do?"
+            },
+            {
+              "tag": "p",
+              "text": "A URL is text. Even if the segment looks like a number, the raw path segment arrives as text. The annotation room_id: int tells FastAPI that this parameter is expected to be an integer. FastAPI validates the incoming value and provides the handler with an integer when it is valid."
+            },
+            {
+              "tag": "p",
+              "text": "This is more than a note for a human reader. FastAPI uses the function signature and its type annotations to determine what input the endpoint expects, validate that input, and generate API documentation. If the segment cannot be parsed as an integer—for example, /rooms/soup—the handler is not called. FastAPI returns a validation error response (commonly HTTP 422) describing the invalid path parameter."
+            },
+            {
+              "tag": "p",
+              "text": "A type annotation does not make every arbitrary string a valid integer, and it does not mean the room exists. These are two separate checks: first FastAPI validates that the path value has the required type; then our application code checks whether a room with that ID is present."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Search the collection and return the matching room"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/{room_id}\", status_code=status.HTTP_200_OK)\ndef get_room(room_id: int):\n    for room in [apartment, house, studio]:\n        if room[\"id\"] == room_id:\n            return room"
+            },
+            {
+              "tag": "p",
+              "text": "Walk through the code with a request to /rooms/2:"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "FastAPI extracts 2 from the URL and validates it as an integer."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI calls get_room with room_id equal to the integer 2."
+                },
+                {
+                  "tag": "li",
+                  "text": "The for loop takes the first dictionary (apartment) and assigns it to room."
+                },
+                {
+                  "tag": "li",
+                  "text": "The if statement compares room[\"id\"] with room_id. The first comparison is 1 == 2, so it is False."
+                },
+                {
+                  "tag": "li",
+                  "text": "The loop advances to house. Now room[\"id\"] is 2, so 2 == 2 is True."
+                },
+                {
+                  "tag": "li",
+                  "text": "return room immediately ends the function and gives the matching dictionary to FastAPI."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI serializes that dictionary into a JSON object and sends the response."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "If the requested ID is 3, the loop checks apartment, then house, then studio. If the ID does not match any record, the loop ends and the function reaches its end without an explicit return statement. Python then returns None implicitly. The next lecture will correct the HTTP meaning of that missing-room case by returning 404."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Complete example so far"
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI, status\n\napp = FastAPI()\n\nrooms = [\n    {\n        \"id\": 1,\n        \"name\": \"Sunny 2-bedroom apartment\",\n        \"price_per_night\": 200,\n        \"bedrooms\": 2,\n        \"bathrooms\": 1.5,\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Cozy 3-bedroom house\",\n        \"price_per_night\": 350,\n        \"bedrooms\": 3,\n        \"bathrooms\": 2.5,\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Modern studio near museum\",\n        \"price_per_night\": 150,\n        \"bedrooms\": 1,\n        \"bathrooms\": 1,\n    },\n]\n\n@app.get(\"/rooms\", status_code=status.HTTP_200_OK)\ndef get_rooms():\n    return rooms\n\n@app.get(\"/rooms/{room_id}\", status_code=status.HTTP_200_OK)\ndef get_room(room_id: int):\n    for room in rooms:\n        if room[\"id\"] == room_id:\n            return room"
+            },
+            {
+              "tag": "p",
+              "text": "This version uses one list named rooms rather than three separate variables. It is an equivalent, slightly cleaner representation: the list is the collection, and each dictionary is one record. The instructor uses separate variables in the demonstration; both approaches teach the same idea."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Path parameter versus query parameter"
+            },
+            {
+              "tag": "p",
+              "text": "A path parameter is part of the route path and usually identifies which resource is being addressed: /rooms/2. A query parameter appears after a question mark and usually filters or adjusts the result: /rooms?bedrooms=2. This lesson focuses on path parameters; query parameters are a separate FastAPI feature."
+            },
+            {
+              "tag": "pre",
+              "text": "GET /rooms/2                 # path parameter: room_id = 2\nGET /rooms?bedrooms=2          # query parameter: bedrooms = 2"
+            },
+            {
+              "tag": "h3",
+              "text": "9. REST naming convention"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor introduces REST, short for Representational State Transfer. REST is an architectural style for designing networked APIs. One common convention is to use a plural resource name for a collection and append an identifier for one item: /rooms for the collection and /rooms/{room_id} for one room."
+            },
+            {
+              "tag": "p",
+              "text": "This is a convention, not a syntax requirement imposed by FastAPI. FastAPI allows many path designs; following consistent resource-oriented naming simply makes an API easier for other developers to understand."
+            },
+            {
+              "tag": "h3",
+              "text": "10. Test the route"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Start the server with uv run fastapi dev."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open http://127.0.0.1:8000/rooms/1. The response should be the apartment object."
+                },
+                {
+                  "tag": "li",
+                  "text": "Try /rooms/2 and /rooms/3. The same route definition should return different records."
+                },
+                {
+                  "tag": "li",
+                  "text": "Try /rooms/soup. FastAPI should reject the value because it cannot validate it as an integer; get_room should not execute."
+                },
+                {
+                  "tag": "li",
+                  "text": "Try /rooms/5. At this point in the course, no room matches, so the function returns None and the response may be JSON null with a 200. Lecture 23 will add a proper 404."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Do not confuse an invalid ID type with a valid integer that does not identify an existing room. /rooms/soup fails input validation; /rooms/5 passes integer validation but fails the application's room lookup."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Important points from Lecture 21"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Curly braces define a dynamic path parameter: /rooms/{room_id}."
+                },
+                {
+                  "tag": "li",
+                  "text": "The function parameter name must match the placeholder name."
+                },
+                {
+                  "tag": "li",
+                  "text": "The int annotation makes FastAPI validate and parse the path value as an integer before calling the handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "Type validation does not prove that the requested room exists."
+                },
+                {
+                  "tag": "li",
+                  "text": "Module-level data can be shared by multiple route handlers, but it is still not persistent storage."
+                },
+                {
+                  "tag": "li",
+                  "text": "A loop searches the collection; return ends the handler as soon as a matching room is found."
+                },
+                {
+                  "tag": "li",
+                  "text": "REST commonly uses /resources for a collection and /resources/{id} for one resource."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
