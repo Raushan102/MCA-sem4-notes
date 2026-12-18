@@ -117,6 +117,55 @@
       "priority": "black"
      }
     ]
+   },
+   {
+    "key": "section-3-routes-path-parameters",
+    "n": 3,
+    "title": "Section 3 — Routes and Path Parameters (Lectures 20–29)",
+    "file": "section-3-routes-path-parameters.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "lecture-20",
+      "title": "Lecture 20 — Define an Index Route for Rooms",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-21",
+      "title": "Lecture 21 — Path Parameters",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-22",
+      "title": "Lecture 22 — Error Responses",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-23",
+      "title": "Lecture 23 — The 404 Not Found Status Code",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-24",
+      "title": "Lecture 24 — Route Order",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-25",
+      "title": "Lecture 25 — Serving Static Files from Endpoints",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-26",
+      "title": "Lecture 26 — FastAPI VS Code Extension",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-27",
+      "title": "Lecture 27 — Setting Up VS Code Debugger",
+      "priority": "red"
+     }
+    ]
    }
   ],
   "extras": []
