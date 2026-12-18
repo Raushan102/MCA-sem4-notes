@@ -29,6 +29,16 @@
       "id": "lecture-23",
       "title": "Lecture 23 — The 404 Not Found Status Code",
       "priority": "red"
+    },
+    {
+      "id": "lecture-24",
+      "title": "Lecture 24 — Route Order",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-25",
+      "title": "Lecture 25 — Serving Static Files from Endpoints",
+      "priority": "red"
     }
   ],
   "body": [
@@ -1121,6 +1131,486 @@
                 {
                   "tag": "li",
                   "text": "OpenAPI documentation does not infer every runtime branch by executing your function; document known error responses with the responses parameter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-24"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 24 — Route Order"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016915#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why route order suddenly matters"
+            },
+            {
+              "tag": "p",
+              "text": "Imagine the application already has GET /rooms to return every room and GET /rooms/{room_id} to return one room. Now the product manager asks for a frequently asked questions endpoint at GET /rooms/faq. The FAQ route is fixed: it should always return the same FAQ information."
+            },
+            {
+              "tag": "p",
+              "text": "At first glance, /rooms/faq looks like an ordinary route. But there is a collision: the dynamic route /rooms/{room_id} can also match a URL whose final segment is the word faq. FastAPI does not know that faq is meant to be a special word in your business logic. It sees a path segment that can be supplied as room_id."
+            },
+            {
+              "tag": "pre",
+              "text": "GET /rooms                 -> collection route\nGET /rooms/faq             -> fixed FAQ route\nGET /rooms/{room_id}       -> dynamic room route"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The important point: a path parameter is a pattern that can match many different path values. It is not automatically restricted to values that make sense for your application."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "2. What goes wrong if the dynamic route comes first?"
+            },
+            {
+              "tag": "p",
+              "text": "Suppose the code registers /rooms/{room_id} before /rooms/faq. A request for /rooms/faq is checked against the earlier dynamic route. Its final path segment, faq, is captured as the value for room_id."
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    ...\n\n@app.get(\"/rooms/faq\")\ndef get_room_faq():\n    return {\n        \"check_in\": \"From 3 PM\",\n        \"check_out\": \"Until 11 AM\",\n    }"
+            },
+            {
+              "tag": "p",
+              "text": "The route pattern matches the shape of the URL, but then FastAPI tries to validate the captured value against the annotation room_id: int. The string faq cannot be converted into an integer, so request validation fails and FastAPI returns a 422 response. The FAQ handler is never reached."
+            },
+            {
+              "tag": "p",
+              "text": "Notice the distinction: FastAPI is not checking whether a room whose ID is faq exists. It has not entered the handler and has not searched the room collection. The failure happens earlier, while validating the path parameter."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Fix it by declaring the specific route first"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/faq\", status_code=status.HTTP_200_OK)\ndef get_room_faq():\n    return {\n        \"check_in\": \"From 3 PM\",\n        \"check_out\": \"Until 11 AM\",\n    }\n\n\n@app.get(\"/rooms/{room_id}\", status_code=status.HTTP_200_OK)\ndef get_room(room_id: int):\n    ..."
+            },
+            {
+              "tag": "p",
+              "text": "Now FastAPI checks the fixed FAQ route before the dynamic room route. GET /rooms/faq matches the FAQ route and returns its dictionary. A request such as GET /rooms/3 does not match the fixed FAQ path, so FastAPI can continue to the dynamic route and capture 3 as room_id."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Practical rule: when routes under the same path prefix could match the same URL, put the more specific fixed route before the broader dynamic route."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Understand the matching process"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The client sends GET /rooms/faq."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI's router checks registered routes in their declaration/registration order."
+                },
+                {
+                  "tag": "li",
+                  "text": "The fixed route /rooms/faq is checked first if it was registered first. It matches, so its handler is selected."
+                },
+                {
+                  "tag": "li",
+                  "text": "If the dynamic route is registered first, /rooms/{room_id} can match the same path shape and capture faq."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI validates the captured value against room_id: int. The value faq is invalid, so a 422 validation response is produced before the handler runs."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This is why the error message mentioning int_parsing is a useful clue. It tells you that the request was interpreted as an attempt to supply a value for an integer parameter. If you expected the FAQ endpoint to run, inspect whether an earlier dynamic route is intercepting the request."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Does every route have to be written in a particular order?"
+            },
+            {
+              "tag": "p",
+              "text": "No. The order matters when two route patterns can match the same incoming request. GET /rooms and GET /rooms/{room_id} do not normally compete for the same path because one has no final identifier segment and the other requires one. But /rooms/faq and /rooms/{room_id} can compete because both have the same number of path segments after /rooms."
+            },
+            {
+              "tag": "p",
+              "text": "Also remember that the HTTP method matters. A route registered for GET is not the same route operation as one registered for POST. When debugging a route, consider both the path pattern and the HTTP method."
+            },
+            {
+              "tag": "h3",
+              "text": "6. A useful design alternative: reserve fixed words carefully"
+            },
+            {
+              "tag": "p",
+              "text": "If a path segment is intended to be a special endpoint name—faq, search, featured, or popular—declare that fixed path before a dynamic route that captures the same segment. Another option is to design the URL structure so the fixed operation does not compete with the identifier route, such as /room-faq or /rooms/help/faq. The best path is the one that is clear and consistent for your API."
+            },
+            {
+              "tag": "h3",
+              "text": "Key takeaways from Lecture 24"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "FastAPI checks registered routes in order when matching an incoming request."
+                },
+                {
+                  "tag": "li",
+                  "text": "A dynamic path parameter can capture ordinary words as well as numbers; the int annotation validates the captured value afterward."
+                },
+                {
+                  "tag": "li",
+                  "text": "If /rooms/{room_id} appears before /rooms/faq, the dynamic route may capture faq and produce a 422 validation error."
+                },
+                {
+                  "tag": "li",
+                  "text": "Put specific fixed routes before broader dynamic routes when their patterns overlap."
+                },
+                {
+                  "tag": "li",
+                  "text": "A 422 caused by int_parsing can indicate that a request matched an unintended integer path parameter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-25"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 25 — Serving Static Files from Endpoints"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016919#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. What are static files?"
+            },
+            {
+              "tag": "p",
+              "text": "A static file is a file that the server sends to the client as it already exists, rather than generating its contents for each request. Examples include PDF documents, images, CSS files, JavaScript files, and downloadable text documents."
+            },
+            {
+              "tag": "p",
+              "text": "In this lesson, the example is an FAQ PDF. Instead of writing an API handler that returns FAQ data as a Python dictionary, the application will make the existing PDF available at a URL such as /assets/faq.pdf."
+            },
+            {
+              "tag": "p",
+              "text": "Static does not mean that the file can never be changed. It means the server is serving a stored file as a file, rather than calculating a new response from application data for every request."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Create a directory for public files"
+            },
+            {
+              "tag": "p",
+              "text": "At the top level of the project, create a folder named assets and place faq.pdf inside it. The project might look like this:"
+            },
+            {
+              "tag": "pre",
+              "text": "project/\n├── main.py\n└── assets/\n    └── faq.pdf"
+            },
+            {
+              "tag": "p",
+              "text": "The assets folder is a normal folder on your computer. Creating it does not automatically expose it on the internet. You must configure the application to serve it."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Import StaticFiles"
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI, status\nfrom fastapi.staticfiles import StaticFiles"
+            },
+            {
+              "tag": "p",
+              "text": "StaticFiles is the component that serves files from a directory. It is imported from fastapi.staticfiles, not directly from fastapi. FastAPI's StaticFiles integration is based on Starlette's static-file serving implementation."
+            },
+            {
+              "tag": "p",
+              "text": "A module is a Python file or package that groups related code. A nested module is a module inside a package. Here, staticfiles is a submodule exposed under the fastapi package, which is why the import path has two parts."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Mount the static-file application"
+            },
+            {
+              "tag": "pre",
+              "text": "app = FastAPI()\n\napp.mount(\n    \"/assets\",\n    StaticFiles(directory=\"assets\"),\n    name=\"assets\",\n)"
+            },
+            {
+              "tag": "p",
+              "text": "The mount method connects another ASGI application under a URL prefix. ASGI means Asynchronous Server Gateway Interface: the standard interface that lets an ASGI server communicate with an asynchronous Python web application. In this case, the mounted StaticFiles application handles requests under /assets."
+            },
+            {
+              "tag": "p",
+              "text": "Let's understand each argument separately:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "First argument, /assets: the URL prefix clients use. A request beginning with /assets is delegated to the mounted file-serving application. This URL prefix does not have to use the same name as the disk folder."
+                },
+                {
+                  "tag": "li",
+                  "text": "Second argument, StaticFiles(directory=\"assets\"): creates the file-serving application and tells it which folder on the server contains the files. Here, assets is a path relative to the process's current working directory."
+                },
+                {
+                  "tag": "li",
+                  "text": "Third argument, name=\"assets\": gives the mounted application a route name. FastAPI/Starlette can use route names for URL reversing—building a URL from a named route. It is not the folder path and it is not the public URL prefix."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The URL path and the filesystem directory are two different things. /assets is where the client requests a file; directory=\"assets\" tells the server where to find that file on disk. They may have different names."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. How a URL maps to a file"
+            },
+            {
+              "tag": "p",
+              "text": "With the mount configured, the URL /assets/faq.pdf maps to the file assets/faq.pdf. The prefix /assets selects the mounted application; the remaining path faq.pdf identifies the file within the configured directory."
+            },
+            {
+              "tag": "pre",
+              "text": "Browser request:\nGET /assets/faq.pdf\n\nMounted application:\n/assets  -> StaticFiles(directory=\"assets\")\n\nFile lookup:\nassets/faq.pdf\n\nResponse:\nThe PDF file is sent to the client."
+            },
+            {
+              "tag": "p",
+              "text": "If you create nested folders, their relative paths are reflected in the URL. For example, a file stored at assets/guides/check-in/faq.pdf can be requested at /assets/guides/check-in/faq.pdf."
+            },
+            {
+              "tag": "p",
+              "text": "One clarification to the instructor's explanation: FastAPI is not literally generating and registering a separate Python route for every file at startup. The mount registers a path prefix and delegates matching requests to the StaticFiles application, which resolves the remaining path to a file within the configured directory."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Why this is called mounting"
+            },
+            {
+              "tag": "p",
+              "text": "Mounting means attaching a separate ASGI application at a particular path inside the main application. The main FastAPI app handles its API routes, while the mounted StaticFiles application handles requests under /assets. You can think of it as giving a particular URL section to a specialized application."
+            },
+            {
+              "tag": "p",
+              "text": "This is different from writing an ordinary route such as @app.get(\"/assets/faq.pdf\"). With a normal route, you write a handler for that endpoint. With StaticFiles, one mount can serve many files and nested folders without writing one handler per file."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Remove the old FAQ API route"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor removes the old GET /rooms/faq route because the example FAQ content is now provided as a PDF file. This is a product choice, not a requirement of StaticFiles. You can keep normal API endpoints and a static-file mount in the same FastAPI application when they serve different purposes."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Test it on Windows"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Create the assets folder beside main.py and place faq.pdf inside it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Add the StaticFiles import and app.mount(...) configuration."
+                },
+                {
+                  "tag": "li",
+                  "text": "Save the file. If your server does not reload the configuration as expected, stop it with Ctrl+C and restart it using the command used in this course: uv run fastapi dev."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open http://127.0.0.1:8000/assets/faq.pdf in your browser."
+                },
+                {
+                  "tag": "li",
+                  "text": "The browser should display the PDF or download it, depending on the browser and response headers."
+                },
+                {
+                  "tag": "li",
+                  "text": "If the file cannot be found, check the spelling, capitalization, folder location, and the directory path relative to the process's current working directory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "9. Important safety: only expose files intended to be public"
+            },
+            {
+              "tag": "p",
+              "text": "A static mount makes files in its configured directory publicly retrievable by anyone who can reach the server and knows or discovers the URL. Do not put private documents, user uploads, API keys, environment files, database backups, or confidential records in a publicly mounted directory."
+            },
+            {
+              "tag": "p",
+              "text": "StaticFiles is designed to serve files from the configured directory and protects against paths escaping that directory. That protection does not make it appropriate to place sensitive files inside the public directory: if a sensitive file is inside the served directory, a client who can request its path may be able to retrieve it."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Treat a mounted assets directory as public. Store private files outside it and use an authenticated endpoint with explicit authorization checks when users should only access files they are permitted to see."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "10. StaticFiles versus returning a file from a normal endpoint"
+            },
+            {
+              "tag": "p",
+              "text": "Use StaticFiles when you want to expose a directory of public files through a common URL prefix. Use a normal endpoint with a file response when the file must be selected dynamically, when access depends on the logged-in user, or when you need to check permissions before sending it. The second approach is a different pattern; this lesson focuses on the public-directory mount."
+            },
+            {
+              "tag": "h3",
+              "text": "11. A few practical details"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The directory argument is a filesystem path, not a URL. The browser never sees the local folder name unless it is also part of the URL prefix."
+                },
+                {
+                  "tag": "li",
+                  "text": "The name argument is a route name used internally for URL reversing; it does not rename the folder or the URL."
+                },
+                {
+                  "tag": "li",
+                  "text": "The mounted static-file application is not an ordinary FastAPI path operation, so its files are not listed as individual API operations in the automatically generated OpenAPI/Swagger documentation."
+                },
+                {
+                  "tag": "li",
+                  "text": "If you move the project or start the server from a different working directory, a relative directory path such as assets may point somewhere else. For larger applications, a path built relative to the Python file can make the location more predictable."
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from pathlib import Path\nfrom fastapi import FastAPI\nfrom fastapi.staticfiles import StaticFiles\n\nBASE_DIR = Path(__file__).resolve().parent\nASSETS_DIR = BASE_DIR / \"assets\"\n\napp = FastAPI()\napp.mount(\n    \"/assets\",\n    StaticFiles(directory=ASSETS_DIR),\n    name=\"assets\",\n)"
+            },
+            {
+              "tag": "p",
+              "text": "This pathlib example is an optional improvement, not a change to the instructor's basic approach. Path(__file__).resolve().parent identifies the directory containing the current Python file, so ASSETS_DIR does not depend on which folder you happened to be in when starting the server."
+            },
+            {
+              "tag": "h3",
+              "text": "Key takeaways from Lecture 25"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Static files are existing files served to clients, such as PDFs, images, CSS and JavaScript."
+                },
+                {
+                  "tag": "li",
+                  "text": "Create a directory for files and configure StaticFiles to serve it."
+                },
+                {
+                  "tag": "li",
+                  "text": "app.mount(\"/assets\", StaticFiles(directory=\"assets\"), name=\"assets\") attaches a file-serving application under the /assets URL prefix."
+                },
+                {
+                  "tag": "li",
+                  "text": "The URL prefix and the filesystem directory are independent values."
+                },
+                {
+                  "tag": "li",
+                  "text": "The name parameter identifies the mounted route for URL reversing; it is not the folder name requirement."
+                },
+                {
+                  "tag": "li",
+                  "text": "A single mount serves files and nested directories without creating a separate Python route for each file."
+                },
+                {
+                  "tag": "li",
+                  "text": "Only place public files in a publicly mounted directory. Use authenticated file endpoints for private content."
                 }
               ]
             }
