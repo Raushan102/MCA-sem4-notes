@@ -1,0 +1,845 @@
+{
+  "version": 2,
+  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1 & 3)",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+  ],
+  "css": "body{margin:0;padding:30px 16px 48px;background:#faf9f6;color:#211e1a;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:900px;margin:auto;background:#fff;padding:42px 50px;border:1px solid #e7e1d8;border-radius:12px}h1,h2,h3{line-height:1.3;color:#191612}h1{font-size:2.1rem;margin:.2em 0}h2{font-size:1.55rem;margin:2.2em 0 .7em;padding-bottom:.45em;border-bottom:2px solid #302820}h3{font-size:1.12rem;margin:1.55em 0 .45em}p{margin:.55em 0 1em}li{margin:.35em 0}code{font-family:\"Fira Code\",monospace;background:#f2eee8;padding:2px 5px;border-radius:4px;color:#99450d}pre{background:#171614;color:#f8f5ef;padding:16px 20px;border-radius:8px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit;padding:0}.hero{padding:24px 28px;background:#f5f1e9;border:1px solid #e7e1d8;border-radius:10px;margin-bottom:30px}.eyebrow{font:600 .75rem \"Fira Code\",monospace;letter-spacing:.08em;color:#a94e13}.flow-diagram{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;background:#f7f5f1;border:1px solid #e7e1d8;border-radius:9px;margin:20px 0}.diagram-node{padding:11px 18px;border:1px solid #aaa095;border-radius:7px;background:#fff;font:600 .85rem \"Fira Code\",monospace}.diagram-node.accent{background:#28221d;color:#fff}.diagram-arrow{font:600 .8rem \"Fira Code\",monospace;color:#a94e13}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:10px 12px;border:1px solid #e7e1d8;vertical-align:top}th{background:#f3f0eb}section{scroll-margin-top:20px}@media(max-width:640px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.7rem}}",
+  "topics": [
+    {
+      "id": "lecture-1",
+      "title": "Lecture 1 — Welcome to the Course",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-3",
+      "title": "Lecture 3 — Install uv (macOS)",
+      "priority": "yellow"
+    },
+    {
+      "id": "section-recap",
+      "title": "Batch 1 — Quick revision",
+      "priority": "black"
+    }
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "sheet"
+      },
+      "children": [
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "hero"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "eyebrow"
+              },
+              "text": "FASTAPI MASTERCLASS · SECTION 1 · BATCH 1"
+            },
+            {
+              "tag": "h1",
+              "text": "Getting Started with FastAPI"
+            },
+            {
+              "tag": "p",
+              "text": "Detailed, beginner-friendly notes for video Lectures 1 and 3. Lecture 2 is an article/resource, so it is intentionally excluded from the video lecture sequence."
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-1"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 1 — Welcome to the Course"
+            },
+            {
+              "tag": "p",
+              "text": "This lecture introduces FastAPI, explains what an API does, shows where FastAPI fits in Python web development, and outlines the knowledge you need for the course."
+            },
+            {
+              "tag": "h3",
+              "text": "1. What is FastAPI, and why do we need it?"
+            },
+            {
+              "tag": "p",
+              "text": "Python is a general-purpose programming language. We can use it for automation, data analysis, machine learning, scripting and web development. But building a web backend involves several repeated jobs: receiving HTTP requests, deciding what each request means, validating incoming data, running application logic and returning responses."
+            },
+            {
+              "tag": "p",
+              "text": "We could write much of this ourselves using basic Python, but that would mean rebuilding common web-development features again and again. A framework provides reusable tools and a structure for doing this work."
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI is a Python framework for building web APIs. Python is the language; FastAPI is a toolkit built around Python that makes it easier to create the backend part of an application."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Client and server: how a web application communicates"
+            },
+            {
+              "tag": "p",
+              "text": "A client is an application that requests a service or information. A browser, mobile app or frontend application can act as a client. A server receives the request, performs the required work and sends a response. The backend is the server-side application and logic."
+            },
+            {
+              "tag": "p",
+              "text": "Example: when you open a social-media feed, the app asks its backend for posts. The backend processes the request and returns data. The client then displays that data on the screen. FastAPI helps us build the backend that receives and responds to such requests."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "flow-diagram"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "text": "CLIENT — Browser / mobile app",
+                  "children": {
+                    "attrs": {
+                      "class": "diagram-node"
+                    }
+                  }
+                },
+                {
+                  "tag": "div",
+                  "text": "↓  HTTP request",
+                  "children": {
+                    "attrs": {
+                      "class": "diagram-arrow"
+                    }
+                  }
+                },
+                {
+                  "tag": "div",
+                  "text": "FASTAPI BACKEND — handles request",
+                  "children": {
+                    "attrs": {
+                      "class": "diagram-node accent"
+                    }
+                  }
+                },
+                {
+                  "tag": "div",
+                  "text": "↓  HTTP response",
+                  "children": {
+                    "attrs": {
+                      "class": "diagram-arrow"
+                    }
+                  }
+                },
+                {
+                  "tag": "div",
+                  "text": "CLIENT — displays the result",
+                  "children": {
+                    "attrs": {
+                      "class": "diagram-node"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. What is an API?"
+            },
+            {
+              "tag": "p",
+              "text": "API stands for Application Programming Interface. An interface is a defined way to interact with something. In web development, an API exposes operations that another application can use without requiring it to know the internal implementation."
+            },
+            {
+              "tag": "p",
+              "text": "Microwave analogy: a microwave contains complicated internal electronics, but you operate it through its buttons and controls. You do not need to understand its internal circuits. Those controls are the interface. Similarly, a client interacts with a backend through the operations that its API exposes."
+            },
+            {
+              "tag": "p",
+              "text": "An API is therefore a contract for interaction: it defines what operations are available and how another application can request them."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Routes and endpoints"
+            },
+            {
+              "tag": "p",
+              "text": "A route or endpoint is a specific entry point exposed by an API. A room-rental service might expose one endpoint for listing rooms and another for retrieving one room. The URL and HTTP method together help identify the operation. We will learn the exact FastAPI syntax in the next section."
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "GET /rooms\\nGET /rooms/15"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "These are illustrative examples, not code copied from the lecture. The first could retrieve a list of rooms; the second could retrieve the room identified by 15."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Important features of FastAPI"
+            },
+            {
+              "tag": "h3",
+              "text": "Data validation"
+            },
+            {
+              "tag": "p",
+              "text": "Incoming data can be incorrect. For example, an application may expect age to be a number but receive the text 'twenty'. Validation checks whether data follows the expected structure and types before the application relies on it. FastAPI integrates with Pydantic to make this easier. FastAPI can also help define the shape of response data."
+            },
+            {
+              "tag": "h3",
+              "text": "Handling request information"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Path parameters: values included as part of the URL path, such as the 15 in /rooms/15."
+                },
+                {
+                  "tag": "li",
+                  "text": "Query parameters: values added after ? in a URL, such as available=true in /rooms?available=true."
+                },
+                {
+                  "tag": "li",
+                  "text": "Cookies: small pieces of information that a browser stores and sends with requests when applicable."
+                },
+                {
+                  "tag": "li",
+                  "text": "Headers: additional metadata sent along with an HTTP request."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Performance and developer productivity"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI is designed for efficient request handling. It also improves developer productivity by reducing repetitive boilerplate code and making it easier to build, test and revise API endpoints."
+            },
+            {
+              "tag": "h3",
+              "text": "Automatic API documentation"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI can generate API documentation from the application code using the OpenAPI standard. The interactive documentation is commonly displayed through Swagger UI. It can show available endpoints, expected inputs and possible responses."
+            },
+            {
+              "tag": "h3",
+              "text": "6. FastAPI compared with Django and Flask"
+            },
+            {
+              "tag": "p",
+              "text": "Django is a full-featured, more opinionated framework. It includes many built-in components and conventions, so developers receive more decisions and structure upfront. FastAPI is more focused on API development and leaves more supporting choices to the developer. Flask is another popular Python web framework; this lecture mentions it as part of the framework landscape."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "thead",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "th",
+                          "text": "Aspect"
+                        },
+                        {
+                          "tag": "th",
+                          "text": "Django"
+                        },
+                        {
+                          "tag": "th",
+                          "text": "FastAPI"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "Main focus"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Full-featured web framework"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Focused on building APIs"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "Built-in components"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Many components and conventions"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "More supporting choices left to developer"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "Flexibility"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "More structure provided"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "More freedom, with more responsibility"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Less opinionated does not mean better in every situation. It means the framework makes fewer decisions for you. You gain flexibility, but you must choose supporting tools and organise more of the application yourself."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Starlette and Pydantic"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI builds on two important libraries. Starlette provides core web-framework capabilities, including the ASGI foundation used for handling web requests. Pydantic provides data parsing and validation based on declared data structures and types."
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Starlette: web foundation and request-handling capabilities."
+                },
+                {
+                  "tag": "li",
+                  "text": "Pydantic: parsing, validation and data-shape definitions."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "A useful mental model is that Starlette helps with the web layer, Pydantic helps with data, and FastAPI combines these capabilities into a developer-friendly API framework."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Prerequisites for the course"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Basic Python: strings, lists, dictionaries and other common data types."
+                },
+                {
+                  "tag": "li",
+                  "text": "Functions, methods, classes and objects."
+                },
+                {
+                  "tag": "li",
+                  "text": "Imports and using libraries/modules."
+                },
+                {
+                  "tag": "li",
+                  "text": "Basic terminal use and folder navigation."
+                },
+                {
+                  "tag": "li",
+                  "text": "Basic Git knowledge if you want to clone the course repository."
+                },
+                {
+                  "tag": "li",
+                  "text": "A code editor such as VS Code."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The instructor does not expect you to have previous backend experience, but does expect you to be comfortable with core Python. The course is about learning FastAPI, not reteaching all of Python."
+            },
+            {
+              "tag": "h3",
+              "text": "9. Course roadmap"
+            },
+            {
+              "tag": "p",
+              "text": "The course starts with FastAPI fundamentals and backend concepts, then builds a project while introducing supporting technologies such as databases, SQL, ORMs, Pydantic and SQLModel. Later topics include authentication, authorization and testing, with frontend integration and deployment also discussed."
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is FastAPI?"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI is a Python framework for building web APIs. It helps developers define endpoints, handle requests and responses, validate data and generate API documentation."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. What is the difference between a client and a server?"
+            },
+            {
+              "tag": "p",
+              "text": "A client sends a request to use a service or obtain information. A server receives the request, processes it and returns a response."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. What does API stand for?"
+            },
+            {
+              "tag": "p",
+              "text": "API stands for Application Programming Interface. It defines how one software system can interact with another through exposed operations."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. Why is FastAPI considered less opinionated than Django?"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI focuses on API development and leaves more choices—such as supporting tools and project organisation—to the developer. Django provides more built-in components and conventions."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. What are Starlette and Pydantic used for?"
+            },
+            {
+              "tag": "p",
+              "text": "Starlette provides web-framework capabilities, while Pydantic parses and validates data. FastAPI builds on both."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Explain the journey of a request from a browser to a backend and back."
+                },
+                {
+                  "tag": "li",
+                  "text": "Explain what an API is using the microwave analogy."
+                },
+                {
+                  "tag": "li",
+                  "text": "What is the difference between a route and the whole API?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should a backend validate incoming data?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Name one advantage and one responsibility that come with FastAPI's flexibility."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-3"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 3 — Install uv (macOS)"
+            },
+            {
+              "tag": "p",
+              "text": "This lecture demonstrates installing uv on macOS. The course has a separate Windows installation lecture. Since your development machine uses Windows, use Lecture 4 for the actual Windows installation steps. This lecture is still useful because it introduces uv and the commands used throughout the course."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why do we need a Python/project manager?"
+            },
+            {
+              "tag": "p",
+              "text": "Different projects may require different Python versions and different package versions. If every package is installed globally, projects can interfere with one another. A project manager helps each project use the Python version and dependencies it declares, making setup more organised and repeatable."
+            },
+            {
+              "tag": "h3",
+              "text": "2. What is uv?"
+            },
+            {
+              "tag": "p",
+              "text": "uv is a Python package and project manager developed by Astral. In this course, it is used to install/manage Python versions and project dependencies. It gives us commands for preparing a project's environment and running Python tools."
+            },
+            {
+              "tag": "h3",
+              "text": "3. What does uv sync do?"
+            },
+            {
+              "tag": "p",
+              "text": "A Python project commonly stores its configuration and dependency declarations in pyproject.toml. When you run uv sync from that project directory, uv reads the project configuration, resolves the required packages and synchronises the project environment with the declared requirements. It can also install the required Python version when needed."
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "cd path/to/your-project\\nuv sync"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The important point is the current directory: run uv sync inside the project whose pyproject.toml you want uv to use. It is not a command to run randomly from any folder."
+            },
+            {
+              "tag": "h3",
+              "text": "4. What is a dependency?"
+            },
+            {
+              "tag": "p",
+              "text": "A dependency is an external package or library that an application needs. If your application imports and uses FastAPI, FastAPI is one of its dependencies. If it also uses Pydantic, Pydantic is another dependency. The project declares these requirements so the environment can be recreated on another machine."
+            },
+            {
+              "tag": "h3",
+              "text": "5. What is uvx?"
+            },
+            {
+              "tag": "p",
+              "text": "uvx is a convenient command for running one-off Python tools or commands without treating them as permanent dependencies of your project. A useful distinction is: uv sync prepares a project's environment; uvx is for conveniently running a standalone tool."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Updating uv"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv self update"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This updates the uv tool itself. It does not mean that FastAPI or every package in your project has been upgraded. Updating a tool and updating an application's dependencies are separate operations."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Shell auto-completion"
+            },
+            {
+              "tag": "p",
+              "text": "Shell auto-completion lets the terminal suggest or complete commands, often when you press Tab. The instructor demonstrates enabling completion for uv and uvx. This is a convenience feature, not a requirement for using FastAPI."
+            },
+            {
+              "tag": "p",
+              "text": "The lecture uses macOS shell commands and setup instructions. The exact configuration depends on the shell. Do not copy a macOS-specific installation or shell-configuration command into Windows PowerShell; use the dedicated Windows lecture instead."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Commands introduced"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "thead",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "th",
+                          "text": "Command"
+                        },
+                        {
+                          "tag": "th",
+                          "text": "Purpose"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Displays uv help and available commands."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv sync"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Synchronises the current project's environment with its declared requirements."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv self update"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Updates uv itself."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uvx"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Runs a one-off Python tool or command."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv cache clean"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Clears uv's downloaded cache; it is not the normal way to remove a project's environment."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "9. Uninstalling uv — understand before using removal commands"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor points to uv's uninstall instructions and warns that uninstalling uv can also remove Python installations managed by uv and related cached data. This is informational, not a routine setup step. Do not run uninstall commands unless you deliberately intend to remove uv and understand what managed installations may be affected."
+            },
+            {
+              "tag": "h3",
+              "text": "Common misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "uv sync does not install dependencies for every project on your computer; it works with the project configuration in the current directory."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv self update updates uv, not FastAPI or all application packages."
+                },
+                {
+                  "tag": "li",
+                  "text": "uvx and uv sync have different purposes: one-off tool execution versus synchronising a project environment."
+                },
+                {
+                  "tag": "li",
+                  "text": "Lecture 3 is macOS-specific. Use Lecture 4 for Windows installation instructions."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is uv?"
+            },
+            {
+              "tag": "p",
+              "text": "uv is a Python package and project manager used to manage Python versions, dependencies and project environments."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. What is the purpose of uv sync?"
+            },
+            {
+              "tag": "p",
+              "text": "It synchronises the current project's environment with the Python version and dependencies declared by the project configuration."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. What is pyproject.toml?"
+            },
+            {
+              "tag": "p",
+              "text": "It is a Python project configuration file that can declare project metadata, Python requirements and dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. What is the difference between uv and uvx?"
+            },
+            {
+              "tag": "p",
+              "text": "uv manages projects, environments and packages. uvx is designed to conveniently run one-off Python tools or commands."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. What does uv self update do?"
+            },
+            {
+              "tag": "p",
+              "text": "It updates the uv tool itself, not the application's dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Why can installing all packages globally create problems?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What file does uv read for project configuration?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you run uv sync from the correct project directory?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Which command updates uv itself?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you use Lecture 4 rather than macOS commands on Windows?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "section-recap"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Batch 1 — Quick revision"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "FastAPI is a Python framework for building web APIs."
+                },
+                {
+                  "tag": "li",
+                  "text": "A client sends requests; a server processes them and returns responses."
+                },
+                {
+                  "tag": "li",
+                  "text": "An API defines the operations through which other software can interact with a service."
+                },
+                {
+                  "tag": "li",
+                  "text": "A route/endpoint is a specific entry point exposed by an API."
+                },
+                {
+                  "tag": "li",
+                  "text": "Starlette provides web capabilities; Pydantic handles data parsing and validation."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI offers flexibility, but the developer must make more supporting-tool and project-structure decisions."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv manages Python projects, versions and dependencies."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv sync prepares the current project's environment from its configuration."
+                },
+                {
+                  "tag": "li",
+                  "text": "uvx is for conveniently running one-off tools; uv self update updates uv itself."
+                },
+                {
+                  "tag": "li",
+                  "text": "Use the Windows-specific installation lecture for your Windows machine."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Transcript coverage: this batch covers Lecture 1 and Lecture 3. Lecture 2 is an article/resource and is intentionally omitted. Lecture 3 is the macOS installation lesson; Windows-specific setup is covered in Lecture 4."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
