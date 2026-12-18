@@ -1,6 +1,6 @@
 // slug, name, code, emoji, units: [key, title, file|null]  (null = notes not added yet; a file is a JSON note)
 module.exports = [
- {slug:'fastapi',name:'FastAPI',code:'',emoji:'⚡',units:[['section-1-getting-started','Section 1 — Getting Started (Lectures 1 & 3)','section-1-getting-started.json']]},
+ {slug:'fastapi',name:'FastAPI',code:'',emoji:'⚡',units:[['section-1-getting-started','Section 1 — Getting Started','section-1-getting-started.json'],['section-2-building-first-api','Section 2 — Building Your First API (Lectures 9 & 10)','section-2-building-first-api.json']]},
 
  {slug:'computer-graphics',name:'Computer Graphics',code:'CCMCA403',emoji:'🎨',units:[
   ['unit-1','Introduction','unit-1.json'],['unit-2','Graphics Hardware and Input Devices','unit-2.json'],['unit-3','Interaction','unit-3.json'],
