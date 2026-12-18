@@ -1,7 +1,7 @@
 const express=require('express'),fs=require('fs'),path=require('path'),subjects=require('./config'),{jsonText}=require('./note-json');
-const meta=()=>JSON.parse(fs.readFileSync(path.join(__dirname,'data','meta.json'),'utf8'));
-const TXT={};for(const s of require('./seed').build())for(const u of [...s.units,...s.extras]){const t=u.json&&jsonText(u.json);if(t)TXT[s.slug+'/'+u.key]=t}
-const app=express(),M=meta(),useDb=!!process.env.MONGODB_URI;let Note;
+const ALL=require('./seed').build(),M=ALL.map(s=>({...s,units:s.units.map(({json,...u})=>u),extras:s.extras.map(({json,...e})=>e)}));
+const TXT={};for(const s of ALL)for(const u of [...s.units,...s.extras]){const t=u.json&&jsonText(u.json);if(t)TXT[s.slug+'/'+u.key]=t}
+const app=express(),useDb=!!process.env.MONGODB_URI;let Note;
 if(useDb){Note=require('./model');require('mongoose').connect(process.env.MONGODB_URI).then(()=>console.log('MongoDB connected'))}
 app.use(require('express').json());
 app.get('/api/subjects',(q,r)=>r.json(M));
