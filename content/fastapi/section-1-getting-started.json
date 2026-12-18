@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4, 5, 6 & 7)",
+  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4, 5, 6, 7 & 8)",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
   ],
@@ -45,6 +45,11 @@
       "id": "batch-3-recap",
       "title": "Batch 3 — Quick revision",
       "priority": "black"
+    },
+    {
+      "id": "lecture-8",
+      "title": "Lecture 8 — Our Rent a Room Application",
+      "priority": "red"
     }
   ],
   "body": [
@@ -2153,6 +2158,460 @@
               "text": "Transcript coverage: Lecture 6 and Lecture 7 are both present in the uploaded transcript. Lecture 7 begins mid-sentence in the export, but the following transcript explains the full formatter workflow, including automatic formatting, syntax-error limitations and the manual command."
             }
           ]
+        }
+      ]
+    },
+    {
+      "tag": "section",
+      "children": [
+        {
+          "tag": "h2",
+          "text": "Lecture 8 — Our Rent a Room Application"
+        },
+        {
+          "tag": "p",
+          "text": "This lecture introduces the main project that will be developed throughout roughly the first ten sections of the course: Rent a Room. Think of it as a simplified Airbnb-style service. People can browse rooms and book them for short stays; hosts make rooms available to rent. FastAPI will provide the API that manages the room information and the operations clients can perform."
+        },
+        {
+          "tag": "h3",
+          "text": "1. Understand the application through a real-world example"
+        },
+        {
+          "tag": "p",
+          "text": "Imagine that a host has a room available for visitors. A person using the application wants to see what rooms are available, compare their details and eventually book one. The application needs a backend that can provide room information when the client asks for it. That backend API is what we will build with FastAPI."
+        },
+        {
+          "tag": "p",
+          "text": "The instructor deliberately chooses a familiar business idea. The basic relationship is easy to understand: hosts offer rooms, and guests want to rent those rooms. This gives us a practical setting in which to learn backend and API concepts instead of studying routes and requests only as abstract examples."
+        },
+        {
+          "tag": "h3",
+          "text": "2. What information does a room contain?"
+        },
+        {
+          "tag": "p",
+          "text": "In the first version, each room will have a small set of basic details:"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Name — identifies or describes the room."
+            },
+            {
+              "tag": "li",
+              "text": "Nightly price — how much it costs to stay for one night."
+            },
+            {
+              "tag": "li",
+              "text": "Bedroom count — how many bedrooms the accommodation has."
+            },
+            {
+              "tag": "li",
+              "text": "Bathroom count — how many bathrooms it has."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "These are the first pieces of information our API will manage. As the project develops, the application will gain more realistic behaviour, but this small starting model is enough to introduce the core ideas."
+        },
+        {
+          "tag": "h3",
+          "text": "3. Start with an MVP"
+        },
+        {
+          "tag": "p",
+          "text": "MVP stands for Minimum Viable Product. It means the simplest useful first version of a product: it contains enough functionality to demonstrate the main idea, without trying to build every feature at once."
+        },
+        {
+          "tag": "p",
+          "text": "For Rent a Room, the instructor starts with hard-coded room data. Hard-coded means the room information is written directly into the application code rather than being loaded from a database. The API will have routes that return this sample data to a client."
+        },
+        {
+          "tag": "p",
+          "text": "The first version will support two broad ways of looking at rooms: a collection of rooms (many rooms together) and an individual room (one particular room). This introduces an important API pattern: a route can return a list of resources or a single resource."
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "flow-diagram"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-node"
+              },
+              "text": "Client asks to view rooms"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-arrow"
+              },
+              "text": "↓ HTTP request"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-node accent"
+              },
+              "text": "FastAPI route / endpoint"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-arrow"
+              },
+              "text": "↓ looks up initial hard-coded data"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-node"
+              },
+              "text": "Room data (initially in code)"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-arrow"
+              },
+              "text": "↓ HTTP response"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "diagram-node"
+              },
+              "text": "Client receives room information"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "This is the basic request-and-response picture. The client sends a request to a route, the FastAPI application handles it, and the server sends room information back in a response. The early version uses data already written in the code."
+        },
+        {
+          "tag": "h3",
+          "text": "4. Why begin with hard-coded data?"
+        },
+        {
+          "tag": "p",
+          "text": "A database introduces additional concepts and setup. If we began with all of that immediately, it could distract from learning how an API route works. Hard-coded data lets us first understand the essential flow: define some room information, create a route, receive a request and return the appropriate data."
+        },
+        {
+          "tag": "p",
+          "text": "This is a learning step, not the final design. A real room-rental service needs data to be stored and managed reliably. The course will gradually replace the temporary hard-coded values with more realistic functionality."
+        },
+        {
+          "tag": "h3",
+          "text": "5. How the project will grow"
+        },
+        {
+          "tag": "p",
+          "text": "The instructor explains that the project will be improved piece by piece. The later additions mentioned in this lesson include:"
+        },
+        {
+          "tag": "ol",
+          "children": [
+            {
+              "tag": "li",
+              "text": "A real database, so room information is stored persistently instead of existing only as hard-coded values."
+            },
+            {
+              "tag": "li",
+              "text": "Real filtering, so clients can request rooms that match particular criteria."
+            },
+            {
+              "tag": "li",
+              "text": "Data validation when a room is created, so incoming information can be checked before the application accepts it."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The key learning approach is incremental development: first make a simple route work, then add more realistic storage, querying and validation. Do not mistake the first hard-coded version for the finished application."
+        },
+        {
+          "tag": "h3",
+          "text": "6. What backend and API concepts will this project teach?"
+        },
+        {
+          "tag": "p",
+          "text": "The instructor uses the Rent a Room project to introduce ideas that appear in real production APIs. The lesson specifically mentions:"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Servers — the backend software that receives and handles client requests."
+            },
+            {
+              "tag": "li",
+              "text": "Routes — the paths clients can request from the API."
+            },
+            {
+              "tag": "li",
+              "text": "Cookies and headers — pieces of information that can accompany HTTP requests and responses."
+            },
+            {
+              "tag": "li",
+              "text": "Incoming data validation — checking data sent to the server, such as details submitted when creating a room."
+            },
+            {
+              "tag": "li",
+              "text": "Outgoing data transformation — shaping backend data into a response that can be sent back to the client."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "These concepts will be explained in more depth as the course progresses. You do not need to understand every detail before starting the project; the purpose of this lesson is to understand the application domain and the direction of the work."
+        },
+        {
+          "tag": "h3",
+          "text": "7. Why not build all of Airbnb?"
+        },
+        {
+          "tag": "p",
+          "text": "A real platform such as Airbnb has far more complexity: very large numbers of users and listings, sophisticated search, payment processing, credit-card handling, reviews and many other features. This course is not attempting to recreate the entire commercial platform."
+        },
+        {
+          "tag": "p",
+          "text": "Instead, Rent a Room is a deliberately smaller project that provides enough realistic functionality to understand how a production-style API is organised. It keeps the business idea familiar while allowing us to focus on backend development."
+        },
+        {
+          "tag": "h3",
+          "text": "8. How to prepare for the project"
+        },
+        {
+          "tag": "p",
+          "text": "The instructor suggests briefly exploring Airbnb if you have not used it before. Look at how users browse listings, open an individual listing, search, change calendar dates and see prices update. You are not expected to build all of those features immediately. The goal is simply to develop a mental picture of the kind of service the course is modelling."
+        },
+        {
+          "tag": "h3",
+          "text": "Common mistakes and misunderstandings"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "MVP does not mean a complete commercial product. It means a deliberately small first version that demonstrates the main idea."
+            },
+            {
+              "tag": "li",
+              "text": "Hard-coded data is not the same as database storage. It is temporary sample information written in the code."
+            },
+            {
+              "tag": "li",
+              "text": "A route for a collection of rooms and a route for one room serve different request needs."
+            },
+            {
+              "tag": "li",
+              "text": "The course project is inspired by Airbnb, but it is not intended to reproduce Airbnb's full business or technical complexity."
+            },
+            {
+              "tag": "li",
+              "text": "Do not jump ahead and worry about databases, filtering or validation before understanding the first request-and-response flow. Those capabilities are added progressively."
+            },
+            {
+              "tag": "li",
+              "text": "The first lesson introduces the project domain; it does not yet implement the routes or booking workflow."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Interview questions and answers"
+        },
+        {
+          "tag": "h3",
+          "text": "Q1. What is the Rent a Room application?"
+        },
+        {
+          "tag": "p",
+          "text": "It is a simplified room-rental API inspired by platforms such as Airbnb. Users can browse rooms and book short-term stays, while the FastAPI backend manages room-related information and operations."
+        },
+        {
+          "tag": "h3",
+          "text": "Q2. What does MVP stand for?"
+        },
+        {
+          "tag": "p",
+          "text": "MVP stands for Minimum Viable Product. It is the simplest useful version of a product that demonstrates its main purpose without implementing every planned feature."
+        },
+        {
+          "tag": "h3",
+          "text": "Q3. Why does the course begin with hard-coded room data?"
+        },
+        {
+          "tag": "p",
+          "text": "It keeps the first implementation simple so learners can focus on routes, requests and responses before adding database complexity."
+        },
+        {
+          "tag": "h3",
+          "text": "Q4. What is the difference between a collection route and an individual-resource route?"
+        },
+        {
+          "tag": "p",
+          "text": "A collection route provides information about multiple rooms, while an individual-resource route provides information about one specific room."
+        },
+        {
+          "tag": "h3",
+          "text": "Q5. Which room details are introduced in this lesson?"
+        },
+        {
+          "tag": "p",
+          "text": "Name, nightly price, bedroom count and bathroom count."
+        },
+        {
+          "tag": "h3",
+          "text": "Q6. Which improvements will replace the initial simple implementation?"
+        },
+        {
+          "tag": "p",
+          "text": "The instructor mentions adding a real database, real filtering and data validation when creating rooms."
+        },
+        {
+          "tag": "h3",
+          "text": "Q7. Why is the course not building the complete Airbnb application?"
+        },
+        {
+          "tag": "p",
+          "text": "The real platform has extensive scale and complex features. The course uses a smaller project that is realistic enough to teach production API structure without recreating the entire commercial service."
+        },
+        {
+          "tag": "h3",
+          "text": "Q8. What is data validation in the context of this project?"
+        },
+        {
+          "tag": "p",
+          "text": "It means checking information submitted to the API when someone creates a room, so the backend can reject or handle invalid input instead of blindly accepting it."
+        },
+        {
+          "tag": "h3",
+          "text": "Self-check"
+        },
+        {
+          "tag": "ol",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Explain the Rent a Room application in your own words."
+            },
+            {
+              "tag": "li",
+              "text": "What does MVP mean, and why is it useful when starting a project?"
+            },
+            {
+              "tag": "li",
+              "text": "What does hard-coded room data mean? How is it different from data stored in a database?"
+            },
+            {
+              "tag": "li",
+              "text": "Why might an API need one route for all rooms and another route for a single room?"
+            },
+            {
+              "tag": "li",
+              "text": "Name the four room details introduced in the lecture."
+            },
+            {
+              "tag": "li",
+              "text": "Which three improvements will gradually make the application more realistic?"
+            },
+            {
+              "tag": "li",
+              "text": "Name at least three backend concepts this project will help you learn."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Key takeaways"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Rent a Room is a simplified Airbnb-style project used to teach practical FastAPI development."
+            },
+            {
+              "tag": "li",
+              "text": "The initial room model includes a name, nightly price, bedroom count and bathroom count."
+            },
+            {
+              "tag": "li",
+              "text": "The first MVP uses hard-coded data and routes for collections and individual rooms."
+            },
+            {
+              "tag": "li",
+              "text": "The project gradually adds a database, filtering and input validation."
+            },
+            {
+              "tag": "li",
+              "text": "The goal is to learn how a production-style API is structured, not to recreate every feature of Airbnb."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "section",
+      "children": [
+        {
+          "tag": "h2",
+          "text": "Section 1 — Final quick revision"
+        },
+        {
+          "tag": "p",
+          "text": "Section 1 establishes the development environment and introduces the project that will be used to practise FastAPI."
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "FastAPI is the framework used to build the backend API; clients communicate with it through requests and responses."
+            },
+            {
+              "tag": "li",
+              "text": "uv manages Python versions and project dependencies. On Windows, follow the Windows installation lecture."
+            },
+            {
+              "tag": "li",
+              "text": "uv sync prepares the project's virtual environment and installs the dependencies declared for that project."
+            },
+            {
+              "tag": "li",
+              "text": "Open the individual project folder in VS Code and select its .venv interpreter."
+            },
+            {
+              "tag": "li",
+              "text": "A JSON viewer helps inspect API responses; VS Code extensions improve the development environment."
+            },
+            {
+              "tag": "li",
+              "text": "Ruff formats Python code consistently and can run automatically on save or manually with uv run ruff format."
+            },
+            {
+              "tag": "li",
+              "text": "Rent a Room begins as a small MVP with hard-coded room data and routes for room collections and individual rooms."
+            },
+            {
+              "tag": "li",
+              "text": "Later project steps add persistent storage, filtering and validation."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Transcript coverage: Lecture 8's transcript is complete in the uploaded course export. The lesson introduces the project and its planned progression; it does not yet demonstrate implementation code."
         }
       ]
     }
