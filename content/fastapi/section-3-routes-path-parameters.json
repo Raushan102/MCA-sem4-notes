@@ -2063,7 +2063,7 @@
           "children": [
             {
               "tag": "h2",
-              "text": "Lecture 28 — Using VS Code Debugger"
+              "text": "Lecture 28 — Debug a FastAPI Request in VS Code"
             },
             {
               "tag": "p",
@@ -2083,44 +2083,430 @@
               ]
             },
             {
-              "tag": "h3",
-              "text": "1. What are we trying to understand?"
-            },
-            {
               "tag": "p",
-              "text": "In the previous lecture, we configured VS Code to start the FastAPI application in debug mode. Now we will use that debugger to pause a real request, inspect the values inside a route handler, and control how Python continues executing."
-            },
-            {
-              "tag": "p",
-              "text": "A debugger is a development tool that lets you pause a running program and inspect its current state. Instead of guessing what a variable contains or why a condition behaves unexpectedly, you can stop at a particular line and examine the actual values."
+              "text": "A debugger is most useful when you stop guessing and start observing. You send a real request, pause the Python code that handles it, inspect the values at that exact moment, and then control how execution proceeds."
             },
             {
               "tag": "h3",
-              "text": "2. Add a temporary function so we can practise stepping"
+              "text": "1. The mental model: a request can be paused halfway through"
             },
             {
               "tag": "p",
-              "text": "The instructor adds a small helper function named do_something and calls it just before returning the matching room. Its purpose is not to implement application functionality. It gives us a separate function to step into and out of, so we can understand the debugger controls."
+              "text": "Imagine a client requests GET /rooms/3. Uvicorn receives the HTTP request and passes it to FastAPI. FastAPI matches the route, validates room_id, and calls get_room(). The handler begins running. If it reaches a breakpoint, the debugger suspends that execution before the marked line runs."
+            },
+            {
+              "tag": "p",
+              "text": "The request has not failed just because it is paused. The server has simply not finished handling it yet. It cannot send the final response until the handler resumes, returns data, or raises an exception. That is why the browser appears to keep loading while VS Code is paused."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ill"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Request lifecycle while debugging"
+                },
+                {
+                  "tag": "pre",
+                  "text": "Browser sends GET /rooms/3\n          |\n          v\nUvicorn -> FastAPI -> get_room(room_id=3)\n                         |\n                    breakpoint\n                         |\n                 Python execution pauses\n                         |\n             inspect values / step through code\n                         |\n                 handler finishes\n                         |\n                 HTTP response sent"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "2. Add a helper function to practise stepping"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor temporarily adds a helper function and calls it when the requested room is found. This function is only a teaching aid: it creates a function call that we can either step over or enter."
             },
             {
               "tag": "pre",
-              "text": "def do_something():\n    print(\"random stuff\")\n    print(\"do something\")\n\n# Inside get_room(), after the room ID matches:\nif room[\"id\"] == room_id:\n    do_something()\n    return room"
+              "text": "def do_something():\n    print(\"first operation\")\n    print(\"second operation\")\n\n@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    for room in rooms:\n        if room[\"id\"] == room_id:\n            do_something()\n            return room"
             },
             {
               "tag": "p",
-              "text": "The helper is deliberately temporary. Once you have practised the debugger controls, remove both the helper function and its call. Do not leave meaningless print statements in the real route handler."
+              "text": "The important part is not the print statements. It is the call to do_something(). A function call creates a new execution context, so it gives us a meaningful example of moving between the route handler and a function it calls."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Remove this helper and its call after practising. It is temporary debugging code, not part of the room API's real behaviour."
+                }
+              ]
             },
             {
               "tag": "h3",
-              "text": "3. What is a breakpoint?"
+              "text": "3. Breakpoint: choose where execution should stop"
             },
             {
               "tag": "p",
-              "text": "A breakpoint is a marker that tells the debugger to pause execution when Python reaches a particular line. In VS Code, click in the gutter—the narrow area immediately to the left of the line numbers—to add or remove a breakpoint. A red dot indicates that one has been set."
+              "text": "A breakpoint is a marker attached to a source-code line. When the running program reaches that line, the debugger suspends execution there. In VS Code, click the gutter—the strip immediately left of the line numbers—to add a red breakpoint dot."
             },
             {
               "tag": "p",
-              "text": "Place the breakpoint on the condition line: if room[\"id\"] == room_id:. The exact line number can differ in your file; choose the matching condition, not a memorized line number."
+              "text": "Place it on the if room[\"id\"] == room_id: condition. It is the best place for this demonstration because it lets us inspect each room before Python decides whether that room is the requested one."
+            },
+            {
+              "tag": "p",
+              "text": "A breakpoint is not a route and does not trigger a request. You must still send a request from a browser, Swagger UI, or another client. The breakpoint only affects a request whose execution actually reaches that line."
+            },
+            {
+              "tag": "h3",
+              "text": "4. What happens when the breakpoint is hit?"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Stop the normal terminal server with Ctrl + C."
+                },
+                {
+                  "tag": "li",
+                  "text": "Start the FastAPI launch configuration from VS Code's Run and Debug panel."
+                },
+                {
+                  "tag": "li",
+                  "text": "Send GET /rooms/3 from the browser."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI converts the path value 3 to the integer 3 and calls the handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "When Python reaches the marked if statement, execution pauses before evaluating that statement."
+                },
+                {
+                  "tag": "li",
+                  "text": "VS Code highlights the current line and displays the variables available in this paused function."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The highlighted line is the next statement to execute, not necessarily the statement that has just executed. If the debugger highlights an if statement, its condition has not yet been evaluated at that pause."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Read the variables: inspect the actual state"
+            },
+            {
+              "tag": "p",
+              "text": "A variable is a name referring to a value while the program runs. The Variables panel shows values currently available in the paused execution context. In this example, two values are especially important:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "room_id is the parameter received by get_room(). Because the request path is /rooms/3 and the annotation is int, its value is the integer 3."
+                },
+                {
+                  "tag": "li",
+                  "text": "room is the current dictionary selected by the for loop. It changes as the loop visits apartment, house and studio."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This lets you answer questions with evidence. Is the handler receiving the ID you expected? Which room is being checked now? Does that room's id match room_id? You can expand a dictionary in the Variables panel to inspect its individual keys and values."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Why can the same breakpoint stop more than once?"
+            },
+            {
+              "tag": "p",
+              "text": "A breakpoint belongs to a source-code line, not to one particular execution of a function. If a loop reaches that line repeatedly, the debugger pauses each time the line is reached."
+            },
+            {
+              "tag": "pre",
+              "text": "rooms = [apartment, house, studio]\n\nfor room in rooms:\n    if room[\"id\"] == room_id:\n        return room"
+            },
+            {
+              "tag": "p",
+              "text": "For GET /rooms/3, the loop checks the first room, then the second, then the third. The breakpoint on the if line can therefore pause three times. The value of room changes on each pause, while room_id stays 3 for the entire request."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Pause"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Current room"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Comparison"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "What happens next"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "1"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "apartment (id 1)"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "1 == 3 is False"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Continue to next loop iteration"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "2"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "house (id 2)"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "2 == 3 is False"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Continue to next loop iteration"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "3"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "studio (id 3)"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "3 == 3 is True"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Enter if body and return the room"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This is a powerful debugging technique: put a breakpoint inside a loop when you need to see how the program behaves for each item. It is not a special feature of FastAPI; it is ordinary Python execution observed by the debugger."
+            },
+            {
+              "tag": "h3",
+              "text": "7. The four execution controls"
+            },
+            {
+              "tag": "p",
+              "text": "The controls differ in how much code they allow Python to execute before pausing again. The key question is whether you want to jump to another breakpoint, follow the next line, enter a called function, or leave the current function."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Control"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Meaning"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Typical use"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Continue"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Resume execution until another breakpoint is reached or the current request finishes."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "You understand the current point and want to jump to the next marked point."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Step Over"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Execute the current line and pause at the next line in the current execution flow. A called function runs without opening its body."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The function call itself is not what you are investigating."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Step Into"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "If the current line calls a function, enter that function and pause inside it."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "You suspect the problem is inside the called function."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Step Out"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Finish the current function and return to the point that called it."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "You have inspected enough of the current function and want to return to its caller."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Step Over vs Step Into: the important difference"
+            },
+            {
+              "tag": "p",
+              "text": "Suppose execution is paused on do_something(). The function contains two print statements. With Step Over, the debugger runs the function call and moves to the next line in get_room(). You see the printed output, but you do not stop inside do_something()."
+            },
+            {
+              "tag": "p",
+              "text": "With Step Into, the debugger enters do_something() and lets you inspect its statements. This matters when the bug might be inside that helper. Step Into is about following a function call into its body; it does not mean 'go to the next line more slowly' in every situation."
+            },
+            {
+              "tag": "pre",
+              "text": "def do_something():\n    first_step()\n    second_step()\n\n# Paused here:\ndo_something()\n\n# Step Over: runs do_something() as one call\n# Step Into: enters do_something() to inspect it"
+            },
+            {
+              "tag": "h3",
+              "text": "9. Step Out: leave a function without manually stepping through the rest"
+            },
+            {
+              "tag": "p",
+              "text": "Once you have stepped into a long function, you may discover that the remaining lines are not relevant. Step Out runs the rest of the current function until it returns, then pauses in the caller. It does not undo the function or skip its result; the function still completes."
+            },
+            {
+              "tag": "p",
+              "text": "Think of the call stack as the chain of active function calls. When get_room() calls do_something(), the helper becomes the current function context. Step Out finishes that context and returns control to get_room()."
+            },
+            {
+              "tag": "h3",
+              "text": "10. What is the call stack?"
+            },
+            {
+              "tag": "p",
+              "text": "The call stack is the ordered record of active function calls. When one function calls another, Python must remember where to return when the called function finishes. The debugger can show this chain, often as stack frames. A stack frame is the debugger's view of one active function invocation, including its local variables and where execution is paused."
+            },
+            {
+              "tag": "pre",
+              "text": "get_room(room_id=3)        <- route handler context\n    |\n    +-- do_something()       <- nested function context\n            |\n            +-- print(...)"
+            },
+            {
+              "tag": "p",
+              "text": "This explains why Step Into and Step Out work: they move between active function contexts. If a function calls another function, the debugger can follow that nested call; when it returns, execution resumes in its caller."
+            },
+            {
+              "tag": "h3",
+              "text": "11. A useful debugging workflow"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Reproduce the problem with the same request that causes it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Set a breakpoint near the suspicious condition or value change."
+                },
+                {
+                  "tag": "li",
+                  "text": "Start the app under the VS Code debugger; do not also run a second server on the same port."
+                },
+                {
+                  "tag": "li",
+                  "text": "Send the request and inspect the route parameters and local variables."
+                },
+                {
+                  "tag": "li",
+                  "text": "Use Step Over to follow the handler, Step Into to inspect a suspicious helper, and Step Out to return from it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Use Continue to move to the next breakpoint or let the request complete."
+                },
+                {
+                  "tag": "li",
+                  "text": "Stop the debug server, remove temporary code and breakpoints that are no longer useful, then return to normal development mode."
+                }
+              ]
             },
             {
               "tag": "div",
@@ -2130,219 +2516,40 @@
               "children": [
                 {
                   "tag": "p",
-                  "text": "A breakpoint does not send a request by itself. It only tells the debugger where to pause when a request causes Python to execute that line."
+                  "text": "Debugging is a process of testing an expectation against the program's actual state. For example: 'I expected room_id to be 3, but the debugger shows 2.' That observation narrows the problem far more effectively than randomly changing code."
                 }
               ]
             },
             {
               "tag": "h3",
-              "text": "4. Start the server in debug mode and send a request"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Stop the ordinary development server in the terminal with Ctrl + C if it is running."
-                },
-                {
-                  "tag": "li",
-                  "text": "In VS Code, open Run and Debug and start the FastAPI launch configuration created in Lecture 27."
-                },
-                {
-                  "tag": "li",
-                  "text": "Keep the debug server running, then send a request from the browser to http://127.0.0.1:8000/rooms/3."
-                },
-                {
-                  "tag": "li",
-                  "text": "When Python reaches the breakpoint, VS Code pauses the handler and the browser waits because the server has not finished responding."
-                },
-                {
-                  "tag": "li",
-                  "text": "Return to VS Code to inspect the highlighted line and the variables panel."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Do not run the normal terminal server and the VS Code debug server on the same port at the same time. They are two ways of starting the same application, not two servers that need to run together."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Understand what the debugger shows"
-            },
-            {
-              "tag": "p",
-              "text": "The Variables panel shows values currently available in the paused execution. In this example, you can inspect room, the current item from the for loop, and room_id, the integer FastAPI extracted from the URL. Expand the room dictionary to inspect its id, name and other fields."
-            },
-            {
-              "tag": "p",
-              "text": "The request is for /rooms/3, so room_id is 3 throughout this handler call. The room variable changes as the for loop visits apartment, house and studio. This lets you see why the first two comparisons are false and the final comparison is true."
-            },
-            {
-              "tag": "p",
-              "text": "The highlighted line is the next line Python is about to execute. It has not executed yet. This distinction matters: when the debugger stops on the if statement, you must still execute or step past it before its body can run."
-            },
-            {
-              "tag": "h3",
-              "text": "6. Continue — run until the next breakpoint"
-            },
-            {
-              "tag": "p",
-              "text": "Continue resumes normal execution and runs until Python reaches another breakpoint, or until the current request finishes if no more breakpoints are encountered."
-            },
-            {
-              "tag": "p",
-              "text": "Because the instructor put the breakpoint inside a for loop, the same breakpoint is reached repeatedly: once for apartment, again for house, and again for studio. Continue moves from one pause to the next pause. It does not mean 'move to the next item' as a special loop command; the loop advances naturally as Python executes."
-            },
-            {
-              "tag": "pre",
-              "text": "Request: GET /rooms/3\n\nPause 1: room = apartment, room_id = 3  -> IDs do not match\nContinue\nPause 2: room = house,     room_id = 3  -> IDs do not match\nContinue\nPause 3: room = studio,    room_id = 3  -> IDs match\nContinue\nHandler returns the studio response"
-            },
-            {
-              "tag": "h3",
-              "text": "7. Step Over — execute this line without entering called functions"
-            },
-            {
-              "tag": "p",
-              "text": "Step Over advances through the next logical line of execution. If the highlighted line calls another function, Step Over executes that function as a unit and pauses at the next line in the current function. It does not open the called function's body."
-            },
-            {
-              "tag": "p",
-              "text": "For example, when the debugger reaches do_something(), Step Over runs its print statements and then returns to the next line in get_room(). You can still see the printed output in the Debug Console or terminal, but you have not inspected the helper function line by line."
-            },
-            {
-              "tag": "h3",
-              "text": "8. Step Into — enter a function call"
-            },
-            {
-              "tag": "p",
-              "text": "Step Into follows a function call into the called function. When the highlighted line is do_something(), choosing Step Into takes you into the body of do_something(). You can then inspect its execution one line at a time."
-            },
-            {
-              "tag": "p",
-              "text": "This is useful when the problem may be inside a helper function rather than in the route handler that called it. You can move into nested calls as deeply as needed."
-            },
-            {
-              "tag": "h3",
-              "text": "9. Step Out — finish the current function and return to its caller"
-            },
-            {
-              "tag": "p",
-              "text": "Step Out runs the remaining lines of the current function until that function returns, then pauses back in the function that called it. It is useful when you have inspected enough of a function and do not want to step through every remaining line."
-            },
-            {
-              "tag": "p",
-              "text": "In the example, after stepping into do_something(), Step Out completes its remaining print calls and returns control to get_room(). The helper has now executed even though the debugger returns to the call site in the outer function."
-            },
-            {
-              "tag": "h3",
-              "text": "10. Compare the four main controls"
+              "text": "Key takeaways"
             },
             {
               "tag": "ul",
               "children": [
                 {
                   "tag": "li",
-                  "text": "Continue: resume until the next breakpoint or until the request finishes."
+                  "text": "A breakpoint suspends a running request at a chosen source line."
                 },
                 {
                   "tag": "li",
-                  "text": "Step Over: execute the next line without entering a function called on that line."
+                  "text": "The browser waits because the server has not produced the response yet."
                 },
                 {
                   "tag": "li",
-                  "text": "Step Into: enter a function call and inspect its body."
+                  "text": "Variables reveal the actual values in the paused function context."
                 },
                 {
                   "tag": "li",
-                  "text": "Step Out: finish the current function and return to its caller."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "11. A practical debugging routine"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Reproduce the problem with a request that reaches the route handler."
+                  "text": "A breakpoint inside a loop may be reached once per iteration."
                 },
                 {
                   "tag": "li",
-                  "text": "Place a breakpoint near the code where you suspect the problem begins."
+                  "text": "Continue jumps to another breakpoint; Step Over, Step Into and Step Out navigate execution at different levels."
                 },
                 {
                   "tag": "li",
-                  "text": "Start the application using the VS Code debug configuration."
-                },
-                {
-                  "tag": "li",
-                  "text": "Send the request and inspect the parameters and local variables when execution pauses."
-                },
-                {
-                  "tag": "li",
-                  "text": "Use Step Over for ordinary lines, Step Into to inspect a called function, and Step Out when you are finished inside it."
-                },
-                {
-                  "tag": "li",
-                  "text": "Use Continue to reach the next breakpoint or let the handler finish."
-                },
-                {
-                  "tag": "li",
-                  "text": "Stop the debug server, remove temporary debugging code, and restart the normal development server when you are done."
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "callout"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "text": "A debugger helps you observe the program; it does not automatically identify or fix the bug. Your job is to compare the actual values and execution path with what you expected."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Important points from Lecture 28"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A breakpoint pauses execution when Python reaches a marked line."
-                },
-                {
-                  "tag": "li",
-                  "text": "The request remains pending while the server is paused at a breakpoint."
-                },
-                {
-                  "tag": "li",
-                  "text": "The Variables panel exposes the current parameters and local values."
-                },
-                {
-                  "tag": "li",
-                  "text": "A breakpoint inside a loop can be hit once per iteration."
-                },
-                {
-                  "tag": "li",
-                  "text": "Continue runs to the next breakpoint; Step Over, Step Into and Step Out control line- and function-level execution."
-                },
-                {
-                  "tag": "li",
-                  "text": "The highlighted line is about to execute; it has not necessarily executed yet."
-                },
-                {
-                  "tag": "li",
-                  "text": "Stop the debug server and remove temporary helper code after practising."
+                  "text": "The call stack explains how execution moves between a route handler and the functions it calls."
                 }
               ]
             }
@@ -2356,7 +2563,7 @@
           "children": [
             {
               "tag": "h2",
-              "text": "Lecture 29 — Section Review"
+              "text": "Lecture 29 — Section 3: Routes and Resources"
             },
             {
               "tag": "p",
@@ -2376,226 +2583,135 @@
               ]
             },
             {
-              "tag": "h3",
-              "text": "1. What this review is for"
-            },
-            {
               "tag": "p",
-              "text": "This lecture brings the main ideas from Section 3 together. It is not introducing a new FastAPI feature. It checks whether you can connect dynamic URLs, input conversion, missing-resource errors, route matching, static files and debugging into one working mental model."
+              "text": "This section was about making routes work with real resources instead of returning one fixed response. The most important skill is being able to predict what FastAPI does with a request: which route matches, what happens to the URL values, what the handler receives, and what response the client gets."
             },
             {
               "tag": "h3",
-              "text": "2. Path parameters: one route, many resource IDs"
+              "text": "1. The resource URL pattern"
             },
             {
               "tag": "p",
-              "text": "A path parameter is a named, dynamic segment of a URL. Curly braces in the route path mark the segment that FastAPI should extract and pass to the handler."
+              "text": "A collection endpoint represents many resources; an individual-resource endpoint identifies one member of that collection. The usual REST-style naming convention is a plural collection path followed by an identifier for one item."
             },
             {
               "tag": "pre",
-              "text": "@app.get(\"/coffees/{coffee_id}\")\ndef get_coffee(coffee_id: int):\n    return {\"id\": coffee_id}"
+              "text": "GET /rooms       -> retrieve the room collection\nGET /rooms/3     -> retrieve the room whose ID is 3"
             },
             {
               "tag": "p",
-              "text": "The route is registered once. Requests such as /coffees/1 and /coffees/25 can match the same route. The name in the braces must match the corresponding function parameter name so FastAPI can provide the extracted value to the correct parameter."
-            },
-            {
-              "tag": "p",
-              "text": "The URL segment arrives as text. The int annotation tells FastAPI to validate and convert it to an integer before calling the handler. If conversion fails, FastAPI returns a validation error and the handler body does not run."
+              "text": "REST means Representational State Transfer. In this course, treat it as an API design style: use resource-oriented URLs and HTTP methods to express what the client wants to do. It is a convention for organizing APIs, not a FastAPI feature that you switch on."
             },
             {
               "tag": "h3",
-              "text": "3. Missing resource: return 404, not a successful null"
+              "text": "2. Path parameters: one route handles many IDs"
             },
             {
               "tag": "p",
-              "text": "A valid integer does not guarantee that a resource with that ID exists. These are two separate checks: first, can the URL value be converted to an integer? Second, does the application have a resource with that identifier?"
+              "text": "A path parameter is a named variable segment inside a URL path. Curly braces mark the segment that FastAPI should extract and pass to the route handler."
             },
             {
               "tag": "pre",
-              "text": "from fastapi import FastAPI, HTTPException, status\n\n@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    for room in rooms:\n        if room[\"id\"] == room_id:\n            return room\n\n    raise HTTPException(\n        status_code=status.HTTP_404_NOT_FOUND,\n        detail=\"Room not found\",\n    )"
+              "text": "@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    ..."
             },
             {
               "tag": "p",
-              "text": "If a Python function reaches its end without returning a value, Python returns None. FastAPI can serialize that as JSON null, but that does not automatically mean the requested resource was found. Without an explicit error, the response may misleadingly have a success status. Raise HTTPException with 404 when the requested resource does not exist."
+              "text": "The route is registered once, but it can match /rooms/1, /rooms/2 and /rooms/500. The name inside the braces must match the handler parameter name. FastAPI uses that name to connect the value extracted from the URL to the function argument."
             },
             {
               "tag": "h3",
-              "text": "4. Route order: fixed paths before overlapping dynamic paths"
+              "text": "3. Validation and resource lookup are two different jobs"
             },
             {
               "tag": "p",
-              "text": "FastAPI checks registered routes in order. A dynamic route such as /coffees/{coffee_id} can also match a path segment containing the word milk. If /coffees/milk is a separate fixed route, register that specific route before the dynamic one so the fixed path is matched first."
+              "text": "The int annotation tells FastAPI to parse and validate the path segment as an integer before calling the handler. It does not check whether a room with that ID exists. Existence is application logic, so the handler must search the data source and decide what to do if there is no match."
             },
             {
-              "tag": "pre",
-              "text": "@app.get(\"/coffees/milk\")\ndef get_milk_coffee():\n    return {\"name\": \"Milk coffee\"}\n\n@app.get(\"/coffees/{coffee_id}\")\ndef get_coffee(coffee_id: int):\n    return {\"id\": coffee_id}"
-            },
-            {
-              "tag": "p",
-              "text": "The key rule is not that every fixed route in an application must always come first. Order matters when route patterns can match the same request. Put the more specific overlapping route before the broader dynamic route."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Static files: expose only assets intended to be public"
-            },
-            {
-              "tag": "p",
-              "text": "Static files are existing files—such as images, PDFs or stylesheets—that the application serves without generating their contents dynamically for each request. Mount StaticFiles at a URL prefix, then files inside the chosen directory can be reached through corresponding URLs, including nested folders."
-            },
-            {
-              "tag": "pre",
-              "text": "from fastapi.staticfiles import StaticFiles\n\napp.mount(\n    \"/assets\",\n    StaticFiles(directory=\"assets\", name=\"assets\"),\n    name=\"assets\",\n)"
-            },
-            {
-              "tag": "p",
-              "text": "The URL prefix (/assets) is the public path users request. The directory (assets) is the folder on disk. They do not have to share the same name. Treat the mounted directory as public: never store passwords, private documents or other sensitive files inside it."
-            },
-            {
-              "tag": "h3",
-              "text": "6. VS Code tools: route navigation and debugging solve different problems"
-            },
-            {
-              "tag": "p",
-              "text": "The FastAPI VS Code extension helps you discover registered routes and navigate to their handler definitions. It is primarily a code-navigation aid."
-            },
-            {
-              "tag": "p",
-              "text": "The Python debugger lets you pause a request while the handler is executing, inspect values and move through code. It helps you understand runtime behaviour. These tools complement each other but are not interchangeable."
-            },
-            {
-              "tag": "h3",
-              "text": "7. Debugging controls at a glance"
-            },
-            {
-              "tag": "ul",
+              "tag": "table",
               "children": [
                 {
-                  "tag": "li",
-                  "text": "Breakpoint: mark the line where execution should pause."
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Request"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Input validation"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Resource lookup"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Expected outcome"
+                    }
+                  ]
                 },
                 {
-                  "tag": "li",
-                  "text": "Continue: resume until the next breakpoint or completion."
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "/rooms/soup"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Fails: 'soup' cannot be parsed as int"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Handler is not called"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "422 validation error"
+                    }
+                  ]
                 },
                 {
-                  "tag": "li",
-                  "text": "Step Over: execute the next line without entering a called function."
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "/rooms/999"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Passes: 999 is an integer"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "No matching room"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "404 Not Found"
+                    }
+                  ]
                 },
                 {
-                  "tag": "li",
-                  "text": "Step Into: enter a function call and inspect its body."
-                },
-                {
-                  "tag": "li",
-                  "text": "Step Out: finish the current function and return to its caller."
-                },
-                {
-                  "tag": "li",
-                  "text": "Variables: inspect current parameters and local values while paused."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "8. Follow one request through the decisions"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A client requests /rooms/3."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI matches the method and path to the registered route."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI extracts the dynamic path segment and converts it to int because room_id is annotated as int."
-                },
-                {
-                  "tag": "li",
-                  "text": "The handler searches the room collection for a matching ID."
-                },
-                {
-                  "tag": "li",
-                  "text": "If a matching room exists, the handler returns it and the client receives a successful response."
-                },
-                {
-                  "tag": "li",
-                  "text": "If no room matches, the handler raises HTTPException with status 404."
-                },
-                {
-                  "tag": "li",
-                  "text": "If the path segment cannot be converted to int, validation fails before the handler body executes."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "9. Important differences to explain in your own words"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "/rooms/soup: the path value cannot be converted to int, so FastAPI returns a 422 validation error before the handler body runs."
-                },
-                {
-                  "tag": "li",
-                  "text": "/rooms/999: the value is a valid integer, but no room has that ID; the handler should raise a 404."
-                },
-                {
-                  "tag": "li",
-                  "text": "/rooms/3: the value is valid and a matching room exists, so the handler returns the room successfully."
-                },
-                {
-                  "tag": "li",
-                  "text": "A breakpoint is reached: the server pauses while handling the request, and the client waits until execution resumes."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "10. Section 3 self-check"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Can you explain why one path-parameter route can handle many different IDs?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you explain why the handler parameter name must match the name inside the route's curly braces?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you distinguish invalid input such as /rooms/soup from a valid but missing ID such as /rooms/999?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you explain why returning None is not a proper way to report a missing resource?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you explain why a fixed route may need to be registered before an overlapping dynamic route?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you explain the difference between the URL prefix and the directory passed to StaticFiles?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you explain why a mounted static directory must contain only public files?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can you demonstrate Continue, Step Over, Step Into and Step Out in VS Code?"
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "/rooms/3"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Passes: 3 is an integer"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Room 3 exists"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "200 OK with room data"
+                    }
+                  ]
                 }
               ]
             },
@@ -2607,7 +2723,383 @@
               "children": [
                 {
                   "tag": "p",
-                  "text": "Section 3 is complete. The central idea is that FastAPI matches a request to a route, extracts and validates dynamic input, runs the handler, and returns either the requested resource or an appropriate error response. Static-file mounting and VS Code tools add ways to serve public assets and inspect the application while developing."
+                  "text": "Remember this distinction: 422 means the supplied value does not satisfy the declared input requirements. 404 means the input is acceptable, but the requested resource cannot be found."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Why returning None is not the same as returning 404"
+            },
+            {
+              "tag": "p",
+              "text": "In Python, a function that reaches its end without a return statement returns None. FastAPI serializes None as JSON null. But null is only a representation of an empty value; it does not automatically communicate that the requested resource was missing."
+            },
+            {
+              "tag": "pre",
+              "text": "for room in rooms:\n    if room[\"id\"] == room_id:\n        return room\n\n# Reaching here means no room matched.\nraise HTTPException(\n    status_code=status.HTTP_404_NOT_FOUND,\n    detail=\"Room not found\",\n)"
+            },
+            {
+              "tag": "p",
+              "text": "An HTTP status code communicates the outcome of the request. A 200 response says the request succeeded. If the requested room does not exist, sending 200 with null gives the client the wrong signal. Raise HTTPException with 404 so FastAPI creates an error response with the correct status."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Route order: specificity matters when paths overlap"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI checks registered routes in order. A dynamic path such as /rooms/{room_id} can match the literal word faq as a path segment too. If /rooms/faq is meant to be a separate endpoint, register that fixed path before the dynamic route."
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms/faq\")\ndef room_faq():\n    return {\"message\": \"Room FAQs\"}\n\n@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    ..."
+            },
+            {
+              "tag": "p",
+              "text": "Why does the order matter? If the dynamic route is registered first, it can capture /rooms/faq. FastAPI then tries to validate faq as an integer and returns a validation error. The fixed FAQ route is never reached for that request."
+            },
+            {
+              "tag": "p",
+              "text": "This is not a rule that every static route in every application must appear at the top. It matters when two route patterns can match the same request. Register the more specific overlapping path before the broader dynamic path."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Static files: files served directly from a directory"
+            },
+            {
+              "tag": "p",
+              "text": "A static file is an existing asset such as a PDF, image or stylesheet. Instead of writing a route handler for every file, mount a directory using StaticFiles. FastAPI delegates requests under that URL prefix to the mounted static-file application."
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi.staticfiles import StaticFiles\n\napp.mount(\n    \"/assets\",\n    StaticFiles(directory=\"assets\", name=\"assets\"),\n    name=\"assets\",\n)"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Part"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Meaning"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "\"/assets\""
+                    },
+                    {
+                      "tag": "td",
+                      "text": "URL prefix clients use to request the files."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "directory=\"assets\""
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Directory on disk that contains the files."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "StaticFiles(...)"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "ASGI application that serves files from that directory."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "name=\"assets\""
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Name assigned to the mounted application for routing purposes."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "For example, a file stored at assets/guide.pdf can be requested at /assets/guide.pdf. The directory name on disk and the URL prefix do not have to be identical."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Treat the mounted directory as public. If a file is reachable through the mounted path, a user who knows or discovers its URL may be able to retrieve it. Never put credentials, private uploads or confidential documents in a public static directory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Developer tools: route discovery vs runtime debugging"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Tool"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Main question it helps answer"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "FastAPI VS Code extension"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "What routes are registered, and where is the handler code?"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Python debugger"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "What is happening while this particular request executes?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The extension helps navigate the codebase. The debugger helps inspect a running execution. Neither replaces the API itself, and neither replaces testing the endpoint with a real request."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Trace a request from URL to response"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The client sends GET /rooms/3."
+                },
+                {
+                  "tag": "li",
+                  "text": "The ASGI server Uvicorn receives the HTTP request and passes it to the FastAPI application. ASGI stands for Asynchronous Server Gateway Interface; it is the standard interface between an ASGI server and an asynchronous Python web application."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI matches the HTTP method and URL path against its registered routes."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI extracts the path segment 3 and validates/converts it to the declared int type."
+                },
+                {
+                  "tag": "li",
+                  "text": "The route handler receives room_id=3 and searches for the matching room."
+                },
+                {
+                  "tag": "li",
+                  "text": "If found, the handler returns the room data and FastAPI builds a successful response."
+                },
+                {
+                  "tag": "li",
+                  "text": "If not found, the handler raises HTTPException with 404 and FastAPI builds an error response."
+                },
+                {
+                  "tag": "li",
+                  "text": "The server sends the response back to the client."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "9. The most important distinctions in this section"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Do not confuse"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Correct distinction"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Path parameter vs function parameter"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The path parameter is declared in the URL pattern; the function parameter receives its extracted value."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Type validation vs existence check"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "FastAPI validates the declared type; your handler checks whether the resource exists."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "None vs 404"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "None becomes JSON null; HTTPException(404) communicates that the resource was not found."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Fixed route vs dynamic route"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "A fixed route has a literal path segment; a dynamic route has a parameter segment. Order matters when they overlap."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "URL prefix vs disk directory"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The prefix is the public URL; directory identifies the folder on disk."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Route extension vs debugger"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "One helps locate route definitions; the other inspects execution at runtime."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "10. What you should now be able to do"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Create a collection route and an individual-resource route."
+                },
+                {
+                  "tag": "li",
+                  "text": "Explain how FastAPI extracts and converts a path parameter."
+                },
+                {
+                  "tag": "li",
+                  "text": "Distinguish a validation failure from a missing resource."
+                },
+                {
+                  "tag": "li",
+                  "text": "Return a meaningful 404 instead of accidentally returning null with a success status."
+                },
+                {
+                  "tag": "li",
+                  "text": "Order overlapping fixed and dynamic routes correctly."
+                },
+                {
+                  "tag": "li",
+                  "text": "Expose public files through StaticFiles without exposing private files."
+                },
+                {
+                  "tag": "li",
+                  "text": "Use a breakpoint and the debugger controls to inspect a real request."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The core lesson: a URL identifies the operation and resource; FastAPI matches the route and validates declared inputs; your handler applies application logic; and the response status and body must accurately describe the outcome."
                 }
               ]
             }
