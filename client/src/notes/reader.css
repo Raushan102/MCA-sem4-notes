@@ -107,7 +107,12 @@
   }
 
   .nb-body :is(p, li, td, dd) {
-    font-weight: 500;
+    font-weight: 400;
+  }
+
+  .nb-body.nb-body,
+  .nb-body :not(pre.cs-pre, pre.cs-pre *, code, svg, svg *) {
+    font-family: "DM Mono", monospace !important;
   }
 
   .nb-body.nb-body {
