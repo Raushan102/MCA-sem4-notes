@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4 & 5)",
+  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4, 5, 6 & 7)",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
   ],
@@ -29,6 +29,21 @@
     {
       "id": "batch-2-recap",
       "title": "Batch 2 — Quick revision",
+      "priority": "black"
+    },
+    {
+      "id": "lecture-6",
+      "title": "Lecture 6 — Installing Additional Dependencies",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-7",
+      "title": "Lecture 7 — The Ruff Formatter",
+      "priority": "red"
+    },
+    {
+      "id": "batch-3-recap",
+      "title": "Batch 3 — Quick revision",
       "priority": "black"
     }
   ],
@@ -1529,6 +1544,615 @@
           "attrs": {
             "id": "batch-2-recap"
           }
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 6 — Installing Additional Dependencies"
+            },
+            {
+              "tag": "p",
+              "text": "This lesson prepares the tools you will use while developing and testing the FastAPI application. It covers a browser extension for viewing JSON responses, recommended VS Code extensions, and selecting the Python interpreter created by uv."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why do we need a browser tool for JSON?"
+            },
+            {
+              "tag": "p",
+              "text": "A FastAPI endpoint commonly sends data back to the client in JSON format. JSON means JavaScript Object Notation. It is a text-based format for representing structured data, and it is commonly used for communication between a backend and a frontend or other client."
+            },
+            {
+              "tag": "p",
+              "text": "JSON is structurally similar to Python dictionaries and lists. An object contains key-value pairs, and an array contains an ordered list of values. For example:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "{\n  \"abilities\": [\"reading\", \"writing\", \"coding\"],\n  \"active\": true\n}"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "A browser can display the same JSON as plain text, which may be difficult to scan when the response is large. A JSON viewer formats the response with indentation, colours and clearer structure."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Install a JSON viewer extension in Chrome"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Open the Chrome Web Store and search for a JSON viewer extension such as JSONView."
+                },
+                {
+                  "tag": "li",
+                  "text": "Review the extension and its permissions before installing it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Install it in Chrome if you want formatted JSON responses when viewing API endpoints in the browser."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This is a convenience for reading API responses. It does not change the JSON returned by FastAPI, and it is not required for your API to work."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Open the actual project folder in VS Code"
+            },
+            {
+              "tag": "p",
+              "text": "Open VS Code from the rent-a-room project directory, rather than opening the parent course repository. From a terminal inside the project folder, use:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "code ."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The dot represents the current directory. Opening the project folder gives VS Code the correct project context, including its .vscode configuration and .venv environment."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Install the recommended VS Code extensions"
+            },
+            {
+              "tag": "p",
+              "text": "The course materials include a .vscode folder. Inside it, extensions.json lists recommended editor extensions for the project. VS Code may show a notification offering to install them when you open the project."
+            },
+            {
+              "tag": "p",
+              "text": "If the notification does not appear, open the Extensions view in VS Code and search for @recommended. You can then review and install the recommended extensions."
+            },
+            {
+              "tag": "p",
+              "text": "The instructor highlights these kinds of extensions:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Python — adds Python language support, including syntax highlighting and interpreter integration."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI — provides FastAPI-aware editor features, such as helping you view and navigate application routes."
+                },
+                {
+                  "tag": "li",
+                  "text": "PDF preview — lets you view PDF files inside VS Code."
+                },
+                {
+                  "tag": "li",
+                  "text": "Ruff — formats Python code consistently. The next lecture explains Ruff in more detail."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The extensions are recommendations, not a requirement for Python or FastAPI to run. The instructor notes that the same recommendations are included across the course projects, so you generally only need to install them once in VS Code."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Select the project's Python interpreter"
+            },
+            {
+              "tag": "p",
+              "text": "Your computer may have multiple Python versions installed. The rent-a-room project also has its own Python version inside .venv, created when you ran uv sync. VS Code needs to use that project interpreter so that it can find the correct Python version and packages such as FastAPI."
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "In VS Code, press Ctrl + Shift + P on Windows to open the Command Palette."
+                },
+                {
+                  "tag": "li",
+                  "text": "Search for Python: Select Interpreter."
+                },
+                {
+                  "tag": "li",
+                  "text": "Choose the interpreter located inside the current project's .venv folder."
+                },
+                {
+                  "tag": "li",
+                  "text": "If VS Code has selected a different system-wide Python installation, manually select the interpreter belonging to this project."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The instructor describes this as a one-time selection for the project: VS Code should remember the interpreter when you reopen the same folder. If the interpreter list does not show the project environment, first check that uv sync completed and that you opened the correct project directory."
+            },
+            {
+              "tag": "h3",
+              "text": "6. How the pieces fit together"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "pyproject.toml declares the project's requirements."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv sync creates or updates the project's .venv and installs its dependencies."
+                },
+                {
+                  "tag": "li",
+                  "text": "VS Code's Python extension uses the selected interpreter to understand which Python and packages belong to the project."
+                },
+                {
+                  "tag": "li",
+                  "text": "A browser JSON viewer makes API responses easier for a human to read."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "These tools have different jobs. The browser extension improves how you view a response; VS Code extensions improve your coding experience; the selected interpreter connects VS Code to the Python environment used by the project."
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "A JSON viewer does not create or change the API response. It only changes how the browser displays it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Installing a VS Code extension does not install a Python package into your project's .venv."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not select a random global Python interpreter if the project has its own .venv."
+                },
+                {
+                  "tag": "li",
+                  "text": "If Python: Select Interpreter is missing, check that the VS Code Python extension is installed."
+                },
+                {
+                  "tag": "li",
+                  "text": "If the project interpreter is missing, verify that you ran uv sync in the project folder and opened that folder in VS Code."
+                },
+                {
+                  "tag": "li",
+                  "text": "The recommended extensions are helpful, but they are not all mandatory."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is JSON?"
+            },
+            {
+              "tag": "p",
+              "text": "JSON (JavaScript Object Notation) is a text format used to represent structured data. It commonly carries data between a backend API and its clients."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. How is JSON similar to Python data structures?"
+            },
+            {
+              "tag": "p",
+              "text": "A JSON object is similar to a Python dictionary because both store key-value pairs. A JSON array is similar to a Python list because both represent ordered collections."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. Why use a JSON viewer in the browser?"
+            },
+            {
+              "tag": "p",
+              "text": "It formats JSON with indentation and visual structure, making large API responses easier to inspect."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. What is the purpose of VS Code's Python interpreter selection?"
+            },
+            {
+              "tag": "p",
+              "text": "It tells VS Code which Python installation to use for the current project, including which installed packages it should recognise."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. Why select the interpreter inside .venv?"
+            },
+            {
+              "tag": "p",
+              "text": "That environment contains the Python version and dependencies prepared for this project, so VS Code can work with the same environment as the project."
+            },
+            {
+              "tag": "h3",
+              "text": "Q6. What does .vscode/extensions.json do?"
+            },
+            {
+              "tag": "p",
+              "text": "It lists recommended VS Code extensions for the project. It helps developers install a consistent set of editor tools."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "What does JSON stand for, and where is it commonly used in a FastAPI application?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why might raw JSON be difficult to inspect in a browser?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Where does the course store its recommended VS Code extensions list?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What keyboard shortcut opens the VS Code Command Palette on Windows?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you select the interpreter inside the project's .venv folder?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Explain the difference between a VS Code extension and a Python dependency."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 7 — The Ruff Formatter"
+            },
+            {
+              "tag": "p",
+              "text": "Ruff is a Python development tool used in this course to format code consistently. It is included as a developer dependency: it helps the person writing the application, but it is not a library that the people using the finished application need."
+            },
+            {
+              "tag": "h3",
+              "text": "1. What is a developer dependency?"
+            },
+            {
+              "tag": "p",
+              "text": "A normal application dependency is needed when the application runs. For example, the Rent a Room API needs FastAPI to run. A developer dependency is used during development to help build, check or maintain the code. Ruff is a developer tool, so an API user does not need Ruff installed just to send requests to your application."
+            },
+            {
+              "tag": "p",
+              "text": "The course declares Ruff in pyproject.toml, and uv sync installs it into the project's development environment."
+            },
+            {
+              "tag": "h3",
+              "text": "2. What is a code formatter?"
+            },
+            {
+              "tag": "p",
+              "text": "A formatter automatically rewrites the layout of your source code according to a consistent set of style rules. It can adjust indentation, spaces, blank lines, line length and import organisation."
+            },
+            {
+              "tag": "p",
+              "text": "The important distinction is that formatting changes how the code is written and displayed, not the intended behaviour of the program. Two pieces of code can behave the same while having different spacing and indentation. A formatter makes their style consistent so that developers can read and maintain them more easily."
+            },
+            {
+              "tag": "h3",
+              "text": "3. How Ruff formats code when you save"
+            },
+            {
+              "tag": "p",
+              "text": "The course project is configured so that Ruff runs automatically when you save a Python file in VS Code. The instructor demonstrates deliberately untidy code: imports are placed in a random order, extra blank lines are added, and indentation is inconsistent. After saving, Ruff rearranges the code into the configured style."
+            },
+            {
+              "tag": "p",
+              "text": "The instructor shows imports being grouped in this order:"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Python standard-library imports, such as modules included with Python."
+                },
+                {
+                  "tag": "li",
+                  "text": "Third-party imports, such as FastAPI."
+                },
+                {
+                  "tag": "li",
+                  "text": "Imports from modules within the current project."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Within the groups, Ruff also sorts imports and corrects spacing and indentation. This makes the codebase more consistent from file to file."
+            },
+            {
+              "tag": "h3",
+              "text": "4. What if Ruff does not format the file?"
+            },
+            {
+              "tag": "p",
+              "text": "Ruff needs to be able to parse the Python source code before it can format it. If the file contains a syntax error, such as a list with a missing closing square bracket, Ruff may not be able to format it."
+            },
+            {
+              "tag": "p",
+              "text": "Look for syntax errors or editor warnings (such as red squiggles), correct the invalid Python, and save again. If the VS Code Ruff extension itself is not working, you can run Ruff from the terminal instead."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Run Ruff manually from the terminal"
+            },
+            {
+              "tag": "p",
+              "text": "Run the following command from the project directory:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv run ruff format"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Understand the command in three parts:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "uv run — asks uv to execute a command using the environment associated with the current project."
+                },
+                {
+                  "tag": "li",
+                  "text": "ruff — the Ruff command-line tool installed as a project developer dependency."
+                },
+                {
+                  "tag": "li",
+                  "text": "format — tells Ruff to format Python files."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "By default, Ruff targets the files in the current directory and formats the files it can process. In the instructor's example, Ruff checks 19 files and reports that no changes are needed because they are already formatted. Your number of files and output may be different."
+            },
+            {
+              "tag": "h3",
+              "text": "6. What Ruff does not mean"
+            },
+            {
+              "tag": "p",
+              "text": "Ruff formatting is not the same as fixing every possible programming error. A formatter is primarily concerned with code layout and style. It does not make incorrect business logic correct, and it does not replace understanding the code or testing the application."
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Do not confuse formatting with changing program logic. Ruff's formatter is intended to standardise presentation."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not assume Ruff will format a file that contains invalid Python syntax."
+                },
+                {
+                  "tag": "li",
+                  "text": "If automatic formatting fails, check both the Python syntax and the VS Code Ruff extension configuration."
+                },
+                {
+                  "tag": "li",
+                  "text": "Run the manual command from the project directory so uv can use that project's environment."
+                },
+                {
+                  "tag": "li",
+                  "text": "Ruff is a developer dependency; end users of the API do not need it just to use the application."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is Ruff?"
+            },
+            {
+              "tag": "p",
+              "text": "Ruff is a fast Python development tool. In this lesson, it is used as a formatter to make Python code follow a consistent style."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. What is a developer dependency?"
+            },
+            {
+              "tag": "p",
+              "text": "It is a package needed by developers while building or maintaining a project, rather than a package required by end users to use the finished application."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. What kinds of changes can a formatter make?"
+            },
+            {
+              "tag": "p",
+              "text": "It can standardise indentation, spacing, blank lines, line length and import organisation."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. What happens when you save a Python file in this course project?"
+            },
+            {
+              "tag": "p",
+              "text": "The configured VS Code integration runs Ruff automatically and formats the file if it can parse the code."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. Why might Ruff not format a file?"
+            },
+            {
+              "tag": "p",
+              "text": "A syntax error can prevent Ruff from parsing the file. A broken or inactive VS Code Ruff integration can also prevent automatic formatting."
+            },
+            {
+              "tag": "h3",
+              "text": "Q6. What does uv run ruff format do?"
+            },
+            {
+              "tag": "p",
+              "text": "It runs Ruff from the project's uv-managed environment and asks Ruff to format files in the current directory."
+            },
+            {
+              "tag": "h3",
+              "text": "Q7. Does formatting guarantee that a program is correct?"
+            },
+            {
+              "tag": "p",
+              "text": "No. Formatting improves code consistency and readability; it does not prove that the program's logic is correct."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "What is the difference between an application dependency and a developer dependency?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Name four aspects of Python code that Ruff can format."
+                },
+                {
+                  "tag": "li",
+                  "text": "In what order does the instructor show Ruff grouping imports?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why can a syntax error prevent formatting?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Break down the command uv run ruff format and explain each part."
+                },
+                {
+                  "tag": "li",
+                  "text": "Does Ruff formatting replace testing?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Batch 3 — Quick revision (Lectures 6 & 7)"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "JSON is a text format used to exchange structured data between APIs and clients."
+                },
+                {
+                  "tag": "li",
+                  "text": "A JSON viewer makes browser responses easier to read; it does not change the response."
+                },
+                {
+                  "tag": "li",
+                  "text": "VS Code's .vscode/extensions.json file lists recommended editor extensions."
+                },
+                {
+                  "tag": "li",
+                  "text": "Select the Python interpreter inside the current project's .venv folder."
+                },
+                {
+                  "tag": "li",
+                  "text": "Ruff is a developer tool that formats Python code consistently."
+                },
+                {
+                  "tag": "li",
+                  "text": "The course configures Ruff to run when you save Python files in VS Code."
+                },
+                {
+                  "tag": "li",
+                  "text": "If formatting does not happen, check for Python syntax errors and verify the Ruff extension."
+                },
+                {
+                  "tag": "li",
+                  "text": "Run uv run ruff format from the project directory to format files from the terminal."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Transcript coverage: Lecture 6 and Lecture 7 are both present in the uploaded transcript. Lecture 7 begins mid-sentence in the export, but the following transcript explains the full formatter workflow, including automatic formatting, syntax-error limitations and the manual command."
+            }
+          ]
         }
       ]
     }
