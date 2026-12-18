@@ -39,6 +39,16 @@
       "id": "lecture-25",
       "title": "Lecture 25 — Serving Static Files from Endpoints",
       "priority": "red"
+    },
+    {
+      "id": "lecture-26",
+      "title": "Lecture 26 — FastAPI VS Code Extension",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-27",
+      "title": "Lecture 27 — Setting Up VS Code Debugger",
+      "priority": "red"
     }
   ],
   "body": [
@@ -1611,6 +1621,425 @@
                 {
                   "tag": "li",
                   "text": "Only place public files in a publicly mounted directory. Use authenticated file endpoints for private content."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-26"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 26 — FastAPI VS Code Extension"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57017091#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why a route-navigation extension becomes useful"
+            },
+            {
+              "tag": "p",
+              "text": "So far, most of our API code has lived in one Python file. As an application grows, routes may be spread across several files and folders. Remembering where every endpoint is defined becomes inconvenient. The FastAPI extension for Visual Studio Code (VS Code) gives you a route overview and lets you jump from a route to its Python definition."
+            },
+            {
+              "tag": "p",
+              "text": "An extension is an add-on that gives an editor extra capabilities. The FastAPI extension is not part of the FastAPI server and does not change how HTTP requests are handled. It is a development tool inside VS Code."
+            },
+            {
+              "tag": "h3",
+              "text": "2. What information does the extension show?"
+            },
+            {
+              "tag": "p",
+              "text": "The extension presents the routes it discovers in your project. A route entry generally shows three useful pieces of information:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "HTTP method — the operation's method, such as GET or POST."
+                },
+                {
+                  "tag": "li",
+                  "text": "Path — the URL pattern, such as /, /rooms, or /rooms/{room_id}."
+                },
+                {
+                  "tag": "li",
+                  "text": "Handler — the Python function associated with that route, such as get_rooms or get_room."
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "GET    /rooms              get_rooms\nGET    /rooms/{room_id}    get_room\nGET    /rooms/faq          get_room_faq"
+            },
+            {
+              "tag": "p",
+              "text": "These entries are an overview of registered route definitions, not a list of requests that users have recently made. The extension helps you navigate source code; it does not monitor live traffic or replace the /docs page."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Navigate from a route to its definition"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Install the official FastAPI extension in VS Code, as shown in the course."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open the project folder that contains your FastAPI application."
+                },
+                {
+                  "tag": "li",
+                  "text": "Select the FastAPI icon in the Activity Bar on the left. The extension displays the routes it can identify."
+                },
+                {
+                  "tag": "li",
+                  "text": "Click a route entry. VS Code opens the relevant source file and navigates to the corresponding route definition."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This becomes especially helpful when the project has many routers and endpoint functions. Instead of searching manually through multiple files, you can start with the route name or path and jump to its definition."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Search routes with the keyboard"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor demonstrates opening the extension's route list with Ctrl + Shift + E on Windows (Command + Shift + E on macOS). From the list, you can move with the arrow keys, press Enter to open a selected route, and type part of a route name such as room to filter the results."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "VS Code shortcuts can vary with extension versions, keyboard layouts, and custom keybindings. If this shortcut does something different on your machine, open Keyboard Shortcuts in VS Code and search for the FastAPI extension's route-navigation command."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. What this extension does not do"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "It does not start your FastAPI server for you merely by displaying routes."
+                },
+                {
+                  "tag": "li",
+                  "text": "It does not replace the router or route decorators in your Python code."
+                },
+                {
+                  "tag": "li",
+                  "text": "It does not validate that an endpoint's business logic works correctly."
+                },
+                {
+                  "tag": "li",
+                  "text": "It does not replace Swagger UI or the OpenAPI description. Use /docs to inspect and send API requests; use the extension to navigate your source code."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. A practical workflow"
+            },
+            {
+              "tag": "p",
+              "text": "When you need to change an endpoint, find it in the FastAPI route list, open its definition, make the code change, and then test the endpoint using the browser, curl, Postman, or /docs. If the route is missing from the extension, first confirm that VS Code has opened the correct project folder and that the route is defined in a way the extension can discover."
+            },
+            {
+              "tag": "h3",
+              "text": "Key takeaways from Lecture 26"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The FastAPI VS Code extension provides a high-level view of routes in the project."
+                },
+                {
+                  "tag": "li",
+                  "text": "A route entry helps identify the HTTP method, path, and associated handler function."
+                },
+                {
+                  "tag": "li",
+                  "text": "Selecting a route navigates to its definition in the source code."
+                },
+                {
+                  "tag": "li",
+                  "text": "The extension is a developer navigation aid, not part of the running API server."
+                },
+                {
+                  "tag": "li",
+                  "text": "Use /docs to test API operations; use the extension to locate their code."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-27"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 27 — Setting Up VS Code Debugger"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57017097#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. What is a debugger, and why do we need one?"
+            },
+            {
+              "tag": "p",
+              "text": "A debugger is a development tool that lets you pause a running program and inspect what it is doing. Instead of guessing why a route returned an unexpected value, you can stop execution at a chosen line and examine the values used by the code."
+            },
+            {
+              "tag": "p",
+              "text": "For example, imagine GET /rooms/2 returns the wrong room. A print statement can show a value, but a debugger lets you pause inside get_room, inspect room_id and the current room dictionary, and move through the code one step at a time."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Understand three important terms first"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Breakpoint — a marker placed on a line where you want execution to pause. The line must be executable; placing a breakpoint on a blank line or comment will not pause useful code."
+                },
+                {
+                  "tag": "li",
+                  "text": "Debugging — the process of finding and understanding a problem by examining program execution, state, and control flow."
+                },
+                {
+                  "tag": "li",
+                  "text": "launch.json — a VS Code configuration file that describes how the editor should start a program for debugging. It stores launch settings; it is not part of your FastAPI application logic."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. The Python extension provides the debugging support"
+            },
+            {
+              "tag": "p",
+              "text": "VS Code has a Run and Debug interface. For Python debugging, it relies on the Python debugging support installed through the Python extension and its debugger component. The course assumes you installed the Python tooling earlier."
+            },
+            {
+              "tag": "p",
+              "text": "The goal is to configure VS Code to launch the FastAPI development server as a debug process. The server still uses Uvicorn, the ASGI server introduced earlier. The difference is that VS Code starts and controls the process so it can pause execution at breakpoints."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Create the FastAPI launch configuration"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Open the project folder in VS Code."
+                },
+                {
+                  "tag": "li",
+                  "text": "Select the Run and Debug icon in the Activity Bar. It looks like a play symbol with a small bug."
+                },
+                {
+                  "tag": "li",
+                  "text": "Choose the option to create a launch.json file."
+                },
+                {
+                  "tag": "li",
+                  "text": "Select Python Debugger from the available environments."
+                },
+                {
+                  "tag": "li",
+                  "text": "Choose the FastAPI configuration from the Python debugger options."
+                },
+                {
+                  "tag": "li",
+                  "text": "VS Code creates a .vscode folder at the project root if it does not already exist, and places launch.json inside it."
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "your-project/\n├── .vscode/\n│   └── launch.json\n├── main.py\n└── ..."
+            },
+            {
+              "tag": "p",
+              "text": "The .vscode folder contains editor-specific project settings. The launch.json file tells VS Code how to start the application in debug mode. The wizard generates the configuration, so you do not need to memorize or manually write every setting in this introductory lesson."
+            },
+            {
+              "tag": "h3",
+              "text": "5. What happens when you start debugging?"
+            },
+            {
+              "tag": "p",
+              "text": "After creating the configuration, return to Run and Debug and select the FastAPI launch configuration. Press its green play button. VS Code starts the configured FastAPI development server and displays its output in the integrated terminal/debug console area."
+            },
+            {
+              "tag": "p",
+              "text": "The important difference is who starts and controls the server. When you run uv run fastapi dev in PowerShell, you start the server directly from the terminal. When you launch the FastAPI configuration from VS Code, the editor starts the server under its debugger so it can pause execution when a breakpoint is reached."
+            },
+            {
+              "tag": "pre",
+              "text": "Normal development:\nPowerShell  ->  uv run fastapi dev  ->  Uvicorn serves the app\n\nDebugging from VS Code:\nVS Code Run and Debug  ->  launch.json  ->  Uvicorn serves the app\n                                      |\n                                      -> debugger can pause execution"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Run only one development server for the same project and port. Stop the terminal-started server with Ctrl + C before starting the VS Code debug configuration. Otherwise, the second process may fail because the port is already in use, or you may send requests to a different process than the one you are debugging."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. How to switch between normal run and debug run"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "For ordinary testing, start the server from the terminal with the course command: uv run fastapi dev."
+                },
+                {
+                  "tag": "li",
+                  "text": "When you want to debug, stop that server with Ctrl + C, then start the FastAPI configuration from Run and Debug."
+                },
+                {
+                  "tag": "li",
+                  "text": "When you finish debugging, stop the VS Code debug session before starting the server in the terminal again."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. What should you check if the debugger does not start?"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Make sure VS Code opened the project root, not an unrelated parent or subfolder."
+                },
+                {
+                  "tag": "li",
+                  "text": "Confirm the Python extension and Python debugger support are installed and enabled."
+                },
+                {
+                  "tag": "li",
+                  "text": "Confirm the selected interpreter is the project's intended virtual environment."
+                },
+                {
+                  "tag": "li",
+                  "text": "Check the generated launch.json for the FastAPI configuration and read the error shown in the Debug Console or terminal."
+                },
+                {
+                  "tag": "li",
+                  "text": "Make sure another server is not already using the same host and port."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Important distinction: server logs are not the debugger"
+            },
+            {
+              "tag": "p",
+              "text": "Server logs report events such as startup, incoming requests, and errors. They are useful, but they usually show only the information the application or server chooses to log. A debugger gives you interactive control: pause at a line, inspect local variables, and follow the execution path. The next lesson in the course builds on this setup and demonstrates the actual debugging controls."
+            },
+            {
+              "tag": "h3",
+              "text": "Key takeaways from Lecture 27"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "A debugger pauses program execution so you can inspect what is happening inside a route handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "A breakpoint marks a line where execution should pause."
+                },
+                {
+                  "tag": "li",
+                  "text": "The Python debugging tools integrate with VS Code's Run and Debug interface."
+                },
+                {
+                  "tag": "li",
+                  "text": "The FastAPI launch configuration is stored in .vscode/launch.json."
+                },
+                {
+                  "tag": "li",
+                  "text": "VS Code starts the Uvicorn-backed FastAPI server in a way the debugger can control."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not run a second server on the same port while the debug server is active."
                 }
               ]
             }
