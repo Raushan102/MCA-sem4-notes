@@ -12,7 +12,7 @@
     "https://code.visualstudio.com/docs/python/python-tutorial",
     "https://www.json.org/json-en.html"
   ],
-  "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.3rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}h4{font-size:1rem}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.diagram-brief{padding:18px 20px;border:1px dashed #7897b5;background:#f4f8fc;border-radius:12px;margin:22px 0}.diagram-brief h4{margin-top:0;color:#24557e}.question{padding:12px 0;border-bottom:1px solid #edf0f3}.answer{color:#43566b}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}section{scroll-margin-top:20px}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}",
+  "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.3rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}h4{font-size:1rem}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.diagram-brief{padding:18px 20px;border:1px dashed #7897b5;background:#f4f8fc;border-radius:12px;margin:22px 0}.diagram-brief h4{margin-top:0;color:#24557e}.question{padding:12px 0;border-bottom:1px solid #edf0f3}.answer{color:#43566b}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}section{scroll-margin-top:20px}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}\n.ill{background-color:#f6f5f1;background-image:radial-gradient(rgba(28,25,23,.15) 0.9px,transparent 1px);background-position:2px 2px;background-size:12px 12px;border:1px solid #d4cfc4;border-radius:10px;margin:22px 0;padding:14px 16px;display:flex;flex-direction:column}\n.ill-svg{width:100%;overflow-x:auto}\n.ill-svg svg,.art{width:100%;height:auto;display:block}\n.art .box{fill:#ffffff;stroke:#1c1917;stroke-width:1.5px;stroke-linejoin:round}\n.art .box-in{fill:#f4f2ec;stroke:#1c1917;stroke-width:1.25px;stroke-linejoin:round}\n.art .box-dash{fill:#ffffff;stroke:#1c1917;stroke-width:1.3px;stroke-dasharray:5 4;stroke-linejoin:round}\n.art .panel{fill:rgba(255,255,255,.72);stroke:#1c1917;stroke-width:1.5px}\n.art .sh{fill:rgba(12,10,9,.07);stroke:none}\n.art .ln{stroke:#1c1917;stroke-width:1.4px;stroke-linecap:round;stroke-linejoin:round;fill:none}\n.art .ln-dash{stroke:#57534e;stroke-width:1.2px;stroke-dasharray:4 4;fill:none}\n.art .ac{stroke:#b4500a;stroke-width:2px;stroke-dasharray:6 6;stroke-linecap:round;fill:none}\n.art .ac-rev{stroke:#b4500a;stroke-width:2px;stroke-dasharray:6 6;stroke-linecap:round;fill:none}\n.art .pkt{fill:none;stroke:#b4500a;stroke-width:4.4px;stroke-linecap:round;stroke-dasharray:0.1 44}\n.art .acf{fill:#b4500a;stroke:none}\n.art .inkf{fill:#1c1917;stroke:none}\n.art .badge{fill:#1c1917;stroke:none}\n.art .badge-txt{font-family:\"Fira Code\",monospace;fill:#ffffff;font-size:9px;font-weight:700;letter-spacing:.04em}\n.art .hd{font-family:\"Fira Code\",monospace;fill:#1c1917;font-size:10.5px;font-weight:700;letter-spacing:.03em}\n.art .lb{font-family:\"Fira Code\",monospace;fill:#1c1917;font-size:10px;font-weight:600}\n.art .sub{font-family:\"Fira Code\",monospace;fill:#57534e;font-size:8.8px;font-weight:400}\n.art .code{font-family:\"Fira Code\",monospace;fill:#1c1917;font-size:8.8px}\n@keyframes art-flow{to{stroke-dashoffset:-24px}}\n@keyframes pkt-flow{to{stroke-dashoffset:-44.1px}}\n@keyframes pulse-step{0%,100%{opacity:1}50%{opacity:.38}}\n@media(prefers-reduced-motion:no-preference){\n  .art .flow{animation:art-flow 1.8s linear infinite}\n  .art .flow-slow{animation:art-flow 2.5s linear infinite}\n  .art .pkt{animation:pkt-flow 1.9s linear infinite}\n  .art .pkt-d1{animation:pkt-flow 1.9s linear infinite;animation-delay:-.65s}\n  .art .pkt-d2{animation:pkt-flow 1.9s linear infinite;animation-delay:-1.25s}\n  .art .pulse{animation:pulse-step 2.2s ease-in-out infinite}\n  .art .pulse-d{animation:pulse-step 2.2s ease-in-out infinite;animation-delay:-1.1s}\n}\n@media(prefers-reduced-motion:reduce){\n  .art .flow,.art .flow-slow,.art .pkt,.art .pkt-d1,.art .pkt-d2,.art .pulse,.art .pulse-d{animation:none!important}\n}\n@media(max-width:640px){\n  .ill{padding:10px 12px}\n  .ill-svg svg{min-width:640px;width:640px}\n}",
   "topics": [
     {
       "id": "lecture-1",
@@ -84,7 +84,7 @@
               "attrs": {
                 "class": "lead"
               },
-              "text": "Teacher-style explanations, practical examples, visual learning briefs and interview preparation."
+              "text": "Teacher-style explanations, practical examples, animated visual diagrams and interview preparation."
             },
             {
               "tag": "p",
@@ -152,34 +152,21 @@
               "text": "The application making the request is the client. The software receiving it is the server. The backend is the server-side logic that decides what to do with a request and what response to return."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Client and server request/response"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show that the browser and backend are separate programs communicating over a network."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: Two panels: CLIENT (browser/mobile app) and SERVER (FastAPI backend). A request packet travels from client to server; a response packet travels back."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Frame 1 user opens a page; frame 2 request GET /jobs leaves client; frame 3 FastAPI receives it and runs route logic; frame 4 JSON response returns; frame 5 client renders data."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Client, HTTP request, FastAPI server, route logic, JSON response, rendered screen."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 265\" role=\"img\" aria-label=\"Client and FastAPI server HTTP request and JSON response cycle\">\n    <defs><marker id=\"fa-s1-m1\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Left Panel: CLIENT -->\n    <rect class=\"sh\" x=\"21\" y=\"23\" width=\"230\" height=\"220\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"18\" y=\"20\" width=\"230\" height=\"220\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"30\" y=\"32\" width=\"68\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"64\" y=\"44\" text-anchor=\"middle\">CLIENT</text>\n    <text class=\"sub\" x=\"106\" y=\"44\">Browser / Mobile App</text>\n\n    <rect class=\"box-in\" x=\"32\" y=\"64\" width=\"202\" height=\"58\" rx=\"6\"/>\n    <text class=\"lb\" x=\"44\" y=\"83\">1. User opens page</text>\n    <text class=\"sub\" x=\"44\" y=\"100\">Triggers API call over network</text>\n    <text class=\"code\" x=\"44\" y=\"114\">fetch(\"/jobs\")</text>\n\n    <rect class=\"box\" x=\"32\" y=\"146\" width=\"202\" height=\"78\" rx=\"6\"/>\n    <text class=\"lb\" x=\"44\" y=\"166\">5. Rendered screen</text>\n    <rect class=\"box-in\" x=\"44\" y=\"176\" width=\"178\" height=\"18\" rx=\"3\"/>\n    <text class=\"code\" x=\"52\" y=\"188\">Backend Engineer · Remote</text>\n    <rect class=\"box-in\" x=\"44\" y=\"198\" width=\"178\" height=\"18\" rx=\"3\"/>\n    <text class=\"code\" x=\"52\" y=\"210\">Python API Dev   · Hybrid</text>\n\n    <!-- Right Panel: FASTAPI SERVER -->\n    <rect class=\"sh\" x=\"513\" y=\"23\" width=\"230\" height=\"220\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"510\" y=\"20\" width=\"230\" height=\"220\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"522\" y=\"32\" width=\"118\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"581\" y=\"44\" text-anchor=\"middle\">FASTAPI SERVER</text>\n    <text class=\"sub\" x=\"648\" y=\"44\">Backend</text>\n\n    <rect class=\"box-in\" x=\"524\" y=\"64\" width=\"202\" height=\"58\" rx=\"6\"/>\n    <text class=\"lb\" x=\"536\" y=\"83\">3. FastAPI router</text>\n    <text class=\"code\" x=\"536\" y=\"100\">@app.get(\"/jobs\")</text>\n    <text class=\"sub\" x=\"536\" y=\"114\">Matches method + path</text>\n\n    <rect class=\"box\" x=\"524\" y=\"146\" width=\"202\" height=\"78\" rx=\"6\"/>\n    <text class=\"lb\" x=\"536\" y=\"166\">Route logic</text>\n    <text class=\"sub\" x=\"536\" y=\"184\">Queries job records &amp;</text>\n    <text class=\"sub\" x=\"536\" y=\"198\">serializes Python list → JSON</text>\n    <text class=\"code\" x=\"536\" y=\"214\">return [{\"id\": 1, ...}]</text>\n\n    <!-- Internal server step arrow -->\n    <path class=\"ac flow\" d=\"M 625 122 L 625 144\" marker-end=\"url(#fa-s1-m1)\"/>\n\n    <!-- Top network flow: HTTP request -->\n    <rect class=\"box\" x=\"304\" y=\"54\" width=\"152\" height=\"36\" rx=\"6\"/>\n    <text class=\"lb\" x=\"380\" y=\"70\" text-anchor=\"middle\">2. HTTP request</text>\n    <text class=\"sub\" x=\"380\" y=\"83\" text-anchor=\"middle\">GET /jobs HTTP/1.1</text>\n    <path class=\"ac flow\" d=\"M 248 93 L 508 93\" marker-end=\"url(#fa-s1-m1)\"/>\n    <path class=\"pkt\" d=\"M 248 93 L 508 93\"/>\n\n    <!-- Bottom network flow: JSON response -->\n    <rect class=\"box\" x=\"296\" y=\"186\" width=\"168\" height=\"38\" rx=\"6\"/>\n    <text class=\"lb\" x=\"380\" y=\"202\" text-anchor=\"middle\">4. JSON response</text>\n    <text class=\"sub\" x=\"380\" y=\"216\" text-anchor=\"middle\">200 OK · [{\"id\": 1, ...}]</text>\n    <path class=\"ac flow\" d=\"M 510 176 L 250 176\" marker-end=\"url(#fa-s1-m1)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 510 176 L 250 176\"/>\n\n    <text class=\"sub\" x=\"380\" y=\"140\" text-anchor=\"middle\">Separate programs communicating over HTTP</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -286,34 +273,21 @@
               "text": "FastAPI can generate documentation from code using OpenAPI. Swagger UI is a familiar interactive page that displays endpoints, expected inputs and possible responses."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — How validation protects an API"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show why the backend checks data instead of accepting every value."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: A room creation request enters a validation gate. Valid data continues to route logic; invalid data returns a validation error."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Cycle 1: name='Sunny Room', price=1200 passes. Cycle 2: price='very cheap' fails. Animate valid and invalid paths separately."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Client input, Pydantic validation, valid → route, invalid → error. Validation is not a replacement for security or business rules."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 280\" role=\"img\" aria-label=\"Pydantic validation gate routing valid input to route logic and invalid input to an error response\">\n    <defs><marker id=\"fa-s1-m2\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Client inputs -->\n    <text class=\"hd\" x=\"20\" y=\"26\">CLIENT INPUT (POST /rooms)</text>\n\n    <rect class=\"sh\" x=\"23\" y=\"43\" width=\"222\" height=\"72\" rx=\"7\"/>\n    <rect class=\"box\" x=\"20\" y=\"40\" width=\"222\" height=\"72\" rx=\"7\"/>\n    <text class=\"lb\" x=\"32\" y=\"60\">Cycle 1 · Valid payload</text>\n    <text class=\"code\" x=\"32\" y=\"78\">name = \"Sunny Room\"</text>\n    <text class=\"code\" x=\"32\" y=\"94\">price = 1200</text>\n\n    <rect class=\"sh\" x=\"23\" y=\"139\" width=\"222\" height=\"72\" rx=\"7\"/>\n    <rect class=\"box-in\" x=\"20\" y=\"136\" width=\"222\" height=\"72\" rx=\"7\"/>\n    <text class=\"lb\" x=\"32\" y=\"156\">Cycle 2 · Invalid payload</text>\n    <text class=\"code\" x=\"32\" y=\"174\">name = \"Sunny Room\"</text>\n    <text class=\"code\" x=\"32\" y=\"190\">price = \"very cheap\"</text>\n\n    <!-- Validation Gate -->\n    <rect class=\"sh\" x=\"307\" y=\"63\" width=\"156\" height=\"128\" rx=\"8\"/>\n    <rect class=\"box\" x=\"304\" y=\"60\" width=\"156\" height=\"128\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"320\" y=\"73\" width=\"124\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"382\" y=\"85\" text-anchor=\"middle\">VALIDATION GATE</text>\n    <text class=\"lb\" x=\"382\" y=\"110\" text-anchor=\"middle\">Pydantic validation</text>\n    <text class=\"sub\" x=\"382\" y=\"128\" text-anchor=\"middle\">Checks required fields</text>\n    <text class=\"code\" x=\"382\" y=\"146\" text-anchor=\"middle\">name: str</text>\n    <text class=\"code\" x=\"382\" y=\"162\" text-anchor=\"middle\">price: int</text>\n\n    <!-- Input -> Gate arrows -->\n    <path class=\"ac flow\" d=\"M 242 76 C 270 76, 276 104, 302 108\" marker-end=\"url(#fa-s1-m2)\"/>\n    <path class=\"pkt\" d=\"M 242 76 C 270 76, 276 104, 302 108\"/>\n\n    <path class=\"ac flow\" d=\"M 242 172 C 270 172, 276 146, 302 142\" marker-end=\"url(#fa-s1-m2)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 242 172 C 270 172, 276 146, 302 142\"/>\n\n    <!-- Valid -> Route -->\n    <rect class=\"sh\" x=\"531\" y=\"39\" width=\"210\" height=\"76\" rx=\"7\"/>\n    <rect class=\"box\" x=\"528\" y=\"36\" width=\"210\" height=\"76\" rx=\"7\"/>\n    <text class=\"lb\" x=\"542\" y=\"57\">valid → route</text>\n    <text class=\"sub\" x=\"542\" y=\"75\">Route logic executes safely</text>\n    <text class=\"code\" x=\"542\" y=\"93\">201 Created · Room saved</text>\n\n    <path class=\"ac flow\" d=\"M 460 102 C 490 102, 496 74, 526 74\" marker-end=\"url(#fa-s1-m2)\"/>\n    <path class=\"pkt\" d=\"M 460 102 C 490 102, 496 74, 526 74\"/>\n\n    <!-- Invalid -> Error -->\n    <rect class=\"sh\" x=\"531\" y=\"139\" width=\"210\" height=\"76\" rx=\"7\"/>\n    <rect class=\"box-dash\" x=\"528\" y=\"136\" width=\"210\" height=\"76\" rx=\"7\"/>\n    <text class=\"lb\" x=\"542\" y=\"157\">invalid → error</text>\n    <text class=\"sub\" x=\"542\" y=\"175\">Blocked before route runs</text>\n    <text class=\"code\" x=\"542\" y=\"193\">422 Unprocessable Entity</text>\n\n    <path class=\"ac flow\" d=\"M 460 148 C 490 148, 496 174, 526 174\" marker-end=\"url(#fa-s1-m2)\"/>\n    <path class=\"pkt pkt-d2\" d=\"M 460 148 C 490 148, 496 174, 526 174\"/>\n\n    <!-- Footer boundary note -->\n    <rect class=\"box-in\" x=\"20\" y=\"232\" width=\"718\" height=\"30\" rx=\"5\"/>\n    <text class=\"sub\" x=\"379\" y=\"251\" text-anchor=\"middle\">Note: Validation checks data shape &amp; types — it is not a replacement for authentication, authorization, or business rules.</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -839,34 +813,21 @@
               "text": "This updates uv, not every dependency in every project. Removing uv can remove Python installations and cached data managed by uv, so treat uninstallation as a deliberate maintenance action."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Why project environments matter"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show how two projects can use different dependencies without interfering."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: Two separate project folders, each with pyproject.toml and its own .venv. Use different package-version labels in each."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Frame 1 two folders; frame 2 uv reads each configuration; frame 3 each receives its own environment; frame 4 both projects run side by side."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Project A, Project B, pyproject.toml, .venv, dependencies."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 255\" role=\"img\" aria-label=\"Project A and Project B isolated virtual environments managed by uv\">\n    <defs><marker id=\"fa-s1-m3\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Project A -->\n    <rect class=\"sh\" x=\"23\" y=\"23\" width=\"330\" height=\"210\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"20\" y=\"20\" width=\"330\" height=\"210\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"34\" y=\"33\" width=\"84\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"76\" y=\"45\" text-anchor=\"middle\">PROJECT A</text>\n    <text class=\"sub\" x=\"128\" y=\"45\">legacy-booking-api/</text>\n\n    <rect class=\"box\" x=\"36\" y=\"68\" width=\"132\" height=\"62\" rx=\"6\"/>\n    <text class=\"lb\" x=\"102\" y=\"90\" text-anchor=\"middle\">pyproject.toml</text>\n    <text class=\"sub\" x=\"102\" y=\"107\" text-anchor=\"middle\">Python 3.11</text>\n    <text class=\"code\" x=\"102\" y=\"120\" text-anchor=\"middle\">fastapi==0.110</text>\n\n    <rect class=\"box\" x=\"202\" y=\"68\" width=\"132\" height=\"86\" rx=\"6\"/>\n    <text class=\"lb\" x=\"268\" y=\"88\" text-anchor=\"middle\">.venv (Project A)</text>\n    <text class=\"sub\" x=\"268\" y=\"105\" text-anchor=\"middle\">dependencies:</text>\n    <text class=\"code\" x=\"268\" y=\"122\" text-anchor=\"middle\">fastapi 0.110.0</text>\n    <text class=\"code\" x=\"268\" y=\"138\" text-anchor=\"middle\">pydantic 2.6.4</text>\n\n    <path class=\"ac flow\" d=\"M 168 99 L 200 99\" marker-end=\"url(#fa-s1-m3)\"/>\n    <path class=\"pkt\" d=\"M 168 99 L 200 99\"/>\n    <text class=\"sub\" x=\"184\" y=\"89\" text-anchor=\"middle\">uv</text>\n\n    <rect class=\"box-in\" x=\"36\" y=\"172\" width=\"298\" height=\"42\" rx=\"5\"/>\n    <text class=\"lb\" x=\"185\" y=\"191\" text-anchor=\"middle\">Runs cleanly with its own dependencies</text>\n    <text class=\"sub\" x=\"185\" y=\"205\" text-anchor=\"middle\">Isolated site-packages folder</text>\n\n    <!-- Isolation Wall -->\n    <line class=\"ln-dash\" x1=\"380\" y1=\"22\" x2=\"380\" y2=\"230\"/>\n    <rect class=\"box\" x=\"356\" y=\"108\" width=\"48\" height=\"34\" rx=\"5\"/>\n    <text class=\"lb\" x=\"380\" y=\"123\" text-anchor=\"middle\">NO</text>\n    <text class=\"sub\" x=\"380\" y=\"135\" text-anchor=\"middle\">clash</text>\n\n    <!-- Project B -->\n    <rect class=\"sh\" x=\"413\" y=\"23\" width=\"330\" height=\"210\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"410\" y=\"20\" width=\"330\" height=\"210\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"424\" y=\"33\" width=\"84\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"466\" y=\"45\" text-anchor=\"middle\">PROJECT B</text>\n    <text class=\"sub\" x=\"518\" y=\"45\">rent-a-room/</text>\n\n    <rect class=\"box\" x=\"426\" y=\"68\" width=\"132\" height=\"62\" rx=\"6\"/>\n    <text class=\"lb\" x=\"492\" y=\"90\" text-anchor=\"middle\">pyproject.toml</text>\n    <text class=\"sub\" x=\"492\" y=\"107\" text-anchor=\"middle\">Python 3.13</text>\n    <text class=\"code\" x=\"492\" y=\"120\" text-anchor=\"middle\">fastapi==0.115</text>\n\n    <rect class=\"box\" x=\"592\" y=\"68\" width=\"132\" height=\"86\" rx=\"6\"/>\n    <text class=\"lb\" x=\"658\" y=\"88\" text-anchor=\"middle\">.venv (Project B)</text>\n    <text class=\"sub\" x=\"658\" y=\"105\" text-anchor=\"middle\">dependencies:</text>\n    <text class=\"code\" x=\"658\" y=\"122\" text-anchor=\"middle\">fastapi 0.115.6</text>\n    <text class=\"code\" x=\"658\" y=\"138\" text-anchor=\"middle\">pydantic 2.10.4</text>\n\n    <path class=\"ac flow\" d=\"M 558 99 L 590 99\" marker-end=\"url(#fa-s1-m3)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 558 99 L 590 99\"/>\n    <text class=\"sub\" x=\"574\" y=\"89\" text-anchor=\"middle\">uv</text>\n\n    <rect class=\"box-in\" x=\"426\" y=\"172\" width=\"298\" height=\"42\" rx=\"5\"/>\n    <text class=\"lb\" x=\"575\" y=\"191\" text-anchor=\"middle\">Runs side by side on the same machine</text>\n    <text class=\"sub\" x=\"575\" y=\"205\" text-anchor=\"middle\">Upgrading B never breaks A</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -1105,34 +1066,21 @@
               "text": "The lecture points to uninstall instructions but does not ask you to run them. Uninstalling uv may remove Python versions and cached packages managed by uv. Do not execute removal commands as a normal setup step."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Windows installation decision path"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Help the learner distinguish installation, verification and troubleshooting."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: A vertical flowchart: official docs → select Windows → copy PowerShell installer → run → open fresh PowerShell → run uv."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Animate each step in order. Failure branch: reopen PowerShell, inspect PATH and consult official troubleshooting."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Official docs, Windows, PowerShell, install, verify with uv, troubleshoot."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 285\" role=\"img\" aria-label=\"Windows uv installation, verification, and troubleshooting flowchart\">\n    <defs><marker id=\"fa-s1-m4\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <text class=\"hd\" x=\"20\" y=\"24\">WINDOWS + POWERSHELL UV INSTALLATION FLOW</text>\n\n    <!-- Row 1: Steps 1 -> 2 -> 3 -->\n    <rect class=\"sh\" x=\"23\" y=\"43\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"20\" y=\"40\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"34\" y=\"62\">1. Official docs</text>\n    <text class=\"sub\" x=\"34\" y=\"80\">docs.astral.sh/uv · Select Windows</text>\n\n    <rect class=\"sh\" x=\"275\" y=\"43\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"272\" y=\"40\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"286\" y=\"62\">2. Copy PowerShell command</text>\n    <text class=\"code\" x=\"286\" y=\"80\">irm .../install.ps1 | iex</text>\n\n    <rect class=\"sh\" x=\"527\" y=\"43\" width=\"212\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"524\" y=\"40\" width=\"212\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"538\" y=\"62\">3. Install in PowerShell</text>\n    <text class=\"sub\" x=\"538\" y=\"80\">Downloads uv binary + updates PATH</text>\n\n    <path class=\"ac flow\" d=\"M 230 69 L 270 69\" marker-end=\"url(#fa-s1-m4)\"/>\n    <path class=\"pkt\" d=\"M 230 69 L 270 69\"/>\n    <path class=\"ac flow\" d=\"M 482 69 L 522 69\" marker-end=\"url(#fa-s1-m4)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 482 69 L 522 69\"/>\n\n    <!-- Turn down to Row 2 -->\n    <path class=\"ac flow\" d=\"M 630 98 L 630 132\" marker-end=\"url(#fa-s1-m4)\"/>\n\n    <!-- Row 2: Step 4 -> Step 5 -> Ready -->\n    <rect class=\"sh\" x=\"527\" y=\"137\" width=\"212\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"524\" y=\"134\" width=\"212\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"538\" y=\"156\">4. Open fresh PowerShell</text>\n    <text class=\"sub\" x=\"538\" y=\"174\">Reloads updated Windows PATH</text>\n\n    <rect class=\"sh\" x=\"275\" y=\"137\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"272\" y=\"134\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"286\" y=\"156\">5. Verify with uv</text>\n    <text class=\"code\" x=\"286\" y=\"174\">uv --version</text>\n\n    <rect class=\"sh\" x=\"23\" y=\"137\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <rect class=\"box\" x=\"20\" y=\"134\" width=\"210\" height=\"58\" rx=\"7\"/>\n    <text class=\"lb\" x=\"34\" y=\"156\">PASS · Ready to build</text>\n    <text class=\"sub\" x=\"34\" y=\"174\">uv prints version &amp; help menu</text>\n\n    <path class=\"ac flow\" d=\"M 524 163 L 484 163\" marker-end=\"url(#fa-s1-m4)\"/>\n    <path class=\"pkt pkt-d2\" d=\"M 524 163 L 484 163\"/>\n    <path class=\"ac flow\" d=\"M 272 163 L 232 163\" marker-end=\"url(#fa-s1-m4)\"/>\n\n    <!-- Troubleshoot Branch -->\n    <path class=\"ac flow\" d=\"M 377 192 L 377 220\" marker-end=\"url(#fa-s1-m4)\"/>\n    <rect class=\"box-dash\" x=\"60\" y=\"222\" width=\"640\" height=\"48\" rx=\"7\"/>\n    <text class=\"lb\" x=\"380\" y=\"242\" text-anchor=\"middle\">Troubleshoot (if command not found)</text>\n    <text class=\"sub\" x=\"380\" y=\"258\" text-anchor=\"middle\">1) Close &amp; reopen PowerShell · 2) Inspect user PATH · 3) Check official uv troubleshooting</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -1272,34 +1220,21 @@
               "text": "The repository is a container for multiple projects. It is not necessarily one giant Python application. Each project can have its own configuration and dependencies."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Repository and independent projects"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show that the course repository contains separate projects, each with its own configuration."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: One outer fast-api-masterclass folder containing slide-decks, rent-a-room, authentication and database-management. Zoom into rent-a-room and show its pyproject.toml and .venv."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Reveal repository; reveal folders; highlight rent-a-room; open its config; show its own environment."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Repository, independent projects, rent-a-room, pyproject.toml, .venv. Keep folder nesting accurate."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 270\" role=\"img\" aria-label=\"Course repository containing independent project folders, zooming into rent-a-room\">\n    <defs><marker id=\"fa-s1-m5\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Outer Repository -->\n    <rect class=\"sh\" x=\"23\" y=\"23\" width=\"380\" height=\"226\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"20\" y=\"20\" width=\"380\" height=\"226\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"34\" y=\"33\" width=\"96\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"82\" y=\"45\" text-anchor=\"middle\">REPOSITORY</text>\n    <text class=\"lb\" x=\"140\" y=\"45\">fast-api-masterclass/</text>\n    <text class=\"sub\" x=\"34\" y=\"66\">Contains resources + independent projects:</text>\n\n    <rect class=\"box-in\" x=\"36\" y=\"80\" width=\"348\" height=\"32\" rx=\"5\"/>\n    <text class=\"code\" x=\"48\" y=\"100\">slide-decks/</text>\n    <text class=\"sub\" x=\"242\" y=\"100\">Course PDFs &amp; slides</text>\n\n    <rect class=\"box\" x=\"36\" y=\"120\" width=\"348\" height=\"38\" rx=\"5\"/>\n    <text class=\"lb\" x=\"48\" y=\"143\">rent-a-room/</text>\n    <text class=\"sub\" x=\"210\" y=\"143\">Section 1 project (open this!)</text>\n\n    <rect class=\"box-in\" x=\"36\" y=\"166\" width=\"348\" height=\"32\" rx=\"5\"/>\n    <text class=\"code\" x=\"48\" y=\"186\">authentication/</text>\n    <text class=\"sub\" x=\"242\" y=\"186\">Independent project</text>\n\n    <rect class=\"box-in\" x=\"36\" y=\"204\" width=\"348\" height=\"32\" rx=\"5\"/>\n    <text class=\"code\" x=\"48\" y=\"224\">database-management/</text>\n    <text class=\"sub\" x=\"242\" y=\"224\">Independent project</text>\n\n    <!-- Zoom arrow from rent-a-room -->\n    <path class=\"ac flow\" d=\"M 384 139 L 456 139\" marker-end=\"url(#fa-s1-m5)\"/>\n    <path class=\"pkt\" d=\"M 384 139 L 456 139\"/>\n\n    <!-- Zoomed rent-a-room project box -->\n    <rect class=\"sh\" x=\"461\" y=\"43\" width=\"280\" height=\"190\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"458\" y=\"40\" width=\"280\" height=\"190\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"472\" y=\"53\" width=\"136\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"540\" y=\"65\" text-anchor=\"middle\">PROJECT FOLDER</text>\n    <text class=\"lb\" x=\"616\" y=\"65\">rent-a-room/</text>\n\n    <rect class=\"box\" x=\"474\" y=\"84\" width=\"248\" height=\"40\" rx=\"6\"/>\n    <text class=\"lb\" x=\"488\" y=\"102\">pyproject.toml</text>\n    <text class=\"sub\" x=\"488\" y=\"116\">Declares Python + package requirements</text>\n\n    <rect class=\"box\" x=\"474\" y=\"132\" width=\"248\" height=\"40\" rx=\"6\"/>\n    <text class=\"lb\" x=\"488\" y=\"150\">.venv/</text>\n    <text class=\"sub\" x=\"488\" y=\"164\">Project-local virtual environment</text>\n\n    <rect class=\"box-in\" x=\"474\" y=\"180\" width=\"248\" height=\"36\" rx=\"6\"/>\n    <text class=\"code\" x=\"488\" y=\"202\">app/ · main.py · uv.lock</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -1494,34 +1429,21 @@
               "text": "In the instructor's example, the project requests Python 3.14.6. uv obtains that version if needed and installs the dependencies. Your output may differ if course materials or package versions change."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — What happens during uv sync?"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show the actual sequence behind the command rather than presenting it as magic."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: Start with rent-a-room containing pyproject.toml. Show uv reading requirements, resolving Python and direct/transitive dependencies, then creating or updating .venv."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Frame 1 folder and config; frame 2 uv reads requirements; frame 3 dependency resolver; frame 4 packages installed in .venv; frame 5 environment ready for VS Code."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: pyproject.toml, uv sync, Python version, direct dependency, transitive dependency, .venv."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Step-by-step execution pipeline of uv sync\">\n    <defs><marker id=\"fa-s1-m6\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <text class=\"hd\" x=\"20\" y=\"24\">WHAT ACTUALLY HAPPENS WHEN YOU RUN: uv sync</text>\n\n    <!-- Stage 1 -->\n    <rect class=\"sh\" x=\"21\" y=\"47\" width=\"150\" height=\"134\" rx=\"7\"/>\n    <rect class=\"box\" x=\"18\" y=\"44\" width=\"150\" height=\"134\" rx=\"7\"/>\n    <text class=\"lb\" x=\"30\" y=\"66\">1. Project config</text>\n    <text class=\"code\" x=\"30\" y=\"88\">rent-a-room/</text>\n    <rect class=\"box-in\" x=\"30\" y=\"98\" width=\"126\" height=\"34\" rx=\"5\"/>\n    <text class=\"lb\" x=\"93\" y=\"119\" text-anchor=\"middle\">pyproject.toml</text>\n    <text class=\"sub\" x=\"30\" y=\"154\">+ uv.lock (exact pins)</text>\n\n    <!-- Stage 2 -->\n    <rect class=\"sh\" x=\"207\" y=\"47\" width=\"156\" height=\"134\" rx=\"7\"/>\n    <rect class=\"box\" x=\"204\" y=\"44\" width=\"156\" height=\"134\" rx=\"7\"/>\n    <text class=\"lb\" x=\"216\" y=\"66\">2. uv sync reads</text>\n    <text class=\"sub\" x=\"216\" y=\"88\">Checks required</text>\n    <text class=\"lb\" x=\"216\" y=\"106\">Python version</text>\n    <text class=\"sub\" x=\"216\" y=\"126\">&amp; reads dependency</text>\n    <text class=\"sub\" x=\"216\" y=\"142\">constraints</text>\n\n    <!-- Stage 3 -->\n    <rect class=\"sh\" x=\"399\" y=\"47\" width=\"172\" height=\"134\" rx=\"7\"/>\n    <rect class=\"box\" x=\"396\" y=\"44\" width=\"172\" height=\"134\" rx=\"7\"/>\n    <text class=\"lb\" x=\"408\" y=\"66\">3. Resolver graph</text>\n    <rect class=\"box-in\" x=\"408\" y=\"78\" width=\"148\" height=\"38\" rx=\"5\"/>\n    <text class=\"lb\" x=\"416\" y=\"94\">Direct dependency</text>\n    <text class=\"code\" x=\"416\" y=\"108\">fastapi</text>\n    <rect class=\"box-in\" x=\"408\" y=\"124\" width=\"148\" height=\"42\" rx=\"5\"/>\n    <text class=\"lb\" x=\"416\" y=\"140\">Transitive dependency</text>\n    <text class=\"code\" x=\"416\" y=\"156\">starlette, pydantic</text>\n\n    <!-- Stage 4 -->\n    <rect class=\"sh\" x=\"607\" y=\"47\" width=\"138\" height=\"134\" rx=\"7\"/>\n    <rect class=\"box\" x=\"604\" y=\"44\" width=\"138\" height=\"134\" rx=\"7\"/>\n    <text class=\"lb\" x=\"616\" y=\"66\">4. Ready .venv</text>\n    <rect class=\"box-in\" x=\"616\" y=\"80\" width=\"114\" height=\"38\" rx=\"5\"/>\n    <text class=\"lb\" x=\"673\" y=\"103\" text-anchor=\"middle\">.venv/</text>\n    <text class=\"sub\" x=\"616\" y=\"138\">Installed &amp; ready</text>\n    <text class=\"sub\" x=\"616\" y=\"154\">for VS Code + uv run</text>\n\n    <!-- Animated connecting arrows -->\n    <path class=\"ac flow\" d=\"M 168 111 L 202 111\" marker-end=\"url(#fa-s1-m6)\"/>\n    <path class=\"pkt\" d=\"M 168 111 L 202 111\"/>\n\n    <path class=\"ac flow\" d=\"M 360 111 L 394 111\" marker-end=\"url(#fa-s1-m6)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 360 111 L 394 111\"/>\n\n    <path class=\"ac flow\" d=\"M 568 111 L 602 111\" marker-end=\"url(#fa-s1-m6)\"/>\n    <path class=\"pkt pkt-d2\" d=\"M 568 111 L 602 111\"/>\n\n    <rect class=\"box-in\" x=\"18\" y=\"198\" width=\"724\" height=\"32\" rx=\"5\"/>\n    <text class=\"sub\" x=\"380\" y=\"218\" text-anchor=\"middle\">One command ensures Python version, direct dependencies, and transitive dependencies all match inside .venv.</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -1828,34 +1750,21 @@
               ]
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Python containers and JSON"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show the relationship between familiar Python data structures and the JSON format used by APIs."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: Python dictionary on left and equivalent JSON object on right. Highlight key-value pairs and map a Python list to a JSON array."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Show dictionary keys, then values, then transition into JSON text with the same data. Emphasise that JSON has its own syntax and is text."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Python dict, JSON object, Python list, JSON array, text format."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 265\" role=\"img\" aria-label=\"Mapping between Python dict and list in memory and JSON object and array text format\">\n    <defs><marker id=\"fa-s1-m7\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Left: Python in memory -->\n    <rect class=\"sh\" x=\"23\" y=\"23\" width=\"286\" height=\"218\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"20\" y=\"20\" width=\"286\" height=\"218\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"34\" y=\"33\" width=\"128\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"98\" y=\"45\" text-anchor=\"middle\">PYTHON IN MEMORY</text>\n\n    <rect class=\"box\" x=\"34\" y=\"64\" width=\"258\" height=\"74\" rx=\"6\"/>\n    <text class=\"lb\" x=\"46\" y=\"83\">Python dict (key → value)</text>\n    <text class=\"code\" x=\"46\" y=\"102\">{\"id\": 15, \"available\": True,</text>\n    <text class=\"code\" x=\"46\" y=\"118\"> \"owner\": None}</text>\n\n    <rect class=\"box\" x=\"34\" y=\"150\" width=\"258\" height=\"72\" rx=\"6\"/>\n    <text class=\"lb\" x=\"46\" y=\"170\">Python list (ordered items)</text>\n    <text class=\"code\" x=\"46\" y=\"190\">[\"wifi\", \"balcony\", \"desk\"]</text>\n    <text class=\"sub\" x=\"46\" y=\"208\">Live Python objects in RAM</text>\n\n    <!-- Center mapping arrows -->\n    <text class=\"lb\" x=\"380\" y=\"84\" text-anchor=\"middle\">Serialize</text>\n    <path class=\"ac flow\" d=\"M 306 100 L 452 100\" marker-end=\"url(#fa-s1-m7)\"/>\n    <path class=\"pkt\" d=\"M 306 100 L 452 100\"/>\n\n    <text class=\"sub\" x=\"380\" y=\"138\" text-anchor=\"middle\">True ↔ true</text>\n    <text class=\"sub\" x=\"380\" y=\"152\" text-anchor=\"middle\">None ↔ null</text>\n\n    <path class=\"ac flow\" d=\"M 306 186 L 452 186\" marker-end=\"url(#fa-s1-m7)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 306 186 L 452 186\"/>\n    <text class=\"sub\" x=\"380\" y=\"206\" text-anchor=\"middle\">Text over HTTP</text>\n\n    <!-- Right: JSON text format -->\n    <rect class=\"sh\" x=\"457\" y=\"23\" width=\"286\" height=\"218\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"454\" y=\"20\" width=\"286\" height=\"218\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"468\" y=\"33\" width=\"136\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"536\" y=\"45\" text-anchor=\"middle\">JSON (TEXT FORMAT)</text>\n\n    <rect class=\"box\" x=\"468\" y=\"64\" width=\"258\" height=\"74\" rx=\"6\"/>\n    <text class=\"lb\" x=\"480\" y=\"83\">JSON object (double-quoted)</text>\n    <text class=\"code\" x=\"480\" y=\"102\">{\"id\": 15, \"available\": true,</text>\n    <text class=\"code\" x=\"480\" y=\"118\"> \"owner\": null}</text>\n\n    <rect class=\"box\" x=\"468\" y=\"150\" width=\"258\" height=\"72\" rx=\"6\"/>\n    <text class=\"lb\" x=\"480\" y=\"170\">JSON array</text>\n    <text class=\"code\" x=\"480\" y=\"190\">[\"wifi\", \"balcony\", \"desk\"]</text>\n    <text class=\"sub\" x=\"480\" y=\"208\">Language-independent UTF-8 text</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -2453,34 +2362,21 @@
               "text": "This makes it easier to see which tools come with Python, which must be installed, and which belong to your own application."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — How Ruff cleans a Python file"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show the transformation from inconsistent code to consistently formatted code."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: Split-screen code editor. Left side has scrambled imports, extra blank lines and uneven indentation. Right side is clean and consistently formatted."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Move standard-library imports to first group, third-party imports to second, local imports to third, then correct indentation and spacing. Do not animate as if logic changes."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Standard library, third-party, local project, indentation, spacing. Caption: formatting changes presentation, not intended behaviour."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 285\" role=\"img\" aria-label=\"Before and after comparison showing Ruff sorting imports and normalizing indentation and spacing\">\n    <defs><marker id=\"fa-s1-m8\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Left Editor: Before Ruff -->\n    <rect class=\"sh\" x=\"23\" y=\"23\" width=\"292\" height=\"214\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"20\" y=\"20\" width=\"292\" height=\"214\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"34\" y=\"33\" width=\"104\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"86\" y=\"45\" text-anchor=\"middle\">BEFORE RUFF</text>\n    <text class=\"sub\" x=\"148\" y=\"45\">Unformatted main.py</text>\n\n    <rect class=\"box-in\" x=\"34\" y=\"62\" width=\"264\" height=\"158\" rx=\"6\"/>\n    <text class=\"code\" x=\"44\" y=\"82\">from app.rooms import ROOMS</text>\n    <text class=\"code\" x=\"44\" y=\"98\">import json,os</text>\n    <text class=\"code\" x=\"44\" y=\"114\">from fastapi import FastAPI</text>\n    <text class=\"sub\" x=\"44\" y=\"132\">  # scrambled import groups</text>\n    <text class=\"code\" x=\"44\" y=\"154\">app=FastAPI( )</text>\n    <text class=\"code\" x=\"44\" y=\"172\">def get_rooms( ):</text>\n    <text class=\"code\" x=\"44\" y=\"188\">      return   ROOMS</text>\n    <text class=\"sub\" x=\"44\" y=\"208\"># uneven indentation &amp; spacing</text>\n\n    <!-- Center Ruff action -->\n    <rect class=\"box\" x=\"330\" y=\"92\" width=\"100\" height=\"62\" rx=\"7\"/>\n    <text class=\"lb\" x=\"380\" y=\"115\" text-anchor=\"middle\">Ruff</text>\n    <text class=\"sub\" x=\"380\" y=\"131\" text-anchor=\"middle\">import sort</text>\n    <text class=\"sub\" x=\"380\" y=\"144\" text-anchor=\"middle\">+ format</text>\n\n    <path class=\"ac flow\" d=\"M 312 123 L 328 123\"/>\n    <path class=\"ac flow\" d=\"M 430 123 L 446 123\" marker-end=\"url(#fa-s1-m8)\"/>\n    <path class=\"pkt\" d=\"M 312 123 L 446 123\"/>\n\n    <!-- Right Editor: After Ruff -->\n    <rect class=\"sh\" x=\"451\" y=\"23\" width=\"292\" height=\"214\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"448\" y=\"20\" width=\"292\" height=\"214\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"462\" y=\"33\" width=\"98\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"511\" y=\"45\" text-anchor=\"middle\">AFTER RUFF</text>\n    <text class=\"sub\" x=\"570\" y=\"45\">Clean &amp; consistent</text>\n\n    <rect class=\"box\" x=\"462\" y=\"62\" width=\"264\" height=\"158\" rx=\"6\"/>\n    <text class=\"code\" x=\"472\" y=\"80\">import json, os</text>\n    <text class=\"sub\" x=\"602\" y=\"80\">← Standard library</text>\n    <text class=\"code\" x=\"472\" y=\"102\">from fastapi import FastAPI</text>\n    <text class=\"sub\" x=\"634\" y=\"115\">↑ Third-party</text>\n    <text class=\"code\" x=\"472\" y=\"132\">from app.rooms import ROOMS</text>\n    <text class=\"sub\" x=\"634\" y=\"145\">↑ Local project</text>\n    <text class=\"code\" x=\"472\" y=\"168\">app = FastAPI()</text>\n    <text class=\"code\" x=\"472\" y=\"186\">def get_rooms():</text>\n    <text class=\"code\" x=\"472\" y=\"202\">    return ROOMS</text>\n    <text class=\"sub\" x=\"588\" y=\"202\">← Indentation &amp; spacing</text>\n\n    <!-- Required caption -->\n    <rect class=\"box-in\" x=\"20\" y=\"246\" width=\"720\" height=\"28\" rx=\"5\"/>\n    <text class=\"sub\" x=\"380\" y=\"264\" text-anchor=\"middle\">Formatting changes presentation (imports, indentation, spacing), not intended program behaviour.</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -3024,34 +2920,21 @@
               "text": "These routes are teaching examples to explain the distinction, not a claim that this lecture has implemented them."
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Collection request versus single-room request"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Show why an API often needs both a list operation and a detail operation."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: A client has two request cards. GET /rooms returns several room cards. GET /rooms/15 returns one expanded room card."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Show collection; highlight one room; send request for room 15; return only that room's details."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: Collection, individual resource, GET /rooms, GET /rooms/15, room ID. Do not invent payment, booking or authentication behaviour."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 270\" role=\"img\" aria-label=\"Comparison between GET /rooms collection endpoint and GET /rooms/15 individual resource endpoint\">\n    <defs><marker id=\"fa-s1-m9\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <!-- Client side -->\n    <rect class=\"sh\" x=\"21\" y=\"23\" width=\"204\" height=\"224\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"18\" y=\"20\" width=\"204\" height=\"224\" rx=\"8\"/>\n    <rect class=\"badge\" x=\"32\" y=\"33\" width=\"68\" height=\"18\" rx=\"4\"/>\n    <text class=\"badge-txt\" x=\"66\" y=\"45\" text-anchor=\"middle\">CLIENT</text>\n\n    <rect class=\"box\" x=\"32\" y=\"66\" width=\"176\" height=\"66\" rx=\"6\"/>\n    <text class=\"lb\" x=\"44\" y=\"86\">1. Collection request</text>\n    <text class=\"code\" x=\"44\" y=\"106\">GET /rooms</text>\n    <text class=\"sub\" x=\"44\" y=\"121\">Browse all rooms</text>\n\n    <rect class=\"box\" x=\"32\" y=\"156\" width=\"176\" height=\"72\" rx=\"6\"/>\n    <text class=\"lb\" x=\"44\" y=\"176\">2. Detail request</text>\n    <text class=\"code\" x=\"44\" y=\"196\">GET /rooms/15</text>\n    <text class=\"sub\" x=\"44\" y=\"213\">Path includes room ID = 15</text>\n\n    <!-- Arrows across to FastAPI responses -->\n    <path class=\"ac flow\" d=\"M 222 99 L 336 99\" marker-end=\"url(#fa-s1-m9)\"/>\n    <path class=\"pkt\" d=\"M 222 99 L 336 99\"/>\n\n    <path class=\"ac flow\" d=\"M 222 192 L 336 192\" marker-end=\"url(#fa-s1-m9)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 222 192 L 336 192\"/>\n\n    <!-- Top Response: Collection -->\n    <rect class=\"sh\" x=\"341\" y=\"25\" width=\"400\" height=\"108\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"338\" y=\"22\" width=\"400\" height=\"108\" rx=\"8\"/>\n    <text class=\"lb\" x=\"352\" y=\"43\">Collection response · List of rooms</text>\n\n    <rect class=\"box-in\" x=\"352\" y=\"56\" width=\"114\" height=\"60\" rx=\"5\"/>\n    <text class=\"lb\" x=\"362\" y=\"75\">Room #12</text>\n    <text class=\"sub\" x=\"362\" y=\"92\">Cozy Loft</text>\n    <text class=\"code\" x=\"362\" y=\"106\">$95 / night</text>\n\n    <rect class=\"box\" x=\"478\" y=\"56\" width=\"120\" height=\"60\" rx=\"5\"/>\n    <text class=\"lb\" x=\"488\" y=\"75\">Room #15 ★</text>\n    <text class=\"sub\" x=\"488\" y=\"92\">Sea View Suite</text>\n    <text class=\"code\" x=\"488\" y=\"106\">$140 / night</text>\n\n    <rect class=\"box-in\" x=\"610\" y=\"56\" width=\"114\" height=\"60\" rx=\"5\"/>\n    <text class=\"lb\" x=\"620\" y=\"75\">Room #18</text>\n    <text class=\"sub\" x=\"620\" y=\"92\">Garden Studio</text>\n    <text class=\"code\" x=\"620\" y=\"106\">$110 / night</text>\n\n    <!-- Bottom Response: Single individual resource -->\n    <rect class=\"sh\" x=\"341\" y=\"151\" width=\"400\" height=\"96\" rx=\"8\"/>\n    <rect class=\"panel\" x=\"338\" y=\"148\" width=\"400\" height=\"96\" rx=\"8\"/>\n    <text class=\"lb\" x=\"352\" y=\"169\">Individual resource · Room ID 15 only</text>\n\n    <rect class=\"box\" x=\"352\" y=\"180\" width=\"372\" height=\"52\" rx=\"5\"/>\n    <text class=\"code\" x=\"364\" y=\"200\">{\"id\": 15, \"name\": \"Sea View Suite\", \"city\": \"Goa\",</text>\n    <text class=\"code\" x=\"364\" y=\"218\"> \"price_per_night\": 140, \"amenities\": [\"wifi\", \"ac\"]}</text>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
@@ -3410,34 +3293,21 @@
               ]
             },
             {
-              "tag": "div",
+              "tag": "figure",
               "attrs": {
-                "class": "diagram-brief"
+                "class": "ill"
               },
               "children": [
                 {
-                  "tag": "h4",
-                  "text": "DIAGRAM BRIEF FOR ANOTHER AI — Section 1 setup workflow"
-                },
-                {
-                  "tag": "p",
-                  "text": "Purpose: Connect the setup lessons into one practical sequence."
-                },
-                {
-                  "tag": "p",
-                  "text": "Visual design: A roadmap: API basics → install uv → get repository → open rent-a-room → uv sync → select .venv → inspect JSON → Ruff → understand Rent a Room MVP."
-                },
-                {
-                  "tag": "p",
-                  "text": "Animation: Move a progress marker through the stages in order. Do not imply JSON viewer or Ruff is required for the API server to run."
-                },
-                {
-                  "tag": "p",
-                  "text": "Required labels: API basics, Windows PowerShell, repository, project folder, uv sync, .venv, JSON, Ruff, MVP."
-                },
-                {
-                  "tag": "p",
-                  "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and reduced-motion fallback. Do not replace the written explanation with the diagram."
+                  "tag": "div",
+                  "attrs": {
+                    "class": "ill-svg"
+                  },
+                  "children": [
+                    {
+                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Section 1 end-to-end setup roadmap from API basics to Rent a Room MVP\">\n    <defs><marker id=\"fa-s1-m10\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" class=\"acf\"/></marker></defs>\n    <text class=\"hd\" x=\"20\" y=\"24\">SECTION 1 COMPLETE PRACTICAL WORKFLOW</text>\n\n    <!-- Top Row (1 -> 5) -->\n    <rect class=\"sh\" x=\"21\" y=\"45\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <rect class=\"box\" x=\"18\" y=\"42\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <text class=\"lb\" x=\"28\" y=\"63\">1. API basics</text>\n    <text class=\"sub\" x=\"28\" y=\"80\">Client, server,</text>\n    <text class=\"sub\" x=\"28\" y=\"93\">HTTP &amp; validation</text>\n\n    <rect class=\"sh\" x=\"173\" y=\"45\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <rect class=\"box\" x=\"170\" y=\"42\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <text class=\"lb\" x=\"180\" y=\"63\">2. PowerShell</text>\n    <text class=\"sub\" x=\"180\" y=\"80\">Windows install</text>\n    <text class=\"code\" x=\"180\" y=\"94\">uv --version</text>\n\n    <rect class=\"sh\" x=\"325\" y=\"45\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <rect class=\"box\" x=\"322\" y=\"42\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <text class=\"lb\" x=\"332\" y=\"63\">3. Repository</text>\n    <text class=\"sub\" x=\"332\" y=\"80\">Download / clone</text>\n    <text class=\"sub\" x=\"332\" y=\"93\">course materials</text>\n\n    <rect class=\"sh\" x=\"477\" y=\"45\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <rect class=\"box\" x=\"474\" y=\"42\" width=\"126\" height=\"64\" rx=\"6\"/>\n    <text class=\"lb\" x=\"484\" y=\"63\">4. Project folder</text>\n    <text class=\"sub\" x=\"484\" y=\"80\">Open independent</text>\n    <text class=\"code\" x=\"484\" y=\"94\">rent-a-room/</text>\n\n    <rect class=\"sh\" x=\"629\" y=\"45\" width=\"116\" height=\"64\" rx=\"6\"/>\n    <rect class=\"box\" x=\"626\" y=\"42\" width=\"116\" height=\"64\" rx=\"6\"/>\n    <text class=\"lb\" x=\"636\" y=\"63\">5. uv sync</text>\n    <text class=\"sub\" x=\"636\" y=\"80\">Builds isolated</text>\n    <text class=\"code\" x=\"636\" y=\"94\">.venv/</text>\n\n    <path class=\"ac flow\" d=\"M 144 74 L 168 74\" marker-end=\"url(#fa-s1-m10)\"/>\n    <path class=\"pkt\" d=\"M 144 74 L 168 74\"/>\n    <path class=\"ac flow\" d=\"M 296 74 L 320 74\" marker-end=\"url(#fa-s1-m10)\"/>\n    <path class=\"ac flow\" d=\"M 448 74 L 472 74\" marker-end=\"url(#fa-s1-m10)\"/>\n    <path class=\"pkt pkt-d1\" d=\"M 448 74 L 472 74\"/>\n    <path class=\"ac flow\" d=\"M 600 74 L 624 74\" marker-end=\"url(#fa-s1-m10)\"/>\n\n    <!-- Connector down to Row 2 -->\n    <path class=\"ac flow\" d=\"M 684 106 L 684 146\" marker-end=\"url(#fa-s1-m10)\"/>\n\n    <!-- Bottom Row (6 -> 9, right-to-left serpentine) -->\n    <rect class=\"sh\" x=\"569\" y=\"151\" width=\"176\" height=\"68\" rx=\"6\"/>\n    <rect class=\"box\" x=\"566\" y=\"148\" width=\"176\" height=\"68\" rx=\"6\"/>\n    <text class=\"lb\" x=\"578\" y=\"169\">6. Select .venv</text>\n    <text class=\"sub\" x=\"578\" y=\"186\">Point VS Code Python</text>\n    <text class=\"sub\" x=\"578\" y=\"200\">interpreter to .venv</text>\n\n    <rect class=\"sh\" x=\"383\" y=\"151\" width=\"156\" height=\"68\" rx=\"6\"/>\n    <rect class=\"box-dash\" x=\"380\" y=\"148\" width=\"156\" height=\"68\" rx=\"6\"/>\n    <text class=\"lb\" x=\"392\" y=\"169\">7. JSON tools</text>\n    <text class=\"sub\" x=\"392\" y=\"186\">Inspect JSON payloads</text>\n    <text class=\"sub\" x=\"392\" y=\"200\">(optional browser aid)</text>\n\n    <rect class=\"sh\" x=\"197\" y=\"151\" width=\"156\" height=\"68\" rx=\"6\"/>\n    <rect class=\"box-dash\" x=\"194\" y=\"148\" width=\"156\" height=\"68\" rx=\"6\"/>\n    <text class=\"lb\" x=\"206\" y=\"169\">8. Ruff formatter</text>\n    <text class=\"sub\" x=\"206\" y=\"186\">Keep code style clean</text>\n    <text class=\"sub\" x=\"206\" y=\"200\">(optional dev quality)</text>\n\n    <rect class=\"sh\" x=\"21\" y=\"151\" width=\"146\" height=\"68\" rx=\"6\"/>\n    <rect class=\"box\" x=\"18\" y=\"148\" width=\"146\" height=\"68\" rx=\"6\"/>\n    <text class=\"lb\" x=\"30\" y=\"169\">9. Rent a Room MVP</text>\n    <text class=\"code\" x=\"30\" y=\"187\">GET /rooms</text>\n    <text class=\"code\" x=\"30\" y=\"202\">GET /rooms/{id}</text>\n\n    <path class=\"ac flow\" d=\"M 566 182 L 538 182\" marker-end=\"url(#fa-s1-m10)\"/>\n    <path class=\"pkt pkt-d2\" d=\"M 566 182 L 538 182\"/>\n    <path class=\"ac flow\" d=\"M 380 182 L 352 182\" marker-end=\"url(#fa-s1-m10)\"/>\n    <path class=\"ac flow\" d=\"M 194 182 L 166 182\" marker-end=\"url(#fa-s1-m10)\"/>\n  </svg>"
+                    }
+                  ]
                 }
               ]
             },
