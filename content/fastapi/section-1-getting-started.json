@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1 & 3)",
+  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4 & 5)",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
   ],
@@ -17,8 +17,18 @@
       "priority": "yellow"
     },
     {
-      "id": "section-recap",
-      "title": "Batch 1 — Quick revision",
+      "id": "lecture-4",
+      "title": "Lecture 4 — Install uv (Windows)",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-5",
+      "title": "Lecture 5 — Download Course Materials and use uv sync",
+      "priority": "red"
+    },
+    {
+      "id": "batch-2-recap",
+      "title": "Batch 2 — Quick revision",
       "priority": "black"
     }
   ],
@@ -838,6 +848,687 @@
               "text": "Transcript coverage: this batch covers Lecture 1 and Lecture 3. Lecture 2 is an article/resource and is intentionally omitted. Lecture 3 is the macOS installation lesson; Windows-specific setup is covered in Lecture 4."
             }
           ]
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 4 — Install uv (Windows)"
+            },
+            {
+              "tag": "p",
+              "text": "This is the Windows-specific installation lesson. Since you use Windows and PowerShell, these are the instructions to follow for your own setup. uv is a modern Python package and project manager: it can install/manage Python versions and install the libraries a project needs. The goal is to make setting up a project repeatable instead of manually installing every package."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Why use uv?"
+            },
+            {
+              "tag": "p",
+              "text": "Imagine that Project A needs one Python version and Project B needs another. They may also need different versions of the same library. Installing everything globally can make projects interfere with one another. A project manager helps keep each project's Python version and dependencies organised, so you can work on different projects without manually rebuilding their environments."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Install uv on Windows"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Open PowerShell (or another Windows terminal) and a web browser."
+                },
+                {
+                  "tag": "li",
+                  "text": "Search for the official uv installation instructions from Astral. Open the official documentation rather than copying an installer command from an unknown website."
+                },
+                {
+                  "tag": "li",
+                  "text": "Make sure the Windows instructions are selected. The documentation provides a PowerShell installation command."
+                },
+                {
+                  "tag": "li",
+                  "text": "Copy that PowerShell command from the official page, paste it into PowerShell with Ctrl + V, and execute it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Wait for the installer to finish. It installs uv and makes the related uvx command available as well."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The lecture demonstrates copying the command from the official documentation; it does not require you to memorise the installer command. Installation instructions can change, so use the current official Windows command."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Check that uv is installed"
+            },
+            {
+              "tag": "p",
+              "text": "After installation, run uv by itself in PowerShell. It should display its help information and available commands. This is a quick way to check that the command is available in your terminal."
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "If PowerShell says that uv is not recognised, close and reopen the terminal so it reloads its environment. If the problem remains, revisit the official installation instructions and check that the installer completed successfully."
+            },
+            {
+              "tag": "h3",
+              "text": "4. What is uvx?"
+            },
+            {
+              "tag": "p",
+              "text": "uvx is a companion command for running a Python tool or one-off command without setting up a complete project for it. Think of uv sync as preparing the environment for an application you are developing, while uvx is useful when you just want to run a tool temporarily. You do not need to create a permanent project dependency just to try a one-off utility."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Update uv"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv self update"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "This command updates the uv program itself. It does not automatically update every library used by your FastAPI project. Updating the project dependencies and updating the package manager are two different tasks."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Optional: PowerShell auto-completion"
+            },
+            {
+              "tag": "p",
+              "text": "Auto-completion helps the terminal complete commands and arguments as you type, commonly by pressing Tab. The instructor demonstrates enabling completion for both uv and uvx using the PowerShell-specific commands shown in the official documentation. This is optional; uv works without it. After configuring it, restart PowerShell so the new configuration is loaded."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Uninstalling uv — be careful"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor also points to the official uninstallation steps. Removing uv can also remove Python versions and packages managed by uv, so this is not a routine cleanup command. Do not run the uninstall steps unless you deliberately want to remove uv and understand the effect on the environments it manages."
+            },
+            {
+              "tag": "h3",
+              "text": "Commands to remember"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "thead",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "th",
+                          "text": "Command"
+                        },
+                        {
+                          "tag": "th",
+                          "text": "Purpose"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tbody",
+                  "children": [
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Displays uv help and available commands."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uv self update"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Updates the uv tool itself."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "tr",
+                      "children": [
+                        {
+                          "tag": "td",
+                          "text": "uvx"
+                        },
+                        {
+                          "tag": "td",
+                          "text": "Runs a one-off Python tool or command."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Do not use the macOS installation command on Windows. Choose the Windows/PowerShell instructions."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not copy installation commands from unofficial websites. Use the official Astral documentation."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv self update updates uv, not the FastAPI version or every dependency in your application."
+                },
+                {
+                  "tag": "li",
+                  "text": "PowerShell auto-completion is optional, not a requirement for using uv."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not uninstall uv casually; uv may manage Python versions and package data used by your projects."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is uv?"
+            },
+            {
+              "tag": "p",
+              "text": "uv is a Python package and project manager that can manage Python versions and project dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. Why might a developer use a project manager instead of installing every package globally?"
+            },
+            {
+              "tag": "p",
+              "text": "Different projects may require different Python or package versions. Project-level environments help keep those requirements separate and reduce conflicts."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. What is uvx used for?"
+            },
+            {
+              "tag": "p",
+              "text": "It is used to conveniently run one-off Python tools or commands without setting up a complete application project."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. What does uv self update do?"
+            },
+            {
+              "tag": "p",
+              "text": "It updates the uv tool itself, not the libraries declared by an application."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. Is shell auto-completion required?"
+            },
+            {
+              "tag": "p",
+              "text": "No. It is an optional convenience that helps complete commands while typing."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Which official documentation should you use to install uv on Windows?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What should you type to see uv's help information?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Explain the difference between uv and uvx in your own words."
+                },
+                {
+                  "tag": "li",
+                  "text": "Does uv self update upgrade FastAPI in your project?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you be careful with uv's uninstall instructions?"
+                }
+              ]
+            }
+          ],
+          "attrs": {
+            "id": "lecture-4"
+          }
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 5 — Download Course Materials and use uv sync"
+            },
+            {
+              "tag": "p",
+              "text": "This lesson connects the uv installation from Lecture 4 with the actual course code. The instructor's course materials are stored in a public GitHub repository. Each project folder is an independent Python project, and uv uses that project's configuration to install the correct Python version and dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "1. Understand the course repository structure"
+            },
+            {
+              "tag": "p",
+              "text": "At the top level, the repository contains a slide-decks folder for PDF presentations. The other top-level folders are individual course projects. For example, authentication and database-management are separate projects, each with its own configuration and dependency list. The folder list may grow as the instructor adds new course material, so your downloaded copy may not look exactly like an older screenshot."
+            },
+            {
+              "tag": "p",
+              "text": "The important idea is that these folders are not just chapters inside one shared Python environment. Each project is designed to be independently set up and run."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Download the course materials"
+            },
+            {
+              "tag": "p",
+              "text": "You can obtain the public repository in either of two ways:"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Option A — Git clone"
+                    },
+                    {
+                      "tag": "p",
+                      "text": "If Git is installed and you are comfortable using it, clone the repository into a directory where you keep your development projects. This also makes it easier to pull later updates."
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Option B — Download ZIP"
+                    },
+                    {
+                      "tag": "p",
+                      "text": "Use GitHub's Download ZIP option if you do not want to use Git. A ZIP file is an archive, so extract it before trying to open or run the project. On Windows, right-click the ZIP file and choose Extract All."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "After downloading or cloning, you should have a main course folder containing slide-decks and the separate project folders. Keep track of where you saved it so you can navigate to the project you are working on."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Why does every project have a pyproject.toml file?"
+            },
+            {
+              "tag": "p",
+              "text": "Open one of the project folders and look for pyproject.toml. This is a standard Python project configuration file. It can contain metadata such as the project name and version, the Python version requirement, and the dependencies the project needs."
+            },
+            {
+              "tag": "p",
+              "text": "A dependency is an external package or library that your code relies on. For example, if the project imports and uses FastAPI, FastAPI must be available in that project's Python environment. The dependencies section records the packages that need to be installed. A package can also depend on other packages, so uv resolves and installs the required dependency chain."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Open the individual project folder in VS Code"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor recommends opening only the project you are currently studying, not the entire top-level fast-api-masterclass repository. Each project folder contains its own pyproject.toml and project environment. Opening the actual project folder helps the VS Code Python extension recognise the correct project, interpreter and installed dependencies."
+            },
+            {
+              "tag": "p",
+              "text": "For the first project, the folder is rent-a-room. Open that folder itself in VS Code. From a terminal already inside rent-a-room, the command is:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "code ."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The dot means the current directory. Alternatively, in VS Code choose File → Open Folder and select the rent-a-room folder. Do not select the parent fast-api-masterclass folder for this workflow."
+            },
+            {
+              "tag": "h3",
+              "text": "5. What does uv sync do?"
+            },
+            {
+              "tag": "p",
+              "text": "Run this command from inside the project folder that contains its pyproject.toml file:"
+            },
+            {
+              "tag": "pre",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "uv sync"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "uv reads the project's configuration, determines the required Python version and dependencies, resolves packages (including packages those dependencies rely on), and synchronises the project's virtual environment with those requirements. If the required Python version is not already available, uv can download it for the project."
+            },
+            {
+              "tag": "p",
+              "text": "In the instructor's example, the rent-a-room project requests Python 3.14.6. uv obtains that version if necessary and installs the project's dependencies. Your own output may differ if the course repository has been updated."
+            },
+            {
+              "tag": "h3",
+              "text": "6. What is the .venv folder?"
+            },
+            {
+              "tag": "p",
+              "text": "After uv sync, uv creates or updates a folder named .venv inside the project. The name means virtual environment. It holds the project's isolated Python environment and installed packages."
+            },
+            {
+              "tag": "p",
+              "text": "Think of .venv as the project's own workspace for Python and its libraries. Instead of relying on whichever Python and packages happen to be installed globally on your computer, the project can use the versions prepared for it. Another project can have its own .venv with different requirements."
+            },
+            {
+              "tag": "div",
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Course repository"
+                },
+                {
+                  "tag": "p",
+                  "text": "└── rent-a-room/"
+                },
+                {
+                  "tag": "p",
+                  "text": "    ├── pyproject.toml  (project settings and dependencies)"
+                },
+                {
+                  "tag": "p",
+                  "text": "    └── .venv/         (project's Python environment and installed packages)"
+                }
+              ],
+              "attrs": {
+                "class": "flow-diagram"
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "7. Why does this make projects self-contained?"
+            },
+            {
+              "tag": "p",
+              "text": "Suppose the Rent a Room project uses one version of a library, while the Authentication project needs another. Because each project has its own configuration and virtual environment, their dependencies can be managed separately. Setting up one project does not mean you have installed every dependency for every course project."
+            },
+            {
+              "tag": "p",
+              "text": "This also helps VS Code. When you open the correct project folder, its Python extension can detect the project's .venv and make the corresponding interpreter and installed packages available for code analysis, imports and running the application."
+            },
+            {
+              "tag": "h3",
+              "text": "8. The complete setup workflow"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Download or clone the course repository."
+                },
+                {
+                  "tag": "li",
+                  "text": "Extract the ZIP if you chose the ZIP download option."
+                },
+                {
+                  "tag": "li",
+                  "text": "Navigate into the specific project you are currently studying, such as rent-a-room."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open that project folder in VS Code (for example, run code . from inside it)."
+                },
+                {
+                  "tag": "li",
+                  "text": "Run uv sync from that same project folder."
+                },
+                {
+                  "tag": "li",
+                  "text": "Wait while uv installs the required Python version and dependencies into the project's .venv."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes and misunderstandings"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Do not run uv sync from the parent course folder when you intend to set up rent-a-room. Move into the folder whose pyproject.toml should be used."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not assume one uv sync command installs dependencies for every project in the repository. Each project has its own configuration."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not try to open or run a ZIP archive before extracting it."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not confuse pyproject.toml with .venv: pyproject.toml declares project requirements; .venv contains the prepared environment."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not assume .venv is the same as a global Python installation. It belongs to that project."
+                },
+                {
+                  "tag": "li",
+                  "text": "Do not worry if the repository has more folders than the instructor's video; course materials can be updated."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview questions and answers"
+            },
+            {
+              "tag": "h3",
+              "text": "Q1. What is pyproject.toml?"
+            },
+            {
+              "tag": "p",
+              "text": "It is a Python project configuration file that can store project metadata, Python requirements and dependency declarations."
+            },
+            {
+              "tag": "h3",
+              "text": "Q2. What is a dependency?"
+            },
+            {
+              "tag": "p",
+              "text": "A dependency is an external package or library that a project needs in order to run or perform its tasks."
+            },
+            {
+              "tag": "h3",
+              "text": "Q3. What does uv sync do?"
+            },
+            {
+              "tag": "p",
+              "text": "It reads the current project's configuration and synchronises its environment by obtaining the required Python version and installing the declared dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "Q4. What is a virtual environment?"
+            },
+            {
+              "tag": "p",
+              "text": "It is an isolated Python environment for a project, allowing that project to use its own Python packages without depending on the global package set."
+            },
+            {
+              "tag": "h3",
+              "text": "Q5. Why should you open rent-a-room rather than the entire course repository in VS Code?"
+            },
+            {
+              "tag": "p",
+              "text": "Because rent-a-room is the actual Python project with its own configuration and environment. Opening that folder helps VS Code identify the correct interpreter and dependencies."
+            },
+            {
+              "tag": "h3",
+              "text": "Q6. If two projects require different package versions, how can they avoid interfering with each other?"
+            },
+            {
+              "tag": "p",
+              "text": "Each project can have its own configuration and virtual environment, so its dependencies are managed separately."
+            },
+            {
+              "tag": "h3",
+              "text": "Self-check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "What is the purpose of the slide-decks folder?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why is each top-level project folder independent?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What information does pyproject.toml contain?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you run uv sync from inside rent-a-room?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What does the .venv directory contain?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Explain the difference between a dependency declaration and an installed dependency."
+                },
+                {
+                  "tag": "li",
+                  "text": "Why is opening the correct folder important for VS Code?"
+                }
+              ]
+            }
+          ],
+          "attrs": {
+            "id": "lecture-5"
+          }
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Batch 2 — Quick revision (Lectures 4 & 5)"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "On Windows, install uv using the PowerShell instructions on the official Astral documentation."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv manages Python versions and project dependencies; uvx is useful for one-off tools."
+                },
+                {
+                  "tag": "li",
+                  "text": "uv self update updates the uv tool itself."
+                },
+                {
+                  "tag": "li",
+                  "text": "Each course project is independent and has its own pyproject.toml."
+                },
+                {
+                  "tag": "li",
+                  "text": "pyproject.toml declares project configuration and dependencies; uv sync uses it to prepare the environment."
+                },
+                {
+                  "tag": "li",
+                  "text": "Run uv sync from inside the project folder you want to set up."
+                },
+                {
+                  "tag": "li",
+                  "text": ".venv is the project's virtual environment containing its Python environment and installed packages."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open the current project folder, such as rent-a-room, in VS Code rather than the top-level course repository."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Transcript coverage: this batch covers Lecture 4 (Windows uv installation) and Lecture 5 (course materials and uv sync). Lecture 2 is an article/resource and is intentionally omitted. Lecture 3 is the macOS installation alternative."
+            }
+          ],
+          "attrs": {
+            "id": "batch-2-recap"
+          }
         }
       ]
     }
