@@ -222,7 +222,7 @@
               "children": [
                 {
                   "tag": "li",
-                  "text": "Starlette provides the ASGI web framework foundation used by FastAPI, including core web request/response and routing capabilities."
+                  "text": "Starlette is an ASGI web framework that provides core web capabilities such as routing and request/response handling. ASGI stands for Asynchronous Server Gateway Interface. It is a standard interface (a defined way for two Python components to communicate) between an ASGI server and an asynchronous Python web application. The server receives network requests and passes them to the application using this interface; the application sends response information back through it. FastAPI is built on Starlette, so it follows this ASGI interface."
                 },
                 {
                   "tag": "li",
@@ -233,6 +233,38 @@
             {
               "tag": "p",
               "text": "A useful mental model is that FastAPI builds a developer-friendly API layer on top of lower-level web and data-validation components. You will encounter these components directly later, so do not treat them as mysterious magic."
+            },
+            {
+              "tag": "h3",
+              "text": "6. What ASGI means—and why FastAPI uses it"
+            },
+            {
+              "tag": "p",
+              "text": "ASGI stands for Asynchronous Server Gateway Interface. It is a Python standard that defines how an ASGI server (for example, Uvicorn) communicates with a Python web application (for example, a FastAPI application). It is an interface/contract, not a server, framework or protocol used directly by the browser."
+            },
+            {
+              "tag": "p",
+              "text": "Think of ASGI as the agreed communication boundary between two separate pieces: the server handles network connections and HTTP traffic; the application handles your routes and application logic. ASGI specifies how the server passes a request scope and receive/send callables to the application, and how the application communicates response events back. You do not normally write this low-level exchange yourself—FastAPI and the ASGI server handle it."
+            },
+            {
+              "tag": "p",
+              "text": "The word asynchronous matters because ASGI supports asynchronous Python applications and long-lived connection patterns such as WebSockets. It also supports synchronous-style application code through the framework's execution machinery. ASGI does not automatically make every function faster; it provides a standard way to integrate applications with servers, including asynchronous I/O."
+            },
+            {
+              "tag": "p",
+              "text": "Relationship to remember: FastAPI is the API framework; Starlette supplies the underlying ASGI web framework capabilities; ASGI is the interface standard; Uvicorn is one server implementation that runs an ASGI application."
+            },
+            {
+              "tag": "h3",
+              "text": "7. What CLI means"
+            },
+            {
+              "tag": "p",
+              "text": "CLI stands for Command-Line Interface. It is a way to control a program by typing commands and options in a terminal instead of clicking buttons in a graphical interface. For example, uv sync and uv run ruff format are commands entered in PowerShell. uv provides a CLI: the uv executable reads the command and its arguments, then performs the requested task."
+            },
+            {
+              "tag": "p",
+              "text": "Keep these related terms separate: the terminal is the application window where you type; PowerShell is the shell that interprets what you type; a CLI is the command-based interface exposed by a tool such as uv, Ruff or the FastAPI command. A command-line tool is the program you invoke through that interface."
             },
             {
               "tag": "h3",
@@ -934,6 +966,18 @@
                 {
                   "tag": "li",
                   "text": "JSONView: optional browser presentation of JSON responses."
+                },
+                {
+                  "tag": "li",
+                  "text": "ASGI: the standard interface between an ASGI server and an asynchronous Python web application."
+                },
+                {
+                  "tag": "li",
+                  "text": "Starlette: the ASGI web framework foundation used by FastAPI."
+                },
+                {
+                  "tag": "li",
+                  "text": "CLI: Command-Line Interface; a tool's command-based way of accepting commands and options."
                 }
               ]
             },
