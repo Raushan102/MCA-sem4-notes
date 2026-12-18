@@ -1,29 +1,73 @@
 {
-  "version": 2,
-  "title": "FastAPI Masterclass — Section 2: Building the First API (Batch 1)",
+  "version": 3,
+  "title": "FastAPI Masterclass — Section 2: Building the First API",
   "links": [
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap",
-    "https://fastapi.tiangolo.com/",
     "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "https://fastapi.tiangolo.com/deployment/manually/",
+    "https://fastapi.tiangolo.com/tutorial/metadata/",
+    "https://www.python.org/dev/peps/pep-0333/",
+    "https://asgi.readthedocs.io/en/latest/",
     "https://www.uvicorn.org/",
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+    "https://www.openapis.org/",
+    "https://swagger.io/tools/swagger-ui/",
+    "https://curl.se/docs/"
   ],
   "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.25rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.ill{background:#f6f5f1;border:1px solid #d4cfc4;border-radius:10px;margin:22px 0;padding:14px}.ill-svg svg{width:100%;height:auto;display:block}.art .panel{fill:#fff;stroke:#1c1917;stroke-width:1.5}.art .box{fill:#fff;stroke:#1c1917;stroke-width:1.4}.art .box-in{fill:#f4f2ec;stroke:#1c1917;stroke-width:1.2}.art .ac{stroke:#b4500a;stroke-width:2;stroke-dasharray:6 6;fill:none}.art .pkt{stroke:#b4500a;stroke-width:4;stroke-dasharray:1 36;fill:none}.art .hd{font:700 11px \"Fira Code\";fill:#1c1917}.art .lb{font:600 10px \"Fira Code\";fill:#1c1917}.art .sub{font:9px \"Fira Code\";fill:#57534e}@keyframes flow{to{stroke-dashoffset:-24px}}@keyframes packets{to{stroke-dashoffset:-37px}}@media(prefers-reduced-motion:no-preference){.art .flow{animation:flow 1.8s linear infinite}.art .pkt{animation:packets 1.5s linear infinite}.art .pkt-d1{animation:packets 1.5s linear infinite;animation-delay:-.7s}}@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}.lesson-link a{color:#245d8d;font-weight:700}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}",
   "topics": [
     {
       "id": "lecture-9",
-      "title": "Lecture 9 — Clients and Servers",
+      "title": "Lecture 9 — Clients, Servers and Routes",
       "priority": "red"
     },
     {
       "id": "lecture-10",
-      "title": "Lecture 10 — Create the FastAPI Server",
+      "title": "Lecture 10 — Create the FastAPI Application",
       "priority": "red"
     },
     {
-      "id": "batch-1-revision",
-      "title": "Batch 1 — Check your understanding",
+      "id": "lecture-11",
+      "title": "Lecture 11 — GET, POST and HTTP Status Codes",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-12",
+      "title": "Lecture 12 — Define a Route",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-13",
+      "title": "Lecture 13 — Start the Server and Make a Request",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-14",
+      "title": "Lecture 14 — Understand Server Output and Logs",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-15",
+      "title": "Lecture 15 — Swagger / OpenAPI Documentation",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-16",
+      "title": "Lecture 16 — Make Requests with curl",
+      "priority": "yellow"
+    },
+    {
+      "id": "lecture-17",
+      "title": "Lecture 17 — Declare a Route Status Code",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-18",
+      "title": "Lecture 18 — Customize Swagger Documentation",
+      "priority": "red"
+    },
+    {
+      "id": "section-revision",
+      "title": "Section 2 — Request Lifecycle and Practical Review",
       "priority": "black"
     }
   ],
@@ -45,22 +89,22 @@
               "attrs": {
                 "class": "eyebrow"
               },
-              "text": "FASTAPI MASTERCLASS · SECTION 2 · BATCH 1"
+              "text": "FASTAPI MASTERCLASS · SECTION 2 · REBUILT LEARNING NOTES"
             },
             {
               "tag": "h1",
-              "text": "Building Your First API: Understand the Conversation Before Writing the Server"
+              "text": "Build Your First API: Routes, Requests and the Running Server"
             },
             {
               "tag": "p",
               "attrs": {
                 "class": "lead"
               },
-              "text": "Lectures 9 and 10 · Teacher-style explanations with practical mental models, code walkthroughs and visual diagrams."
+              "text": "Detailed code explanations, execution flow and Windows-first practice."
             },
             {
               "tag": "p",
-              "text": "How to use these lessons: read the explanation as if we are building the idea together. The instructor's topics and demonstrations are all covered, but the wording and examples here are rewritten to make the underlying logic easier to understand."
+              "text": "This section turns the Rent a Room project into a working API. Basic client/server vocabulary is kept concise; the focus is on how FastAPI creates the application, registers route handlers, runs under an ASGI server, and produces observable HTTP responses."
             },
             {
               "tag": "div",
@@ -70,7 +114,7 @@
               "children": [
                 {
                   "tag": "p",
-                  "text": "Practical environment: follow the course project in Windows + PowerShell. The concepts in these two lectures are platform-independent."
+                  "text": "Run commands from the rent-a-room project folder in PowerShell. Keep the server terminal open while testing from a browser or a second terminal."
                 }
               ]
             }
@@ -84,7 +128,7 @@
           "children": [
             {
               "tag": "h2",
-              "text": "Lecture 9 — Clients and Servers"
+              "text": "Lecture 9 — Clients, Servers and Routes"
             },
             {
               "tag": "p",
@@ -104,270 +148,56 @@
               ]
             },
             {
+              "tag": "h3",
+              "text": "The FastAPI mental model"
+            },
+            {
               "tag": "p",
-              "text": "Before writing a route, let's understand the conversation that makes a web API useful. When you open an app and see information, that information often comes from another program. Your phone or browser asks for it; a backend program receives the request and decides what to send back."
+              "text": "A client initiates a request; a server receives it and sends a response. A browser, phone app, command-line tool or another backend can act as the client. FastAPI is used to write the server-side application logic."
+            },
+            {
+              "tag": "p",
+              "text": "The key idea for this course is request dispatch: the server needs to decide which piece of application code should handle a request. FastAPI does this by matching the request to a route operation."
             },
             {
               "tag": "h3",
-              "text": "1. Client and server are roles in a conversation"
+              "text": "Route, endpoint and route handler"
             },
             {
               "tag": "p",
-              "text": "A client is the program or device that initiates a request. A browser such as Chrome, a mobile app, or even a command-line tool can act as a client. The server is the program that waits for requests and sends responses. The same physical laptop can play both roles during local development: your FastAPI process is the server, while your browser is the client."
+              "text": "A route is commonly described by a URL path such as /rooms or /products/42. The instructor uses route and endpoint as near-synonyms. Strictly, an HTTP operation is identified by both the method and the path, such as GET /rooms; the same path can support more than one method."
             },
             {
               "tag": "p",
-              "text": "Think of ordering food: you (client) make a request to the restaurant (server). The restaurant checks what you asked for and returns a response. The analogy is not exact, but it helps separate the person asking from the system doing the work."
-            },
-            {
-              "tag": "figure",
-              "attrs": {
-                "class": "ill"
-              },
-              "children": [
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "ill-svg"
-                  },
-                  "children": [
-                    {
-                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Client sends request to FastAPI server and receives response\"><defs><marker id=\"s2a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10z\" fill=\"#b4500a\"/></marker></defs><rect class=\"panel\" x=\"20\" y=\"28\" width=\"205\" height=\"185\" rx=\"10\"/><text class=\"hd\" x=\"40\" y=\"55\">CLIENT</text><text class=\"sub\" x=\"40\" y=\"78\">Browser / mobile app</text><rect class=\"box-in\" x=\"40\" y=\"96\" width=\"165\" height=\"45\" rx=\"6\"/><text class=\"lb\" x=\"52\" y=\"115\">Makes a request</text><text class=\"sub\" x=\"52\" y=\"130\">GET /rooms</text><rect class=\"box-in\" x=\"40\" y=\"157\" width=\"165\" height=\"38\" rx=\"6\"/><text class=\"lb\" x=\"52\" y=\"180\">Uses returned data</text><rect class=\"panel\" x=\"535\" y=\"28\" width=\"205\" height=\"185\" rx=\"10\"/><text class=\"hd\" x=\"555\" y=\"55\">FASTAPI SERVER</text><text class=\"sub\" x=\"555\" y=\"78\">Backend application</text><rect class=\"box-in\" x=\"555\" y=\"96\" width=\"165\" height=\"45\" rx=\"6\"/><text class=\"lb\" x=\"567\" y=\"115\">Matches route</text><text class=\"sub\" x=\"567\" y=\"130\">GET /rooms</text><rect class=\"box-in\" x=\"555\" y=\"157\" width=\"165\" height=\"38\" rx=\"6\"/><text class=\"lb\" x=\"567\" y=\"180\">Runs Python function</text><path class=\"ac flow\" d=\"M225 116 H532\" marker-end=\"url(#s2a)\"/><path class=\"pkt\" d=\"M225 116 H532\"/><text class=\"sub\" x=\"380\" y=\"101\" text-anchor=\"middle\">HTTP request</text><path class=\"ac flow\" d=\"M535 178 H228\" marker-end=\"url(#s2a)\"/><path class=\"pkt pkt-d1\" d=\"M535 178 H228\"/><text class=\"sub\" x=\"380\" y=\"165\" text-anchor=\"middle\">HTTP response (e.g. JSON)</text><text class=\"sub\" x=\"380\" y=\"235\" text-anchor=\"middle\">The client and server are roles in a conversation — not necessarily two different physical machines.</text></svg>"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "2. What actually travels between them?"
-            },
-            {
-              "tag": "p",
-              "text": "A request is not a vague message saying 'give me something'. It contains structured information: which operation is wanted, which path is being requested, and sometimes extra information such as headers or a body. The server sends a response containing a status and, when appropriate, data."
-            },
-            {
-              "tag": "p",
-              "text": "The data sent back is often called a payload. For example, a room-booking app may request available rooms and receive a list of room records. The browser then decides how to display those records."
-            },
-            {
-              "tag": "h3",
-              "text": "3. What does FastAPI build?"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI is used to build the backend side of this conversation. It does not automatically create the complete website interface. It gives us a Python application that can receive HTTP requests, run our code and return responses to clients."
-            },
-            {
-              "tag": "p",
-              "text": "This is backend development: writing the server-side logic that sits behind a browser or mobile interface. Other languages and frameworks can build backends too; FastAPI is the Python option we are learning."
-            },
-            {
-              "tag": "h3",
-              "text": "4. Routes and endpoints: how does the server know what we want?"
-            },
-            {
-              "tag": "p",
-              "text": "Imagine a hotel reception desk. If every visitor simply said 'I need something' the staff would not know which service to provide. A web server needs the same clarity. A route is a recognised path that identifies the operation or resource being requested. In this course, the instructor uses 'route' and 'endpoint' interchangeably."
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Example path"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Possible meaning"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "/products"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Return a collection of products."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "/products/42"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Return the product whose identifier is 42."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "/cart"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Return the current user's cart contents."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "/rooms"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Return available rooms or room records."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The path tells the application which resource or operation is being addressed. Later, we will combine the path with the HTTP method, because GET /rooms and POST /rooms can mean different things even though the path is identical."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Route handler functions"
-            },
-            {
-              "tag": "p",
-              "text": "A route is connected to a Python function. That function is called a route handler (or path operation function in FastAPI's documentation). When a matching request arrives, FastAPI calls the connected function. The function contains the logic for that endpoint and returns the data that will become the response."
+              "text": "A route handler is the Python callable associated with that operation. When a matching request arrives, FastAPI runs the handler and uses its result to construct the response."
             },
             {
               "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "@app.get(\"/products\")\\ndef get_products():\\n    return [{\"id\": 1, \"name\": \"Keyboard\"}]"
-                }
-              ]
+              "text": "GET /products       -> get_products()\nGET /products/42    -> get_product(product_id=42)\nGET /cart           -> get_cart()"
             },
             {
               "tag": "p",
-              "text": "Read this as: when a GET request arrives for /products, run get_products(). The function name is chosen by the developer; get_products is useful because its name explains its responsibility. It could technically be named something else, but clear names make code easier to maintain."
+              "text": "These names are illustrative. The function name is chosen by the developer; the HTTP method and path determine which incoming request is routed to it."
+            },
+            {
+              "tag": "h3",
+              "text": "Why the method matters as well as the path"
+            },
+            {
+              "tag": "p",
+              "text": "GET /rooms usually means retrieve room information. POST /rooms usually means submit data to create a room. They share the path but express different operations. FastAPI's decorators make this method/path pairing explicit."
             },
             {
               "tag": "div",
               "attrs": {
-                "class": "callout success"
+                "class": "callout"
               },
               "children": [
                 {
                   "tag": "p",
-                  "text": "Keep these ideas separate: the route is the path (for example, /products); the HTTP method describes the kind of operation (GET); the route handler is the Python function that runs. A complete route is identified by method + path."
+                  "text": "Do not picture a route as a Python function name appearing in the URL. The URL path is public API structure; the handler function is an internal Python implementation detail."
                 }
               ]
-            },
-            {
-              "tag": "h3",
-              "text": "A concrete request, step by step"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A browser or mobile app asks for GET /products."
-                },
-                {
-                  "tag": "li",
-                  "text": "The request reaches the FastAPI server."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI looks for a route registered for GET and /products."
-                },
-                {
-                  "tag": "li",
-                  "text": "It calls the connected get_products() function."
-                },
-                {
-                  "tag": "li",
-                  "text": "The function performs its work and returns Python data."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI turns the returned data into an HTTP response and sends it to the client."
-                },
-                {
-                  "tag": "li",
-                  "text": "The client uses the response, for example by displaying the products."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Common misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A client is not always a browser. A mobile app, script or terminal command can also be a client."
-                },
-                {
-                  "tag": "li",
-                  "text": "A server does not have to mean a giant physical machine. In development it can be a program running on your own computer."
-                },
-                {
-                  "tag": "li",
-                  "text": "A route is not the Python function itself. It is the address/method mapping that tells FastAPI which function to call."
-                },
-                {
-                  "tag": "li",
-                  "text": "The function name does not determine the URL. The route declaration does."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions with answers"
-            },
-            {
-              "tag": "p",
-              "text": "Q: What is the difference between a client and a server? A: The client initiates a request; the server receives it, processes it and sends a response."
-            },
-            {
-              "tag": "p",
-              "text": "Q: Can a browser and FastAPI run on the same computer? A: Yes. During local development, the browser acts as client and the FastAPI process acts as server on the same machine."
-            },
-            {
-              "tag": "p",
-              "text": "Q: What is a route handler? A: A Python function associated with a route; FastAPI executes it when a matching request arrives."
-            },
-            {
-              "tag": "p",
-              "text": "Q: Are route and endpoint different in this lesson? A: The instructor uses them as synonyms for the recognised path. In practical API design, remember that the HTTP method is also part of identifying an operation."
             }
           ]
         },
@@ -379,7 +209,7 @@
           "children": [
             {
               "tag": "h2",
-              "text": "Lecture 10 — Create the FastAPI Server"
+              "text": "Lecture 10 — Create the FastAPI Application"
             },
             {
               "tag": "p",
@@ -399,275 +229,64 @@
               ]
             },
             {
+              "tag": "h3",
+              "text": "A normal script versus a server process"
+            },
+            {
               "tag": "p",
-              "text": "Now let's create the smallest possible FastAPI application. One important distinction first: writing Python code that creates an application object is not the same thing as starting a web server process that stays alive and listens for requests."
+              "text": "A normal Python script usually runs its top-level statements and exits when it reaches the end. A web server process is different: it stays alive, listens for incoming connections and repeatedly handles requests until it is stopped."
+            },
+            {
+              "tag": "p",
+              "text": "The FastAPI object is the application definition. It describes routes and application behavior; it does not, by itself, open a network port or become a continuously running operating-system process. A separate ASGI server such as Uvicorn runs the application and manages network connections. The next lectures launch that server through the FastAPI CLI."
             },
             {
               "tag": "h3",
-              "text": "1. Why does a server keep running?"
-            },
-            {
-              "tag": "p",
-              "text": "A normal Python script usually runs from top to bottom and exits when it reaches the end. That is perfect for a one-time task such as calculating a result or renaming files. A web server has a different job: it must remain available so that requests can arrive at different moments from different clients."
-            },
-            {
-              "tag": "p",
-              "text": "Think of a shop. A one-time script is like opening the shop, serving one customer and immediately closing it. A server is like keeping the shop open: it starts, waits for customers, handles each request and remains available for the next one."
-            },
-            {
-              "tag": "p",
-              "text": "More precisely, the server process stays alive and listens for incoming network traffic. The FastAPI application object provides the application logic that the server runs. The two work together, but they are not the same thing."
-            },
-            {
-              "tag": "figure",
-              "attrs": {
-                "class": "ill"
-              },
-              "children": [
-                {
-                  "tag": "div",
-                  "attrs": {
-                    "class": "ill-svg"
-                  },
-                  "children": [
-                    {
-                      "svg": "<svg class=\"art\" viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"FastAPI application startup and request handling lifecycle\"><defs><marker id=\"s2b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10z\" fill=\"#b4500a\"/></marker></defs><rect class=\"box\" x=\"20\" y=\"75\" width=\"130\" height=\"80\" rx=\"8\"/><text class=\"hd\" x=\"85\" y=\"105\" text-anchor=\"middle\">main.py</text><text class=\"sub\" x=\"85\" y=\"125\" text-anchor=\"middle\">imports FastAPI</text><path class=\"ac flow\" d=\"M150 115 H205\" marker-end=\"url(#s2b)\"/><rect class=\"box\" x=\"210\" y=\"75\" width=\"145\" height=\"80\" rx=\"8\"/><text class=\"hd\" x=\"282\" y=\"105\" text-anchor=\"middle\">app = FastAPI()</text><text class=\"sub\" x=\"282\" y=\"125\" text-anchor=\"middle\">application object</text><path class=\"ac flow\" d=\"M355 115 H410\" marker-end=\"url(#s2b)\"/><rect class=\"box\" x=\"415\" y=\"75\" width=\"145\" height=\"80\" rx=\"8\"/><text class=\"hd\" x=\"487\" y=\"105\" text-anchor=\"middle\">Server starts</text><text class=\"sub\" x=\"487\" y=\"125\" text-anchor=\"middle\">listens on a port</text><path class=\"ac flow\" d=\"M560 115 H615\" marker-end=\"url(#s2b)\"/><rect class=\"box\" x=\"620\" y=\"75\" width=\"120\" height=\"80\" rx=\"8\"/><text class=\"hd\" x=\"680\" y=\"105\" text-anchor=\"middle\">Requests</text><text class=\"sub\" x=\"680\" y=\"125\" text-anchor=\"middle\">handled repeatedly</text><text class=\"sub\" x=\"380\" y=\"190\" text-anchor=\"middle\">The Python file finishes defining the app; the ASGI server keeps the process alive and serves requests.</text><text class=\"sub\" x=\"380\" y=\"210\" text-anchor=\"middle\">Conceptual lifecycle — the framework app and the running server are related, but not the same object.</text></svg>"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "2. Start with main.py"
-            },
-            {
-              "tag": "p",
-              "text": "The course uses a file named main.py. The filename is a convention, not a special Python keyword. What matters is that the file contains the FastAPI application object that the server command will load."
-            },
-            {
-              "tag": "p",
-              "text": "The instructor removes the starter content generated by uv because it is not needed for this first example. We can now write the application from scratch."
-            },
-            {
-              "tag": "h3",
-              "text": "3. Import the FastAPI class"
+              "text": "Create the application object"
             },
             {
               "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "from fastapi import FastAPI"
-                }
-              ]
+              "text": "from fastapi import FastAPI\n\napp = FastAPI()"
             },
             {
               "tag": "p",
-              "text": "Python's import statement makes a name available in the current file. Here we import the FastAPI class from the fastapi package. Notice the exact capitalization: the package name is lowercase fastapi, while the class is FastAPI with capital F and capital API."
+              "text": "Line 1 imports the FastAPI class from the installed fastapi package. The class name is capitalized by Python naming convention. Line 3 calls the class to construct an instance. The variable app is a conventional name for that instance; the variable could technically have another name, provided the server command is configured to find it."
             },
             {
               "tag": "p",
-              "text": "A class is a blueprint for creating objects. You have already used this idea with types such as str and list. FastAPI is a class that we instantiate to create our application object."
+              "text": "At this point, app exists but has no user-defined route operations. The next step is to attach route definitions to this application object."
             },
             {
               "tag": "h3",
-              "text": "4. Create the application object"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "app = FastAPI()"
-                }
-              ]
+              "text": "Why instantiate a class?"
             },
             {
               "tag": "p",
-              "text": "The parentheses call the class to create an instance. The resulting object is assigned to the variable app. The name app is a common convention because it clearly identifies the application object that the ASGI server should load."
-            },
-            {
-              "tag": "p",
-              "text": "At this exact point, you have created a FastAPI application object. You have not yet written any endpoints, so there is no useful route for a client to call. You also need a server process to run the application and listen for requests."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Put the two lines together"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "from fastapi import FastAPI\\n\\napp = FastAPI()"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Line 1 imports the class. Line 3 creates an instance and stores it in app. The blank line is only for readability. This is the foundation we will extend by registering routes in the next lecture."
-            },
-            {
-              "tag": "h3",
-              "text": "6. What does 'server' mean in the course demonstration?"
-            },
-            {
-              "tag": "p",
-              "text": "The instructor describes a FastAPI application as a continuously running Python application. That is a useful beginner mental model, but there is a technical distinction worth learning now: FastAPI defines the web application; an ASGI server such as Uvicorn runs that application and handles the network connection. The course's FastAPI CLI starts the appropriate development server for you."
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Part"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Responsibility"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "main.py"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "A Python module containing the application setup."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "FastAPI class"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Creates the application object and provides routing/application features."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "app variable"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "A reference to the created FastAPI application instance."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "ASGI server (e.g. Uvicorn)"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Runs the app, listens for HTTP traffic and passes requests into it."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "text": "The class provides the blueprint and the instance stores the configuration and registered routes for this particular application. Calling FastAPI() creates an application object that the ASGI server can later serve."
             },
             {
               "tag": "div",
               "attrs": {
-                "class": "callout warning"
+                "class": "callout"
               },
               "children": [
                 {
                   "tag": "p",
-                  "text": "Do not think that app = FastAPI() by itself opens a port or makes your API reachable. It creates the application object. A server command must run it."
+                  "text": "Important distinction: app = FastAPI() creates the application; uv run fastapi dev starts a server process that serves that application."
                 }
               ]
-            },
-            {
-              "tag": "h3",
-              "text": "7. What you should be able to explain after this lecture"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Why a one-off Python script normally exits, while a server process must remain available."
-                },
-                {
-                  "tag": "li",
-                  "text": "Why the course creates main.py and imports FastAPI from the lowercase package name."
-                },
-                {
-                  "tag": "li",
-                  "text": "Why FastAPI is capitalised in the imported class name."
-                },
-                {
-                  "tag": "li",
-                  "text": "What app = FastAPI() does: instantiate the class and assign the object to app."
-                },
-                {
-                  "tag": "li",
-                  "text": "Why creating the app object is not identical to launching the server."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions with answers"
-            },
-            {
-              "tag": "p",
-              "text": "Q: What is the purpose of app = FastAPI()? A: It creates an instance of the FastAPI class. That instance represents the web application to which we add routes and other configuration."
-            },
-            {
-              "tag": "p",
-              "text": "Q: Is main.py a mandatory filename? A: No. It is a common convention. The server command must be pointed to the module and application object wherever they are defined."
-            },
-            {
-              "tag": "p",
-              "text": "Q: Does app = FastAPI() start listening for HTTP requests? A: No. It creates the application object. An ASGI server such as Uvicorn must run the app and listen for network requests."
-            },
-            {
-              "tag": "p",
-              "text": "Q: Why does a web server keep running? A: So it can receive and respond to requests that arrive at different times, rather than exiting after one execution."
             }
           ]
         },
         {
           "tag": "section",
           "attrs": {
-            "id": "batch-1-revision"
+            "id": "lecture-11"
           },
           "children": [
             {
               "tag": "h2",
-              "text": "Batch 1 — Connect the ideas"
+              "text": "Lecture 11 — GET, POST and HTTP Status Codes"
             },
             {
               "tag": "p",
@@ -678,7 +297,7 @@
                 {
                   "tag": "a",
                   "attrs": {
-                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016295#overview",
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016297#overview",
                     "target": "_blank",
                     "rel": "noopener noreferrer"
                   },
@@ -688,191 +307,1241 @@
             },
             {
               "tag": "h3",
-              "text": "The complete mental model so far"
+              "text": "HTTP is the communication protocol"
             },
             {
               "tag": "p",
-              "text": "A client initiates a request. The request identifies a method and a path. The FastAPI application has routes that connect those requests to Python handler functions. A running ASGI server keeps the application available and carries requests into it. The handler returns data, and FastAPI builds a response for the client."
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Term"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Remember it as"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Client"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The requester."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Server"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The program that stays available and responds."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Route / endpoint"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The address and operation the app recognises."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Route handler"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The Python function executed for a matching request."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "FastAPI instance"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The application object created with FastAPI()."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "ASGI server"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "The process that runs the app and handles network traffic."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "text": "HTTP defines the structure and semantics of requests and responses. A request includes a method, a target path, headers and sometimes a body. The response includes a status code, headers and often a body."
             },
             {
               "tag": "h3",
-              "text": "Self-check — answer before looking back"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A mobile app calls your API. Which side is the client?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Can your laptop act as both client and server during development? Explain how."
-                },
-                {
-                  "tag": "li",
-                  "text": "What is the difference between /rooms and the function get_rooms()?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What does from fastapi import FastAPI make available?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What exactly is created by app = FastAPI()?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why is an ASGI server needed after creating the app object?"
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Official references"
+              "text": "GET and POST"
             },
             {
               "tag": "ul",
               "children": [
                 {
                   "tag": "li",
-                  "text": "FastAPI first steps: https://fastapi.tiangolo.com/tutorial/first-steps/"
+                  "text": "GET asks the server to retrieve a representation of a resource. It is conventionally safe and should not be used to create or modify server state."
                 },
                 {
                   "tag": "li",
-                  "text": "FastAPI application concepts: https://fastapi.tiangolo.com/"
-                },
-                {
-                  "tag": "li",
-                  "text": "Uvicorn ASGI server: https://www.uvicorn.org/"
-                },
-                {
-                  "tag": "li",
-                  "text": "HTTP request methods: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
-                },
-                {
-                  "tag": "li",
-                  "text": "HTTP status codes: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+                  "text": "POST submits data for the server to process. A common use is creating a new resource, such as POST /orders with an order payload in the request body."
                 }
               ]
             },
             {
+              "tag": "p",
+              "text": "The same path can support both operations. GET /orders can list or retrieve orders, while POST /orders can accept a new order. The route path identifies the resource collection; the HTTP method describes the intended operation."
+            },
+            {
+              "tag": "h3",
+              "text": "Request body / payload"
+            },
+            {
+              "tag": "p",
+              "text": "A POST request commonly carries a body containing the fields needed for the operation. For example, a client creating a user might send a JSON object with a name and email. The server must validate the data before trusting or persisting it. Later FastAPI lessons use Pydantic models to declare and validate such shapes."
+            },
+            {
+              "tag": "h3",
+              "text": "Status codes summarize the result"
+            },
+            {
+              "tag": "p",
+              "text": "The server sends a numeric status code with the response. The first digit gives a useful broad category: 2xx success, 4xx client-side request problem, and 5xx server-side failure."
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "200 OK — request succeeded; commonly used for a successful GET."
+                },
+                {
+                  "tag": "li",
+                  "text": "201 Created — a resource was successfully created; commonly used after a successful POST that creates a resource."
+                },
+                {
+                  "tag": "li",
+                  "text": "401 Unauthorized — authentication is missing or invalid. Despite the name, it is about authentication, not simply a generic permission failure."
+                },
+                {
+                  "tag": "li",
+                  "text": "403 Forbidden — the server understood the request but refuses access, often because the authenticated user lacks permission."
+                },
+                {
+                  "tag": "li",
+                  "text": "404 Not Found — the requested resource or route was not found."
+                },
+                {
+                  "tag": "li",
+                  "text": "500 Internal Server Error — an unexpected failure occurred while the server handled the request."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Do not confuse a client error with a server error"
+            },
+            {
+              "tag": "p",
+              "text": "A 404 can be a valid, intentional response: the server is functioning correctly but the requested resource does not exist. A 500 usually means the server encountered an unexpected problem, such as an unhandled Python exception. A malformed request can also be rejected with a 4xx response rather than crashing the application."
+            },
+            {
               "tag": "div",
               "attrs": {
-                "class": "callout success"
+                "class": "callout"
               },
               "children": [
                 {
                   "tag": "p",
-                  "text": "Next batch: Lectures 11 and 12 — GET and POST requests, status codes, and defining your first route. We will keep the same teaching-first approach."
+                  "text": "The status code is part of the HTTP response. It is not the same thing as the Python return value inside your route handler."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-12"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 12 — Define a Route: Decorators and Registration"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016299#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Start with the complete code"
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\ndef root():\n    return {\"message\": \"Welcome to Rent a Room\"}"
+            },
+            {
+              "tag": "p",
+              "text": "The application object exists, but it currently has no route that answers a request. The decorator above root connects the GET operation at the root path / to this Python function."
+            },
+            {
+              "tag": "h3",
+              "text": "1. What does app.get(\"/\") do?"
+            },
+            {
+              "tag": "p",
+              "text": "get is a method on the FastAPI application instance. Calling app.get(\"/\") tells FastAPI that we are defining a GET operation for the path /. The string is the URL path, not a function name and not a complete URL. The root path is simply /; a path such as /rooms would be requested as http://localhost:8000/rooms once the server is running."
+            },
+            {
+              "tag": "p",
+              "text": "The method returns a decorator. A decorator is a callable that receives a function and performs some additional work with it. In this case, FastAPI uses the decorator to register the supplied function as the handler for the chosen method and path."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Understand the @ syntax rather than memorizing it"
+            },
+            {
+              "tag": "p",
+              "text": "Python's decorator syntax applies a callable to the function definition immediately below it. This is not a special FastAPI feature; it is Python language syntax."
+            },
+            {
+              "tag": "pre",
+              "text": "@decorator\ndef root():\n    return {\"message\": \"Welcome\"}"
+            },
+            {
+              "tag": "p",
+              "text": "Conceptually, Python first creates the function object and then applies the decorator to it. The syntax above is equivalent in spirit to:"
+            },
+            {
+              "tag": "pre",
+              "text": "def root():\n    return {\"message\": \"Welcome\"}\n\nroot = decorator(root)"
+            },
+            {
+              "tag": "p",
+              "text": "The right-hand root is the function object being passed to the decorator. The assignment shows that the name root is then bound to whatever the decorator returns. Decorators can wrap functions, replace them, register them or attach metadata. The exact behavior depends on the decorator."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Apply that model to FastAPI"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/\")\ndef root():\n    return {\"message\": \"Welcome to Rent a Room\"}"
+            },
+            {
+              "tag": "p",
+              "text": "A useful conceptual expansion is:"
+            },
+            {
+              "tag": "pre",
+              "text": "def root():\n    return {\"message\": \"Welcome to Rent a Room\"}\n\nroute_decorator = app.get(\"/\")\nroot = route_decorator(root)"
+            },
+            {
+              "tag": "p",
+              "text": "This is a teaching model for understanding the syntax, not a recommendation to write the expanded version in your application. The important sequence is that app.get(\"/\") produces a decorator, and that decorator receives the root function and registers it with the FastAPI application."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Registration time is not request time"
+            },
+            {
+              "tag": "p",
+              "text": "This distinction is essential. When Python imports or executes the module containing this code, it executes the top-level statements. The FastAPI application is created, app.get(\"/\") is evaluated, and the decorator is applied to root. That is when the route is registered."
+            },
+            {
+              "tag": "p",
+              "text": "The body of root is not executed merely because the decorator is applied. The function body runs later, when a request arrives that matches GET /. FastAPI then dispatches the request to the registered handler."
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Application startup imports/executes the module."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI() creates the application instance."
+                },
+                {
+                  "tag": "li",
+                  "text": "app.get(\"/\") creates a decorator configured for GET /."
+                },
+                {
+                  "tag": "li",
+                  "text": "The decorator receives root and registers it as the matching route handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "Later, a client sends GET /."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI matches the method and path, then calls root for that request."
+                },
+                {
+                  "tag": "li",
+                  "text": "The returned Python value is converted into an HTTP response."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Why the function name can be root or home"
+            },
+            {
+              "tag": "p",
+              "text": "The function name is an internal Python identifier. FastAPI connects the function to the route through the decorator; the browser does not call a function by its Python name. root, home or get_home could all work. A descriptive name helps people reading the code understand its responsibility."
+            },
+            {
+              "tag": "h3",
+              "text": "6. Why return a dictionary?"
+            },
+            {
+              "tag": "p",
+              "text": "The handler returns a Python dictionary, which is convenient for application code. The client does not receive a Python dictionary object: Python objects cannot travel directly over HTTP. FastAPI serializes supported return data into a response representation, normally JSON for this example."
+            },
+            {
+              "tag": "pre",
+              "text": "Python return value:\n{\"message\": \"Welcome to Rent a Room\"}\n\nHTTP response body (JSON):\n{\"message\":\"Welcome to Rent a Room\"}"
+            },
+            {
+              "tag": "p",
+              "text": "The JSON body contains the same key/value information, but it is a text-based interchange format understood by clients written in many languages. The response will normally have a successful status code of 200 and a Content-Type header indicating application/json."
+            },
+            {
+              "tag": "h3",
+              "text": "7. Common mistakes to avoid"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Forgetting @: app.get(\"/\") by itself creates a decorator but does not attach the following function as its handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "Putting the decorator below the function: decorator syntax belongs immediately above the function definition it decorates."
+                },
+                {
+                  "tag": "li",
+                  "text": "Writing root(): inside the decorator expansion: the decorator receives the function object, not the result of calling the function. Calling root() would execute it immediately and pass its return value instead."
+                },
+                {
+                  "tag": "li",
+                  "text": "Thinking the route is called root: the public route is GET /; root is only the Python function name."
+                },
+                {
+                  "tag": "li",
+                  "text": "Thinking the function runs at server startup: the function is registered at setup time and normally invoked when a matching request is handled."
+                },
+                {
+                  "tag": "li",
+                  "text": "Returning a JSON-looking string unnecessarily: returning a Python dict lets FastAPI serialize structured data. Returning a string containing braces is just returning a string, not a dictionary."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Try a second route"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms\")\ndef get_rooms():\n    return {\"rooms\": []}"
+            },
+            {
+              "tag": "p",
+              "text": "This declares a different GET operation. The client requests /rooms, and FastAPI dispatches to get_rooms. The function name is not what determines the URL; the path string in the decorator does."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Core takeaway: the decorator registers a Python function as the handler for an HTTP method + path. Registration happens while the application is being set up; handler execution happens later when a matching request arrives."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-13"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 13 — Start the FastAPI Server and Make a Request"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016305#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Start from the project root"
+            },
+            {
+              "tag": "p",
+              "text": "Open PowerShell in the rent-a-room directory—the directory containing pyproject.toml and main.py—and run:"
+            },
+            {
+              "tag": "pre",
+              "text": "uv run fastapi dev"
+            },
+            {
+              "tag": "p",
+              "text": "uv run executes a command using the project's environment. fastapi is the FastAPI command-line interface. dev starts the application in development mode."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Development mode and production mode"
+            },
+            {
+              "tag": "p",
+              "text": "Development mode watches the project for code changes and restarts the server when relevant files change. That short feedback loop is useful while writing code. Production mode is started with fastapi run and is intended for serving the deployed application rather than watching source files for edits."
+            },
+            {
+              "tag": "pre",
+              "text": "# Development\nuv run fastapi dev\n\n# Production-mode CLI command\nuv run fastapi run"
+            },
+            {
+              "tag": "p",
+              "text": "Do not interpret 'production mode' as a complete deployment strategy. A real deployment also requires decisions about hosting, process management, configuration, secrets, TLS/reverse proxies, monitoring and scaling. This lesson is only contrasting the CLI modes."
+            },
+            {
+              "tag": "h3",
+              "text": "3. The server keeps running"
+            },
+            {
+              "tag": "p",
+              "text": "After the command starts successfully, the terminal remains occupied by the server process. That is expected. The process is waiting for requests; it has not frozen. Press Ctrl + C in that terminal when you intentionally want to stop it."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Request the local application"
+            },
+            {
+              "tag": "p",
+              "text": "Open a browser and visit:"
+            },
+            {
+              "tag": "pre",
+              "text": "http://127.0.0.1:8000/"
+            },
+            {
+              "tag": "p",
+              "text": "localhost refers to your own computer. 127.0.0.1 is the IPv4 loopback address and is another way to refer to the local machine. Port 8000 identifies the local service that the development server is listening on by default. The trailing / is the route path."
+            },
+            {
+              "tag": "p",
+              "text": "Your browser is the client and the FastAPI application is being served locally on the same computer. Local development does not require the API to be publicly deployed on the internet."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Follow the request through the application"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The browser sends an HTTP request to 127.0.0.1 on port 8000 with path /."
+                },
+                {
+                  "tag": "li",
+                  "text": "The ASGI server receives the network request and passes it to the FastAPI application."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI matches the request method and path to the registered route."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI invokes the root handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "The handler returns a Python dictionary."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI converts the returned data into an HTTP response, and the browser displays the JSON body."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Tell the CLI where the app lives when needed"
+            },
+            {
+              "tag": "p",
+              "text": "The CLI can often discover a conventional main.py automatically. If the application file is nested or named differently, specify its import location explicitly. For example:"
+            },
+            {
+              "tag": "pre",
+              "text": "uv run fastapi dev main.py\n\n# Example if the file is nested:\nuv run fastapi dev app/main.py"
+            },
+            {
+              "tag": "p",
+              "text": "The path identifies the Python module/file containing the FastAPI application. The application variable is conventionally named app. If the file or variable uses a nonstandard name, consult the CLI's current import-string syntax and options."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "If the browser cannot connect, first check that the server process is still running and that the URL's port matches the address printed in the terminal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-14"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 14 — Understand Server Output and Logs"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016309#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Startup output tells you what the CLI discovered"
+            },
+            {
+              "tag": "p",
+              "text": "When you run uv run fastapi dev, the CLI searches for the application entry point, imports the module and locates the FastAPI application object. It then starts the development server and prints the address where it is listening."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Uvicorn and ASGI"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor identifies Uvicorn as the underlying server used in this setup. Uvicorn is an ASGI server. ASGI (Asynchronous Server Gateway Interface) is a Python standard describing how an asynchronous web server communicates with an application."
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI is the application framework; Uvicorn is the server process that accepts connections and invokes the application according to the ASGI interface. They are separate components that work together. Uvicorn is a common server choice, not the definition of FastAPI itself."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Automatic reload"
+            },
+            {
+              "tag": "p",
+              "text": "In development mode, the CLI watches configured project files. When you save a change, the development process detects it and restarts the serving process so the updated module is imported. This is why the browser can show the new message after a refresh."
+            },
+            {
+              "tag": "p",
+              "text": "The browser page does not necessarily update itself just because the server restarted. You still need to make a new request, commonly by refreshing the page."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Read an access log entry"
+            },
+            {
+              "tag": "pre",
+              "text": "127.0.0.1:xxxxx - \"GET / HTTP/1.1\" 200 OK"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "127.0.0.1: the local client address."
+                },
+                {
+                  "tag": "li",
+                  "text": "GET: the HTTP method."
+                },
+                {
+                  "tag": "li",
+                  "text": "/: the requested path."
+                },
+                {
+                  "tag": "li",
+                  "text": "HTTP/1.1: the protocol version used for the request."
+                },
+                {
+                  "tag": "li",
+                  "text": "200 OK: the response status returned by the server."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "Each browser refresh sends another request, so you should see another access-log entry. The log is useful evidence that the request reached the server and how the server answered."
+            },
+            {
+              "tag": "h3",
+              "text": "5. Development reload is not a production feature"
+            },
+            {
+              "tag": "p",
+              "text": "Automatic reload is convenient while coding, but a production deployment should not restart simply because a developer saved a local file. Production releases are controlled deployments of a known application version."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "When debugging, separate three questions: did the server start, did the request reach it, and did the route handler complete successfully?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-15"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 15 — Swagger and OpenAPI Documentation"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016311#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Open the generated docs"
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI generates an OpenAPI description of the API from route declarations and related metadata. The default interactive documentation interface is commonly available at:"
+            },
+            {
+              "tag": "pre",
+              "text": "http://127.0.0.1:8000/docs"
+            },
+            {
+              "tag": "p",
+              "text": "Swagger UI is the browser interface that displays the API described by OpenAPI. OpenAPI is the specification format; Swagger UI is the interactive documentation tool. They are related, but they are not the same thing."
+            },
+            {
+              "tag": "h3",
+              "text": "2. What the docs show"
+            },
+            {
+              "tag": "p",
+              "text": "The page lists available operations, including their HTTP methods and paths. As the application grows, the documentation can describe path/query parameters, request bodies, response schemas and declared response status codes."
+            },
+            {
+              "tag": "p",
+              "text": "For the root route, the docs show GET / and the expected successful response. The response media type is application/json for the dictionary example."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Try it out sends a real request"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Expand the GET / operation."
+                },
+                {
+                  "tag": "li",
+                  "text": "Choose Try it out."
+                },
+                {
+                  "tag": "li",
+                  "text": "Press Execute."
+                },
+                {
+                  "tag": "li",
+                  "text": "Inspect the request URL, response code, response body and response headers."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The docs page is acting as a client. When you press Execute, it sends a real HTTP request to your running local API. This is not a simulated result."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Headers are metadata"
+            },
+            {
+              "tag": "p",
+              "text": "Headers are key/value metadata attached to an HTTP request or response. The response headers shown in Swagger UI are sent by the server alongside the response body."
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "content-length describes the response body's length in bytes."
+                },
+                {
+                  "tag": "li",
+                  "text": "content-type identifies the media type of the response body, such as application/json."
+                },
+                {
+                  "tag": "li",
+                  "text": "date gives response timing metadata."
+                },
+                {
+                  "tag": "li",
+                  "text": "server may identify the serving software, depending on configuration."
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "The body contains the application data. Headers describe the response and how the recipient should interpret it. Do not confuse response headers with the JSON body."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "OpenAPI is more than a pretty page: it is a machine-readable API description that tools can use to generate clients, validate contracts and integrate with the service."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-16"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 16 — Make Requests with curl"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016313#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. curl is another HTTP client"
+            },
+            {
+              "tag": "p",
+              "text": "curl is a command-line program for making network requests. A browser, Swagger UI and curl can all call the same FastAPI endpoint. The server does not need a special route for each client; it receives HTTP requests and routes them according to method and path."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Use curl from Windows PowerShell"
+            },
+            {
+              "tag": "p",
+              "text": "Keep the FastAPI server running in one PowerShell window. Open a second PowerShell window for the client command. On Windows, use curl.exe to invoke the actual curl executable unambiguously, because some Windows PowerShell versions define curl as an alias for Invoke-WebRequest."
+            },
+            {
+              "tag": "pre",
+              "text": "curl.exe -X GET \"http://127.0.0.1:8000/\" -H \"accept: application/json\""
+            },
+            {
+              "tag": "p",
+              "text": "-X GET specifies the HTTP method. The URL identifies the local host, port and route. -H adds a request header. Here, Accept: application/json tells the server that the client prefers a JSON response."
+            },
+            {
+              "tag": "h3",
+              "text": "3. Request Accept vs response Content-Type"
+            },
+            {
+              "tag": "p",
+              "text": "Accept is a request header: it communicates which response media types the client can accept. Content-Type is a response header in this example: it tells the client what format the server actually returned. They answer different questions."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Line continuation differs by shell"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor's displayed command uses backslashes to continue a command across lines in a Unix-style shell. That backslash is not the PowerShell line-continuation character. In PowerShell, either keep the command on one line as shown above or use a backtick at the end of each continued line."
+            },
+            {
+              "tag": "pre",
+              "text": "curl.exe -X GET `\n  \"http://127.0.0.1:8000/\" `\n  -H \"accept: application/json\""
+            },
+            {
+              "tag": "h3",
+              "text": "5. What to observe"
+            },
+            {
+              "tag": "p",
+              "text": "The response body should contain the same message returned through the browser or Swagger UI. Switch to the server terminal and you should see a new access-log entry. This confirms that a different client can call the same route."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "A client is defined by its role in the exchange, not by whether it has a graphical interface. curl is a client even though it runs in a terminal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-17"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 17 — Declare a Route Status Code"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016317#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Declare the expected success status"
+            },
+            {
+              "tag": "p",
+              "text": "A successful GET operation commonly returns 200 OK. FastAPI uses 200 as the default success status for a GET route. You can make the choice explicit with the status_code parameter on the route decorator."
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI, status\n\napp = FastAPI()\n\n@app.get(\"/\", status_code=status.HTTP_200_OK)\ndef root():\n    return {\"message\": \"Welcome to Rent a Room\"}"
+            },
+            {
+              "tag": "p",
+              "text": "status_code is a keyword argument to the decorator configuration. It declares the response status expected for the normal successful outcome of this operation. It does not guarantee every request will return 200: errors can produce different statuses."
+            },
+            {
+              "tag": "h3",
+              "text": "2. Why import status constants?"
+            },
+            {
+              "tag": "p",
+              "text": "The status module exposes named constants such as status.HTTP_200_OK and status.HTTP_201_CREATED. The constant evaluates to the corresponding integer, but its name makes the intent easier to read and reduces the need to remember numeric codes."
+            },
+            {
+              "tag": "p",
+              "text": "FastAPI re-exports status constants from Starlette. These names are constants, not functions that send responses by themselves."
+            },
+            {
+              "tag": "h3",
+              "text": "3. An unhandled exception becomes a server error"
+            },
+            {
+              "tag": "p",
+              "text": "The instructor demonstrates an intentional Python exception:"
+            },
+            {
+              "tag": "pre",
+              "text": "def root():\n    raise ValueError(\"Something went wrong\")"
+            },
+            {
+              "tag": "p",
+              "text": "raise tells Python to raise an exception. If the route handler lets an unexpected exception escape, FastAPI's server stack returns a 500 Internal Server Error response for that request. The development terminal also shows the traceback to help the developer find the failing line."
+            },
+            {
+              "tag": "p",
+              "text": "This differs from declaring status_code=200. That decorator argument describes the successful response; it does not convert exceptions into success. In real applications, expected failures should be handled deliberately and represented with suitable HTTP errors rather than using arbitrary exceptions."
+            },
+            {
+              "tag": "h3",
+              "text": "4. A 500 is not the correct response for every problem"
+            },
+            {
+              "tag": "p",
+              "text": "If a requested room does not exist, a 404 is more meaningful than a 500. If input fails validation, a 422 response is commonly used by FastAPI. If an unexpected bug occurs, a 500 indicates a server-side failure. The status should communicate the actual outcome."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Do not expose internal exception details to public clients. Use server logs for debugging and return an appropriate, safe error response."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-18"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 18 — Customize Swagger Documentation"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/learn/lecture/57016323#overview",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Configure metadata when creating FastAPI"
+            },
+            {
+              "tag": "p",
+              "text": "The FastAPI constructor accepts metadata used in the generated OpenAPI document and Swagger UI. These settings describe the API to people and tools; they do not change the route's business logic."
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import FastAPI\n\napp = FastAPI(\n    title=\"Rent a Room API\",\n    description=\"Book a stay in a house or a room.\",\n    version=\"1.0.0\",\n    contact={\n        \"name\": \"Rent a Room Support\",\n        \"email\": \"support@example.com\",\n    },\n)"
+            },
+            {
+              "tag": "h3",
+              "text": "2. What each option means"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "title: the human-readable name shown in the documentation."
+                },
+                {
+                  "tag": "li",
+                  "text": "description: a summary of the API's purpose. It can contain useful explanatory text."
+                },
+                {
+                  "tag": "li",
+                  "text": "version: the version of your API as you choose to publish it. This is API metadata, not necessarily the installed FastAPI package version."
+                },
+                {
+                  "tag": "li",
+                  "text": "contact: a dictionary describing the API maintainer or support contact. The name and email can appear in the generated documentation."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Contact metadata and public documentation"
+            },
+            {
+              "tag": "p",
+              "text": "When documentation is publicly accessible, contact details give API consumers a way to reach the maintainer about problems or questions. Use an address intended for public support; do not publish a personal or private email address accidentally."
+            },
+            {
+              "tag": "h3",
+              "text": "4. Save, reload and refresh"
+            },
+            {
+              "tag": "p",
+              "text": "With the development server running, saving the Python file triggers the reload process. Then refresh /docs in the browser to fetch the updated documentation. The server reload and browser refresh are two separate events."
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "The FastAPI constructor configures the application metadata. Route decorators configure individual API operations. Keep those responsibilities distinct."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "section-revision"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Section 2 — Put the Whole Request Lifecycle Together"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "lesson-link"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.udemy.com/course/fast-api-masterclass/",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer"
+                  },
+                  "text": "Open original Udemy lecture ↗"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "The full request lifecycle"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Python imports the module and constructs app = FastAPI()."
+                },
+                {
+                  "tag": "li",
+                  "text": "Route decorators execute and register operations such as GET /."
+                },
+                {
+                  "tag": "li",
+                  "text": "The FastAPI CLI discovers the app and starts the development server using Uvicorn."
+                },
+                {
+                  "tag": "li",
+                  "text": "A client sends an HTTP request to the host, port, method and path."
+                },
+                {
+                  "tag": "li",
+                  "text": "Uvicorn receives the request and passes it to the ASGI application."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI matches the method/path pair and invokes the route handler."
+                },
+                {
+                  "tag": "li",
+                  "text": "The handler returns Python data or raises an exception."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI constructs the HTTP response, including status, headers and a serialized body."
+                },
+                {
+                  "tag": "li",
+                  "text": "The client receives and interprets the response."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Know the responsibility of each layer"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "main.py: application setup and route declarations."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI app object: stores routes and application configuration."
+                },
+                {
+                  "tag": "li",
+                  "text": "FastAPI CLI: discovers and launches the application in dev or run mode."
+                },
+                {
+                  "tag": "li",
+                  "text": "Uvicorn: ASGI server that accepts network traffic and invokes the application."
+                },
+                {
+                  "tag": "li",
+                  "text": "Route handler: Python function that performs the operation for a matching request."
+                },
+                {
+                  "tag": "li",
+                  "text": "HTTP: protocol defining request/response communication."
+                },
+                {
+                  "tag": "li",
+                  "text": "OpenAPI: machine-readable API description; Swagger UI renders an interactive documentation page."
+                },
+                {
+                  "tag": "li",
+                  "text": "curl/browser/Swagger UI: clients that send requests."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Windows practical checklist"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Open PowerShell in rent-a-room."
+                },
+                {
+                  "tag": "li",
+                  "text": "Run uv run fastapi dev and leave that terminal running."
+                },
+                {
+                  "tag": "li",
+                  "text": "Visit http://127.0.0.1:8000/ in a browser."
+                },
+                {
+                  "tag": "li",
+                  "text": "Visit http://127.0.0.1:8000/docs and execute GET / using Try it out."
+                },
+                {
+                  "tag": "li",
+                  "text": "Open a second PowerShell and run the curl.exe command from Lecture 16."
+                },
+                {
+                  "tag": "li",
+                  "text": "Compare the response body, status and headers across clients."
+                },
+                {
+                  "tag": "li",
+                  "text": "Edit the route response, save, and refresh the browser to observe development reload."
+                },
+                {
+                  "tag": "li",
+                  "text": "Stop the server with Ctrl + C when finished."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "High-value distinctions to remember"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "The FastAPI app object is not the same thing as the running Uvicorn server process."
+                },
+                {
+                  "tag": "li",
+                  "text": "A route operation is method + path, not just the path and not the Python function name."
+                },
+                {
+                  "tag": "li",
+                  "text": "The decorator registers the function; a matching request later causes the function body to execute."
+                },
+                {
+                  "tag": "li",
+                  "text": "A Python dictionary is an in-memory value; the client receives its JSON representation in the HTTP response."
+                },
+                {
+                  "tag": "li",
+                  "text": "The route's declared success status does not prevent exceptions or other error responses."
+                },
+                {
+                  "tag": "li",
+                  "text": "Request headers describe what the client sends; response headers describe what the server returns."
+                },
+                {
+                  "tag": "li",
+                  "text": "Development reload restarts the server process; it does not automatically refresh the browser."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Interview and understanding checks"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Why does app.get(\"/\") return a decorator instead of immediately executing the route function?"
+                },
+                {
+                  "tag": "li",
+                  "text": "At what point is a route registered, and at what point is its handler called?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What is the difference between FastAPI and Uvicorn?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why can GET / and POST / be different operations?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What is the difference between Accept and Content-Type?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why does a handler return a Python dictionary when the client receives JSON?"
+                },
+                {
+                  "tag": "li",
+                  "text": "What does status_code on a route decorator describe, and why can an exception still produce 500?"
+                },
+                {
+                  "tag": "li",
+                  "text": "Why should you use curl.exe in Windows PowerShell?"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "If you can explain these distinctions and trace one request from the browser through Uvicorn, FastAPI and the route handler back to the response, you have the foundation needed for the next section."
             }
           ]
         }
