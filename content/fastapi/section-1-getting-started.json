@@ -1,10 +1,18 @@
 {
   "version": 2,
-  "title": "FastAPI Masterclass — Section 1: Getting Started (Lectures 1, 3, 4, 5, 6, 7 & 8)",
+  "title": "FastAPI Masterclass — Section 1: Getting Started",
   "links": [
-    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap",
+    "https://fastapi.tiangolo.com/",
+    "https://docs.astral.sh/uv/",
+    "https://docs.astral.sh/uv/getting-started/installation/",
+    "https://docs.astral.sh/uv/concepts/projects/",
+    "https://docs.astral.sh/uv/guides/tools/",
+    "https://docs.astral.sh/ruff/",
+    "https://code.visualstudio.com/docs/python/python-tutorial",
+    "https://www.json.org/json-en.html"
   ],
-  "css": "body{margin:0;padding:30px 16px 48px;background:#faf9f6;color:#211e1a;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:900px;margin:auto;background:#fff;padding:42px 50px;border:1px solid #e7e1d8;border-radius:12px}h1,h2,h3{line-height:1.3;color:#191612}h1{font-size:2.1rem;margin:.2em 0}h2{font-size:1.55rem;margin:2.2em 0 .7em;padding-bottom:.45em;border-bottom:2px solid #302820}h3{font-size:1.12rem;margin:1.55em 0 .45em}p{margin:.55em 0 1em}li{margin:.35em 0}code{font-family:\"Fira Code\",monospace;background:#f2eee8;padding:2px 5px;border-radius:4px;color:#99450d}pre{background:#171614;color:#f8f5ef;padding:16px 20px;border-radius:8px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit;padding:0}.hero{padding:24px 28px;background:#f5f1e9;border:1px solid #e7e1d8;border-radius:10px;margin-bottom:30px}.eyebrow{font:600 .75rem \"Fira Code\",monospace;letter-spacing:.08em;color:#a94e13}.flow-diagram{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;background:#f7f5f1;border:1px solid #e7e1d8;border-radius:9px;margin:20px 0}.diagram-node{padding:11px 18px;border:1px solid #aaa095;border-radius:7px;background:#fff;font:600 .85rem \"Fira Code\",monospace}.diagram-node.accent{background:#28221d;color:#fff}.diagram-arrow{font:600 .8rem \"Fira Code\",monospace;color:#a94e13}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:10px 12px;border:1px solid #e7e1d8;vertical-align:top}th{background:#f3f0eb}section{scroll-margin-top:20px}@media(max-width:640px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.7rem}}",
+  "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.3rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}h4{font-size:1rem}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.diagram-brief{padding:18px 20px;border:1px dashed #7897b5;background:#f4f8fc;border-radius:12px;margin:22px 0}.diagram-brief h4{margin-top:0;color:#24557e}.question{padding:12px 0;border-bottom:1px solid #edf0f3}.answer{color:#43566b}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}section{scroll-margin-top:20px}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}",
   "topics": [
     {
       "id": "lecture-1",
@@ -13,7 +21,7 @@
     },
     {
       "id": "lecture-3",
-      "title": "Lecture 3 — Install uv (macOS)",
+      "title": "Lecture 3 — Install uv (macOS · concept reference)",
       "priority": "yellow"
     },
     {
@@ -23,13 +31,8 @@
     },
     {
       "id": "lecture-5",
-      "title": "Lecture 5 — Download Course Materials and use uv sync",
+      "title": "Lecture 5 — Course Materials and uv sync",
       "priority": "red"
-    },
-    {
-      "id": "batch-2-recap",
-      "title": "Batch 2 — Quick revision",
-      "priority": "black"
     },
     {
       "id": "lecture-6",
@@ -42,14 +45,14 @@
       "priority": "red"
     },
     {
-      "id": "batch-3-recap",
-      "title": "Batch 3 — Quick revision",
-      "priority": "black"
-    },
-    {
       "id": "lecture-8",
       "title": "Lecture 8 — Our Rent a Room Application",
       "priority": "red"
+    },
+    {
+      "id": "section-revision",
+      "title": "Section 1 — Revision and practical checklist",
+      "priority": "black"
     }
   ],
   "body": [
@@ -70,2092 +73,38 @@
               "attrs": {
                 "class": "eyebrow"
               },
-              "text": "FASTAPI MASTERCLASS · SECTION 1 · BATCH 1"
+              "text": "FASTAPI MASTERCLASS · SECTION 1 · COMPLETE LEARNING NOTES"
             },
             {
               "tag": "h1",
-              "text": "Getting Started with FastAPI"
+              "text": "Getting Started: From Python Setup to Your First API Project"
             },
             {
               "tag": "p",
-              "text": "Detailed, beginner-friendly notes for video Lectures 1 and 3. Lecture 2 is an article/resource, so it is intentionally excluded from the video lecture sequence."
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "attrs": {
-            "id": "lecture-1"
-          },
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 1 — Welcome to the Course"
+              "attrs": {
+                "class": "lead"
+              },
+              "text": "Teacher-style explanations, practical examples, visual learning briefs and interview preparation."
             },
             {
               "tag": "p",
-              "text": "This lecture introduces FastAPI, explains what an API does, shows where FastAPI fits in Python web development, and outlines the knowledge you need for the course."
-            },
-            {
-              "tag": "h3",
-              "text": "1. What is FastAPI, and why do we need it?"
-            },
-            {
-              "tag": "p",
-              "text": "Python is a general-purpose programming language. We can use it for automation, data analysis, machine learning, scripting and web development. But building a web backend involves several repeated jobs: receiving HTTP requests, deciding what each request means, validating incoming data, running application logic and returning responses."
-            },
-            {
-              "tag": "p",
-              "text": "We could write much of this ourselves using basic Python, but that would mean rebuilding common web-development features again and again. A framework provides reusable tools and a structure for doing this work."
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI is a Python framework for building web APIs. Python is the language; FastAPI is a toolkit built around Python that makes it easier to create the backend part of an application."
-            },
-            {
-              "tag": "h3",
-              "text": "2. Client and server: how a web application communicates"
-            },
-            {
-              "tag": "p",
-              "text": "A client is an application that requests a service or information. A browser, mobile app or frontend application can act as a client. A server receives the request, performs the required work and sends a response. The backend is the server-side application and logic."
-            },
-            {
-              "tag": "p",
-              "text": "Example: when you open a social-media feed, the app asks its backend for posts. The backend processes the request and returns data. The client then displays that data on the screen. FastAPI helps us build the backend that receives and responds to such requests."
+              "text": "These are rewritten learning notes, not a transcript rearranged under headings. Learn why each concept exists, how it works, and how the tools fit together."
             },
             {
               "tag": "div",
               "attrs": {
-                "class": "flow-diagram"
+                "class": "callout warning"
               },
               "children": [
                 {
-                  "tag": "div",
-                  "text": "CLIENT — Browser / mobile app",
-                  "children": {
-                    "attrs": {
-                      "class": "diagram-node"
-                    }
-                  }
-                },
-                {
-                  "tag": "div",
-                  "text": "↓  HTTP request",
-                  "children": {
-                    "attrs": {
-                      "class": "diagram-arrow"
-                    }
-                  }
-                },
-                {
-                  "tag": "div",
-                  "text": "FASTAPI BACKEND — handles request",
-                  "children": {
-                    "attrs": {
-                      "class": "diagram-node accent"
-                    }
-                  }
-                },
-                {
-                  "tag": "div",
-                  "text": "↓  HTTP response",
-                  "children": {
-                    "attrs": {
-                      "class": "diagram-arrow"
-                    }
-                  }
-                },
-                {
-                  "tag": "div",
-                  "text": "CLIENT — displays the result",
-                  "children": {
-                    "attrs": {
-                      "class": "diagram-node"
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "3. What is an API?"
-            },
-            {
-              "tag": "p",
-              "text": "API stands for Application Programming Interface. An interface is a defined way to interact with something. In web development, an API exposes operations that another application can use without requiring it to know the internal implementation."
-            },
-            {
-              "tag": "p",
-              "text": "Microwave analogy: a microwave contains complicated internal electronics, but you operate it through its buttons and controls. You do not need to understand its internal circuits. Those controls are the interface. Similarly, a client interacts with a backend through the operations that its API exposes."
-            },
-            {
-              "tag": "p",
-              "text": "An API is therefore a contract for interaction: it defines what operations are available and how another application can request them."
-            },
-            {
-              "tag": "h3",
-              "text": "4. Routes and endpoints"
-            },
-            {
-              "tag": "p",
-              "text": "A route or endpoint is a specific entry point exposed by an API. A room-rental service might expose one endpoint for listing rooms and another for retrieving one room. The URL and HTTP method together help identify the operation. We will learn the exact FastAPI syntax in the next section."
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "GET /rooms\\nGET /rooms/15"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "These are illustrative examples, not code copied from the lecture. The first could retrieve a list of rooms; the second could retrieve the room identified by 15."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Important features of FastAPI"
-            },
-            {
-              "tag": "h3",
-              "text": "Data validation"
-            },
-            {
-              "tag": "p",
-              "text": "Incoming data can be incorrect. For example, an application may expect age to be a number but receive the text 'twenty'. Validation checks whether data follows the expected structure and types before the application relies on it. FastAPI integrates with Pydantic to make this easier. FastAPI can also help define the shape of response data."
-            },
-            {
-              "tag": "h3",
-              "text": "Handling request information"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Path parameters: values included as part of the URL path, such as the 15 in /rooms/15."
-                },
-                {
-                  "tag": "li",
-                  "text": "Query parameters: values added after ? in a URL, such as available=true in /rooms?available=true."
-                },
-                {
-                  "tag": "li",
-                  "text": "Cookies: small pieces of information that a browser stores and sends with requests when applicable."
-                },
-                {
-                  "tag": "li",
-                  "text": "Headers: additional metadata sent along with an HTTP request."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Performance and developer productivity"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI is designed for efficient request handling. It also improves developer productivity by reducing repetitive boilerplate code and making it easier to build, test and revise API endpoints."
-            },
-            {
-              "tag": "h3",
-              "text": "Automatic API documentation"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI can generate API documentation from the application code using the OpenAPI standard. The interactive documentation is commonly displayed through Swagger UI. It can show available endpoints, expected inputs and possible responses."
-            },
-            {
-              "tag": "h3",
-              "text": "6. FastAPI compared with Django and Flask"
-            },
-            {
-              "tag": "p",
-              "text": "Django is a full-featured, more opinionated framework. It includes many built-in components and conventions, so developers receive more decisions and structure upfront. FastAPI is more focused on API development and leaves more supporting choices to the developer. Flask is another popular Python web framework; this lecture mentions it as part of the framework landscape."
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Aspect"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Django"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "FastAPI"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Main focus"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Full-featured web framework"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Focused on building APIs"
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Built-in components"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Many components and conventions"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "More supporting choices left to developer"
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "Flexibility"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "More structure provided"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "More freedom, with more responsibility"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Less opinionated does not mean better in every situation. It means the framework makes fewer decisions for you. You gain flexibility, but you must choose supporting tools and organise more of the application yourself."
-            },
-            {
-              "tag": "h3",
-              "text": "7. Starlette and Pydantic"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI builds on two important libraries. Starlette provides core web-framework capabilities, including the ASGI foundation used for handling web requests. Pydantic provides data parsing and validation based on declared data structures and types."
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Starlette: web foundation and request-handling capabilities."
-                },
-                {
-                  "tag": "li",
-                  "text": "Pydantic: parsing, validation and data-shape definitions."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "A useful mental model is that Starlette helps with the web layer, Pydantic helps with data, and FastAPI combines these capabilities into a developer-friendly API framework."
-            },
-            {
-              "tag": "h3",
-              "text": "8. Prerequisites for the course"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Basic Python: strings, lists, dictionaries and other common data types."
-                },
-                {
-                  "tag": "li",
-                  "text": "Functions, methods, classes and objects."
-                },
-                {
-                  "tag": "li",
-                  "text": "Imports and using libraries/modules."
-                },
-                {
-                  "tag": "li",
-                  "text": "Basic terminal use and folder navigation."
-                },
-                {
-                  "tag": "li",
-                  "text": "Basic Git knowledge if you want to clone the course repository."
-                },
-                {
-                  "tag": "li",
-                  "text": "A code editor such as VS Code."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The instructor does not expect you to have previous backend experience, but does expect you to be comfortable with core Python. The course is about learning FastAPI, not reteaching all of Python."
-            },
-            {
-              "tag": "h3",
-              "text": "9. Course roadmap"
-            },
-            {
-              "tag": "p",
-              "text": "The course starts with FastAPI fundamentals and backend concepts, then builds a project while introducing supporting technologies such as databases, SQL, ORMs, Pydantic and SQLModel. Later topics include authentication, authorization and testing, with frontend integration and deployment also discussed."
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is FastAPI?"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI is a Python framework for building web APIs. It helps developers define endpoints, handle requests and responses, validate data and generate API documentation."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. What is the difference between a client and a server?"
-            },
-            {
-              "tag": "p",
-              "text": "A client sends a request to use a service or obtain information. A server receives the request, processes it and returns a response."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. What does API stand for?"
-            },
-            {
-              "tag": "p",
-              "text": "API stands for Application Programming Interface. It defines how one software system can interact with another through exposed operations."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. Why is FastAPI considered less opinionated than Django?"
-            },
-            {
-              "tag": "p",
-              "text": "FastAPI focuses on API development and leaves more choices—such as supporting tools and project organisation—to the developer. Django provides more built-in components and conventions."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. What are Starlette and Pydantic used for?"
-            },
-            {
-              "tag": "p",
-              "text": "Starlette provides web-framework capabilities, while Pydantic parses and validates data. FastAPI builds on both."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Explain the journey of a request from a browser to a backend and back."
-                },
-                {
-                  "tag": "li",
-                  "text": "Explain what an API is using the microwave analogy."
-                },
-                {
-                  "tag": "li",
-                  "text": "What is the difference between a route and the whole API?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should a backend validate incoming data?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Name one advantage and one responsibility that come with FastAPI's flexibility."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "attrs": {
-            "id": "lecture-3"
-          },
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 3 — Install uv (macOS)"
-            },
-            {
-              "tag": "p",
-              "text": "This lecture demonstrates installing uv on macOS. The course has a separate Windows installation lecture. Since your development machine uses Windows, use Lecture 4 for the actual Windows installation steps. This lecture is still useful because it introduces uv and the commands used throughout the course."
-            },
-            {
-              "tag": "h3",
-              "text": "1. Why do we need a Python/project manager?"
-            },
-            {
-              "tag": "p",
-              "text": "Different projects may require different Python versions and different package versions. If every package is installed globally, projects can interfere with one another. A project manager helps each project use the Python version and dependencies it declares, making setup more organised and repeatable."
-            },
-            {
-              "tag": "h3",
-              "text": "2. What is uv?"
-            },
-            {
-              "tag": "p",
-              "text": "uv is a Python package and project manager developed by Astral. In this course, it is used to install/manage Python versions and project dependencies. It gives us commands for preparing a project's environment and running Python tools."
-            },
-            {
-              "tag": "h3",
-              "text": "3. What does uv sync do?"
-            },
-            {
-              "tag": "p",
-              "text": "A Python project commonly stores its configuration and dependency declarations in pyproject.toml. When you run uv sync from that project directory, uv reads the project configuration, resolves the required packages and synchronises the project environment with the declared requirements. It can also install the required Python version when needed."
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "cd path/to/your-project\\nuv sync"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The important point is the current directory: run uv sync inside the project whose pyproject.toml you want uv to use. It is not a command to run randomly from any folder."
-            },
-            {
-              "tag": "h3",
-              "text": "4. What is a dependency?"
-            },
-            {
-              "tag": "p",
-              "text": "A dependency is an external package or library that an application needs. If your application imports and uses FastAPI, FastAPI is one of its dependencies. If it also uses Pydantic, Pydantic is another dependency. The project declares these requirements so the environment can be recreated on another machine."
-            },
-            {
-              "tag": "h3",
-              "text": "5. What is uvx?"
-            },
-            {
-              "tag": "p",
-              "text": "uvx is a convenient command for running one-off Python tools or commands without treating them as permanent dependencies of your project. A useful distinction is: uv sync prepares a project's environment; uvx is for conveniently running a standalone tool."
-            },
-            {
-              "tag": "h3",
-              "text": "6. Updating uv"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "uv self update"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "This updates the uv tool itself. It does not mean that FastAPI or every package in your project has been upgraded. Updating a tool and updating an application's dependencies are separate operations."
-            },
-            {
-              "tag": "h3",
-              "text": "7. Shell auto-completion"
-            },
-            {
-              "tag": "p",
-              "text": "Shell auto-completion lets the terminal suggest or complete commands, often when you press Tab. The instructor demonstrates enabling completion for uv and uvx. This is a convenience feature, not a requirement for using FastAPI."
-            },
-            {
-              "tag": "p",
-              "text": "The lecture uses macOS shell commands and setup instructions. The exact configuration depends on the shell. Do not copy a macOS-specific installation or shell-configuration command into Windows PowerShell; use the dedicated Windows lecture instead."
-            },
-            {
-              "tag": "h3",
-              "text": "8. Commands introduced"
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Command"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Purpose"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Displays uv help and available commands."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv sync"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Synchronises the current project's environment with its declared requirements."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv self update"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Updates uv itself."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uvx"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Runs a one-off Python tool or command."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv cache clean"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Clears uv's downloaded cache; it is not the normal way to remove a project's environment."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "9. Uninstalling uv — understand before using removal commands"
-            },
-            {
-              "tag": "p",
-              "text": "The instructor points to uv's uninstall instructions and warns that uninstalling uv can also remove Python installations managed by uv and related cached data. This is informational, not a routine setup step. Do not run uninstall commands unless you deliberately intend to remove uv and understand what managed installations may be affected."
-            },
-            {
-              "tag": "h3",
-              "text": "Common misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "uv sync does not install dependencies for every project on your computer; it works with the project configuration in the current directory."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv self update updates uv, not FastAPI or all application packages."
-                },
-                {
-                  "tag": "li",
-                  "text": "uvx and uv sync have different purposes: one-off tool execution versus synchronising a project environment."
-                },
-                {
-                  "tag": "li",
-                  "text": "Lecture 3 is macOS-specific. Use Lecture 4 for Windows installation instructions."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is uv?"
-            },
-            {
-              "tag": "p",
-              "text": "uv is a Python package and project manager used to manage Python versions, dependencies and project environments."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. What is the purpose of uv sync?"
-            },
-            {
-              "tag": "p",
-              "text": "It synchronises the current project's environment with the Python version and dependencies declared by the project configuration."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. What is pyproject.toml?"
-            },
-            {
-              "tag": "p",
-              "text": "It is a Python project configuration file that can declare project metadata, Python requirements and dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. What is the difference between uv and uvx?"
-            },
-            {
-              "tag": "p",
-              "text": "uv manages projects, environments and packages. uvx is designed to conveniently run one-off Python tools or commands."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. What does uv self update do?"
-            },
-            {
-              "tag": "p",
-              "text": "It updates the uv tool itself, not the application's dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Why can installing all packages globally create problems?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What file does uv read for project configuration?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should you run uv sync from the correct project directory?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Which command updates uv itself?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should you use Lecture 4 rather than macOS commands on Windows?"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "attrs": {
-            "id": "section-recap"
-          },
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Batch 1 — Quick revision"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "FastAPI is a Python framework for building web APIs."
-                },
-                {
-                  "tag": "li",
-                  "text": "A client sends requests; a server processes them and returns responses."
-                },
-                {
-                  "tag": "li",
-                  "text": "An API defines the operations through which other software can interact with a service."
-                },
-                {
-                  "tag": "li",
-                  "text": "A route/endpoint is a specific entry point exposed by an API."
-                },
-                {
-                  "tag": "li",
-                  "text": "Starlette provides web capabilities; Pydantic handles data parsing and validation."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI offers flexibility, but the developer must make more supporting-tool and project-structure decisions."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv manages Python projects, versions and dependencies."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv sync prepares the current project's environment from its configuration."
-                },
-                {
-                  "tag": "li",
-                  "text": "uvx is for conveniently running one-off tools; uv self update updates uv itself."
-                },
-                {
-                  "tag": "li",
-                  "text": "Use the Windows-specific installation lecture for your Windows machine."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Transcript coverage: this batch covers Lecture 1 and Lecture 3. Lecture 2 is an article/resource and is intentionally omitted. Lecture 3 is the macOS installation lesson; Windows-specific setup is covered in Lecture 4."
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 4 — Install uv (Windows)"
-            },
-            {
-              "tag": "p",
-              "text": "This is the Windows-specific installation lesson. Since you use Windows and PowerShell, these are the instructions to follow for your own setup. uv is a modern Python package and project manager: it can install/manage Python versions and install the libraries a project needs. The goal is to make setting up a project repeatable instead of manually installing every package."
-            },
-            {
-              "tag": "h3",
-              "text": "1. Why use uv?"
-            },
-            {
-              "tag": "p",
-              "text": "Imagine that Project A needs one Python version and Project B needs another. They may also need different versions of the same library. Installing everything globally can make projects interfere with one another. A project manager helps keep each project's Python version and dependencies organised, so you can work on different projects without manually rebuilding their environments."
-            },
-            {
-              "tag": "h3",
-              "text": "2. Install uv on Windows"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Open PowerShell (or another Windows terminal) and a web browser."
-                },
-                {
-                  "tag": "li",
-                  "text": "Search for the official uv installation instructions from Astral. Open the official documentation rather than copying an installer command from an unknown website."
-                },
-                {
-                  "tag": "li",
-                  "text": "Make sure the Windows instructions are selected. The documentation provides a PowerShell installation command."
-                },
-                {
-                  "tag": "li",
-                  "text": "Copy that PowerShell command from the official page, paste it into PowerShell with Ctrl + V, and execute it."
-                },
-                {
-                  "tag": "li",
-                  "text": "Wait for the installer to finish. It installs uv and makes the related uvx command available as well."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The lecture demonstrates copying the command from the official documentation; it does not require you to memorise the installer command. Installation instructions can change, so use the current official Windows command."
-            },
-            {
-              "tag": "h3",
-              "text": "3. Check that uv is installed"
-            },
-            {
-              "tag": "p",
-              "text": "After installation, run uv by itself in PowerShell. It should display its help information and available commands. This is a quick way to check that the command is available in your terminal."
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "uv"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "If PowerShell says that uv is not recognised, close and reopen the terminal so it reloads its environment. If the problem remains, revisit the official installation instructions and check that the installer completed successfully."
-            },
-            {
-              "tag": "h3",
-              "text": "4. What is uvx?"
-            },
-            {
-              "tag": "p",
-              "text": "uvx is a companion command for running a Python tool or one-off command without setting up a complete project for it. Think of uv sync as preparing the environment for an application you are developing, while uvx is useful when you just want to run a tool temporarily. You do not need to create a permanent project dependency just to try a one-off utility."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Update uv"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "uv self update"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "This command updates the uv program itself. It does not automatically update every library used by your FastAPI project. Updating the project dependencies and updating the package manager are two different tasks."
-            },
-            {
-              "tag": "h3",
-              "text": "6. Optional: PowerShell auto-completion"
-            },
-            {
-              "tag": "p",
-              "text": "Auto-completion helps the terminal complete commands and arguments as you type, commonly by pressing Tab. The instructor demonstrates enabling completion for both uv and uvx using the PowerShell-specific commands shown in the official documentation. This is optional; uv works without it. After configuring it, restart PowerShell so the new configuration is loaded."
-            },
-            {
-              "tag": "h3",
-              "text": "7. Uninstalling uv — be careful"
-            },
-            {
-              "tag": "p",
-              "text": "The instructor also points to the official uninstallation steps. Removing uv can also remove Python versions and packages managed by uv, so this is not a routine cleanup command. Do not run the uninstall steps unless you deliberately want to remove uv and understand the effect on the environments it manages."
-            },
-            {
-              "tag": "h3",
-              "text": "Commands to remember"
-            },
-            {
-              "tag": "table",
-              "children": [
-                {
-                  "tag": "thead",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "th",
-                          "text": "Command"
-                        },
-                        {
-                          "tag": "th",
-                          "text": "Purpose"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "tbody",
-                  "children": [
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Displays uv help and available commands."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uv self update"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Updates the uv tool itself."
-                        }
-                      ]
-                    },
-                    {
-                      "tag": "tr",
-                      "children": [
-                        {
-                          "tag": "td",
-                          "text": "uvx"
-                        },
-                        {
-                          "tag": "td",
-                          "text": "Runs a one-off Python tool or command."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Common mistakes and misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Do not use the macOS installation command on Windows. Choose the Windows/PowerShell instructions."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not copy installation commands from unofficial websites. Use the official Astral documentation."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv self update updates uv, not the FastAPI version or every dependency in your application."
-                },
-                {
-                  "tag": "li",
-                  "text": "PowerShell auto-completion is optional, not a requirement for using uv."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not uninstall uv casually; uv may manage Python versions and package data used by your projects."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is uv?"
-            },
-            {
-              "tag": "p",
-              "text": "uv is a Python package and project manager that can manage Python versions and project dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. Why might a developer use a project manager instead of installing every package globally?"
-            },
-            {
-              "tag": "p",
-              "text": "Different projects may require different Python or package versions. Project-level environments help keep those requirements separate and reduce conflicts."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. What is uvx used for?"
-            },
-            {
-              "tag": "p",
-              "text": "It is used to conveniently run one-off Python tools or commands without setting up a complete application project."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. What does uv self update do?"
-            },
-            {
-              "tag": "p",
-              "text": "It updates the uv tool itself, not the libraries declared by an application."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. Is shell auto-completion required?"
-            },
-            {
-              "tag": "p",
-              "text": "No. It is an optional convenience that helps complete commands while typing."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Which official documentation should you use to install uv on Windows?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What should you type to see uv's help information?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Explain the difference between uv and uvx in your own words."
-                },
-                {
-                  "tag": "li",
-                  "text": "Does uv self update upgrade FastAPI in your project?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should you be careful with uv's uninstall instructions?"
-                }
-              ]
-            }
-          ],
-          "attrs": {
-            "id": "lecture-4"
-          }
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 5 — Download Course Materials and use uv sync"
-            },
-            {
-              "tag": "p",
-              "text": "This lesson connects the uv installation from Lecture 4 with the actual course code. The instructor's course materials are stored in a public GitHub repository. Each project folder is an independent Python project, and uv uses that project's configuration to install the correct Python version and dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "1. Understand the course repository structure"
-            },
-            {
-              "tag": "p",
-              "text": "At the top level, the repository contains a slide-decks folder for PDF presentations. The other top-level folders are individual course projects. For example, authentication and database-management are separate projects, each with its own configuration and dependency list. The folder list may grow as the instructor adds new course material, so your downloaded copy may not look exactly like an older screenshot."
-            },
-            {
-              "tag": "p",
-              "text": "The important idea is that these folders are not just chapters inside one shared Python environment. Each project is designed to be independently set up and run."
-            },
-            {
-              "tag": "h3",
-              "text": "2. Download the course materials"
-            },
-            {
-              "tag": "p",
-              "text": "You can obtain the public repository in either of two ways:"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "children": [
-                    {
-                      "tag": "strong",
-                      "text": "Option A — Git clone"
-                    },
-                    {
-                      "tag": "p",
-                      "text": "If Git is installed and you are comfortable using it, clone the repository into a directory where you keep your development projects. This also makes it easier to pull later updates."
-                    }
-                  ]
-                },
-                {
-                  "tag": "li",
-                  "children": [
-                    {
-                      "tag": "strong",
-                      "text": "Option B — Download ZIP"
-                    },
-                    {
-                      "tag": "p",
-                      "text": "Use GitHub's Download ZIP option if you do not want to use Git. A ZIP file is an archive, so extract it before trying to open or run the project. On Windows, right-click the ZIP file and choose Extract All."
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "After downloading or cloning, you should have a main course folder containing slide-decks and the separate project folders. Keep track of where you saved it so you can navigate to the project you are working on."
-            },
-            {
-              "tag": "h3",
-              "text": "3. Why does every project have a pyproject.toml file?"
-            },
-            {
-              "tag": "p",
-              "text": "Open one of the project folders and look for pyproject.toml. This is a standard Python project configuration file. It can contain metadata such as the project name and version, the Python version requirement, and the dependencies the project needs."
-            },
-            {
-              "tag": "p",
-              "text": "A dependency is an external package or library that your code relies on. For example, if the project imports and uses FastAPI, FastAPI must be available in that project's Python environment. The dependencies section records the packages that need to be installed. A package can also depend on other packages, so uv resolves and installs the required dependency chain."
-            },
-            {
-              "tag": "h3",
-              "text": "4. Open the individual project folder in VS Code"
-            },
-            {
-              "tag": "p",
-              "text": "The instructor recommends opening only the project you are currently studying, not the entire top-level fast-api-masterclass repository. Each project folder contains its own pyproject.toml and project environment. Opening the actual project folder helps the VS Code Python extension recognise the correct project, interpreter and installed dependencies."
-            },
-            {
-              "tag": "p",
-              "text": "For the first project, the folder is rent-a-room. Open that folder itself in VS Code. From a terminal already inside rent-a-room, the command is:"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "code ."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The dot means the current directory. Alternatively, in VS Code choose File → Open Folder and select the rent-a-room folder. Do not select the parent fast-api-masterclass folder for this workflow."
-            },
-            {
-              "tag": "h3",
-              "text": "5. What does uv sync do?"
-            },
-            {
-              "tag": "p",
-              "text": "Run this command from inside the project folder that contains its pyproject.toml file:"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "uv sync"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "uv reads the project's configuration, determines the required Python version and dependencies, resolves packages (including packages those dependencies rely on), and synchronises the project's virtual environment with those requirements. If the required Python version is not already available, uv can download it for the project."
-            },
-            {
-              "tag": "p",
-              "text": "In the instructor's example, the rent-a-room project requests Python 3.14.6. uv obtains that version if necessary and installs the project's dependencies. Your own output may differ if the course repository has been updated."
-            },
-            {
-              "tag": "h3",
-              "text": "6. What is the .venv folder?"
-            },
-            {
-              "tag": "p",
-              "text": "After uv sync, uv creates or updates a folder named .venv inside the project. The name means virtual environment. It holds the project's isolated Python environment and installed packages."
-            },
-            {
-              "tag": "p",
-              "text": "Think of .venv as the project's own workspace for Python and its libraries. Instead of relying on whichever Python and packages happen to be installed globally on your computer, the project can use the versions prepared for it. Another project can have its own .venv with different requirements."
-            },
-            {
-              "tag": "div",
-              "children": [
-                {
                   "tag": "p",
-                  "text": "Course repository"
-                },
-                {
-                  "tag": "p",
-                  "text": "└── rent-a-room/"
-                },
-                {
-                  "tag": "p",
-                  "text": "    ├── pyproject.toml  (project settings and dependencies)"
-                },
-                {
-                  "tag": "p",
-                  "text": "    └── .venv/         (project's Python environment and installed packages)"
-                }
-              ],
-              "attrs": {
-                "class": "flow-diagram"
-              }
-            },
-            {
-              "tag": "h3",
-              "text": "7. Why does this make projects self-contained?"
-            },
-            {
-              "tag": "p",
-              "text": "Suppose the Rent a Room project uses one version of a library, while the Authentication project needs another. Because each project has its own configuration and virtual environment, their dependencies can be managed separately. Setting up one project does not mean you have installed every dependency for every course project."
-            },
-            {
-              "tag": "p",
-              "text": "This also helps VS Code. When you open the correct project folder, its Python extension can detect the project's .venv and make the corresponding interpreter and installed packages available for code analysis, imports and running the application."
-            },
-            {
-              "tag": "h3",
-              "text": "8. The complete setup workflow"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Download or clone the course repository."
-                },
-                {
-                  "tag": "li",
-                  "text": "Extract the ZIP if you chose the ZIP download option."
-                },
-                {
-                  "tag": "li",
-                  "text": "Navigate into the specific project you are currently studying, such as rent-a-room."
-                },
-                {
-                  "tag": "li",
-                  "text": "Open that project folder in VS Code (for example, run code . from inside it)."
-                },
-                {
-                  "tag": "li",
-                  "text": "Run uv sync from that same project folder."
-                },
-                {
-                  "tag": "li",
-                  "text": "Wait while uv installs the required Python version and dependencies into the project's .venv."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Common mistakes and misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Do not run uv sync from the parent course folder when you intend to set up rent-a-room. Move into the folder whose pyproject.toml should be used."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not assume one uv sync command installs dependencies for every project in the repository. Each project has its own configuration."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not try to open or run a ZIP archive before extracting it."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not confuse pyproject.toml with .venv: pyproject.toml declares project requirements; .venv contains the prepared environment."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not assume .venv is the same as a global Python installation. It belongs to that project."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not worry if the repository has more folders than the instructor's video; course materials can be updated."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is pyproject.toml?"
-            },
-            {
-              "tag": "p",
-              "text": "It is a Python project configuration file that can store project metadata, Python requirements and dependency declarations."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. What is a dependency?"
-            },
-            {
-              "tag": "p",
-              "text": "A dependency is an external package or library that a project needs in order to run or perform its tasks."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. What does uv sync do?"
-            },
-            {
-              "tag": "p",
-              "text": "It reads the current project's configuration and synchronises its environment by obtaining the required Python version and installing the declared dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. What is a virtual environment?"
-            },
-            {
-              "tag": "p",
-              "text": "It is an isolated Python environment for a project, allowing that project to use its own Python packages without depending on the global package set."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. Why should you open rent-a-room rather than the entire course repository in VS Code?"
-            },
-            {
-              "tag": "p",
-              "text": "Because rent-a-room is the actual Python project with its own configuration and environment. Opening that folder helps VS Code identify the correct interpreter and dependencies."
-            },
-            {
-              "tag": "h3",
-              "text": "Q6. If two projects require different package versions, how can they avoid interfering with each other?"
-            },
-            {
-              "tag": "p",
-              "text": "Each project can have its own configuration and virtual environment, so its dependencies are managed separately."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "What is the purpose of the slide-decks folder?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why is each top-level project folder independent?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What information does pyproject.toml contain?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should you run uv sync from inside rent-a-room?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What does the .venv directory contain?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Explain the difference between a dependency declaration and an installed dependency."
-                },
-                {
-                  "tag": "li",
-                  "text": "Why is opening the correct folder important for VS Code?"
-                }
-              ]
-            }
-          ],
-          "attrs": {
-            "id": "lecture-5"
-          }
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Batch 2 — Quick revision (Lectures 4 & 5)"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "On Windows, install uv using the PowerShell instructions on the official Astral documentation."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv manages Python versions and project dependencies; uvx is useful for one-off tools."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv self update updates the uv tool itself."
-                },
-                {
-                  "tag": "li",
-                  "text": "Each course project is independent and has its own pyproject.toml."
-                },
-                {
-                  "tag": "li",
-                  "text": "pyproject.toml declares project configuration and dependencies; uv sync uses it to prepare the environment."
-                },
-                {
-                  "tag": "li",
-                  "text": "Run uv sync from inside the project folder you want to set up."
-                },
-                {
-                  "tag": "li",
-                  "text": ".venv is the project's virtual environment containing its Python environment and installed packages."
-                },
-                {
-                  "tag": "li",
-                  "text": "Open the current project folder, such as rent-a-room, in VS Code rather than the top-level course repository."
+                  "text": "Your practical setup path is Windows + PowerShell + VS Code. Lecture 3 is macOS-specific and is included for understanding uv, not for copying its installation commands."
                 }
               ]
             },
             {
               "tag": "p",
-              "text": "Transcript coverage: this batch covers Lecture 4 (Windows uv installation) and Lecture 5 (course materials and uv sync). Lecture 2 is an article/resource and is intentionally omitted. Lecture 3 is the macOS installation alternative."
-            }
-          ],
-          "attrs": {
-            "id": "batch-2-recap"
-          }
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 6 — Installing Additional Dependencies"
-            },
-            {
-              "tag": "p",
-              "text": "This lesson prepares the tools you will use while developing and testing the FastAPI application. It covers a browser extension for viewing JSON responses, recommended VS Code extensions, and selecting the Python interpreter created by uv."
-            },
-            {
-              "tag": "h3",
-              "text": "1. Why do we need a browser tool for JSON?"
-            },
-            {
-              "tag": "p",
-              "text": "A FastAPI endpoint commonly sends data back to the client in JSON format. JSON means JavaScript Object Notation. It is a text-based format for representing structured data, and it is commonly used for communication between a backend and a frontend or other client."
-            },
-            {
-              "tag": "p",
-              "text": "JSON is structurally similar to Python dictionaries and lists. An object contains key-value pairs, and an array contains an ordered list of values. For example:"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "{\n  \"abilities\": [\"reading\", \"writing\", \"coding\"],\n  \"active\": true\n}"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "A browser can display the same JSON as plain text, which may be difficult to scan when the response is large. A JSON viewer formats the response with indentation, colours and clearer structure."
-            },
-            {
-              "tag": "h3",
-              "text": "2. Install a JSON viewer extension in Chrome"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Open the Chrome Web Store and search for a JSON viewer extension such as JSONView."
-                },
-                {
-                  "tag": "li",
-                  "text": "Review the extension and its permissions before installing it."
-                },
-                {
-                  "tag": "li",
-                  "text": "Install it in Chrome if you want formatted JSON responses when viewing API endpoints in the browser."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "This is a convenience for reading API responses. It does not change the JSON returned by FastAPI, and it is not required for your API to work."
-            },
-            {
-              "tag": "h3",
-              "text": "3. Open the actual project folder in VS Code"
-            },
-            {
-              "tag": "p",
-              "text": "Open VS Code from the rent-a-room project directory, rather than opening the parent course repository. From a terminal inside the project folder, use:"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "code ."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The dot represents the current directory. Opening the project folder gives VS Code the correct project context, including its .vscode configuration and .venv environment."
-            },
-            {
-              "tag": "h3",
-              "text": "4. Install the recommended VS Code extensions"
-            },
-            {
-              "tag": "p",
-              "text": "The course materials include a .vscode folder. Inside it, extensions.json lists recommended editor extensions for the project. VS Code may show a notification offering to install them when you open the project."
-            },
-            {
-              "tag": "p",
-              "text": "If the notification does not appear, open the Extensions view in VS Code and search for @recommended. You can then review and install the recommended extensions."
-            },
-            {
-              "tag": "p",
-              "text": "The instructor highlights these kinds of extensions:"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Python — adds Python language support, including syntax highlighting and interpreter integration."
-                },
-                {
-                  "tag": "li",
-                  "text": "FastAPI — provides FastAPI-aware editor features, such as helping you view and navigate application routes."
-                },
-                {
-                  "tag": "li",
-                  "text": "PDF preview — lets you view PDF files inside VS Code."
-                },
-                {
-                  "tag": "li",
-                  "text": "Ruff — formats Python code consistently. The next lecture explains Ruff in more detail."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The extensions are recommendations, not a requirement for Python or FastAPI to run. The instructor notes that the same recommendations are included across the course projects, so you generally only need to install them once in VS Code."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Select the project's Python interpreter"
-            },
-            {
-              "tag": "p",
-              "text": "Your computer may have multiple Python versions installed. The rent-a-room project also has its own Python version inside .venv, created when you ran uv sync. VS Code needs to use that project interpreter so that it can find the correct Python version and packages such as FastAPI."
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "In VS Code, press Ctrl + Shift + P on Windows to open the Command Palette."
-                },
-                {
-                  "tag": "li",
-                  "text": "Search for Python: Select Interpreter."
-                },
-                {
-                  "tag": "li",
-                  "text": "Choose the interpreter located inside the current project's .venv folder."
-                },
-                {
-                  "tag": "li",
-                  "text": "If VS Code has selected a different system-wide Python installation, manually select the interpreter belonging to this project."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "The instructor describes this as a one-time selection for the project: VS Code should remember the interpreter when you reopen the same folder. If the interpreter list does not show the project environment, first check that uv sync completed and that you opened the correct project directory."
-            },
-            {
-              "tag": "h3",
-              "text": "6. How the pieces fit together"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "pyproject.toml declares the project's requirements."
-                },
-                {
-                  "tag": "li",
-                  "text": "uv sync creates or updates the project's .venv and installs its dependencies."
-                },
-                {
-                  "tag": "li",
-                  "text": "VS Code's Python extension uses the selected interpreter to understand which Python and packages belong to the project."
-                },
-                {
-                  "tag": "li",
-                  "text": "A browser JSON viewer makes API responses easier for a human to read."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "These tools have different jobs. The browser extension improves how you view a response; VS Code extensions improve your coding experience; the selected interpreter connects VS Code to the Python environment used by the project."
-            },
-            {
-              "tag": "h3",
-              "text": "Common mistakes and misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "A JSON viewer does not create or change the API response. It only changes how the browser displays it."
-                },
-                {
-                  "tag": "li",
-                  "text": "Installing a VS Code extension does not install a Python package into your project's .venv."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not select a random global Python interpreter if the project has its own .venv."
-                },
-                {
-                  "tag": "li",
-                  "text": "If Python: Select Interpreter is missing, check that the VS Code Python extension is installed."
-                },
-                {
-                  "tag": "li",
-                  "text": "If the project interpreter is missing, verify that you ran uv sync in the project folder and opened that folder in VS Code."
-                },
-                {
-                  "tag": "li",
-                  "text": "The recommended extensions are helpful, but they are not all mandatory."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is JSON?"
-            },
-            {
-              "tag": "p",
-              "text": "JSON (JavaScript Object Notation) is a text format used to represent structured data. It commonly carries data between a backend API and its clients."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. How is JSON similar to Python data structures?"
-            },
-            {
-              "tag": "p",
-              "text": "A JSON object is similar to a Python dictionary because both store key-value pairs. A JSON array is similar to a Python list because both represent ordered collections."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. Why use a JSON viewer in the browser?"
-            },
-            {
-              "tag": "p",
-              "text": "It formats JSON with indentation and visual structure, making large API responses easier to inspect."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. What is the purpose of VS Code's Python interpreter selection?"
-            },
-            {
-              "tag": "p",
-              "text": "It tells VS Code which Python installation to use for the current project, including which installed packages it should recognise."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. Why select the interpreter inside .venv?"
-            },
-            {
-              "tag": "p",
-              "text": "That environment contains the Python version and dependencies prepared for this project, so VS Code can work with the same environment as the project."
-            },
-            {
-              "tag": "h3",
-              "text": "Q6. What does .vscode/extensions.json do?"
-            },
-            {
-              "tag": "p",
-              "text": "It lists recommended VS Code extensions for the project. It helps developers install a consistent set of editor tools."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "What does JSON stand for, and where is it commonly used in a FastAPI application?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why might raw JSON be difficult to inspect in a browser?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Where does the course store its recommended VS Code extensions list?"
-                },
-                {
-                  "tag": "li",
-                  "text": "What keyboard shortcut opens the VS Code Command Palette on Windows?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why should you select the interpreter inside the project's .venv folder?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Explain the difference between a VS Code extension and a Python dependency."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Lecture 7 — The Ruff Formatter"
-            },
-            {
-              "tag": "p",
-              "text": "Ruff is a Python development tool used in this course to format code consistently. It is included as a developer dependency: it helps the person writing the application, but it is not a library that the people using the finished application need."
-            },
-            {
-              "tag": "h3",
-              "text": "1. What is a developer dependency?"
-            },
-            {
-              "tag": "p",
-              "text": "A normal application dependency is needed when the application runs. For example, the Rent a Room API needs FastAPI to run. A developer dependency is used during development to help build, check or maintain the code. Ruff is a developer tool, so an API user does not need Ruff installed just to send requests to your application."
-            },
-            {
-              "tag": "p",
-              "text": "The course declares Ruff in pyproject.toml, and uv sync installs it into the project's development environment."
-            },
-            {
-              "tag": "h3",
-              "text": "2. What is a code formatter?"
-            },
-            {
-              "tag": "p",
-              "text": "A formatter automatically rewrites the layout of your source code according to a consistent set of style rules. It can adjust indentation, spaces, blank lines, line length and import organisation."
-            },
-            {
-              "tag": "p",
-              "text": "The important distinction is that formatting changes how the code is written and displayed, not the intended behaviour of the program. Two pieces of code can behave the same while having different spacing and indentation. A formatter makes their style consistent so that developers can read and maintain them more easily."
-            },
-            {
-              "tag": "h3",
-              "text": "3. How Ruff formats code when you save"
-            },
-            {
-              "tag": "p",
-              "text": "The course project is configured so that Ruff runs automatically when you save a Python file in VS Code. The instructor demonstrates deliberately untidy code: imports are placed in a random order, extra blank lines are added, and indentation is inconsistent. After saving, Ruff rearranges the code into the configured style."
-            },
-            {
-              "tag": "p",
-              "text": "The instructor shows imports being grouped in this order:"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Python standard-library imports, such as modules included with Python."
-                },
-                {
-                  "tag": "li",
-                  "text": "Third-party imports, such as FastAPI."
-                },
-                {
-                  "tag": "li",
-                  "text": "Imports from modules within the current project."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Within the groups, Ruff also sorts imports and corrects spacing and indentation. This makes the codebase more consistent from file to file."
-            },
-            {
-              "tag": "h3",
-              "text": "4. What if Ruff does not format the file?"
-            },
-            {
-              "tag": "p",
-              "text": "Ruff needs to be able to parse the Python source code before it can format it. If the file contains a syntax error, such as a list with a missing closing square bracket, Ruff may not be able to format it."
-            },
-            {
-              "tag": "p",
-              "text": "Look for syntax errors or editor warnings (such as red squiggles), correct the invalid Python, and save again. If the VS Code Ruff extension itself is not working, you can run Ruff from the terminal instead."
-            },
-            {
-              "tag": "h3",
-              "text": "5. Run Ruff manually from the terminal"
-            },
-            {
-              "tag": "p",
-              "text": "Run the following command from the project directory:"
-            },
-            {
-              "tag": "pre",
-              "children": [
-                {
-                  "tag": "code",
-                  "text": "uv run ruff format"
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Understand the command in three parts:"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "uv run — asks uv to execute a command using the environment associated with the current project."
-                },
-                {
-                  "tag": "li",
-                  "text": "ruff — the Ruff command-line tool installed as a project developer dependency."
-                },
-                {
-                  "tag": "li",
-                  "text": "format — tells Ruff to format Python files."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "By default, Ruff targets the files in the current directory and formats the files it can process. In the instructor's example, Ruff checks 19 files and reports that no changes are needed because they are already formatted. Your number of files and output may be different."
-            },
-            {
-              "tag": "h3",
-              "text": "6. What Ruff does not mean"
-            },
-            {
-              "tag": "p",
-              "text": "Ruff formatting is not the same as fixing every possible programming error. A formatter is primarily concerned with code layout and style. It does not make incorrect business logic correct, and it does not replace understanding the code or testing the application."
-            },
-            {
-              "tag": "h3",
-              "text": "Common mistakes and misunderstandings"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "Do not confuse formatting with changing program logic. Ruff's formatter is intended to standardise presentation."
-                },
-                {
-                  "tag": "li",
-                  "text": "Do not assume Ruff will format a file that contains invalid Python syntax."
-                },
-                {
-                  "tag": "li",
-                  "text": "If automatic formatting fails, check both the Python syntax and the VS Code Ruff extension configuration."
-                },
-                {
-                  "tag": "li",
-                  "text": "Run the manual command from the project directory so uv can use that project's environment."
-                },
-                {
-                  "tag": "li",
-                  "text": "Ruff is a developer dependency; end users of the API do not need it just to use the application."
-                }
-              ]
-            },
-            {
-              "tag": "h3",
-              "text": "Interview questions and answers"
-            },
-            {
-              "tag": "h3",
-              "text": "Q1. What is Ruff?"
-            },
-            {
-              "tag": "p",
-              "text": "Ruff is a fast Python development tool. In this lesson, it is used as a formatter to make Python code follow a consistent style."
-            },
-            {
-              "tag": "h3",
-              "text": "Q2. What is a developer dependency?"
-            },
-            {
-              "tag": "p",
-              "text": "It is a package needed by developers while building or maintaining a project, rather than a package required by end users to use the finished application."
-            },
-            {
-              "tag": "h3",
-              "text": "Q3. What kinds of changes can a formatter make?"
-            },
-            {
-              "tag": "p",
-              "text": "It can standardise indentation, spacing, blank lines, line length and import organisation."
-            },
-            {
-              "tag": "h3",
-              "text": "Q4. What happens when you save a Python file in this course project?"
-            },
-            {
-              "tag": "p",
-              "text": "The configured VS Code integration runs Ruff automatically and formats the file if it can parse the code."
-            },
-            {
-              "tag": "h3",
-              "text": "Q5. Why might Ruff not format a file?"
-            },
-            {
-              "tag": "p",
-              "text": "A syntax error can prevent Ruff from parsing the file. A broken or inactive VS Code Ruff integration can also prevent automatic formatting."
-            },
-            {
-              "tag": "h3",
-              "text": "Q6. What does uv run ruff format do?"
-            },
-            {
-              "tag": "p",
-              "text": "It runs Ruff from the project's uv-managed environment and asks Ruff to format files in the current directory."
-            },
-            {
-              "tag": "h3",
-              "text": "Q7. Does formatting guarantee that a program is correct?"
-            },
-            {
-              "tag": "p",
-              "text": "No. Formatting improves code consistency and readability; it does not prove that the program's logic is correct."
-            },
-            {
-              "tag": "h3",
-              "text": "Self-check"
-            },
-            {
-              "tag": "ol",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "What is the difference between an application dependency and a developer dependency?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Name four aspects of Python code that Ruff can format."
-                },
-                {
-                  "tag": "li",
-                  "text": "In what order does the instructor show Ruff grouping imports?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Why can a syntax error prevent formatting?"
-                },
-                {
-                  "tag": "li",
-                  "text": "Break down the command uv run ruff format and explain each part."
-                },
-                {
-                  "tag": "li",
-                  "text": "Does Ruff formatting replace testing?"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "tag": "section",
-          "children": [
-            {
-              "tag": "h2",
-              "text": "Batch 3 — Quick revision (Lectures 6 & 7)"
-            },
-            {
-              "tag": "ul",
-              "children": [
-                {
-                  "tag": "li",
-                  "text": "JSON is a text format used to exchange structured data between APIs and clients."
-                },
-                {
-                  "tag": "li",
-                  "text": "A JSON viewer makes browser responses easier to read; it does not change the response."
-                },
-                {
-                  "tag": "li",
-                  "text": "VS Code's .vscode/extensions.json file lists recommended editor extensions."
-                },
-                {
-                  "tag": "li",
-                  "text": "Select the Python interpreter inside the current project's .venv folder."
-                },
-                {
-                  "tag": "li",
-                  "text": "Ruff is a developer tool that formats Python code consistently."
-                },
-                {
-                  "tag": "li",
-                  "text": "The course configures Ruff to run when you save Python files in VS Code."
-                },
-                {
-                  "tag": "li",
-                  "text": "If formatting does not happen, check for Python syntax errors and verify the Ruff extension."
-                },
-                {
-                  "tag": "li",
-                  "text": "Run uv run ruff format from the project directory to format files from the terminal."
-                }
-              ]
-            },
-            {
-              "tag": "p",
-              "text": "Transcript coverage: Lecture 6 and Lecture 7 are both present in the uploaded transcript. Lecture 7 begins mid-sentence in the export, but the following transcript explains the full formatter workflow, including automatic formatting, syntax-error limitations and the manual command."
+              "text": "Lecture 2 is an article/resource rather than a video lecture, so it is intentionally omitted."
             }
           ]
         }
@@ -2163,399 +112,527 @@
     },
     {
       "tag": "section",
+      "attrs": {
+        "id": "lecture-1"
+      },
       "children": [
         {
           "tag": "h2",
-          "text": "Lecture 8 — Our Rent a Room Application"
+          "text": "Lecture 1 — Welcome to the Course"
         },
         {
           "tag": "p",
-          "text": "This lecture introduces the main project that will be developed throughout roughly the first ten sections of the course: Rent a Room. Think of it as a simplified Airbnb-style service. People can browse rooms and book them for short stays; hosts make rooms available to rent. FastAPI will provide the API that manages the room information and the operations clients can perform."
+          "text": "Before writing a FastAPI endpoint, understand the job we are solving. A web or mobile application has a user-facing part and often a backend that supplies data and performs work. FastAPI helps us build that backend communication layer."
         },
         {
           "tag": "h3",
-          "text": "1. Understand the application through a real-world example"
+          "text": "1. How does an app get its data?"
         },
         {
           "tag": "p",
-          "text": "Imagine that a host has a room available for visitors. A person using the application wants to see what rooms are available, compare their details and eventually book one. The application needs a backend that can provide room information when the client asks for it. That backend API is what we will build with FastAPI."
+          "text": "Imagine opening a social-media app. Posts and profile details do not magically live inside the phone. The app sends a request to another computer. That computer runs backend software, processes the request and sends data back."
         },
         {
           "tag": "p",
-          "text": "The instructor deliberately chooses a familiar business idea. The basic relationship is easy to understand: hosts offer rooms, and guests want to rent those rooms. This gives us a practical setting in which to learn backend and API concepts instead of studying routes and requests only as abstract examples."
-        },
-        {
-          "tag": "h3",
-          "text": "2. What information does a room contain?"
-        },
-        {
-          "tag": "p",
-          "text": "In the first version, each room will have a small set of basic details:"
-        },
-        {
-          "tag": "ul",
-          "children": [
-            {
-              "tag": "li",
-              "text": "Name — identifies or describes the room."
-            },
-            {
-              "tag": "li",
-              "text": "Nightly price — how much it costs to stay for one night."
-            },
-            {
-              "tag": "li",
-              "text": "Bedroom count — how many bedrooms the accommodation has."
-            },
-            {
-              "tag": "li",
-              "text": "Bathroom count — how many bathrooms it has."
-            }
-          ]
-        },
-        {
-          "tag": "p",
-          "text": "These are the first pieces of information our API will manage. As the project develops, the application will gain more realistic behaviour, but this small starting model is enough to introduce the core ideas."
-        },
-        {
-          "tag": "h3",
-          "text": "3. Start with an MVP"
-        },
-        {
-          "tag": "p",
-          "text": "MVP stands for Minimum Viable Product. It means the simplest useful first version of a product: it contains enough functionality to demonstrate the main idea, without trying to build every feature at once."
-        },
-        {
-          "tag": "p",
-          "text": "For Rent a Room, the instructor starts with hard-coded room data. Hard-coded means the room information is written directly into the application code rather than being loaded from a database. The API will have routes that return this sample data to a client."
-        },
-        {
-          "tag": "p",
-          "text": "The first version will support two broad ways of looking at rooms: a collection of rooms (many rooms together) and an individual room (one particular room). This introduces an important API pattern: a route can return a list of resources or a single resource."
+          "text": "The application making the request is the client. The software receiving it is the server. The backend is the server-side logic that decides what to do with a request and what response to return."
         },
         {
           "tag": "div",
           "attrs": {
-            "class": "flow-diagram"
+            "class": "diagram-brief"
           },
           "children": [
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-node"
-              },
-              "text": "Client asks to view rooms"
+              "tag": "h4",
+              "text": "DIAGRAM BRIEF FOR ANOTHER AI — Client and server request/response"
             },
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-arrow"
-              },
-              "text": "↓ HTTP request"
+              "tag": "p",
+              "text": "Purpose: Show that the browser and backend are separate programs communicating over a network."
             },
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-node accent"
-              },
-              "text": "FastAPI route / endpoint"
+              "tag": "p",
+              "text": "Visual design: Two panels: CLIENT (browser/mobile app) and SERVER (FastAPI backend). A request packet travels from client to server; a response packet travels back."
             },
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-arrow"
-              },
-              "text": "↓ looks up initial hard-coded data"
+              "tag": "p",
+              "text": "Animation: Frame 1 user opens a page; frame 2 request GET /jobs leaves client; frame 3 FastAPI receives it and runs route logic; frame 4 JSON response returns; frame 5 client renders the data."
             },
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-node"
-              },
-              "text": "Room data (initially in code)"
+              "tag": "p",
+              "text": "Required labels: Client, HTTP request, FastAPI server, route logic, JSON response, rendered screen. 16:9, readable labels."
             },
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-arrow"
-              },
-              "text": "↓ HTTP response"
-            },
+              "tag": "p",
+              "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and a reduced-motion fallback. Do not replace the written explanation with the diagram."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "2. What is an API?"
+        },
+        {
+          "tag": "p",
+          "text": "API stands for Application Programming Interface. An interface is a defined way to interact with something. A web API exposes operations another program is allowed to request. The client does not get unrestricted access to the server's internal code or data."
+        },
+        {
+          "tag": "p",
+          "text": "Microwave analogy: you do not need to understand the wiring or heating mechanism. You use the buttons to set time and start it. Those controls are the microwave's interface. Similarly, an API defines the supported ways another program can interact with a service."
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "callout "
+          },
+          "children": [
             {
-              "tag": "div",
-              "attrs": {
-                "class": "diagram-node"
-              },
-              "text": "Client receives room information"
+              "tag": "p",
+              "text": "An API is not simply the screen of a website. It is the defined interaction surface that lets software communicate with another system."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "3. Routes and endpoints"
+        },
+        {
+          "tag": "p",
+          "text": "A route is a path the API recognises. An endpoint commonly means the particular operation available through that route. The client sends a request to an endpoint, and the backend decides what to do."
+        },
+        {
+          "tag": "pre",
+          "children": [
+            {
+              "tag": "code",
+              "text": "GET /rooms\\nGET /rooms/15"
             }
           ]
         },
         {
           "tag": "p",
-          "text": "This is the basic request-and-response picture. The client sends a request to a route, the FastAPI application handles it, and the server sends room information back in a response. The early version uses data already written in the code."
+          "text": "These are illustrative routes. The first could retrieve a collection of rooms; the second could retrieve one room."
         },
         {
           "tag": "h3",
-          "text": "4. Why begin with hard-coded data?"
+          "text": "4. What makes FastAPI useful?"
+        },
+        {
+          "tag": "h4",
+          "text": "Data validation"
         },
         {
           "tag": "p",
-          "text": "A database introduces additional concepts and setup. If we began with all of that immediately, it could distract from learning how an API route works. Hard-coded data lets us first understand the essential flow: define some room information, create a route, receive a request and return the appropriate data."
+          "text": "A backend should not blindly trust incoming data. If a route expects a numeric room price but a client sends the word 'cheap', the application needs to detect that the input does not match the expected shape. Validation checks data before the application relies on it."
         },
         {
           "tag": "p",
-          "text": "This is a learning step, not the final design. A real room-rental service needs data to be stored and managed reliably. The course will gradually replace the temporary hard-coded values with more realistic functionality."
+          "text": "FastAPI works closely with Pydantic to define and validate data. It can also help shape response data so that the API returns the intended fields."
+        },
+        {
+          "tag": "h4",
+          "text": "Request information"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Path parameters are values inside the URL path, such as the 15 in /rooms/15."
+            },
+            {
+              "tag": "li",
+              "text": "Query parameters are values after ?, such as /rooms?city=Delhi."
+            },
+            {
+              "tag": "li",
+              "text": "Headers carry request metadata, such as content type or authorization information."
+            },
+            {
+              "tag": "li",
+              "text": "Cookies are small pieces of data a browser may store and send with later requests."
+            }
+          ]
+        },
+        {
+          "tag": "h4",
+          "text": "Performance and developer productivity"
+        },
+        {
+          "tag": "p",
+          "text": "FastAPI is designed for efficient request handling. It also reduces repetitive boilerplate, helping developers build and revise endpoints without writing as much plumbing."
+        },
+        {
+          "tag": "h4",
+          "text": "Automatic documentation"
+        },
+        {
+          "tag": "p",
+          "text": "FastAPI can generate documentation from code using OpenAPI. Swagger UI is a familiar interactive page that displays endpoints, expected inputs and possible responses."
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "diagram-brief"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "DIAGRAM BRIEF FOR ANOTHER AI — How validation protects an API"
+            },
+            {
+              "tag": "p",
+              "text": "Purpose: Show why the backend checks data instead of accepting every value."
+            },
+            {
+              "tag": "p",
+              "text": "Visual design: A room creation request enters a validation gate. Valid data continues to route logic; invalid data returns a validation error."
+            },
+            {
+              "tag": "p",
+              "text": "Animation: Cycle 1: name='Sunny Room', price=1200 passes. Cycle 2: price='very cheap' fails. Animate the valid and invalid paths separately."
+            },
+            {
+              "tag": "p",
+              "text": "Required labels: Client input, Pydantic validation, valid → route, invalid → error. Validation is not a replacement for security or business rules."
+            },
+            {
+              "tag": "p",
+              "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and a reduced-motion fallback. Do not replace the written explanation with the diagram."
+            }
+          ]
         },
         {
           "tag": "h3",
-          "text": "5. How the project will grow"
+          "text": "5. FastAPI compared with Django and Flask"
         },
         {
           "tag": "p",
-          "text": "The instructor explains that the project will be improved piece by piece. The later additions mentioned in this lesson include:"
+          "text": "Django is a broad, full-featured framework with more built-in components and conventions. FastAPI is focused on API development and leaves more supporting choices to the developer. Flask is another popular Python web framework mentioned in the lecture."
+        },
+        {
+          "tag": "table",
+          "children": [
+            {
+              "tag": "thead",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Aspect"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Django"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "FastAPI"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Main focus"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Broad, full-featured web framework."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Focused API framework."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Built-in structure"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "More components and conventions."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "More supporting choices left to developer."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Trade-off"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "More structure out of the box."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "More freedom and more responsibility."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Less opinionated does not mean automatically better. It means the framework makes fewer decisions for you. You gain flexibility but must choose supporting tools and organise more of the application."
+        },
+        {
+          "tag": "h3",
+          "text": "6. Starlette and Pydantic"
+        },
+        {
+          "tag": "table",
+          "children": [
+            {
+              "tag": "thead",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Library"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Contribution"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Mental model"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Starlette"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Underlying web framework and request-handling capabilities."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The web layer."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Pydantic"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Data parsing and validation."
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The data-checking layer."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "FastAPI builds on these libraries and gives developers a convenient way to build APIs."
+        },
+        {
+          "tag": "h3",
+          "text": "7. Prerequisites and course roadmap"
+        },
+        {
+          "tag": "ul",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Python fundamentals: strings, lists, dictionaries and common data types."
+            },
+            {
+              "tag": "li",
+              "text": "Functions, methods, classes and basic object-oriented programming."
+            },
+            {
+              "tag": "li",
+              "text": "Imports and modules."
+            },
+            {
+              "tag": "li",
+              "text": "Basic terminal navigation and commands."
+            },
+            {
+              "tag": "li",
+              "text": "Basic Git knowledge if you want to clone the course repository."
+            },
+            {
+              "tag": "li",
+              "text": "Basic familiarity with a code editor such as VS Code."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The instructor does not require previous backend experience, but expects you to be comfortable with core Python. The course begins with FastAPI syntax and backend principles, then previews databases, SQL, ORMs, Pydantic, SQLModel, authentication, authorization, testing, frontend integration and deployment."
+        },
+        {
+          "tag": "h3",
+          "text": "Interview preparation"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What is FastAPI?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "A Python framework for building web APIs. It helps define routes, process requests, validate data and generate API documentation."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What is the difference between a client and a server?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "A client sends a request. A server receives it, performs the required work and returns a response."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What does API stand for?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "Application Programming Interface: the defined ways one software system can interact with another."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "Why is FastAPI less opinionated than Django?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "FastAPI focuses on API development and leaves more supporting choices to the developer; Django supplies more built-in components and conventions."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What are Starlette and Pydantic used for?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "Starlette supplies underlying web-framework capabilities; Pydantic helps parse and validate data."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Check your understanding"
         },
         {
           "tag": "ol",
           "children": [
             {
               "tag": "li",
-              "text": "A real database, so room information is stored persistently instead of existing only as hard-coded values."
+              "text": "Explain what happens after you open a page that needs backend data."
             },
             {
               "tag": "li",
-              "text": "Real filtering, so clients can request rooms that match particular criteria."
+              "text": "Use the microwave analogy to explain an API."
             },
             {
               "tag": "li",
-              "text": "Data validation when a room is created, so incoming information can be checked before the application accepts it."
-            }
-          ]
-        },
-        {
-          "tag": "p",
-          "text": "The key learning approach is incremental development: first make a simple route work, then add more realistic storage, querying and validation. Do not mistake the first hard-coded version for the finished application."
-        },
-        {
-          "tag": "h3",
-          "text": "6. What backend and API concepts will this project teach?"
-        },
-        {
-          "tag": "p",
-          "text": "The instructor uses the Rent a Room project to introduce ideas that appear in real production APIs. The lesson specifically mentions:"
-        },
-        {
-          "tag": "ul",
-          "children": [
-            {
-              "tag": "li",
-              "text": "Servers — the backend software that receives and handles client requests."
+              "text": "What is the difference between a route and the whole API?"
             },
             {
               "tag": "li",
-              "text": "Routes — the paths clients can request from the API."
+              "text": "Why should a backend validate data sent by a client?"
             },
             {
               "tag": "li",
-              "text": "Cookies and headers — pieces of information that can accompany HTTP requests and responses."
-            },
-            {
-              "tag": "li",
-              "text": "Incoming data validation — checking data sent to the server, such as details submitted when creating a room."
-            },
-            {
-              "tag": "li",
-              "text": "Outgoing data transformation — shaping backend data into a response that can be sent back to the client."
-            }
-          ]
-        },
-        {
-          "tag": "p",
-          "text": "These concepts will be explained in more depth as the course progresses. You do not need to understand every detail before starting the project; the purpose of this lesson is to understand the application domain and the direction of the work."
-        },
-        {
-          "tag": "h3",
-          "text": "7. Why not build all of Airbnb?"
-        },
-        {
-          "tag": "p",
-          "text": "A real platform such as Airbnb has far more complexity: very large numbers of users and listings, sophisticated search, payment processing, credit-card handling, reviews and many other features. This course is not attempting to recreate the entire commercial platform."
-        },
-        {
-          "tag": "p",
-          "text": "Instead, Rent a Room is a deliberately smaller project that provides enough realistic functionality to understand how a production-style API is organised. It keeps the business idea familiar while allowing us to focus on backend development."
-        },
-        {
-          "tag": "h3",
-          "text": "8. How to prepare for the project"
-        },
-        {
-          "tag": "p",
-          "text": "The instructor suggests briefly exploring Airbnb if you have not used it before. Look at how users browse listings, open an individual listing, search, change calendar dates and see prices update. You are not expected to build all of those features immediately. The goal is simply to develop a mental picture of the kind of service the course is modelling."
-        },
-        {
-          "tag": "h3",
-          "text": "Common mistakes and misunderstandings"
-        },
-        {
-          "tag": "ul",
-          "children": [
-            {
-              "tag": "li",
-              "text": "MVP does not mean a complete commercial product. It means a deliberately small first version that demonstrates the main idea."
-            },
-            {
-              "tag": "li",
-              "text": "Hard-coded data is not the same as database storage. It is temporary sample information written in the code."
-            },
-            {
-              "tag": "li",
-              "text": "A route for a collection of rooms and a route for one room serve different request needs."
-            },
-            {
-              "tag": "li",
-              "text": "The course project is inspired by Airbnb, but it is not intended to reproduce Airbnb's full business or technical complexity."
-            },
-            {
-              "tag": "li",
-              "text": "Do not jump ahead and worry about databases, filtering or validation before understanding the first request-and-response flow. Those capabilities are added progressively."
-            },
-            {
-              "tag": "li",
-              "text": "The first lesson introduces the project domain; it does not yet implement the routes or booking workflow."
-            }
-          ]
-        },
-        {
-          "tag": "h3",
-          "text": "Interview questions and answers"
-        },
-        {
-          "tag": "h3",
-          "text": "Q1. What is the Rent a Room application?"
-        },
-        {
-          "tag": "p",
-          "text": "It is a simplified room-rental API inspired by platforms such as Airbnb. Users can browse rooms and book short-term stays, while the FastAPI backend manages room-related information and operations."
-        },
-        {
-          "tag": "h3",
-          "text": "Q2. What does MVP stand for?"
-        },
-        {
-          "tag": "p",
-          "text": "MVP stands for Minimum Viable Product. It is the simplest useful version of a product that demonstrates its main purpose without implementing every planned feature."
-        },
-        {
-          "tag": "h3",
-          "text": "Q3. Why does the course begin with hard-coded room data?"
-        },
-        {
-          "tag": "p",
-          "text": "It keeps the first implementation simple so learners can focus on routes, requests and responses before adding database complexity."
-        },
-        {
-          "tag": "h3",
-          "text": "Q4. What is the difference between a collection route and an individual-resource route?"
-        },
-        {
-          "tag": "p",
-          "text": "A collection route provides information about multiple rooms, while an individual-resource route provides information about one specific room."
-        },
-        {
-          "tag": "h3",
-          "text": "Q5. Which room details are introduced in this lesson?"
-        },
-        {
-          "tag": "p",
-          "text": "Name, nightly price, bedroom count and bathroom count."
-        },
-        {
-          "tag": "h3",
-          "text": "Q6. Which improvements will replace the initial simple implementation?"
-        },
-        {
-          "tag": "p",
-          "text": "The instructor mentions adding a real database, real filtering and data validation when creating rooms."
-        },
-        {
-          "tag": "h3",
-          "text": "Q7. Why is the course not building the complete Airbnb application?"
-        },
-        {
-          "tag": "p",
-          "text": "The real platform has extensive scale and complex features. The course uses a smaller project that is realistic enough to teach production API structure without recreating the entire commercial service."
-        },
-        {
-          "tag": "h3",
-          "text": "Q8. What is data validation in the context of this project?"
-        },
-        {
-          "tag": "p",
-          "text": "It means checking information submitted to the API when someone creates a room, so the backend can reject or handle invalid input instead of blindly accepting it."
-        },
-        {
-          "tag": "h3",
-          "text": "Self-check"
-        },
-        {
-          "tag": "ol",
-          "children": [
-            {
-              "tag": "li",
-              "text": "Explain the Rent a Room application in your own words."
-            },
-            {
-              "tag": "li",
-              "text": "What does MVP mean, and why is it useful when starting a project?"
-            },
-            {
-              "tag": "li",
-              "text": "What does hard-coded room data mean? How is it different from data stored in a database?"
-            },
-            {
-              "tag": "li",
-              "text": "Why might an API need one route for all rooms and another route for a single room?"
-            },
-            {
-              "tag": "li",
-              "text": "Name the four room details introduced in the lecture."
-            },
-            {
-              "tag": "li",
-              "text": "Which three improvements will gradually make the application more realistic?"
-            },
-            {
-              "tag": "li",
-              "text": "Name at least three backend concepts this project will help you learn."
-            }
-          ]
-        },
-        {
-          "tag": "h3",
-          "text": "Key takeaways"
-        },
-        {
-          "tag": "ul",
-          "children": [
-            {
-              "tag": "li",
-              "text": "Rent a Room is a simplified Airbnb-style project used to teach practical FastAPI development."
-            },
-            {
-              "tag": "li",
-              "text": "The initial room model includes a name, nightly price, bedroom count and bathroom count."
-            },
-            {
-              "tag": "li",
-              "text": "The first MVP uses hard-coded data and routes for collections and individual rooms."
-            },
-            {
-              "tag": "li",
-              "text": "The project gradually adds a database, filtering and input validation."
-            },
-            {
-              "tag": "li",
-              "text": "The goal is to learn how a production-style API is structured, not to recreate every feature of Airbnb."
+              "text": "What responsibility comes with FastAPI's flexibility?"
             }
           ]
         }
@@ -2563,55 +640,542 @@
     },
     {
       "tag": "section",
+      "attrs": {
+        "id": "lecture-3"
+      },
       "children": [
         {
           "tag": "h2",
-          "text": "Section 1 — Final quick revision"
+          "text": "Lecture 3 — Install uv (macOS): understand the tool"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "callout warning"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "text": "This is the macOS demonstration. You use Windows and PowerShell, so do not copy its macOS installer or shell commands. Lecture 4 is your practical installation path."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "1. Why do projects need environment management?"
         },
         {
           "tag": "p",
-          "text": "Section 1 establishes the development environment and introduces the project that will be used to practise FastAPI."
+          "text": "Imagine Project A requires one version of a package while Project B needs another. If both projects share one uncontrolled global Python environment, changing a package for one project can unexpectedly break the other."
+        },
+        {
+          "tag": "p",
+          "text": "A project environment keeps the Python interpreter and installed packages associated with that project. This makes setup more repeatable and reduces accidental interference."
+        },
+        {
+          "tag": "h3",
+          "text": "2. What is uv?"
+        },
+        {
+          "tag": "p",
+          "text": "uv is a Python package and project manager developed by Astral. In this course it is used to obtain Python versions, install project dependencies and run tools inside the project's environment."
+        },
+        {
+          "tag": "h3",
+          "text": "3. Commands introduced"
+        },
+        {
+          "tag": "table",
+          "children": [
+            {
+              "tag": "thead",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Command"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Purpose"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "uv"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Displays help and available commands."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "uv sync"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Synchronises the current project's environment with declared requirements."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "uv self update"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Updates the uv tool itself."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "uvx"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Runs a one-off Python tool without adding it permanently to the project."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "uv cache clean"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Clears downloaded cache data; not a normal project cleanup command."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "The key distinction: uv sync prepares a project's environment; uvx is convenient for running a one-off tool."
+        },
+        {
+          "tag": "h3",
+          "text": "4. Shell auto-completion"
+        },
+        {
+          "tag": "p",
+          "text": "Auto-completion lets the terminal complete recognised commands when you press Tab. The instructor configures it for uv and uvx in the active macOS shell. The shell is the command interpreter behind the terminal; macOS may use zsh or another shell, and configuration differs."
+        },
+        {
+          "tag": "h3",
+          "text": "5. Updating and uninstalling"
+        },
+        {
+          "tag": "pre",
+          "children": [
+            {
+              "tag": "code",
+              "text": "uv self update"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "This updates uv, not every dependency in every project. Removing uv can remove Python installations and cached data managed by uv, so treat uninstallation as a deliberate maintenance action."
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "diagram-brief"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "DIAGRAM BRIEF FOR ANOTHER AI — Why project environments matter"
+            },
+            {
+              "tag": "p",
+              "text": "Purpose: Show how two projects can use different dependencies without interfering."
+            },
+            {
+              "tag": "p",
+              "text": "Visual design: Two separate project folders, each with pyproject.toml and its own .venv. Use different package-version labels in each."
+            },
+            {
+              "tag": "p",
+              "text": "Animation: Frame 1 two folders; frame 2 uv reads each configuration; frame 3 each receives its own environment; frame 4 both projects run side by side."
+            },
+            {
+              "tag": "p",
+              "text": "Required labels: Project A, Project B, pyproject.toml, .venv, dependencies."
+            },
+            {
+              "tag": "p",
+              "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and a reduced-motion fallback. Do not replace the written explanation with the diagram."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Interview preparation"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What problem does a project manager solve?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "It manages Python versions and dependencies in a repeatable, project-specific way."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What is the difference between uv sync and uvx?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "uv sync synchronises a project's environment; uvx conveniently runs a one-off tool."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "What does uv self update do?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "It updates uv itself, not automatically every application dependency."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Check your understanding"
+        },
+        {
+          "tag": "ol",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Why can global package installation cause conflicts?"
+            },
+            {
+              "tag": "li",
+              "text": "What is a dependency?"
+            },
+            {
+              "tag": "li",
+              "text": "Explain uv sync in one sentence."
+            },
+            {
+              "tag": "li",
+              "text": "When is uvx useful?"
+            },
+            {
+              "tag": "li",
+              "text": "Why should you not copy macOS shell commands into PowerShell?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "section",
+      "attrs": {
+        "id": "lecture-4"
+      },
+      "children": [
+        {
+          "tag": "h2",
+          "text": "Lecture 4 — Install uv on Windows"
+        },
+        {
+          "tag": "p",
+          "text": "This is the practical installation lesson for your Windows computer. The goal is to prepare a reliable way to install the Python version and packages required by each course project."
+        },
+        {
+          "tag": "h3",
+          "text": "1. What are we installing?"
+        },
+        {
+          "tag": "p",
+          "text": "uv manages Python versions and project dependencies. A project may require a particular Python version and libraries such as FastAPI. Instead of manually installing every item, uv can read the project's configuration and prepare the environment."
+        },
+        {
+          "tag": "h3",
+          "text": "2. Install using the official Windows instructions"
+        },
+        {
+          "tag": "ol",
+          "children": [
+            {
+              "tag": "li",
+              "text": "Open the official Astral uv installation documentation."
+            },
+            {
+              "tag": "li",
+              "text": "Choose the Windows instructions."
+            },
+            {
+              "tag": "li",
+              "text": "Copy the PowerShell command shown on the official page."
+            },
+            {
+              "tag": "li",
+              "text": "Open PowerShell, paste the command and execute it."
+            },
+            {
+              "tag": "li",
+              "text": "Allow installation to finish and follow any terminal restart or PATH instructions shown."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "callout warning"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "text": "Use the installer command currently shown in the official documentation rather than an old screenshot or a command for another operating system."
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Official installation guide: https://docs.astral.sh/uv/getting-started/installation/"
+        },
+        {
+          "tag": "h3",
+          "text": "3. Verify the installation"
+        },
+        {
+          "tag": "pre",
+          "children": [
+            {
+              "tag": "code",
+              "text": "uv"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "Open a fresh PowerShell window and run uv. Its help information and available commands should appear. If PowerShell says uv is not recognised, close and reopen PowerShell so it can reload PATH information. If it still fails, revisit the official installation troubleshooting instructions."
+        },
+        {
+          "tag": "h3",
+          "text": "4. What is uvx?"
+        },
+        {
+          "tag": "p",
+          "text": "uvx is useful for running a one-off Python tool or command without adding that tool permanently to your current project's dependency list."
+        },
+        {
+          "tag": "h3",
+          "text": "5. Update uv"
+        },
+        {
+          "tag": "pre",
+          "children": [
+            {
+              "tag": "code",
+              "text": "uv self update"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": "This updates the uv tool itself. It is separate from changing FastAPI or other packages inside a project."
+        },
+        {
+          "tag": "h3",
+          "text": "6. Optional PowerShell auto-completion"
+        },
+        {
+          "tag": "p",
+          "text": "Auto-completion lets PowerShell complete recognised commands when you press Tab. It is optional, not a requirement for running the course project. Follow the current PowerShell-specific instructions in the official uv documentation. Do not paste zsh or bash setup commands into PowerShell."
+        },
+        {
+          "tag": "h3",
+          "text": "7. Uninstalling uv"
+        },
+        {
+          "tag": "p",
+          "text": "The lecture points to uninstall instructions but does not ask you to run them. Uninstalling uv may remove Python versions and cached packages managed by uv. Do not execute removal commands as a normal setup step."
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "diagram-brief"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "DIAGRAM BRIEF FOR ANOTHER AI — Windows installation decision path"
+            },
+            {
+              "tag": "p",
+              "text": "Purpose: Help the learner distinguish installation, verification and troubleshooting."
+            },
+            {
+              "tag": "p",
+              "text": "Visual design: A vertical flowchart: official docs → select Windows → copy PowerShell installer → run → open fresh PowerShell → run uv."
+            },
+            {
+              "tag": "p",
+              "text": "Animation: Animate each step in order. Failure branch: reopen PowerShell, inspect PATH and consult official troubleshooting."
+            },
+            {
+              "tag": "p",
+              "text": "Required labels: Official docs, Windows, PowerShell, install, verify with uv, troubleshoot."
+            },
+            {
+              "tag": "p",
+              "text": "Deliver responsive animated SVG source with readable labels, purposeful motion and a reduced-motion fallback. Do not replace the written explanation with the diagram."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Interview preparation"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "Why use uv on Windows?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "It manages Python versions and project dependencies and helps prepare repeatable environments."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "How do you verify installation?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "Open a fresh PowerShell window and run uv; help output should appear."
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "question"
+          },
+          "children": [
+            {
+              "tag": "h4",
+              "text": "Does uv self update upgrade FastAPI?"
+            },
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "answer"
+              },
+              "text": "No. It updates uv itself."
+            }
+          ]
+        },
+        {
+          "tag": "h3",
+          "text": "Your Windows checklist"
         },
         {
           "tag": "ul",
           "children": [
             {
               "tag": "li",
-              "text": "FastAPI is the framework used to build the backend API; clients communicate with it through requests and responses."
+              "text": "Install uv using official Windows PowerShell instructions."
             },
             {
               "tag": "li",
-              "text": "uv manages Python versions and project dependencies. On Windows, follow the Windows installation lecture."
+              "text": "Open a fresh PowerShell window."
             },
             {
               "tag": "li",
-              "text": "uv sync prepares the project's virtual environment and installs the dependencies declared for that project."
+              "text": "Run uv and confirm help output appears."
             },
             {
               "tag": "li",
-              "text": "Open the individual project folder in VS Code and select its .venv interpreter."
+              "text": "Optionally configure PowerShell completion using official instructions."
             },
             {
               "tag": "li",
-              "text": "A JSON viewer helps inspect API responses; VS Code extensions improve the development environment."
-            },
-            {
-              "tag": "li",
-              "text": "Ruff formats Python code consistently and can run automatically on save or manually with uv run ruff format."
-            },
-            {
-              "tag": "li",
-              "text": "Rent a Room begins as a small MVP with hard-coded room data and routes for room collections and individual rooms."
-            },
-            {
-              "tag": "li",
-              "text": "Later project steps add persistent storage, filtering and validation."
+              "text": "Do not run uninstall commands as part of normal setup."
             }
           ]
-        },
-        {
-          "tag": "p",
-          "text": "Transcript coverage: Lecture 8's transcript is complete in the uploaded course export. The lesson introduces the project and its planned progression; it does not yet demonstrate implementation code."
         }
       ]
     }
