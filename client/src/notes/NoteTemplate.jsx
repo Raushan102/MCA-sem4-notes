@@ -73,39 +73,77 @@ function Img({ node }) {
   return <img ref={ref} {...toProps(node.attrs)} onError={node.fallback ? () => setFailed(true) : undefined} />;
 }
 
-const PY_TOK = /(#[^\n]*)|((?:[frbuFRBU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|match|case)\b|\b(int|float|str|bool|list|dict|set|tuple|bytes|object|type|len|range|print|open|enumerate|zip|map|filter|sorted|sum|min|max|abs|any|all|isinstance|issubclass|id|next|iter|super|property|classmethod|staticmethod|uv|pip|python|BaseException|KeyboardInterrupt|SystemExit|GeneratorExit|StopIteration|Path|TaskGroup|Semaphore|Lock|Queue|BaseSettings|BaseModel|[A-Z][A-Za-z0-9_]*(?:Error|Exception))\b|\b([a-z_][A-Za-z0-9_]*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+const CODE_TOK = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#(?!(?:include|define|ifdef|ifndef|endif)\b)[^\n]*)|((?:[frbuFRBU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|`(?:\\.|[^`\\])*`)|(@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|(#(?:include|define|ifdef|ifndef|endif)\b|\b(?:False|None|True|and|as|assert|async|await|break|case|catch|class|const|continue|debugger|def|default|del|delete|do|elif|else|enum|except|export|extends|false|finally|for|from|function|global|if|import|in|instanceof|interface|is|lambda|let|match|new|nonlocal|not|null|of|or|pass|raise|return|static|super|switch|this|throw|true|try|typeof|undefined|var|void|while|with|yield)\b)|\b(int|float|double|char|long|short|unsigned|signed|str|bool|bytes|list|dict|set|tuple|object|type|Any|Optional|Union|Callable|Literal|TypedDict|Protocol|Final|ClassVar|Self|BaseModel|BaseSettings|Field|FastAPI|APIRouter|HTTPException|Depends|Query|Path|Body|Header|Cookie|Response|Request|Status|GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|HTTP|uv|uvx|pip|python|python3|pytest|uvicorn|fastapi|ruff|mypy|pyright|curl|git|npm|node|docker|BaseException|KeyboardInterrupt|SystemExit|GeneratorExit|StopIteration|TaskGroup|Semaphore|Lock|Queue|[A-Z][A-Za-z0-9_]*(?:Error|Exception))\b|\b([A-Za-z_]\w*)(?=\s*\()|(?<=\.)([A-Za-z_]\w*)(?!\s*\()|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b|(===|!==|==|!=|<=|>=|=>|->|\+=|-=|\*=|\/=|\*\*=|\/\/|\*\*|[=+\-*/%<>!&|^~?:]+)/g;
 
-function highlightCode(text) {
-  const out = [];
-  let last = 0, i = 0;
-  PY_TOK.lastIndex = 0;
-  for (const m of text.matchAll(PY_TOK)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] || m[6] ? 'f' : m[4] ? 'k' : m[5] ? 't' : 'n';
-    out.push(<span key={i++} className={cls}>{m[0]}</span>);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
+function extractText(node) {
+  if (node == null) return '';
+  if (typeof node === 'string') return node;
+  if (Array.isArray(node)) return node.map(extractText).join('');
+  if (node.text !== undefined) return String(node.text);
+  return extractText(node.children);
 }
 
-function Element({ node, inPre = false }) {
+function renderCodeLines(raw) {
+  const text = raw.replace(/\r\n/g, '\n').replace(/^\n/, '').replace(/\n\s*$/, '');
+  const lines = [[]];
+  let last = 0, k = 0;
+  const push = (chunk, cls) => {
+    const parts = chunk.split('\n');
+    for (let i = 0; i < parts.length; i++) {
+      if (i > 0) lines.push([]);
+      if (parts[i]) lines[lines.length - 1].push(cls ? <span key={k++} className={cls}>{parts[i]}</span> : parts[i]);
+    }
+  };
+  CODE_TOK.lastIndex = 0;
+  for (const m of text.matchAll(CODE_TOK)) {
+    if (m.index > last) push(text.slice(last, m.index), '');
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] || m[6] ? 'f' : m[4] ? 'k' : m[5] ? 't' : m[7] ? 'p' : m[8] ? 'n' : 'o';
+    push(m[0], cls);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) push(text.slice(last), '');
+  return lines.map((tokens, idx) => (
+    <span key={idx} className="cs-line">
+      <span className="cs-ln" aria-hidden="true">{idx + 1}</span>
+      <span className="cs-lc">{tokens}</span>
+    </span>
+  ));
+}
+
+function Pre({ node }) {
+  const ref = useLeadingComment(node.comment);
+  const props = toProps(node.attrs);
+  const className = [props.className, 'cs-pre'].filter(Boolean).join(' ');
+  const lines = useMemo(() => renderCodeLines(extractText(node)), [node]);
+  return (
+    <pre {...props} ref={ref} className={className}>
+      <span className="cs-dots" aria-hidden="true">
+        <i className="cs-dot cs-r" />
+        <i className="cs-dot cs-y" />
+        <i className="cs-dot cs-g" />
+      </span>
+      <code className="cs-code">{lines}</code>
+    </pre>
+  );
+}
+
+function Element({ node }) {
   const ref = useLeadingComment(node.comment);
   const props = { ...toProps(node.attrs), ref };
   // a script or a stylesheet is text; React inserts it without running it, as innerHTML does
   if (node.tag === 'script' || node.tag === 'style') return createElement(node.tag, { ...props, dangerouslySetInnerHTML: { __html: node.text || '' } });
-  const isPre = inPre || node.tag === 'pre';
   const children = node.text !== undefined
-    ? (isPre && node.tag === 'code' ? highlightCode(node.text) : node.text)
-    : node.children ? node.children.map((child, i) => <Node key={i} node={child} inPre={isPre} />) : undefined;
+    ? node.text
+    : node.children ? node.children.map((child, i) => <Node key={i} node={child} />) : undefined;
   return createElement(node.tag, props, children);
 }
 
-function Node({ node, inPre = false }) {
+function Node({ node }) {
   if (typeof node === 'string') return node;
   if (node.svg !== undefined) return <Svg node={node} />;
   if (node.tag === 'img') return <Img node={node} />;
-  return <Element node={node} inPre={inPre} />;
+  if (node.tag === 'pre') return <Pre node={node} />;
+  return <Element node={node} />;
 }
 
 export default function NoteTemplate({ note }) {

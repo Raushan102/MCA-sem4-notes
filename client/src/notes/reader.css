@@ -130,6 +130,87 @@
   [id] {
     scroll-margin-top: max(84px, var(--reader-toolbar, 64px)) !important;
   }
+
+  /* CodeSnap macOS dark window + traffic-light dots + line numbers + Aura syntax colors */
+  .nb-body pre.cs-pre {
+    background: #000000 !important;
+    color: #edecee !important;
+    border: 1px solid #1f1f24 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+    padding: 18px 22px 22px !important;
+    margin: 20px 0 24px !important;
+    font-family: "Fira Code", "DM Mono", Consolas, "Courier New", monospace !important;
+    font-size: 0.88rem !important;
+    line-height: 1.9 !important;
+    overflow: hidden !important;
+    tab-size: 4;
+  }
+
+  .nb-body pre.cs-pre .cs-dots {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px !important;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .nb-body pre.cs-pre .cs-dot {
+    display: inline-block !important;
+    width: 12px !important;
+    height: 12px !important;
+    border-radius: 999px !important;
+    border: none !important;
+  }
+
+  .nb-body pre.cs-pre .cs-r { background: #ff5f56 !important; }
+  .nb-body pre.cs-pre .cs-y { background: #ffbd2e !important; }
+  .nb-body pre.cs-pre .cs-g { background: #27c93f !important; }
+
+  .nb-body pre.cs-pre code.cs-code {
+    display: block !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: #edecee !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .nb-body pre.cs-pre .cs-line {
+    display: flex !important;
+    align-items: baseline;
+    min-height: 1.9em;
+  }
+
+  .nb-body pre.cs-pre .cs-ln {
+    flex: 0 0 auto;
+    min-width: 2.2ch;
+    padding-right: 22px;
+    text-align: right;
+    color: #a277ff !important;
+    font-weight: 500;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .nb-body pre.cs-pre .cs-lc {
+    flex: 1 1 auto;
+    color: #edecee !important;
+  }
+
+  .nb-body pre.cs-pre .k { color: #a277ff !important; font-weight: 500; }
+  .nb-body pre.cs-pre .o { color: #ff679d !important; }
+  .nb-body pre.cs-pre .f { color: #ffca85 !important; }
+  .nb-body pre.cs-pre .s { color: #61ffca !important; }
+  .nb-body pre.cs-pre .p { color: #ff79c6 !important; }
+  .nb-body pre.cs-pre .t { color: #82e9ff !important; }
+  .nb-body pre.cs-pre .n { color: #61ffca !important; }
+  .nb-body pre.cs-pre .c { color: #6d6d6d !important; font-style: italic; }
 }
 
 * { scrollbar-width: none; }

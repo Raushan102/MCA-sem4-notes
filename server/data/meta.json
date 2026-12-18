@@ -19,7 +19,7 @@
      },
      {
       "id": "lecture-3",
-      "title": "Lecture 3 — Install uv (macOS · concept reference)",
+      "title": "Lecture 3 — Install uv (macOS · reference)",
       "priority": "yellow"
      },
      {
@@ -49,7 +49,7 @@
      },
      {
       "id": "section-revision",
-      "title": "Section 1 — Revision and practical checklist",
+      "title": "Section 1 — Practical setup and revision",
       "priority": "black"
      }
     ]
@@ -63,17 +63,57 @@
     "topics": [
      {
       "id": "lecture-9",
-      "title": "Lecture 9 — Clients and Servers",
+      "title": "Lecture 9 — Clients, Servers and Routes",
       "priority": "red"
      },
      {
       "id": "lecture-10",
-      "title": "Lecture 10 — Create the FastAPI Server",
+      "title": "Lecture 10 — Create the FastAPI Application",
       "priority": "red"
      },
      {
-      "id": "batch-1-revision",
-      "title": "Batch 1 — Check your understanding",
+      "id": "lecture-11",
+      "title": "Lecture 11 — GET, POST and HTTP Status Codes",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-12",
+      "title": "Lecture 12 — Define a Route",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-13",
+      "title": "Lecture 13 — Start the Server and Make a Request",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-14",
+      "title": "Lecture 14 — Understand Server Output and Logs",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-15",
+      "title": "Lecture 15 — Swagger / OpenAPI Documentation",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-16",
+      "title": "Lecture 16 — Make Requests with curl",
+      "priority": "yellow"
+     },
+     {
+      "id": "lecture-17",
+      "title": "Lecture 17 — Declare a Route Status Code",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-18",
+      "title": "Lecture 18 — Customize Swagger Documentation",
+      "priority": "red"
+     },
+     {
+      "id": "section-revision",
+      "title": "Section 2 — Request Lifecycle and Practical Review",
       "priority": "black"
      }
     ]
