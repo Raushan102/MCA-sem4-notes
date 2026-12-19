@@ -164,6 +164,154 @@
       "id": "lecture-27",
       "title": "Lecture 27 — Setting Up VS Code Debugger",
       "priority": "red"
+     },
+     {
+      "id": "lecture-28",
+      "title": "Lecture 28 — Using VS Code Debugger",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-29",
+      "title": "Lecture 29 — Section Review",
+      "priority": "red"
+     }
+    ]
+   },
+   {
+    "key": "section-4-query-parameters-validation",
+    "n": 4,
+    "title": "Section 4 — Query Parameters and Validation (Lectures 30–44)",
+    "file": "section-4-query-parameters-validation.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "lecture-30",
+      "title": "Lecture 30 — Query Parameters",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-31",
+      "title": "Lecture 31 — Adding a Query Parameter",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-32",
+      "title": "Lecture 32 — Optional Query Parameters",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-33",
+      "title": "Lecture 33 — The Annotated Type",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-34",
+      "title": "Lecture 34 — The Query Type",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-35",
+      "title": "Lecture 35 — Add Query Validations for Price",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-36",
+      "title": "Lecture 36 — The AfterValidator Function",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-37",
+      "title": "Lecture 37 — The title and description Parameters",
+      "priority": "yellow"
+     },
+     {
+      "id": "lecture-38",
+      "title": "Lecture 38 — Extracting Types to Variables",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-39",
+      "title": "Lecture 39 — Use Pydantic Model for Query Parameters",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-40",
+      "title": "Lecture 40 — One More Optimization",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-41",
+      "title": "Lecture 41 — The examples Parameter",
+      "priority": "yellow"
+     },
+     {
+      "id": "lecture-42",
+      "title": "Lecture 42 — Using Tags to Group Routes",
+      "priority": "yellow"
+     },
+     {
+      "id": "lecture-43",
+      "title": "Lecture 43 — Route Decorator Options",
+      "priority": "yellow"
+     },
+     {
+      "id": "lecture-44",
+      "title": "Lecture 44 — Section Review",
+      "priority": "black"
+     },
+     {
+      "id": "sources",
+      "title": "Good sources for deeper study",
+      "priority": "black"
+     }
+    ]
+   },
+   {
+    "key": "section-5-cookies-headers",
+    "n": 5,
+    "title": "Section 5 — Cookies and Headers (Lectures 45–50)",
+    "file": "section-5-cookies-headers.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "lecture-45",
+      "title": "Lecture 45 — Cookies and Headers",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-46",
+      "title": "Lecture 46 — Set Cookies",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-47",
+      "title": "Lecture 47 — Read Cookies on the Server",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-48",
+      "title": "Lecture 48 — Use Pydantic Model for Cookies",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-49",
+      "title": "Lecture 49 — Header Parameters",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-50",
+      "title": "Lecture 50 — Use Pydantic Model for Headers",
+      "priority": "red"
+     },
+     {
+      "id": "section-revision",
+      "title": "Section 5 — Revision and Practical Review",
+      "priority": "black"
+     },
+     {
+      "id": "sources",
+      "title": "Good sources for deeper study",
+      "priority": "black"
      }
     ]
    }
