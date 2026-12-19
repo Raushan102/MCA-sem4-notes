@@ -318,7 +318,7 @@
    {
     "key": "section-6-database-sqlmodel",
     "n": 6,
-    "title": "Section 6 — Database, SQLModel and the Engine (Lectures 51–57)",
+    "title": "Section 6 — Database, SQLModel and the Engine (Lectures 51–60)",
     "file": "section-6-database-sqlmodel.json",
     "missing": false,
     "topics": [
@@ -355,6 +355,21 @@
      {
       "id": "lecture-57",
       "title": "Lecture 57 — Database Creation in Action",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-58",
+      "title": "Lecture 58 — Database Sessions and Dependency Injection",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-59",
+      "title": "Lecture 59 — The get_session Dependency and SessionDep",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-60",
+      "title": "Lecture 60 — Using SessionDep in a Route Handler",
       "priority": "red"
      },
      {

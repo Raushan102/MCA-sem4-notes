@@ -42,6 +42,21 @@
       "priority": "red"
     },
     {
+      "id": "lecture-58",
+      "title": "Lecture 58 — Database Sessions and Dependency Injection",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-59",
+      "title": "Lecture 59 — The get_session Dependency and SessionDep",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-60",
+      "title": "Lecture 60 — Using SessionDep in a Route Handler",
+      "priority": "red"
+    },
+    {
       "id": "section-revision",
       "title": "Section 6 — Revision and Practical Review",
       "priority": "black"
@@ -102,7 +117,7 @@
                   "tag": "strong",
                   "text": "create the tables"
                 },
-                ". Finally, FastAPI's lifespan creates the tables at start-up."
+                ". FastAPI's lifespan creates the tables at start-up, and finally a session dependency lets every route handler talk to the database."
               ]
             },
             {
@@ -124,7 +139,7 @@
                       "tag": "strong",
                       "text": "black"
                     },
-                    " = review and reference. Code uses SQLModel with SQLite. Lecture numbers 51–57 follow on from Section 5 (lectures 45–50); rename them if your course numbering differs."
+                    " = review and reference. Code uses SQLModel with SQLite. Lecture numbers 51–60 follow on from Section 5 (lectures 45–50); rename them if your course numbering differs."
                   ]
                 }
               ]
@@ -285,6 +300,84 @@
                           "text": "CREATE TABLE"
                         },
                         " SQL"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "58"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Sessions, dependency injection and ",
+                        {
+                          "tag": "code",
+                          "text": "Depends"
+                        },
+                        " (",
+                        {
+                          "tag": "code",
+                          "text": "Annotated"
+                        },
+                        " syntax)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "59"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "get_session"
+                        },
+                        " with ",
+                        {
+                          "tag": "code",
+                          "text": "yield"
+                        },
+                        ", and the reusable ",
+                        {
+                          "tag": "code",
+                          "text": "SessionDep"
+                        },
+                        " type"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "60"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Using ",
+                        {
+                          "tag": "code",
+                          "text": "SessionDep"
+                        },
+                        " in a handler: ",
+                        {
+                          "tag": "code",
+                          "text": "session.exec(select(5)).one()"
+                        }
                       ]
                     }
                   ]
@@ -7702,6 +7795,1668 @@
         {
           "tag": "section",
           "attrs": {
+            "id": "lecture-58"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 58 — Database Sessions and Dependency Injection"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The ",
+                {
+                  "tag": "strong",
+                  "text": "engine"
+                },
+                " is the permanent, application-wide object. To actually talk to the database inside a route handler we need its complementary object: the ",
+                {
+                  "tag": "strong",
+                  "text": "session"
+                },
+                ". Giving each handler its own session is the job of ",
+                {
+                  "tag": "strong",
+                  "text": "dependency injection"
+                },
+                " and FastAPI's ",
+                {
+                  "tag": "code",
+                  "text": "Depends"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Engine vs session"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The engine in ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                " represents the overall connection set-up with the database. A ",
+                {
+                  "tag": "strong",
+                  "text": "session"
+                },
+                " is a *temporary conversation* with the database. The word means a limited period of time dedicated to one activity, which fits: a session lives for one unit of work, usually one request."
+              ]
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Object"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Lifetime"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Job"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Engine"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "One per app, lives as long as the app"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Manages connectivity (and a connection pool)"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Session"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Created per route handler / unit of work, then closed"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Runs queries, tracks changes, commits or rolls back"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Route handler"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "One per request"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Uses the session to do the request's work"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "A session keeps track of our database interactions: which rows were read, which changes we want to save, and it has the methods to ",
+                {
+                  "tag": "strong",
+                  "text": "commit"
+                },
+                " (save) them. When the work is done it cleans up after itself."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "2. First approach: create the session inside the handler"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Import ",
+                {
+                  "tag": "code",
+                  "text": "Session"
+                },
+                " from SQLModel and ",
+                {
+                  "tag": "code",
+                  "text": "engine"
+                },
+                " from ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                ", then open a session with Python's ",
+                {
+                  "tag": "code",
+                  "text": "with"
+                },
+                " (a ",
+                {
+                  "tag": "strong",
+                  "text": "context manager"
+                },
+                "):"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import Session\nfrom database import engine\n\n@app.get(\"/rooms/{room_id}\")\ndef get_room(room_id: int):\n    with Session(engine) as session:\n        # database work happens here, using the session\n        ..."
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "Session(engine)"
+                    },
+                    " creates a session from the engine (we pass the engine, not the URL)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "with ... as session"
+                    },
+                    " names it ",
+                    {
+                      "tag": "code",
+                      "text": "session"
+                    },
+                    " and ",
+                    {
+                      "tag": "strong",
+                      "text": "closes it automatically"
+                    },
+                    " when the block ends, even if an exception happens, so no connection is left lingering."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "Closing a session releases its resources, but it does ",
+                    {
+                      "tag": "strong",
+                      "text": "not"
+                    },
+                    " save changes. Saving needs ",
+                    {
+                      "tag": "code",
+                      "text": "session.commit()"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Why this approach is not ideal"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Repetition:"
+                    },
+                    " every handler that touches the database repeats the same ",
+                    {
+                      "tag": "code",
+                      "text": "with Session(engine)"
+                    },
+                    " code, written inline."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Tight coupling:"
+                    },
+                    " the function creates its own dependency. It is hard-wired to the real session and real engine, so in a test you cannot swap in something else."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Compare with parameters: if ",
+                {
+                  "tag": "code",
+                  "text": "room_id = 5"
+                },
+                " were hard-coded inside the function, it could only ever fetch room 5. A parameter makes the value variable. The session should work the same way."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Dependency injection (DI)"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "A ",
+                {
+                  "tag": "strong",
+                  "text": "dependency"
+                },
+                " is anything a function needs to do its job (a value, an object, a database session). ",
+                {
+                  "tag": "strong",
+                  "text": "Dependency injection"
+                },
+                " means the dependency is ",
+                {
+                  "tag": "strong",
+                  "text": "passed in through a parameter"
+                },
+                " instead of being created inline in the body."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "# Without DI: the function builds its own session\ndef get_room(room_id):\n    session = Session(engine)\n    return session.get(Room, room_id)\n\n# With DI: the session is provided from outside\ndef get_room(room_id, session):\n    return session.get(Room, room_id)"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The second function does not know how the session was created, only that it received one. Benefits: ",
+                {
+                  "tag": "strong",
+                  "text": "reuse"
+                },
+                " (creation code lives in one place), ",
+                {
+                  "tag": "strong",
+                  "text": "testability"
+                },
+                " (pass a different object in a test) and ",
+                {
+                  "tag": "strong",
+                  "text": "separation of concerns"
+                },
+                " (the handler focuses on the request and response)."
+              ]
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "5. FastAPI's ",
+                {
+                  "tag": "code",
+                  "text": "Depends"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "FastAPI's tool for DI is ",
+                {
+                  "tag": "code",
+                  "text": "Depends"
+                },
+                " (capital D). It takes a ",
+                {
+                  "tag": "strong",
+                  "text": "callable"
+                },
+                ", usually a function, which FastAPI invokes for us before running the handler. Instructor's demo with a number instead of a session:"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from fastapi import Depends\n\ndef get_number():\n    return 42\n\n@app.get(\"/example\")\ndef fake_route(number: int = Depends(get_number)):\n    return {\"number\": number}   # {\"number\": 42}"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "The request reaches ",
+                    {
+                      "tag": "code",
+                      "text": "fake_route"
+                    },
+                    "; FastAPI sees ",
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_number)"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "FastAPI calls ",
+                    {
+                      "tag": "code",
+                      "text": "get_number()"
+                    },
+                    " and gets ",
+                    {
+                      "tag": "code",
+                      "text": "42"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "It passes ",
+                    {
+                      "tag": "code",
+                      "text": "42"
+                    },
+                    " as the ",
+                    {
+                      "tag": "code",
+                      "text": "number"
+                    },
+                    " argument, then runs the handler."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "Write ",
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_number)"
+                    },
+                    ", ",
+                    {
+                      "tag": "strong",
+                      "text": "not"
+                    },
+                    " ",
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_number())"
+                    },
+                    ". We pass the function itself (uninvoked) so FastAPI can call it at the right moment."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "This is the same idea as ",
+                {
+                  "tag": "code",
+                  "text": "Query"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "Cookie"
+                },
+                " and ",
+                {
+                  "tag": "code",
+                  "text": "Header"
+                },
+                ": the handler's needs arrive as parameters. The difference is that with ",
+                {
+                  "tag": "code",
+                  "text": "Depends"
+                },
+                " the function is ",
+                {
+                  "tag": "strong",
+                  "text": "our own custom function"
+                },
+                " and can do anything."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6. Two ways to write it"
+            },
+            {
+              "tag": "pre",
+              "text": "# 1. Default-value syntax\ndef fake_route(number: int = Depends(get_number)): ...\n\n# 2. Annotated syntax (preferred in the FastAPI docs)\nfrom typing import Annotated\ndef fake_route(number: Annotated[int, Depends(get_number)]): ..."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Part of ",
+                        {
+                          "tag": "code",
+                          "text": "Annotated[int, Depends(get_number)]"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Meaning"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "int"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The real Python type of the parameter"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "Depends(get_number)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Metadata telling FastAPI how to obtain the value"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Both do the same thing. Use ",
+                {
+                  "tag": "code",
+                  "text": "Annotated"
+                },
+                "; it is what we use for the rest of the course. The demo code (",
+                {
+                  "tag": "code",
+                  "text": "get_number"
+                },
+                ", ",
+                {
+                  "tag": "code",
+                  "text": "fake_route"
+                },
+                ", the extra imports) is only for the example and is deleted at the end of the lesson."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. Extra clarity: engine, connection, pool, session"
+            },
+            {
+              "tag": "p",
+              "text": "These four are often confused. They are related but different:"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Term"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "What it is"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Engine"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Created once; coordinates connectivity and owns the pool"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Connection pool"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "A set of reusable database connections managed by the engine (like a parking lot of connections)"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Connection"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The actual communication channel to the database"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Session"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Manages ORM objects, queries and transactions; takes a connection from the engine ",
+                        {
+                          "tag": "strong",
+                          "text": "when it first needs one"
+                        },
+                        " and gives it back when the transaction ends"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "You *can* query without a session (",
+                    {
+                      "tag": "code",
+                      "text": "engine.connect()"
+                    },
+                    " with raw SQL, or Python's ",
+                    {
+                      "tag": "code",
+                      "text": "sqlite3"
+                    },
+                    "), but then you work with rows and cursors instead of Python model objects."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "A session gives ORM features: ",
+                    {
+                      "tag": "strong",
+                      "text": "object tracking"
+                    },
+                    " (change ",
+                    {
+                      "tag": "code",
+                      "text": "room.price"
+                    },
+                    ", commit, and the ",
+                    {
+                      "tag": "code",
+                      "text": "UPDATE"
+                    },
+                    " is generated for you), ",
+                    {
+                      "tag": "strong",
+                      "text": "transaction management"
+                    },
+                    " (",
+                    {
+                      "tag": "code",
+                      "text": "commit()"
+                    },
+                    " / ",
+                    {
+                      "tag": "code",
+                      "text": "rollback()"
+                    },
+                    " for all-or-nothing work) and an ",
+                    {
+                      "tag": "strong",
+                      "text": "identity map"
+                    },
+                    " (the same row fetched twice in one session is the same Python object)."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "check_same_thread=False"
+                    },
+                    " only disables SQLite's check that a connection is used by the thread that created it. It does not make a session thread-safe. Give each request its own session and never share one session globally."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "The engine is created once; a session is created for each unit of work. Do not mix them up: ",
+                    {
+                      "tag": "strong",
+                      "text": "one engine, many short-lived sessions"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "8. Quick check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "What is the difference between the engine and a session?"
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What does ",
+                    {
+                      "tag": "code",
+                      "text": "with Session(engine) as session"
+                    },
+                    " guarantee?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "What is dependency injection, in one sentence?"
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What does ",
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_number)"
+                    },
+                    " tell FastAPI, and why no parentheses?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "Name the two syntaxes for declaring a dependency. Which is preferred?"
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Show answers"
+                },
+                {
+                  "tag": "ol",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "text": "The engine is permanent, one per app, and manages connectivity; a session is a temporary conversation used for one unit of work."
+                    },
+                    {
+                      "tag": "li",
+                      "text": "The session is closed when the block ends (even on an exception). It does not commit changes."
+                    },
+                    {
+                      "tag": "li",
+                      "text": "A function receives what it needs through parameters instead of creating it inline."
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        "Call ",
+                        {
+                          "tag": "code",
+                          "text": "get_number"
+                        },
+                        " before the handler and pass its return value in; without parentheses so FastAPI, not us, calls it."
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        "Default-value (",
+                        {
+                          "tag": "code",
+                          "text": "= Depends(...)"
+                        },
+                        ") and ",
+                        {
+                          "tag": "code",
+                          "text": "Annotated[type, Depends(...)]"
+                        },
+                        "; ",
+                        {
+                          "tag": "code",
+                          "text": "Annotated"
+                        },
+                        " is preferred."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-59"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 59 — The get_session Dependency and SessionDep"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Now we write the real dependency in ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                ": a ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                " function that opens a session, and a reusable type ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                " so any route handler can ask for a session with one parameter."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. The get_session function"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "In ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                ", where the engine is easily available, import ",
+                {
+                  "tag": "code",
+                  "text": "Session"
+                },
+                " and write one function. The name is up to us:"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import Session\n\ndef get_session():\n    with Session(engine) as session:\n        yield session"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "It is the same ",
+                {
+                  "tag": "code",
+                  "text": "with Session(engine) as session"
+                },
+                " from the previous lesson, now in ",
+                {
+                  "tag": "strong",
+                  "text": "one place"
+                },
+                " instead of in every handler."
+              ]
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "2. Why ",
+                {
+                  "tag": "code",
+                  "text": "yield"
+                },
+                " and not ",
+                {
+                  "tag": "code",
+                  "text": "return"
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "If we ",
+                {
+                  "tag": "code",
+                  "text": "return session"
+                },
+                ", the ",
+                {
+                  "tag": "code",
+                  "text": "with"
+                },
+                " block ends immediately and the session is cleaned up ",
+                {
+                  "tag": "strong",
+                  "text": "before"
+                },
+                " the route handler ever receives it. ",
+                {
+                  "tag": "code",
+                  "text": "yield"
+                },
+                " instead ",
+                {
+                  "tag": "strong",
+                  "text": "pauses"
+                },
+                " the function and hands the session over; the handler runs to completion; then Python comes back to the line after ",
+                {
+                  "tag": "code",
+                  "text": "yield"
+                },
+                ", the ",
+                {
+                  "tag": "code",
+                  "text": "with"
+                },
+                " block ends and the session is closed."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "We already met ",
+                {
+                  "tag": "code",
+                  "text": "yield"
+                },
+                " in the lifespan function, where it handed control to the whole running application until shutdown. Same idea here, but for the duration of one request."
+              ]
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Step"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "What happens"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "1"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "A request hits a route handler that depends on ",
+                        {
+                          "tag": "code",
+                          "text": "get_session"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "2"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "get_session"
+                        },
+                        " opens a session with ",
+                        {
+                          "tag": "code",
+                          "text": "with Session(engine) as session"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "3"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "yield session"
+                        },
+                        " pauses ",
+                        {
+                          "tag": "code",
+                          "text": "get_session"
+                        },
+                        " and gives the session to the handler"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "4"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The handler runs and its response is produced"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "5"
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Execution returns after ",
+                        {
+                          "tag": "code",
+                          "text": "yield"
+                        },
+                        "; the ",
+                        {
+                          "tag": "code",
+                          "text": "with"
+                        },
+                        " block ends; the session is cleaned up"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "`yield` in a dependency = provide a resource, then clean up afterwards."
+                    },
+                    " The dependency manages the resource's lifetime; the handler just uses it."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. A reusable type: SessionDep"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "To use ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                " in a handler we could write ",
+                {
+                  "tag": "code",
+                  "text": "session: Annotated[Session, Depends(get_session)]"
+                },
+                " every time. That is repetitive again, so we store the type in a variable (like the reusable query-parameter types in Section 4):"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from typing import Annotated\nfrom fastapi import Depends\nfrom sqlmodel import Session\n\nSessionDep = Annotated[Session, Depends(get_session)]"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "Session"
+                    },
+                    " is the real type of the parameter."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_session)"
+                    },
+                    " tells FastAPI to call ",
+                    {
+                      "tag": "code",
+                      "text": "get_session"
+                    },
+                    " and inject what it yields."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    " is short for *session dependency*."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The imports ",
+                {
+                  "tag": "code",
+                  "text": "Annotated"
+                },
+                " (from ",
+                {
+                  "tag": "code",
+                  "text": "typing"
+                },
+                ") and ",
+                {
+                  "tag": "code",
+                  "text": "Depends"
+                },
+                " (from ",
+                {
+                  "tag": "code",
+                  "text": "fastapi"
+                },
+                ") are needed in ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                " for this line."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. Final shape of database.py"
+            },
+            {
+              "tag": "pre",
+              "text": "from typing import Annotated\nfrom fastapi import Depends\nfrom sqlmodel import Session, SQLModel, create_engine\n\nsqlite_url = \"sqlite:///./database.db\"\nengine = create_engine(sqlite_url, connect_args={\"check_same_thread\": False}, echo=True)\n\ndef create_db_and_tables():\n    SQLModel.metadata.create_all(engine)\n\ndef get_session():\n    with Session(engine) as session:\n        yield session\n\nSessionDep = Annotated[Session, Depends(get_session)]"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Now any handler can declare ",
+                {
+                  "tag": "code",
+                  "text": "session: SessionDep"
+                },
+                "; FastAPI invokes ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                ", passes the session in, and cleans it up afterwards. The complexity of creating a session is hidden in ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                " and ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Dependency caching: within one request FastAPI reuses the result of the same dependency. Different requests get different sessions."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Quick check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Why can't ",
+                    {
+                      "tag": "code",
+                      "text": "get_session"
+                    },
+                    " use ",
+                    {
+                      "tag": "code",
+                      "text": "return session"
+                    },
+                    "?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "What runs after the handler finishes?"
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What is ",
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    " and where do we define it?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "text": "Why is a session created per request instead of one global session?"
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Show answers"
+                },
+                {
+                  "tag": "ol",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "children": [
+                        "The ",
+                        {
+                          "tag": "code",
+                          "text": "with"
+                        },
+                        " block would close the session before the handler could use it. ",
+                        {
+                          "tag": "code",
+                          "text": "yield"
+                        },
+                        " pauses and gives the session to the handler first."
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        "Execution resumes after ",
+                        {
+                          "tag": "code",
+                          "text": "yield"
+                        },
+                        ", the ",
+                        {
+                          "tag": "code",
+                          "text": "with"
+                        },
+                        " block exits and the session is closed."
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        "An ",
+                        {
+                          "tag": "code",
+                          "text": "Annotated[Session, Depends(get_session)]"
+                        },
+                        " type stored in a variable; defined in ",
+                        {
+                          "tag": "code",
+                          "text": "database.py"
+                        },
+                        "."
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "text": "A session is for one unit of work and must not be shared between concurrent requests."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-60"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 60 — Using SessionDep in a Route Handler"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Last piece of the session story: ",
+                {
+                  "tag": "strong",
+                  "text": "using"
+                },
+                " ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                " in a handler, and proving with a tiny query that we really reach the database."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "1. Imports"
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import select\nfrom database import SessionDep"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "select"
+                },
+                " builds a SQL ",
+                {
+                  "tag": "code",
+                  "text": "SELECT"
+                },
+                " statement. ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                " comes from ",
+                {
+                  "tag": "code",
+                  "text": "database.py"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "2. The sample code (root route, for the example only)"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/\")\ndef root(session: SessionDep):\n    db_result = session.exec(select(5)).one()\n    return {\"message\": \"...\", \"db_result\": db_result}"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "The parameter name ",
+                    {
+                      "tag": "code",
+                      "text": "session"
+                    },
+                    " is up to us; its type ",
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    " makes FastAPI inject a session."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "session.exec(...)"
+                    },
+                    " runs a statement (the SQLModel way). There is also ",
+                    {
+                      "tag": "code",
+                      "text": "execute"
+                    },
+                    ", from the underlying SQLAlchemy."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "select(5)"
+                    },
+                    " asks SQL for the constant 5, silly but it makes a real trip to the database."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": ".one()"
+                    },
+                    " extracts the single result: the Python number ",
+                    {
+                      "tag": "code",
+                      "text": "5"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "3. Check it"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Refresh the root route in the browser: the response now contains ",
+                    {
+                      "tag": "code",
+                      "text": "db_result: 5"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Look at the server terminal. Because we set ",
+                    {
+                      "tag": "code",
+                      "text": "echo=True"
+                    },
+                    " on the engine, SQLAlchemy prints the SQL: a plain ",
+                    {
+                      "tag": "code",
+                      "text": "SELECT 5"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "This proves the whole chain: handler -> ",
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    " -> ",
+                    {
+                      "tag": "code",
+                      "text": "get_session"
+                    },
+                    " -> session -> engine -> SQLite -> result -> client."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "4. What comes next"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Same pattern for room operations in the next section: listing rooms queries the ",
+                {
+                  "tag": "code",
+                  "text": "rooms"
+                },
+                " table; creating a room adds a row; deleting a room deletes a row. We do the real ",
+                {
+                  "tag": "code",
+                  "text": "select(Room)"
+                },
+                "-style queries there. The ",
+                {
+                  "tag": "code",
+                  "text": "select(5)"
+                },
+                " code is removed at the end of the lesson."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "5. Quick check"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "Which parameter type gives a handler a database session?"
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What does ",
+                    {
+                      "tag": "code",
+                      "text": "echo=True"
+                    },
+                    " let us see?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What does ",
+                    {
+                      "tag": "code",
+                      "text": ".one()"
+                    },
+                    " do in ",
+                    {
+                      "tag": "code",
+                      "text": "session.exec(select(5)).one()"
+                    },
+                    "?"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "details",
+              "children": [
+                {
+                  "tag": "summary",
+                  "text": "Show answers"
+                },
+                {
+                  "tag": "ol",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "SessionDep"
+                        },
+                        "."
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "text": "The SQL statements generated by the ORM, printed in the server logs (development only)."
+                    },
+                    {
+                      "tag": "li",
+                      "text": "Returns the single result row/value from the query; here the number 5."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
             "id": "section-revision"
           },
           "children": [
@@ -8646,6 +10401,304 @@
                         " means every row must have a value in that column."
                       ]
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Sessions and dependency injection — summary"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Concept"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Remember"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Engine"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "One per app; manages connectivity and the pool"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Session"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Temporary conversation with the database, one per request; tracks changes, commits, rolls back"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "with Session(engine) as session"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Closes the session automatically; closing does not commit"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Dependency injection"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Pass what a function needs in as a parameter instead of creating it inline"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "Depends(func)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "FastAPI calls ",
+                        {
+                          "tag": "code",
+                          "text": "func"
+                        },
+                        " (pass it uninvoked) and injects the result"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "yield"
+                        },
+                        " in a dependency"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Gives the resource to the handler, then resumes to clean up"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "SessionDep"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "Annotated[Session, Depends(get_session)]"
+                        },
+                        ", defined once in ",
+                        {
+                          "tag": "code",
+                          "text": "database.py"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "session.exec(select(...))"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Runs a query; ",
+                        {
+                          "tag": "code",
+                          "text": "echo=True"
+                        },
+                        " prints the SQL in the terminal"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Common mistakes (sessions and DI)"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "`Depends(get_session())`."
+                    },
+                    " Passing the result instead of the function; use ",
+                    {
+                      "tag": "code",
+                      "text": "Depends(get_session)"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Using `return` in `get_session`."
+                    },
+                    " The session closes before the handler gets it; use ",
+                    {
+                      "tag": "code",
+                      "text": "yield"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Sharing one global session across requests."
+                    },
+                    " Use one session per request via ",
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Assuming `with Session(...)` saves your changes."
+                    },
+                    " You must call ",
+                    {
+                      "tag": "code",
+                      "text": "session.commit()"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Thinking `check_same_thread=False` makes sessions thread-safe."
+                    },
+                    " It only disables SQLite's thread-ownership check."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Section 6 in one line:"
+                    },
+                    " ",
+                    {
+                      "tag": "code",
+                      "text": "models.py"
+                    },
+                    " defines the tables, ",
+                    {
+                      "tag": "code",
+                      "text": "database.py"
+                    },
+                    " holds the engine, ",
+                    {
+                      "tag": "code",
+                      "text": "create_db_and_tables()"
+                    },
+                    " (run by the lifespan) creates them, and ",
+                    {
+                      "tag": "code",
+                      "text": "get_session"
+                    },
+                    " + ",
+                    {
+                      "tag": "code",
+                      "text": "SessionDep"
+                    },
+                    " give every route handler its own short-lived session through dependency injection."
                   ]
                 }
               ]
