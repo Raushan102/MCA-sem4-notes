@@ -4583,6 +4583,208 @@
             },
             {
               "tag": "h3",
+              "text": "6A. First understand FastAPI's worker threads — a thread is not created for every request"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "For a normal synchronous route written with ",
+                {
+                  "tag": "code",
+                  "text": "def"
+                },
+                ", FastAPI runs the route function in a reusable worker thread pool (through Starlette/AnyIO). The pool has a limited number of available worker slots. FastAPI does ",
+                {
+                  "tag": "strong",
+                  "text": "not"
+                },
+                " normally create a brand-new thread for every request."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "Request A ──> available Thread 1 ──> route runs\nRequest B ──> available Thread 2 ──> route runs\nRequest C ──> available Thread 3 ──> route runs\n\nIf all worker slots are busy:\nRequest D ──> waits until a worker slot becomes available"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "When a synchronous route finishes, its worker thread does not disappear. It becomes available and can execute another request's synchronous route later. If all worker slots are busy, another synchronous task waits for a slot; it is not automatically given a newly created thread. The default AnyIO thread limiter is commonly 40 worker-thread tokens, but this can be configured."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "An ",
+                {
+                  "tag": "code",
+                  "text": "async def"
+                },
+                " route is different: it runs on the asynchronous event loop, not in one dedicated worker thread per request. Do not assume that every FastAPI request gets its own thread."
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6B. The thread pool and database connection pool are two different pools"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "This distinction is the key to understanding ",
+                {
+                  "tag": "code",
+                  "text": "check_same_thread=False"
+                },
+                ". FastAPI/Starlette's thread pool manages worker threads. SQLAlchemy's Engine manages a separate database connection pool. A thread runs Python code; a connection is the communication channel used to run SQL. A Session is the ORM workspace used by a request and is not a thread or a connection."
+              ]
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Resource"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "What is reused?"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Worker thread pool"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Worker threads are reused to run synchronous route functions. A busy pool makes tasks wait for a free worker slot."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "strong",
+                          "text": "Database connection pool"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Database connections are reused. If an idle connection exists, the Engine can hand it out; otherwise it may create one if the pool can grow. If the pool is at its limit, the caller waits for a connection to be returned (or times out)."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6C. Who creates a database connection, and when?"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Creating the Engine does not normally open every database connection immediately. Connections are created lazily, when database work first needs one. The Session asks the Engine for a connection; the Engine checks its pool. It reuses an idle connection if one is available. If none is available and the pool allows more connections, it opens another. When the transaction ends, the connection is normally returned to the pool for reuse."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "Engine created at application startup\n        |\n        v\nRequest needs SQL -> Session asks Engine for a connection\n        |\n        +-- idle connection available? -> reuse it\n        |\n        +-- none available, pool can grow? -> create a connection\n        |\n        +-- pool at its limit? -> wait for a connection to return\n        |\n        v\nQuery runs -> transaction ends -> connection returns to pool"
+            },
+            {
+              "tag": "h3",
+              "text": "6D. Now the SQLite thread check finally makes sense"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Suppose Thread A is running Request A and the Engine needs a new SQLite connection. The SQLite driver creates that connection while Thread A is executing and, by default, remembers the thread that created it. Request A finishes: its Session closes, the connection is returned to the Engine's pool, and Thread A becomes available. Returning the connection does ",
+                {
+                  "tag": "strong",
+                  "text": "not"
+                },
+                " erase the connection's recorded creator-thread identity."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "1. Thread A needs a connection\n   -> SQLite creates Connection 1 (creator: Thread A)\n2. Request A finishes\n   -> Connection 1 returns to the pool\n   -> Thread A becomes available\n3. Later, Thread B needs a connection\n   -> Engine reuses Connection 1\n4. SQLite's default check sees:\n   creator thread = A; current thread = B\n   -> raises ProgrammingError"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The pool is behaving correctly: it is reusing an available connection. The error comes from the SQLite driver's separate rule, not from the pool. The connection remembers its creator thread even while it is sitting idle in the pool. Thread A does not need to still be running for the check to fail."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Setting ",
+                {
+                  "tag": "code",
+                  "text": "connect_args={\"check_same_thread\": False}"
+                },
+                " tells Python's SQLite driver not to reject a connection merely because a different thread is using it. This permits a pooled connection created during one request to be reused by a later request running on another worker thread."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Important safety boundary: "
+                    },
+                    "Disabling the check does not make it safe for two threads to use the same connection simultaneously. It also does not make a SQLAlchemy Session safe to share between requests. Keep a separate Session for each request/unit of work and let the Engine manage connection checkout and return."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "6E. Complete request-to-database flow"
+            },
+            {
+              "tag": "pre",
+              "text": "HTTP request arrives\n      |\n      v\nSynchronous def route -> gets an available worker thread\n      |                  (if none is free, it waits)\n      v\nFastAPI dependency provides a request-scoped Session\n      |\n      v\nSession asks the Engine for a database connection\n      |                  (reuse idle / create if allowed / wait)\n      v\nSQL query executes through that connection\n      |\n      v\nTransaction ends; connection returns to Engine's pool\n      |\n      v\nSession closes; worker thread becomes available"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "These are separate lifecycles: the Session belongs to the request's database work; the worker thread belongs to the server's thread pool; and the connection belongs to the Engine's connection pool. They may be used together during a request, but they are not permanently paired."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "Version note: "
+                },
+                "For file-based SQLite, SQLAlchemy 2.x normally uses QueuePool and configures the SQLite thread check off by default. You may still see the explicit setting in examples because it makes the intended SQLite behaviour clear; defaults can differ for in-memory SQLite and older SQLAlchemy versions."
+              ]
+            },
+            {
+              "tag": "h3",
               "children": [
                 "7. Step 4: ",
                 {
