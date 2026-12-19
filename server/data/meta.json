@@ -314,6 +314,60 @@
       "priority": "black"
      }
     ]
+   },
+   {
+    "key": "section-6-database-sqlmodel",
+    "n": 6,
+    "title": "Section 6 — Database, SQLModel and the Engine (Lectures 51–57)",
+    "file": "section-6-database-sqlmodel.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "lecture-51",
+      "title": "Lecture 51 — Databases, SQL, ORM and SQLModel",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-52",
+      "title": "Lecture 52 — Defining Database Models with SQLModel",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-53",
+      "title": "Lecture 53 — Columns, Fields and Primary Keys",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-54",
+      "title": "Lecture 54 — Creating the Database Engine",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-55",
+      "title": "Lecture 55 — Creating the Database and Tables",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-56",
+      "title": "Lecture 56 — Creating the Tables at Startup with Lifespan",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-57",
+      "title": "Lecture 57 — Database Creation in Action",
+      "priority": "red"
+     },
+     {
+      "id": "section-revision",
+      "title": "Section 6 — Revision and Practical Review",
+      "priority": "black"
+     },
+     {
+      "id": "sources",
+      "title": "Good sources for deeper study",
+      "priority": "black"
+     }
+    ]
    }
   ],
   "extras": []
