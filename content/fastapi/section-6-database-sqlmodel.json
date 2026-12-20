@@ -9499,6 +9499,267 @@
             },
             {
               "tag": "h3",
+              "text": "6. SQLAlchemy and SQLModel — how they are related"
+            },
+            {
+              "tag": "p",
+              "text": "SQLAlchemy is the underlying Python SQL toolkit and ORM. It provides database connectivity, SQL statement construction, result handling and object-relational mapping. SQLModel is a higher-level library built on SQLAlchemy and Pydantic: it gives us convenient model definitions and a Session API that fits naturally with Pydantic-style data models. SQLite is the database in this project; SQLAlchemy is not itself a database."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Technology"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Responsibility in this project"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "FastAPI"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Receives HTTP requests and injects dependencies into route handlers."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "SQLModel"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Defines table models such as Room and provides the Session.exec() convenience API."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "SQLAlchemy"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Provides the underlying SQL toolkit, engine, connection handling, SQL construction and ORM machinery."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Pydantic"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "Provides data validation and serialization features integrated by SQLModel."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "SQLite"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The actual database that stores the room records."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "7. SQLAlchemy Core and SQLAlchemy ORM"
+            },
+            {
+              "tag": "p",
+              "text": "SQLAlchemy is broader than just an ORM. Its Core layer provides SQL expression construction, connections and statement execution. Its ORM layer maps database tables and rows to Python objects and manages object persistence. SQLModel builds on SQLAlchemy's ORM functionality while integrating Pydantic."
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlalchemy import select\n\nstatement = select(Room).where(Room.price_per_night <= 300)"
+            },
+            {
+              "tag": "p",
+              "text": "This constructs a SQL statement; it does not execute it yet. The statement can then be passed to a session for execution."
+            },
+            {
+              "tag": "h3",
+              "text": "8. Why does the instructor write session.exec(select(Room)).all()?"
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import Session, select\n\nresults = session.exec(select(Room)).all()"
+            },
+            {
+              "tag": "ol",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "select(Room) constructs a SELECT statement asking for Room records. It does not execute the query."
+                },
+                {
+                  "tag": "li",
+                  "text": "session.exec(...) executes the statement through the database session."
+                },
+                {
+                  "tag": "li",
+                  "text": ".all() retrieves all records from the result and returns them as a Python list. With SQLModel's select() and a Room selection, the list contains Room model objects."
+                },
+                {
+                  "tag": "li",
+                  "text": "results = stores that list so normal Python filtering and iteration can be performed."
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Important: exec() does execute the database query. all() does not execute it again. It retrieves all rows from the result object returned by exec(). You can split the expression into two lines: result = session.exec(select(Room)); rooms = result.all()."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "9. Important import difference: sqlalchemy.select vs sqlmodel.select"
+            },
+            {
+              "tag": "p",
+              "text": "SQLModel exposes its own select() helper designed to work with SQLModel Session.exec(). Prefer importing select from sqlmodel when following the SQLModel exec() pattern. SQLAlchemy's select() is also a valid SQL statement builder, but its result shape can differ when passed to SQLModel's exec(); for a simple scalar query it may leave you with a Row rather than the plain scalar value."
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import select\n\n# SQLModel style — recommended with Session.exec()\nvalue = session.exec(select(5)).one()\n\n# If using SQLAlchemy's select() with Session.exec(),\n# explicitly extract the first column from the returned row.\nfrom sqlalchemy import select as sqlalchemy_select\nvalue = session.exec(sqlalchemy_select(5)).one()[0]"
+            },
+            {
+              "tag": "p",
+              "text": "This explains the earlier serialization error: FastAPI was asked to serialize a SQLAlchemy Row result from the select(5) example. A Row is not the same thing as the plain integer 5. Returning the scalar value avoids that response-serialization problem. For Room queries, use the SQLModel import consistently so that Session.exec() gives the expected SQLModel result shape."
+            },
+            {
+              "tag": "h3",
+              "text": "10. Filtering database records with ilike() and % wildcards"
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import col, select\n\nstatement = select(Room)\nstatement = statement.where(\n    col(Room.name).ilike(f\"%{params.search}%\")\n)\nresults = session.exec(statement).all()"
+            },
+            {
+              "tag": "p",
+              "text": "The % character is a SQL LIKE wildcard meaning zero or more characters. Putting it on both sides of the search text means the text may appear anywhere inside the room name. For example, a search for bed becomes %bed% and can match bedroom, master bed, or a bedroom with balcony."
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "text": "Pattern"
+                    },
+                    {
+                      "tag": "th",
+                      "text": "Meaning"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "bed%"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The value starts with bed."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "%bed"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The value ends with bed."
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "%bed%"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "The value contains bed anywhere."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "text": "ilike() performs a case-insensitive pattern match (where supported by the database/dialect). So a search for bed can match Bed, BED or bedroom. The % characters are part of the SQL pattern; they are not Python multiplication or modulo operators."
+            },
+            {
+              "tag": "h3",
+              "text": "11. Room results are model objects, not dictionaries"
+            },
+            {
+              "tag": "p",
+              "text": "When select(Room) returns SQLModel Room objects, access fields using attributes such as room.name and room.price_per_night. Do not use room[\"name\"] or room[\"price_per_night\"] as though each Room object were a dictionary."
+            },
+            {
+              "tag": "pre",
+              "text": "results = [\n    room for room in results\n    if room.price_per_night <= params.max_price\n]\n\nif params.search:\n    results = [\n        room for room in results\n        if params.search.lower() in room.name.lower()\n    ]"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout success"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "text": "Remember the three stages: select(Room) describes what to retrieve; session.exec(...) executes the query; .all() retrieves all returned records as a list. SQLModel's select() is the convenient match for SQLModel Session.exec()."
+                }
+              ]
+            },
+            {
+              "tag": "h3",
               "text": "3. Check it"
             },
             {
