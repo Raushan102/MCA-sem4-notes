@@ -383,6 +383,110 @@
       "priority": "black"
      }
     ]
+   },
+   {
+    "key": "section-7-crud",
+    "n": 7,
+    "title": "Section 7 — CRUD with SQLModel (Lectures 63–80)",
+    "file": "section-7-crud.json",
+    "missing": false,
+    "topics": [
+     {
+      "id": "lecture-63",
+      "title": "Lecture 63 — POST Request to Create a Room",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-64",
+      "title": "Lecture 64 — Test the Create Endpoint",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-65",
+      "title": "Lecture 65 — Get All Rooms",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-66",
+      "title": "Lecture 66 — Filtering with where",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-67",
+      "title": "Lecture 67 — Optimising the Get Rooms Query",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-68",
+      "title": "Lecture 68 — Limit, Offset and Ordering",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-69",
+      "title": "Lecture 69 — Get a Room by Id",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-70",
+      "title": "Lecture 70 — Update a Room with PATCH",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-71",
+      "title": "Lecture 71 — Problems with One Room Model",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-72",
+      "title": "Lecture 72 — Delete a Room",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-73",
+      "title": "Lecture 73 — Multiple Models",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-74",
+      "title": "Lecture 74 — Create Route with the New Models",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-75",
+      "title": "Lecture 75 — Get Routes with the New Models",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-76",
+      "title": "Lecture 76 — model_dump and exclude_unset",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-77",
+      "title": "Lecture 77 — Delete Route with the New Models",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-78",
+      "title": "Lecture 78 — Reusable Dependencies with Depends",
+      "priority": "red"
+     },
+     {
+      "id": "lecture-79",
+      "title": "Lecture 79 — Dependency Caching",
+      "priority": "red"
+     },
+     {
+      "id": "section-revision",
+      "title": "Section 7 — Revision and Final Code",
+      "priority": "black"
+     },
+     {
+      "id": "sources",
+      "title": "Good sources for deeper study",
+      "priority": "black"
+     }
+    ]
    }
   ],
   "extras": []
