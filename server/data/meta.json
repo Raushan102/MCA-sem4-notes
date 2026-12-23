@@ -393,17 +393,17 @@
     "topics": [
      {
       "id": "lecture-63",
-      "title": "Lecture 63 — POST Request to Create a Room",
+      "title": "Lecture 63 — Creating a Room with POST",
       "priority": "red"
      },
      {
       "id": "lecture-64",
-      "title": "Lecture 64 — Test the Create Endpoint",
+      "title": "Lecture 64 — Testing POST in Swagger",
       "priority": "red"
      },
      {
       "id": "lecture-65",
-      "title": "Lecture 65 — Get All Rooms",
+      "title": "Lecture 65 — Reading All Rooms",
       "priority": "red"
      },
      {
@@ -413,47 +413,47 @@
      },
      {
       "id": "lecture-67",
-      "title": "Lecture 67 — Optimising the Get Rooms Query",
+      "title": "Lecture 67 — Building the Query Step by Step",
       "priority": "red"
      },
      {
       "id": "lecture-68",
-      "title": "Lecture 68 — Limit, Offset and Ordering",
+      "title": "Lecture 68 — limit, offset and order_by",
       "priority": "red"
      },
      {
       "id": "lecture-69",
-      "title": "Lecture 69 — Get a Room by Id",
+      "title": "Lecture 69 — Reading One Room by Id",
       "priority": "red"
      },
      {
       "id": "lecture-70",
-      "title": "Lecture 70 — Update a Room with PATCH",
+      "title": "Lecture 70 — Updating with PATCH",
       "priority": "red"
      },
      {
       "id": "lecture-71",
-      "title": "Lecture 71 — Problems with One Room Model",
+      "title": "Lecture 71 — Why One Model Is Not Enough",
       "priority": "red"
      },
      {
       "id": "lecture-72",
-      "title": "Lecture 72 — Delete a Room",
+      "title": "Lecture 72 — Deleting a Room",
       "priority": "red"
      },
      {
       "id": "lecture-73",
-      "title": "Lecture 73 — Multiple Models",
+      "title": "Lecture 73 — Separate Models",
       "priority": "red"
      },
      {
       "id": "lecture-74",
-      "title": "Lecture 74 — Create Route with the New Models",
+      "title": "Lecture 74 — Create Route with New Models",
       "priority": "red"
      },
      {
       "id": "lecture-75",
-      "title": "Lecture 75 — Get Routes with the New Models",
+      "title": "Lecture 75 — Get Routes with New Models",
       "priority": "red"
      },
      {
@@ -463,12 +463,12 @@
      },
      {
       "id": "lecture-77",
-      "title": "Lecture 77 — Delete Route with the New Models",
+      "title": "Lecture 77 — Delete Route with New Models",
       "priority": "red"
      },
      {
       "id": "lecture-78",
-      "title": "Lecture 78 — Reusable Dependencies with Depends",
+      "title": "Lecture 78 — Dependencies with Depends",
       "priority": "red"
      },
      {
@@ -477,8 +477,28 @@
       "priority": "red"
      },
      {
+      "id": "extra-read",
+      "title": "Extra — More ways to read data",
+      "priority": "yellow"
+     },
+     {
+      "id": "extra-write",
+      "title": "Extra — Writing and error handling",
+      "priority": "yellow"
+     },
+     {
+      "id": "extra-fields",
+      "title": "Extra — Model and column options",
+      "priority": "yellow"
+     },
+     {
+      "id": "extra-project",
+      "title": "Extra — Project structure, testing and migrations",
+      "priority": "yellow"
+     },
+     {
       "id": "section-revision",
-      "title": "Section 7 — Revision and Final Code",
+      "title": "Revision — Function Dictionary and Final Code",
       "priority": "black"
      },
      {
