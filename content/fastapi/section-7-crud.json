@@ -1,0 +1,2032 @@
+{
+  "version": 2,
+  "title": "FastAPI Masterclass — Section 7: CRUD with SQLModel",
+  "links": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+  ],
+  "css": "body{margin:0;padding:28px 16px 54px;background:#f3f6f9;color:#202b38;font:16px/1.82 \"DM Sans\",Arial,sans-serif}.sheet{max-width:980px;margin:auto;background:#fff;padding:42px 52px;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 12px 38px rgba(20,40,60,.06)}h1,h2,h3,h4{line-height:1.3;color:#17283b}h1{font-size:2.25rem}h2{font-size:1.65rem;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:2px solid #dce5ed}h3{font-size:1.2rem;margin:1.6em 0 .5em}p{margin:.6em 0 1em}li{margin:.4em 0}code{font-family:\"Fira Code\",monospace;background:#edf2f7;padding:2px 5px;border-radius:4px;color:#994514}pre{background:#172638;color:#f4f7fa;padding:18px 22px;border-radius:11px;overflow:auto;line-height:1.7}pre code{background:none;color:inherit}.hero{padding:28px 30px;background:linear-gradient(135deg,#edf5ff,#f8f5ef);border:1px solid #dce7f1;border-radius:15px}.eyebrow{font:700 .74rem \"Fira Code\",monospace;letter-spacing:.1em;color:#32618d}.lead{font-size:1.08rem;color:#4a5b6d}.callout{padding:15px 18px;border-left:4px solid #4e83b5;background:#f1f6fb;border-radius:0 9px 9px 0;margin:18px 0}.warning{border-left-color:#c28b3e;background:#fff8ec}.success{border-left-color:#43866b;background:#f0f8f4}.example{padding:16px 18px;background:#f7f9fb;border:1px solid #e3eaf0;border-radius:10px;margin:18px 0}.ill{background:#f6f5f1;border:1px solid #d4cfc4;border-radius:10px;margin:22px 0;padding:14px}.ill-svg svg{width:100%;height:auto;display:block}.art .panel{fill:#fff;stroke:#1c1917;stroke-width:1.5}.art .box{fill:#fff;stroke:#1c1917;stroke-width:1.4}.art .box-in{fill:#f4f2ec;stroke:#1c1917;stroke-width:1.2}.art .ac{stroke:#b4500a;stroke-width:2;stroke-dasharray:6 6;fill:none}.art .pkt{stroke:#b4500a;stroke-width:4;stroke-dasharray:1 36;fill:none}.art .hd{font:700 11px \"Fira Code\";fill:#1c1917}.art .lb{font:600 10px \"Fira Code\";fill:#1c1917}.art .sub{font:9px \"Fira Code\";fill:#57534e}@keyframes flow{to{stroke-dashoffset:-24px}}@keyframes packets{to{stroke-dashoffset:-37px}}@media(prefers-reduced-motion:no-preference){.art .flow{animation:flow 1.8s linear infinite}.art .pkt{animation:packets 1.5s linear infinite}.art .pkt-d1{animation:packets 1.5s linear infinite;animation-delay:-.7s}}@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:11px 12px;border:1px solid #e1e7ed;vertical-align:top}th{background:#edf3f8}.lesson-link a{color:#245d8d;font-weight:700}@media(max-width:700px){body{padding:8px}.sheet{padding:22px 18px}h1{font-size:1.8rem}}",
+  "topics": [
+    {
+      "id": "lecture-63",
+      "title": "Lecture 63 — POST Request to Create a Room",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-64",
+      "title": "Lecture 64 — Test the Create Endpoint",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-65",
+      "title": "Lecture 65 — Get All Rooms",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-66",
+      "title": "Lecture 66 — Filtering with where",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-67",
+      "title": "Lecture 67 — Optimising the Get Rooms Query",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-68",
+      "title": "Lecture 68 — Limit, Offset and Ordering",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-69",
+      "title": "Lecture 69 — Get a Room by Id",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-70",
+      "title": "Lecture 70 — Update a Room with PATCH",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-71",
+      "title": "Lecture 71 — Problems with One Room Model",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-72",
+      "title": "Lecture 72 — Delete a Room",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-73",
+      "title": "Lecture 73 — Multiple Models",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-74",
+      "title": "Lecture 74 — Create Route with the New Models",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-75",
+      "title": "Lecture 75 — Get Routes with the New Models",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-76",
+      "title": "Lecture 76 — model_dump and exclude_unset",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-77",
+      "title": "Lecture 77 — Delete Route with the New Models",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-78",
+      "title": "Lecture 78 — Reusable Dependencies with Depends",
+      "priority": "red"
+    },
+    {
+      "id": "lecture-79",
+      "title": "Lecture 79 — Dependency Caching",
+      "priority": "red"
+    },
+    {
+      "id": "section-revision",
+      "title": "Section 7 — Revision and Final Code",
+      "priority": "black"
+    },
+    {
+      "id": "sources",
+      "title": "Good sources for deeper study",
+      "priority": "black"
+    }
+  ],
+  "body": [
+    {
+      "tag": "main",
+      "attrs": {
+        "id": "top",
+        "class": "sheet"
+      },
+      "children": [
+        {
+          "tag": "header",
+          "attrs": {
+            "class": "hero"
+          },
+          "children": [
+            {
+              "tag": "p",
+              "children": [
+                "FASTAPI MASTERCLASS · SECTION 7 · TEACHER-LED NOTES"
+              ],
+              "attrs": {
+                "class": "eyebrow"
+              }
+            },
+            {
+              "tag": "h1",
+              "text": "CRUD with SQLModel"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Create, read, update and delete rooms, separate the database, request and response models, and share logic with dependencies."
+              ],
+              "attrs": {
+                "class": "lead"
+              }
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "red"
+                    },
+                    " = core lecture, ",
+                    {
+                      "tag": "strong",
+                      "text": "black"
+                    },
+                    " = review and reference. Lectures 63–79; lecture 80 (section review) is folded into the revision."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-63"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 63 — POST Request to Create a Room"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Section 6 gave us a model, an engine and ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                ". Now we use them for ",
+                {
+                  "tag": "strong",
+                  "text": "CRUD"
+                },
+                ": Create, Read, Update, Delete. A ",
+                {
+                  "tag": "code",
+                  "text": "GET"
+                },
+                " fetches data; a ",
+                {
+                  "tag": "code",
+                  "text": "POST"
+                },
+                " asks the server to create it. The same path ",
+                {
+                  "tag": "code",
+                  "text": "/rooms"
+                },
+                " can serve both, because FastAPI matches the path ",
+                {
+                  "tag": "strong",
+                  "text": "and"
+                },
+                " the HTTP method."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "@app.post(\"/rooms\", status_code=status.HTTP_201_CREATED, tags=[\"rooms\"])\ndef create_room(session: SessionDep, room: Room) -> Room:\n    session.add(room)      # queue the change\n    session.commit()       # write it to the database\n    session.refresh(room)  # reload the row, including the new id\n    return room"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Call"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "What it does"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "add"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Queues the object. Nothing is written yet."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "commit"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Sends all queued changes to the database."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "refresh"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Re-reads the row so the object has database values such as ",
+                        {
+                          "tag": "code",
+                          "text": "id"
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The ",
+                {
+                  "tag": "code",
+                  "text": "room"
+                },
+                " parameter is a Pydantic-compatible model, so FastAPI reads it from the JSON body and validates it before the handler runs."
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "This is a first draft. Using the table model ",
+                    {
+                      "tag": "code",
+                      "text": "Room"
+                    },
+                    " as the request body lets the client choose the ",
+                    {
+                      "tag": "code",
+                      "text": "id"
+                    },
+                    ". Lecture 74 fixes it."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-64"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 64 — Test the Create Endpoint"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "A browser address bar only sends ",
+                {
+                  "tag": "code",
+                  "text": "GET"
+                },
+                ", so test ",
+                {
+                  "tag": "code",
+                  "text": "POST"
+                },
+                " from Swagger at ",
+                {
+                  "tag": "code",
+                  "text": "localhost:8000/docs"
+                },
+                ": open the route, choose ",
+                {
+                  "tag": "strong",
+                  "text": "Try it out"
+                },
+                ", edit the JSON and ",
+                {
+                  "tag": "strong",
+                  "text": "Execute"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "{\n  \"name\": \"Sunny 2-bedroom apartment\",\n  \"price_per_night\": 200,\n  \"bedrooms\": 2,\n  \"bathrooms\": 1.5\n}"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "JSON keys and strings need double quotes, with no trailing comma."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Success is ",
+                    {
+                      "tag": "code",
+                      "text": "201 Created"
+                    },
+                    ", and the response contains the generated ",
+                    {
+                      "tag": "code",
+                      "text": "id"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "With ",
+                    {
+                      "tag": "code",
+                      "text": "echo=True"
+                    },
+                    " the terminal shows the generated ",
+                    {
+                      "tag": "code",
+                      "text": "INSERT"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "The rows are stored in ",
+                    {
+                      "tag": "code",
+                      "text": "database.db"
+                    },
+                    ", so they survive a server restart."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-65"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 65 — Get All Rooms"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Delete the hard-coded dictionaries and query the table. ",
+                {
+                  "tag": "code",
+                  "text": "select(Room)"
+                },
+                " builds a ",
+                {
+                  "tag": "code",
+                  "text": "SELECT"
+                },
+                " statement, ",
+                {
+                  "tag": "code",
+                  "text": "session.exec"
+                },
+                " runs it and ",
+                {
+                  "tag": "code",
+                  "text": ".all()"
+                },
+                " collects the rows into a list."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import select\n\nrooms = session.exec(select(Room)).all()"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Use SQLModel's ",
+                    {
+                      "tag": "code",
+                      "text": "exec"
+                    },
+                    ", not SQLAlchemy's ",
+                    {
+                      "tag": "code",
+                      "text": "execute"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Each result is a ",
+                    {
+                      "tag": "code",
+                      "text": "Room"
+                    },
+                    " object, so write ",
+                    {
+                      "tag": "code",
+                      "text": "room.name"
+                    },
+                    ", not ",
+                    {
+                      "tag": "code",
+                      "text": "room[\"name\"]"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Without a limit this loads the whole table. Lecture 68 fixes that."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-66"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 66 — Filtering with where"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Filtering in Python happens after every row has been loaded. A ",
+                {
+                  "tag": "code",
+                  "text": "WHERE"
+                },
+                " clause lets the database return only the matching rows. A statement is only a description of the query; it runs when passed to ",
+                {
+                  "tag": "code",
+                  "text": "exec"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import col, or_, select\n\nselect(Room).where(Room.name == \"Sunny 2-bedroom apartment\")\nselect(Room).where(Room.bedrooms != 3)\n\n# AND: chain where()\nselect(Room).where(Room.bedrooms == 3).where(Room.bathrooms >= 2)\n\n# IN\nselect(Room).where(col(Room.bedrooms).in_([3, 4]))\n\n# OR\nselect(Room).where(or_(Room.bedrooms == 1, Room.price_per_night < 200))"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "col()"
+                },
+                " tells the type checker that the attribute is a table column, so column methods such as ",
+                {
+                  "tag": "code",
+                  "text": "in_"
+                },
+                " and ",
+                {
+                  "tag": "code",
+                  "text": "ilike"
+                },
+                " are available."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-67"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 67 — Optimising the Get Rooms Query"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Build the statement step by step, adding a condition only when the query parameter is present, then run it ",
+                {
+                  "tag": "strong",
+                  "text": "once"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "statement = select(Room)\nif params.max_price is not None:\n    statement = statement.where(Room.price_per_night <= params.max_price)\nif params.search:\n    statement = statement.where(col(Room.name).ilike(f\"%{params.search}%\"))\nrooms = session.exec(statement).all()"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Each method returns a ",
+                {
+                  "tag": "strong",
+                  "text": "new"
+                },
+                " statement, so assign it back. An alternative for the search is ",
+                {
+                  "tag": "code",
+                  "text": "func.lower(Room.name).contains(params.search)"
+                },
+                ", with the search term already lower-cased by the params model."
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "%"
+                    },
+                    " in ",
+                    {
+                      "tag": "code",
+                      "text": "LIKE"
+                    },
+                    " matches any number of characters, including none."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "%"
+                    },
+                    " and ",
+                    {
+                      "tag": "code",
+                      "text": "_"
+                    },
+                    " typed by the user also act as wildcards."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "The ",
+                    {
+                      "tag": "code",
+                      "text": "/rooms/mansions"
+                    },
+                    " demo route is removed in this lecture."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-68"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 68 — Limit, Offset and Ordering"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Method"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "SQL"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Purpose"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "limit(n)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "LIMIT"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Return at most n rows"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "offset(n)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "OFFSET"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Skip the first n matching rows"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "order_by(c)"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "ORDER BY"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Give a predictable order"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "class RoomQueryParams(BaseModel):\n    max_price: int | None = None\n    search: str | None = None\n    limit: int = Field(default=10, ge=1, le=100)\n    offset: int = Field(default=0, ge=0)\n\nstatement = statement.order_by(col(Room.id)).offset(params.offset).limit(params.limit)"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "For pagination, ",
+                {
+                  "tag": "code",
+                  "text": "offset = (page - 1) * limit"
+                },
+                ": page 1 skips 0 rows and page 2 skips 10. Without ",
+                {
+                  "tag": "code",
+                  "text": "order_by"
+                },
+                " the database does not promise any order, so pages could overlap. For descending order use ",
+                {
+                  "tag": "code",
+                  "text": "desc(col(Room.id))"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-69"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 69 — Get a Room by Id"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "session.get(Model, primary_key)"
+                },
+                " returns one object, or ",
+                {
+                  "tag": "code",
+                  "text": "None"
+                },
+                " if there is no such row. ",
+                {
+                  "tag": "code",
+                  "text": "Path"
+                },
+                " adds validation and documentation to a path parameter; the ",
+                {
+                  "tag": "code",
+                  "text": "RoomId"
+                },
+                " alias makes it reusable."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "RoomId = Annotated[int, Path(ge=1, description=\"The ID of the room\")]\n\n@app.get(\"/rooms/{room_id}\", tags=[\"rooms\"])\ndef get_room(session: SessionDep, room_id: RoomId) -> Room:\n    room = session.get(Room, room_id)\n    if not room:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=\"Room not found\")\n    return room"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "The ORM sends values as ",
+                    {
+                      "tag": "strong",
+                      "text": "bound parameters"
+                    },
+                    " (the ",
+                    {
+                      "tag": "code",
+                      "text": "?"
+                    },
+                    " in the logs), separate from the SQL text. That is what protects against SQL injection. Building SQL yourself with f-strings loses this protection."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-70"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 70 — Update a Room with PATCH"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "PUT"
+                },
+                " replaces a whole resource; ",
+                {
+                  "tag": "code",
+                  "text": "PATCH"
+                },
+                " changes part of it. The steps are: fetch, change the object, save."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "@app.patch(\"/rooms/{room_id}\", tags=[\"rooms\"])\ndef update_room(session: SessionDep, room_id: RoomId, room_payload: Room) -> Room:\n    room = session.get(Room, room_id)\n    if not room:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=\"Room not found\")\n    room.sqlmodel_update(room_payload)  # changes the object in memory only\n    session.add(room)\n    session.commit()\n    session.refresh(room)\n    return room"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "This version is deliberately flawed. The next lecture shows why."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-71"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 71 — Problems with One Room Model"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "One class is being used as the database table, the create body, the update body and the response. Those need different shapes."
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Sending only ",
+                    {
+                      "tag": "code",
+                      "text": "{\"bedrooms\": 2}"
+                    },
+                    " fails with ",
+                    {
+                      "tag": "code",
+                      "text": "500"
+                    },
+                    ": the unsent fields are copied over as ",
+                    {
+                      "tag": "code",
+                      "text": "None"
+                    },
+                    ", which the columns do not accept."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "To succeed, the client must send every field, even the unchanged ones."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "The client can send ",
+                    {
+                      "tag": "code",
+                      "text": "\"id\": 123"
+                    },
+                    " and change the primary key of a row."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Exam point:"
+                    },
+                    " never accept the table model directly as a request body when it contains server-controlled fields."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-72"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 72 — Delete a Room"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Fetch the row first so a missing id gives ",
+                {
+                  "tag": "code",
+                  "text": "404"
+                },
+                ", then queue the deletion and commit."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "@app.delete(\"/rooms/{room_id}\", tags=[\"rooms\"])\ndef delete_room(session: SessionDep, room_id: RoomId) -> Room:\n    room = session.get(Room, room_id)\n    if not room:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=\"Room not found\")\n    session.delete(room)\n    session.commit()\n    return room  # do not refresh: the row is gone"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Return ",
+                    {
+                      "tag": "code",
+                      "text": "200"
+                    },
+                    " when sending the deleted record back; use ",
+                    {
+                      "tag": "code",
+                      "text": "204 No Content"
+                    },
+                    " when returning nothing."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Deleting the same id twice gives ",
+                    {
+                      "tag": "code",
+                      "text": "404"
+                    },
+                    " the second time."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-73"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 73 — Multiple Models"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "The export does not include this lecture. This is rebuilt from how lectures 74–79 describe the models, and may differ slightly from the instructor's file."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import SQLModel, Field\n\n\nclass RoomBase(SQLModel):\n    name: str\n    price_per_night: int\n    bedrooms: float = Field(multiple_of=0.5)\n    bathrooms: float = Field(multiple_of=0.5)\n\n\nclass Room(RoomBase, table=True):\n    __tablename__ = \"rooms\"\n\n    id: int | None = Field(default=None, primary_key=True)\n\n\nclass RoomPublic(RoomBase):\n    id: int\n\n\nclass RoomUpdate(SQLModel):\n    name: str | None = None\n    price_per_night: int | None = None\n    bedrooms: float | None = Field(default=None, multiple_of=0.5)\n    bathrooms: float | None = Field(default=None, multiple_of=0.5)"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Model"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Used for"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "id"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "RoomBase"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Shared fields; create body"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "none"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "Room"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Database table"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "int | None"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "RoomPublic"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Response"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "int"
+                        },
+                        ", always present"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "RoomUpdate"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "PATCH body"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "none; all fields optional"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Only a class with ",
+                {
+                  "tag": "code",
+                  "text": "table=True"
+                },
+                " maps to a table."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-74"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 74 — Create Route with the New Models"
+            },
+            {
+              "tag": "pre",
+              "text": "@app.post(\"/rooms\", status_code=status.HTTP_201_CREATED,\n          response_model=RoomPublic, tags=[\"rooms\"])\ndef create_room(session: SessionDep, room: RoomBase):\n    validated_room = Room.model_validate(room)\n    session.add(validated_room)\n    session.commit()\n    session.refresh(validated_room)\n    return validated_room"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "The body is ",
+                    {
+                      "tag": "code",
+                      "text": "RoomBase"
+                    },
+                    ", so extra keys such as ",
+                    {
+                      "tag": "code",
+                      "text": "id"
+                    },
+                    " are ignored by default."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "session.add"
+                    },
+                    " needs a table model, so convert with the class method ",
+                    {
+                      "tag": "code",
+                      "text": "Room.model_validate"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "code",
+                      "text": "response_model"
+                    },
+                    " filters and documents the output. It shows ",
+                    {
+                      "tag": "code",
+                      "text": "id"
+                    },
+                    " as required, and can hide private columns."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-75"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 75 — Get Routes with the New Models"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Set ",
+                {
+                  "tag": "code",
+                  "text": "response_model"
+                },
+                " on both ",
+                {
+                  "tag": "code",
+                  "text": "GET"
+                },
+                " routes. A list route needs a list type."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "@app.get(\"/rooms\", response_model=list[RoomPublic], tags=[\"rooms\"])\n\n@app.get(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The handlers still return ",
+                {
+                  "tag": "code",
+                  "text": "Room"
+                },
+                " objects; FastAPI converts them to ",
+                {
+                  "tag": "code",
+                  "text": "RoomPublic"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-76"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 76 — model_dump and exclude_unset"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "With ",
+                {
+                  "tag": "code",
+                  "text": "RoomUpdate"
+                },
+                " every field is optional, but the ones the client did not send still exist as ",
+                {
+                  "tag": "code",
+                  "text": "None"
+                },
+                ". ",
+                {
+                  "tag": "code",
+                  "text": "model_dump(exclude_unset=True)"
+                },
+                " returns a dictionary of ",
+                {
+                  "tag": "strong",
+                  "text": "only the fields the client sent"
+                },
+                "."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "data = RoomUpdate(name=\"Villa\")\ndata.model_dump()\n# {'name': 'Villa', 'price_per_night': None, 'bedrooms': None, 'bathrooms': None}\ndata.model_dump(exclude_unset=True)\n# {'name': 'Villa'}\n\nroom.sqlmodel_update(room_payload.model_dump(exclude_unset=True))"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "An empty body ",
+                    {
+                      "tag": "code",
+                      "text": "{}"
+                    },
+                    " changes nothing."
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "Unknown keys, including ",
+                    {
+                      "tag": "code",
+                      "text": "id"
+                    },
+                    ", are ignored."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "text": "Extra (not in the lecture):"
+                    },
+                    " an explicit ",
+                    {
+                      "tag": "code",
+                      "text": "{\"name\": null}"
+                    },
+                    " counts as *set*, so it still reaches the database and returns ",
+                    {
+                      "tag": "code",
+                      "text": "500"
+                    },
+                    ". One fix is a ",
+                    {
+                      "tag": "code",
+                      "text": "field_validator"
+                    },
+                    " on ",
+                    {
+                      "tag": "code",
+                      "text": "RoomUpdate"
+                    },
+                    " that rejects ",
+                    {
+                      "tag": "code",
+                      "text": "None"
+                    },
+                    "; it does not run for omitted fields."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from pydantic import field_validator\n\nclass RoomUpdate(SQLModel):\n    # ...same fields...\n    @field_validator(\"name\", \"price_per_night\", \"bedrooms\", \"bathrooms\")\n    @classmethod\n    def not_null(cls, value):\n        if value is None:\n            raise ValueError(\"null is not allowed\")\n        return value"
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-77"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 77 — Delete Route with the New Models"
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "callout warning"
+              },
+              "children": [
+                {
+                  "tag": "p",
+                  "children": [
+                    "The export repeats lecture 75's text here. This is based on the finished code used in lecture 78."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "The delete route takes the same ",
+                {
+                  "tag": "code",
+                  "text": "response_model"
+                },
+                " as the others."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "@app.delete(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])"
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-78"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 78 — Reusable Dependencies with Depends"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Get, update and delete all repeat the same fetch-or-404 code. Move it into a dependency. A dependency can depend on other dependencies."
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "def get_room_or_404(session: SessionDep, room_id: RoomId) -> Room:\n    room = session.get(Room, room_id)\n    if not room:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=\"Room not found\")\n    return room\n\nRoomDep = Annotated[Room, Depends(get_room_or_404)]\n\n@app.get(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])\ndef get_room(room: RoomDep):\n    return room"
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Chain: ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                " → ",
+                {
+                  "tag": "code",
+                  "text": "get_room_or_404"
+                },
+                " → route handler. If the room is missing, the handler never runs."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "lecture-79"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Lecture 79 — Dependency Caching"
+            },
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "code",
+                  "text": "update_room"
+                },
+                " needs ",
+                {
+                  "tag": "code",
+                  "text": "SessionDep"
+                },
+                " directly and also through ",
+                {
+                  "tag": "code",
+                  "text": "RoomDep"
+                },
+                ". FastAPI calls ",
+                {
+                  "tag": "code",
+                  "text": "get_session"
+                },
+                " ",
+                {
+                  "tag": "strong",
+                  "text": "once per request"
+                },
+                " and reuses the result, so both use the same session and the fetched ",
+                {
+                  "tag": "code",
+                  "text": "room"
+                },
+                " belongs to it."
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "To get a fresh value on each use instead, write ",
+                {
+                  "tag": "code",
+                  "text": "Depends(get_session, use_cache=False)"
+                },
+                ". The cache never carries over to another request."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "section-revision"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Section 7 — Revision and Final Code"
+            },
+            {
+              "tag": "table",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Operation"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Method and path"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Key calls"
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "children": [
+                        "Success"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Create"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "POST /rooms"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "add"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "commit"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "refresh"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "201"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Read many"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "GET /rooms"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "select"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "exec"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "all"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "200"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Read one"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "GET /rooms/{room_id}"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "get"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "200"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Update"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "PATCH /rooms/{room_id}"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "sqlmodel_update"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "commit"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "200"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "children": [
+                        "Delete"
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "DELETE /rooms/{room_id}"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        {
+                          "tag": "code",
+                          "text": "delete"
+                        },
+                        ", ",
+                        {
+                          "tag": "code",
+                          "text": "commit"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "td",
+                      "children": [
+                        "200"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "models.py"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from sqlmodel import SQLModel, Field\n\n\nclass RoomBase(SQLModel):\n    name: str\n    price_per_night: int\n    bedrooms: float = Field(multiple_of=0.5)\n    bathrooms: float = Field(multiple_of=0.5)\n\n\nclass Room(RoomBase, table=True):\n    __tablename__ = \"rooms\"\n\n    id: int | None = Field(default=None, primary_key=True)\n\n\nclass RoomPublic(RoomBase):\n    id: int\n\n\nclass RoomUpdate(SQLModel):\n    name: str | None = None\n    price_per_night: int | None = None\n    bedrooms: float | None = Field(default=None, multiple_of=0.5)\n    bathrooms: float | None = Field(default=None, multiple_of=0.5)"
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "database.py"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from typing import Annotated\nfrom fastapi import Depends\nfrom sqlmodel import SQLModel, Session, create_engine\n\nimport models  # noqa: F401\n\nengine = create_engine(\"sqlite:///./database.db\", connect_args={\"check_same_thread\": False})\n\n\ndef create_db_and_tables():\n    SQLModel.metadata.create_all(engine)\n\n\ndef get_session():\n    with Session(engine) as session:\n        yield session\n\n\nSessionDep = Annotated[Session, Depends(get_session)]"
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "main.py"
+              ]
+            },
+            {
+              "tag": "pre",
+              "text": "from contextlib import asynccontextmanager\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI, HTTPException, Path, Query, status\nfrom pydantic import BaseModel, Field\nfrom sqlmodel import col, select\n\nfrom database import SessionDep, create_db_and_tables\nfrom models import Room, RoomBase, RoomPublic, RoomUpdate\n\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    create_db_and_tables()\n    yield\n\n\napp = FastAPI(lifespan=lifespan)\n\n\nclass RoomQueryParams(BaseModel):\n    max_price: int | None = None\n    search: str | None = None\n    limit: int = Field(default=10, ge=1, le=100)\n    offset: int = Field(default=0, ge=0)\n\n\nRoomId = Annotated[int, Path(ge=1, description=\"The ID of the room\")]\n\n\ndef get_room_or_404(session: SessionDep, room_id: RoomId) -> Room:\n    room = session.get(Room, room_id)\n    if not room:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=\"Room not found\")\n    return room\n\n\nRoomDep = Annotated[Room, Depends(get_room_or_404)]\n\n\n@app.post(\"/rooms\", status_code=status.HTTP_201_CREATED, response_model=RoomPublic, tags=[\"rooms\"])\ndef create_room(session: SessionDep, room: RoomBase):\n    validated_room = Room.model_validate(room)\n    session.add(validated_room)\n    session.commit()\n    session.refresh(validated_room)\n    return validated_room\n\n\n@app.get(\"/rooms\", response_model=list[RoomPublic], tags=[\"rooms\"])\ndef get_rooms(session: SessionDep, params: Annotated[RoomQueryParams, Query()]):\n    statement = select(Room)\n    if params.max_price is not None:\n        statement = statement.where(Room.price_per_night <= params.max_price)\n    if params.search:\n        statement = statement.where(col(Room.name).ilike(f\"%{params.search}%\"))\n    statement = statement.order_by(col(Room.id)).offset(params.offset).limit(params.limit)\n    return session.exec(statement).all()\n\n\n@app.get(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])\ndef get_room(room: RoomDep):\n    return room\n\n\n@app.patch(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])\ndef update_room(session: SessionDep, room: RoomDep, room_payload: RoomUpdate):\n    room.sqlmodel_update(room_payload.model_dump(exclude_unset=True))\n    session.add(room)\n    session.commit()\n    session.refresh(room)\n    return room\n\n\n@app.delete(\"/rooms/{room_id}\", response_model=RoomPublic, tags=[\"rooms\"])\ndef delete_room(session: SessionDep, room: RoomDep):\n    session.delete(room)\n    session.commit()\n    return room"
+            },
+            {
+              "tag": "h3",
+              "children": [
+                "Quick check"
+              ]
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    "Why does ",
+                    {
+                      "tag": "code",
+                      "text": "add"
+                    },
+                    " then ",
+                    {
+                      "tag": "code",
+                      "text": "commit"
+                    },
+                    " exist as two steps?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What goes wrong if the table model is the POST body?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "What does ",
+                    {
+                      "tag": "code",
+                      "text": "exclude_unset=True"
+                    },
+                    " remove?"
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    "How many sessions does one ",
+                    {
+                      "tag": "code",
+                      "text": "PATCH"
+                    },
+                    " request create?"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "children": [
+                "Answers: changes are queued and saved together; the client can set ",
+                {
+                  "tag": "code",
+                  "text": "id"
+                },
+                "; fields the client did not send; one."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "id": "sources"
+          },
+          "children": [
+            {
+              "tag": "h2",
+              "text": "Good sources for deeper study"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "FastAPI: SQL databases"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://sqlmodel.tiangolo.com/tutorial/fastapi/multiple-models/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "SQLModel: multiple models"
+                    }
+                  ]
+                },
+                {
+                  "tag": "li",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "https://sqlmodel.tiangolo.com/tutorial/fastapi/update/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer"
+                      },
+                      "text": "SQLModel: update data"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
